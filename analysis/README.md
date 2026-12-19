@@ -1,15 +1,18 @@
 # SpaceWx-Bench | Score a forecast or reproduce a result
 
-Start with the [evidence map](evidence/README.md). For a complete submission run **python analysis/primary/try_forecast.py --out trial** in the offline starter or checkout. Read trial/report/evaluation.md, then see EVALUATION.md at the root for your own predictions. The paper source includes the aggregate checks only.
+[D7 to R1 guide](../REPLAY.md) · [History study](history/README.md) · [D1–D3 access](../docs/ACCESS.md) · [Evidence map](evidence/README.md)
 
-Use a fresh output path for each run. Start at the root of the full checkout or extracted SpaceWx-Bench-Start kit. The paper source alone also supports the first four checks. Use normal Python with assertions enabled. No account, key or network connection is needed after setup.
+From the extracted starter or checkout root, run **python analysis/primary/try_forecast.py --replay --out trial**. Open **trial/overview.html** for probability errors, warning thresholds, storm-level changes and attainable hit gaps against Fusion. For the intact forecast report alone, omit **--replay** and open **trial/report/evaluation.md**. Use [the CSV guide](../EVALUATION.md) to submit predictions.
+
+The [history study](history/README.md) checks a separate comparison using a proxy archive and refitted models. Use a fresh output path for each run. Standard examples and aggregate checks work offline after setup. Use normal Python with assertions enabled. The paper source supports the aggregate checks only.
 
 | Goal | Command from the root | What to expect |
 | --- | --- | --- |
-| Check scores and events | python analysis/audit.py | Standard library. Seven scores, 16 gains, 19 losses, 5 shared hits and two utility comparisons |
-| Rebuild Table 3 | python analysis/audit.py intervals | Python 3.11 and NumPy 2.2.6. Seven paired intervals, adjusted p-values and detectable shifts |
+| Check scores and events | python analysis/audit.py | Standard library. Seven scores, original Fusion vs Always Native (16 gains, 19 losses, 5 shared hits) and two utility comparisons |
+| Check paired intervals | python analysis/audit.py intervals | Python 3.11 and NumPy 2.2.6. Seven paired intervals, adjusted p-values and detectable shifts |
 | Recompute the matched comparisons | python analysis/audit.py matched | D2 paired contrasts, D6 validation choices, R1 event sets, exact file counts and provider rebuild receipts. [Guide and full replay](matched/README.md) |
-| Verify the figures and shared losses | python analysis/evidence/check.py | Standard library. Seven tasks span 13 panels. Check the 2026 margin of 1 to 6 hits and 28 strict comparisons |
+| Verify the figures and shared losses | python analysis/evidence/check.py | Standard library. Seven tasks span 13 panels. Check the published reference comparisons and 28 strict hit orderings |
+| Verify the history study | python analysis/history/check.py | Standard library. Check the released tables, including storm counts and the shared outage comparisons. |
 | Rebuild the warning services | python analysis/audit.py warnings --out ../warnings | Full checkout, same Python and NumPy. Reconstruct the policies and event counts from repository inputs |
 
 Install the numerical dependency in a clean Python 3.11 environment with **python -m pip install numpy==2.2.6**.
@@ -37,30 +40,32 @@ Use run/primary.csv for the main score, run/scores.csv for coverage and run/rece
 
 ## Other tasks and replay
 
-D4 through D7 run offline. D1 through D3 need the provider editions described in the full checkout's SOURCES.md and docs/ACCESS.md. In the full checkout, use raw/D1, raw/D2 and raw/D3 for verified inputs. Inspect requirements with the first command. The remaining commands use local inputs.
+D4 through D7 run offline. D1 through D3 need the provider editions described in [SOURCES.md](../SOURCES.md) and [docs/ACCESS.md](../docs/ACCESS.md). Use raw/D1, raw/D2 and raw/D3 for verified inputs. Inspect requirements with the first command. The remaining commands use local inputs.
 
 ~~~sh
-python analysis/primary/bench.py inputs
-python analysis/primary/bench.py inputs --sources raw
+python analysis/primary/bench.py inputs --audit required.json
+python analysis/primary/bench.py inputs --sources raw --audit local.json
 python analysis/primary/bench.py prepare --sources raw --out calendars
 python analysis/primary/bench.py example --tasks D1 D2 D3 --calendars calendars --out scalar
 ~~~
 
-Use the replay adapter for an alternative forecast for each eligible option. The evaluator supplies the terminal forecast when no option survives. Always Native is a separate policy control in the warning analysis. It keeps the measurement model on every call and selects thresholds again on the same validation budget. A standard entrant cannot change the terminal forecast.
+For a dedicated replay adapter, provide an alternative forecast for each eligible option. For one D7 predictor across all options, see [linked replay](../REPLAY.md). The evaluator supplies the terminal forecast when no option survives. Always Native is a separate policy control in the warning analysis. It keeps the measurement model on every call and selects thresholds again on the same validation budget. A standard entrant cannot change the terminal forecast.
 
 ~~~sh
 python analysis/primary/bench.py replay --tasks R1 R2 R3 --out replay
 ~~~
 
-Specify **--model PATH** for your own trusted Python adapter. See experiments/certify/README.md in the full checkout for option keys and rules.
+Specify **--model PATH** for your own trusted Python adapter. See [option guide](../experiments/certify/README.md) for option keys and rules.
 
 ## Trace the results
 
-* **Tables 1 and 2.** [Registry](primary/results/registry.csv), [support](primary/results/support.csv), [13 panels](primary/results/panels.csv) and [seven primary scores](primary/results/primary.csv). Verification checks the reductions and all 87 populated model scores.
-* **Table 3.** [Loss totals](primary/results/blocks.csv) cover 23,489 verified predictions. Each row identifies a task, direction, year stratum, ordered block and count. Sums are squared error for D1–D5 and D7 and absolute error for D6. D3 uses one block per orbit in each transfer direction. D6 groups three leads by target date. [The script](primary/intervals.py) recreates annual or directional resampling with 20,000 paired draws, including the centered test and seven-test Holm correction. It compares computed values to [the paper](primary/results/resolution.csv) within 1e-9. This starts from losses, so no provider observations, labels or individual predictions are needed. The D6 test uses flux levels. [Change prediction](primary/results/d6_change.csv) is exploratory.
-* **Selection and transfer in Section 6.** [D2 selection](policy/results/d2_scores.csv), [D2 windows](primary/results/d2_windows.csv), experiments/comparisons/matrix.csv and experiments/forecast-audit/README.md in the full checkout. The D2 windows and D6 change rows are extracted from experiments/comparisons/order.csv and experiments/atlas/models/scores.csv.
-* **Figure 4 and Table 5.** The warnings command runs the base replay, calibrates Always Native and verifies four regenerated tables against the released values. In warnings/paired/r1_scores.csv use scenario available and model Always_cal, Bulletin or Combined. In [the event sets](policy/results/r1_event_sets.csv) each row counts events with the listed detection pattern. Select available, Always_cal = 0, Combined = 1 and sum events to recover 16 gains. Bulletin covers 15. Comparing to Native, which switches routes, gives 18 gains and 8 losses in a separate fallback diagnostic.
-* **Decision value.** Multiply hits by a chosen credit in hours and subtract false hours. At 48 hours per hit, silence scores 0. The Linear comparator uses a different fit, reported in [gap_services.csv](primary/results/gap_services.csv) under R1, pooled, linear and intact. The controlled trio identifies information effects. The wider roster compares complete systems.
-* **Table 7.** Use [all admissible file sets](matched/results/r1_census.csv) for the positive shares, percentiles and extreme values. Filter [time resamples](matched/results/r1_utility.csv) to credit 48 for the intact differences and their time intervals. In the full checkout, after the warnings command, run **python analysis/matched/replay.py ../warnings** to regenerate both reference comparisons and exact counts. The [IEM scenarios](primary/results/gap_design.csv) have a different sampling design.
+* **Observation history, interactions and solver comparisons.** The [history guide](history/README.md) traces the updated evidence and distinguishes checks on the released summaries from rebuilding upstream inputs.
 
-For the seven paper figures, use **python analysis/evidence/figures.py** with ReportLab. See [the evidence guide](evidence/README.md) for result tables. Earlier figure and table numbers in historical code or nested documents refer to their original analyses.
+* **Calendar and losses.** [Registry](primary/results/registry.csv), [support](primary/results/support.csv), [13 panels](primary/results/panels.csv) and [seven primary scores](primary/results/primary.csv). Verification checks the reductions and all 87 populated model scores.
+* **Paired tests.** [Loss totals](primary/results/blocks.csv) cover 23,489 verified predictions. Each row identifies a task, direction, year stratum, ordered block and count. Sums are squared error for D1–D5 and D7 and absolute error for D6. D3 uses one block per orbit in each transfer direction. D6 groups three leads by target date. [The script](primary/intervals.py) recreates annual or directional resampling with 20,000 paired draws, including the centered test and seven-test Holm correction. It compares computed values to [the paper](primary/results/resolution.csv) within 1e-9. This starts from losses, so no provider observations, labels or individual predictions are needed. The D6 test uses flux levels. [Change prediction](primary/results/d6_change.csv) is exploratory.
+* **Selection and transfer.** [D2 selection](policy/results/d2_scores.csv), [D2 windows](primary/results/d2_windows.csv), experiments/comparisons/matrix.csv and experiments/forecast-audit/README.md in the full checkout. The D2 windows and D6 change rows are extracted from experiments/comparisons/order.csv and experiments/atlas/models/scores.csv.
+* **Original measurement probability and warnings.** The warnings command runs the base replay, calibrates Always Native and verifies four regenerated tables against the released values. In warnings/paired/r1_scores.csv use scenario available and model Always_cal, Bulletin or Combined. In [the event sets](policy/results/r1_event_sets.csv) each row counts events with the listed detection pattern. Select available, Always_cal = 0, Combined = 1 and sum events to recover 16 gains. Bulletin covers 15. Comparing to Native, which switches routes, gives 18 gains and 8 losses in a separate fallback diagnostic.
+* **Decision value.** Multiply hits by a chosen credit in hours and subtract false hours. At 48 hours per hit, silence scores 0. The Linear comparator uses a different fit, reported in [gap_services.csv](primary/results/gap_services.csv) under R1, pooled, linear and intact. The controlled trio identifies information effects. The wider roster compares complete systems.
+* **Outage distributions.** Use [all admissible file sets](matched/results/r1_census.csv) for the positive shares, percentiles and extreme values. Filter [time resamples](matched/results/r1_utility.csv) to credit 48 for the intact differences and their time intervals. In the full checkout, after the warnings command, run **python analysis/matched/replay.py ../warnings** to regenerate both reference comparisons and exact counts. The [IEM scenarios](primary/results/gap_design.csv) have a different sampling design.
+
+For the figure sources and regeneration commands, see [the evidence map](evidence/README.md).

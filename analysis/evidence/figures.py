@@ -53,7 +53,7 @@ def june():
  bar(0,116,240,18,lt)
  txt(6,122,'4 JUNE 2026',8.4,navy,1);txt(234,122,'All times UTC',8.2,gray,0,'r')
  ln(8,106,8,84,teal,1.1)
- for y,t,m in [(103,'12:30','NOAA issues its Kp outlook'),(88,'15:00','Models forecast the next day at 15:00')]:
+ for y,t,m in [(103,'12:30','NOAA issues a Kp outlook'),(88,'15:00','Replay issues a forecast for 5 June at 15:00')]:
   dot(8,y+2.8,2.9,teal);txt(17,y,t,8.5,teal,1);txt(50,y,m,8.6)
  txt(69,71,'Probability',8,gray,1);txt(128,71,'Threshold',8,gray,1)
  for i,(s,k,q,tag) in enumerate([('Bulletin','latest',.07445807691247412,'No alert'),('Fusion','both',.07448249508331978,'Alert')]):
@@ -64,7 +64,7 @@ def june():
   txt(230,y,tag,8.6,teal if i else gray,1,'r')
  ln(8,84,8,14,teal,1.1);dot(8,15,3,teal)
  txt(17,24,'5 JUNE   /   12:00',8.4,navy,1)
- txt(17,8,'Storm begins',9,navy,1);txt(235,8,'21 hours of notice',10,teal,1,'r')
+ txt(17,8,'Onset',9,navy,1);txt(235,24,'5 JUNE   /   15:00',8.4,navy,1,'r');txt(235,8,'Forecast target (second bin)',8.5,teal,1,'r')
  finish()
 def res():
  start('resolution',240,149)
@@ -80,48 +80,6 @@ def res():
   txt(238,y,'%.2f'%ratio,8.6,k,1,'r')
  c.setDash(2,2);ln(183,18,183,129,navy,.9);c.setDash()
  for n in (0,.5,1):txt(73+110*n,5,str(n),8.1,gray,0,'c')
- finish()
-def inputs():
- start('inputs',506,95)
- for i,ref in enumerate(['Native','Bulletin']):
-  left=260*i
-  txt(left+1,84,['(a)  Add the outlook to measurements','(b)  Add measurements to the outlook'][i],10,navy,1)
-  txt(left+1,69,'Brier gain in millionths',8.5,gray)
-  x0=left+56
-  lo,hi=([0,3200] if not i else [-40,0])
-  def x(t):return x0+142*(t-lo)/(hi-lo)
-  for n in ([0,1000,2000,3000] if not i else [-40,-30,-20,-10,0]):
-   ln(x(n),18,x(n),61,navy if n==0 else line,.85 if n==0 else .45)
-   txt(x(n),5,str(n),8.3,gray,0,'c')
-  for j,fam in enumerate(['ridge','logit']):
-   y=51-j*23
-   z,=[r for r in data('effects') if r['family']==fam and r['fit']=='all' and r['lead']=='24' and r['year']=='pooled' and r['entry']=='Combined' and r['reference']==ref]
-   txt(left+1,y-3,['Ridge','Logistic'][j],9)
-   g,l,u=[float(z[t])*1e6 for t in ('gain','lo','hi')]
-   ci(x(g),y,x(l),x(u),[teal,rust][i])
-   txt(left+245,y-3,'%+.1f'%g,8.9,[teal,rust][i],1,'r')
- ln(252,5,252,94,line,.6);finish()
-def events():
- start('events',240,130)
- for x,t in zip((0,108,161,216),['Reference','Lost','Shared','Gained']):
-  txt(x,119,t,8.6,gray,1,'c' if x else 'l')
- for j,m in enumerate(['Native','Bulletin']):
-  r,=[r for r in data('warnings') if r['family']=='V6' and r['quiet_h']=='3' and r['match']=='any' and r['year']=='pooled' and r['baseline']==m]
-  y=99-20*j
-  txt(0,y,['Measurements','Bulletin'][j],8.7,navy,1)
-  for x,k,col,bg in zip([108,161,216],['lost','shared','added'],[rust,navy,teal],[lr,lt,lg]):
-   bar(x-24,y-4,48,16,bg);txt(x,y,r[k],9.8,col,1,'c')
- ln(0,69,240,69)
- txt(0,55,'Fusion versus Bulletin',8.8,navy,1)
- txt(238,55,'Notice gained or lost',8.3,gray,0,'r')
- hits=[r for r in data('onsets') if r['family']=='V6' and r['match']=='any' and r['quiet_h']=='3' and (int(r['Combined'])>0)!=(int(r['Bulletin'])>0)]
- assert len(hits)==3
- for j,r in enumerate(hits):
-  y=38-j*16;d=int(r['Combined'])-int(r['Bulletin']);k=teal if d>0 else rust
-  txt(0,y,r['onset'][:10],8.7);v=138
-  bar(min(v,v+d*1.48),y,abs(d)*1.48,6,k)
-  txt(238,y,'%+d h'%d,8.7,k,1,'r')
- ln(v,3,v,49,gray)
  finish()
 def dst():
  start('dst',240,110)
@@ -153,36 +111,73 @@ def reliability():
     dot(x+float(r['forecast'])*515,25+218*float(r['observed']),2.4,[navy,rust,teal][j])
  txt(124,2,'Mean forecast probability (%)',8,navy,0,'c')
  finish()
+
+def inputs():
+ start('inputs',508,85)
+ for i,(x,w,label,b1,b2,b3) in enumerate([
+ (0,110,'01   Sources','Observations','Issued outlooks','Earlier editions'),
+ (127,114,'02   At each deadline','Keep every target','Order eligible files','Retain missing inputs'),
+ (258,117,'03   Seven tasks','D1–3    Measurements','D4–5    Updates','D6–7    Joint forecasts'),
+ (392,116,'04   Three replays','D7 to R1    Storms','D5 to R2    Flare days','D6 to R3    Radio flux')]):
+  bar(x,19,w,66,lt if i<3 else lg)
+  bar(x,67,w,18,navy if i<3 else teal)
+  txt(x+6,73,label,8.7,white,1)
+  for j,row in enumerate((b1,b2,b3)):txt(x+6,55-14*j,row,8.5)
+  if i:
+   ln(x-14,49,x-3,49,teal,1.35)
+   for dy in [-3,3]:ln(x-6,49+dy,x-3,49,teal,1.35)
+ txt(2,5,'Compare models on the same targets',8.7,navy,1)
+ txt(254,5,'Change one input at a time',8.7,navy,1,'c')
+ txt(505,5,'Replay shared file loss',8.7,teal,1,'r')
+ finish()
+
 def information():
- start('information',241,137)
- txt(2,127,'Input added',8.4,navy,1)
- txt(104,127,'Panels in order',8.2,navy,1)
- txt(188,127,'Ridge',8.1,navy,1,'c')
- txt(223,127,'Tree',8.1,navy,1,'c')
- labels=[('Field and plasma','Wind'),('Solar wind','Dst'),('Longer history','to SolO / PSP'),('Kp updates','2025 / 2026'),('Flare updates','2025 / 2026'),('Flux outlook','21 / 45 / 69 h'),('Kp outlook','2025 / 2026')]
- matrix=data('inputs')
- for i,(name,panel) in enumerate(labels):
-  y=110-15*i
-  if i%2==0:bar(0,y-3.6,166,14,lt)
-  task='D'+str(i+1)
-  txt(2,y,task,8.1,navy,1)
-  txt(20,y,name,8.1,navy)
-  txt(104,y,panel,8.1,gray)
-  values=[r for r in matrix if r['task']==task]
-  for x,m in [(188,'ridge'),(223,'tree')]:
-   for j,r in enumerate(values):
-    pos=x+11*(j-(len(values)-1)/2)
-    gain=float(r['info_'+m+'_gain'])>0
-    col=teal if gain else rust
-    dot(pos,y+2.8,4.8,col)
-    ln(pos-2.6,y+2.8,pos+2.6,y+2.8,white,1)
-    if gain:ln(pos,y+.2,pos,y+5.4,white,1)
- for x,gain,label in [(3,True,'Lower loss'),(78,False,'Higher loss')]:
-  pos=x+3
-  dot(pos,5,4.6,teal if gain else rust)
-  ln(pos-2.6,5,pos+2.6,5,white,1)
-  if gain:ln(pos,2.5,pos,7.5,white,1)
-  txt(pos+9,2,label,8,navy,1)
+ start('information',508,197)
+ bar(0,178,W,19,navy)
+ for x,t,p in [(5,'Added input','l'),(113,'Panel','l'),(176,'Loss unit','l'),(270,'Ridge','r'),(317,'Tree','r'),(403,'Tree − ridge   [95% interval]','c'),(501,'Adj. p','r')]:txt(x,184,t,8.4,white,1,p)
+ labels=['Plasma and field','Solar wind','Longer history','Kp updates','Flare updates','Flux outlook','Kp outlook']
+ panels=['Wind','Dst','to SolO','to PSP','2025','2026','2025','2026','21 h','45 h','69 h','2025','2026']
+ rows=[r for r in data('interaction') if int(r['span'])==28]
+ assert len(rows)==13
+ prev=''
+ for j,r in enumerate(rows):
+  d=r['task'];k=int(d[-1]);y=166-j*13.4
+  if k%2:bar(0,y-3.3,508,13.3,'#F0F4F6')
+  if d!=prev:
+   txt(5,y,d,8.5,navy,1);txt(23,y,labels[k-1],8.3)
+   ln(0,y+10.1,508,y+10.1,line,.42)
+  prev=d
+  txt(113,y,panels[j],8.4,gray)
+  factor=1000 if r['metric']=='Brier' else 1
+  txt(176,y,'Brier × 1,000' if factor==1000 else ('nT' if k<3 else 'km/s' if k==3 else 'sfu'),8.1,gray)
+  def term(f):return ('%+.3f'%(factor*float(r[f]))).replace('-','−')
+  for x,f in [(270,'ridge'),(317,'tree')]:
+   good=float(r[f])>0
+   bar(x-42,y-2.95,46,12.4,lg if good else lr);txt(x,y,term(f),8.35,teal if good else rust,1,'r')
+  strong=float(r['adjusted'])<=.05
+  txt(367,y,term('gain'),8.35,navy,strong,'r')
+  txt(376,y,'['+term('lo')+', '+term('hi')+']',8.25,navy,strong)
+  txt(501,y,'%.4f'%float(r['adjusted']),8.35,teal if strong else gray,strong,'r')
+ finish()
+
+def events():
+ start('events',243,147)
+ bar(0,128,W,19,lt)
+ txt(4,134,'Additional hours of warning value',8.6,navy,1)
+ txt(238,134,'95% interval',8.2,navy,1,'r')
+ def X(z):return 83+92*(z+360)/1440
+ for t in [-300,0,300,600,900]:
+  x=X(t);ln(x,22,x,126,gray if t==0 else line,.7 if t==0 else .36)
+  txt(x,11,str(t).replace('-','−'),7.9,gray,0,'c')
+ for j,r in enumerate(data('utility')):
+  y=111-19*j
+  col=teal if float(r['low'])>0 else gray
+  txt(2,y,r['label'],8.2,navy)
+  a,b,m=[float(r[k]) for k in ('low','high','delta')]
+  ci(X(m),y+2.8,X(a),X(b),col)
+  txt(190,y,'%+d'%m,8.15,col,1,'r')
+  txt(242,y,('[%d, %d]'%(round(a),round(b))).replace('-','−'),8.05,col,0,'r')
+  if j==1:ln(0,y-6,243,y-6,line,.5)
  finish()
 if __name__=='__main__':
  for f in (june,res,inputs,events,dst,information,reliability):f()

@@ -1,7 +1,8 @@
 # SpaceWx-Bench | Compare two forecasts
 
-For one end-to-end forecast and warning report, [start with the paired evaluation](EVALUATION.md). The guide below also covers alternative forecast options and shared file losses.
+[Link one D7 predictor to R1](REPLAY.md) · [Score ordinary CSVs](EVALUATION.md) · [Check the observation-history study](analysis/history/README.md) · [Verify D1–D3 inputs](docs/ACCESS.md)
 
+The linked example applies one fitted predictor to every eligible bulletin and compares it with Fusion. The **start.py** examples below use separate task adapters. Their default R1 reference is Linear.
 
 ## Try the primary evaluation
 
@@ -15,7 +16,7 @@ python analysis/primary/bench.py example --tasks D7 --out demo
 python analysis/primary/bench.py score D7 --csv demo/D7/calls.csv --out checked
 ~~~
 
-Compare demo/primary.csv with checked/primary.csv. Expect 9,664 scheduled predictions and 4,840 verified 24-hour forecasts. [Score your own CSV or replay alternative inputs](analysis/README.md). [Check the input comparisons, storm overlap and outage counts](analysis/matched/README.md). The first command requires only standard Python. Rebuilding the warning policies requires the [full checkout](https://github.com/zubin-zhou/SpaceWx-Bench).
+Compare demo/primary.csv with checked/primary.csv. Expect 9,664 scheduled predictions and 4,840 verified 24-hour forecasts. [Score your own CSV or replay alternative inputs](analysis/README.md). [Check the input comparisons, storm overlap and outage counts](analysis/matched/README.md). The first command requires only standard Python. Rebuilding all original archived policy tables requires the [full checkout](https://github.com/zubin-zhou/SpaceWx-Bench).
 
 ## Check the paper before running a model
 
@@ -26,7 +27,7 @@ python evidence.py
 python evidence.py --json
 ~~~
 
-Expect a pooled Dst gap reduction of 0.603 nT and nine timely detections in each archive on shared 2024 slots. Check 2023 separately. For a source-level Dst refit, use the [full comparison guide](https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/comparisons/external). The full refit needs provider data. The tables in this kit contain aggregate outputs only.
+Expect a pooled Dst gap reduction of 0.603 nT and nine timely detections in each archive on shared 2024 slots. Check 2023 separately. For a source-level Dst refit, use the [full comparison guide](https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/comparisons/external). The full refit needs provider data. These arithmetic checks use aggregate tables. Upstream observations for D1–D3 are obtained separately.
 
 ## Compare warning policies
 
@@ -39,7 +40,7 @@ With Python 3.9+ and no extra packages, run these from the extracted starter.
     python quick.py --year 2025 --a tree --b invert --cost 48
     python benchmark.py tables --out tables
 
-The first command verifies the ZIP members after extraction. In a full checkout omit --verify and use experiments/support/SHA256SUMS for repository integrity. The next two commands compare the same pair by timely hits and at 48 false hours per hit. The last rebuilds Table 3 from released scores. To evaluate your own predictions use the adapter below.
+The first command verifies the ZIP members after extraction. In a full checkout omit --verify and use experiments/support/SHA256SUMS for repository integrity. The next two commands compare the same pair by timely hits and at 48 false hours per hit. The last rebuilds the baseline matrix from released scores. To evaluate your own predictions use the adapter below.
 
 ## Run a model locally
 
@@ -95,7 +96,7 @@ Use a fresh output folder for each run. The seven tasks above need no network, c
 
 ## Access D1, D2 and D3
 
-Use a [full checkout of the pinned revision](https://github.com/zubin-zhou/SpaceWx-Bench/tree/4b9856e0a91f6d23711921f4787c62bc46aa8aa7) and its scalar environment. Check source and usage terms in docs/ACCESS.md. The offline starter excludes upstream data. Use an input parent with D1/wind, D2 and D3 beneath it. The first command only inspects versions. The second checks inputs, builds the calendars and scores each model. The third reuses complete prepared calendars under an existing parent with D1, D2 and D3 subdirectories.
+To run from a separate repository, set CHECKOUT to the trusted checkout path. The starter also supports the direct [edition audit and calendar build](docs/ACCESS.md). Use the scalar environment listed there. Check source and usage terms in docs/ACCESS.md. The offline starter excludes upstream data. Use an input parent with D1/wind, D2 and D3 beneath it. The first command only inspects versions. The second checks inputs, builds the calendars and scores each model. The third reuses complete prepared calendars under an existing parent with D1, D2 and D3 subdirectories.
 
 ~~~sh
 python start.py --repo CHECKOUT --tasks D1 D2 D3 --sources RAW --inspect

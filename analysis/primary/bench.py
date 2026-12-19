@@ -142,7 +142,9 @@ def main():
             p.add_argument('--model',type=Path,help='Trusted Python adapter')
             p.add_argument('--note',default='')
         if cmd=='example':p.add_argument('--calendars',type=Path)
-        if cmd in ('inputs','prepare'):p.add_argument('--sources',type=Path)
+        if cmd in ('inputs','prepare'):
+            p.add_argument('--sources',type=Path)
+            p.add_argument('--audit',type=Path,help='Save per-file expected and observed digests and recovery details as JSON, even on mismatch.')
         if cmd=='prepare':p.add_argument('--fetch',action='store_true',help='Contact providers and reuse verified files when present')
         if cmd!='inputs':p.add_argument('--out',required=True,type=Path)
     a=parser.parse_args()
@@ -162,6 +164,8 @@ def main():
                               capture_output=quiet,check=not quiet)
     if a.command in ('inputs','prepare'):
         raw=a.sources.resolve() if a.sources else None
+        if a.audit:require(not a.audit.exists(),'Choose a fresh --audit path.')
+        fetch_failed=False
         if a.command=='prepare':
             require(raw or a.fetch,'Give --sources PATH. Enable --fetch only to download missing inputs.')
             out=a.out.resolve()
@@ -169,8 +173,23 @@ def main():
             if a.fetch:
                 folder=out.parent/(out.name+'-source')
                 require(not folder.exists(),'Choose a fresh path for the source cache.')
-                call('benchmark.py','fetch','--tasks',*a.tasks,'--out',folder,*(['--reuse',raw] if raw else []))
+                try:
+                    call('benchmark.py','fetch','--tasks',*a.tasks,'--out',folder,*(['--reuse',raw] if raw else []))
+                except subprocess.CalledProcessError:
+                    fetch_failed=True
+                    print('Retrieval incomplete. Keep the source folder and use it with --sources on the next attempt.',file=sys.stderr)
                 raw=folder
+        if a.audit:
+            sys.path.insert(0,str(root/'experiments/development'))
+            from check_inputs import report
+            inventory=[report(t,raw/t if raw else None) for t in a.tasks]
+            a.audit.parent.mkdir(parents=True,exist_ok=True)
+            with a.audit.open('x',encoding='utf8') as h:
+                json.dump(dict(protocol="D1-D3",tasks=inventory,
+                    recovery="Use the original edition and corresponding receipt. Reuse verified files with prepare --sources CACHE --fetch --out NEW. A different edition cannot stand in for a missing one."),
+                    h,ensure_ascii=False,indent=2)
+            print('Edition report',a.audit)
+        require(not fetch_failed,'Fetch failed. See the retrieval log and the source audit before retrying.')
         opts=[z for t in a.tasks for z in ['--'+t.lower(),raw/t]] if raw else []
         check=call('benchmark.py','inputs','--tasks',*a.tasks,*opts,'--json',quiet=True)
         if not check.stdout:raise ValueError(check.stderr.decode('utf8',errors='replace')[-400:])

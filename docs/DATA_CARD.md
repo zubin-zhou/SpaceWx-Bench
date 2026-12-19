@@ -18,7 +18,7 @@ Compare forecasts made at specified times, isolate the information a predictor r
 | D6 | SWPC F10.7 reports, observed daily flux | Packaged, [radio sources](../experiments/radio/sources.md) | MAE in sfu by lead |
 | D7 | Native Kp probabilities and SWPC updates, GFZ Kp | Packaged, [input and label credits](../experiments/choice/CREDIT.md) | Brier at 24 and 48 h |
 
-D1–D3 require prepared calendars in a full checkout. D4–D7 can run offline after setup. D7 is stored as KP. The [access inventory](access.json) records data terms and file requirements separately from the MIT software license. Source terms remain in force. For GFZ Kp, see the [source attribution and transformation notes](../SOURCES.md). Keep upstream files, receipts with local paths and individual predictions private. The published material is an evaluation resource with derived records and reconstructible calendars. It does not relicense all provider data.
+D1–D3 require prepared calendars. The [edition guide](ACCESS.md) covers recovery and local preparation in the starter or checkout using 249 external files and two bundled trajectory tables. D4–D7 can run offline after setup. D7 is stored as KP. The [access inventory](access.json) records data terms and file requirements separately from the MIT software license. Source terms remain in force. For GFZ Kp, see the [source attribution and transformation notes](../SOURCES.md). Keep upstream files, receipts with local paths and individual predictions private. The published material is an evaluation resource with derived records and reconstructible calendars. It does not relicense all provider data.
 
 ## How to interpret a row
 
@@ -47,6 +47,8 @@ Record the exact Git commit, [citation metadata](../CITATION.cff), fold hashes, 
 The repository maintainers review corrections through [issues](https://github.com/zubin-zhou/SpaceWx-Bench/issues). Report the commit, task, fold, command, expected result and observed checksum. Do not attach restricted files. A change to the eligible information, calendar, label, metric or fallback requires a new evaluation identity and a separate comparison. Preserve the earlier commit. Update the fold manifest, access records and metadata together, then rerun the audit and validation commands. There is no automatic rolling update, guaranteed response time or independent archival DOI for this release.
 
 ## Interpreting comparisons
+
+The [training disclosure guide](RELEASE.md#training-and-pretraining-disclosure) distinguishes checkpoint availability from the last training observation. Disclose unknown pretraining overlap. The [linked example](../REPLAY.md) uses the standard measurement probability. The [observation-history study](../analysis/history/README.md) separately tests richer inputs on two measurement products.
 
 The 67,028 scheduled calls in D1–D7 include repeated targets, clock variants and unavailable labels. R1, R2 and R3 reuse D7, D5 and D6. R1 has 104 events across two partial windows, of which ten reach Kp 7. R2 has 22 positive days among 598 verified days. R3 has 981 complete issues. The same bulletin can affect multiple services. Samples and comparisons overlap.
 

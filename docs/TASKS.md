@@ -1,5 +1,7 @@
 # Task registry
 
+[Use one model for D7 and R1](../REPLAY.md) · [Check the history study](../analysis/history/README.md) · [Access the data](ACCESS.md)
+
 The paper uses R1, R2 and R3 for reliability evaluations of D7, D5 and D6. Stored codes T1, T2 and T3 remain valid. Use R2 for the matched flare fit. The all and matrix commands use the wider development fit.
 
 The identifiers below separate shared-outage evaluations, forecast development and external checks. They do not designate independent datasets. Join records only within the same schedule and calendar hash.
@@ -35,7 +37,7 @@ R1 and R3 use the KP and D6 calculations. R2 uses entrant-matched training for i
 | D6 | Radio flux by target and lead | D6 |
 | D7 | Joint Kp probability development | KP |
 
-D7 is a display identifier. Use KP in the development CLI. The [13 development splits](../experiments/development/manifest.csv) have different eligibility and call counts from R1–R3. For example D7 has 9,664 test calls before R1 pairs both leads. See [development cards](DATASETS.md).
+Use D7 in the starter, start.py and analysis/primary/bench.py. The lower-level development CLI uses KP. The [13 development splits](../experiments/development/manifest.csv) have different eligibility and call counts from R1–R3. For example D7 has 9,664 test calls before R1 pairs both leads. See [development cards](DATASETS.md).
 
 | Code | External check | Source |
 |---|---|---|

@@ -1,0 +1,11 @@
+{
+  "loss": "log_loss",
+  "learning_rate": 0.05,
+  "min_samples_leaf": 20,
+  "max_bins": 64,
+  "l2_regularization": 1.0,
+  "early_stopping": false,
+  "random_state": 0,
+  "max_leaf_nodes": 15,
+  "max_iter": 80
+}

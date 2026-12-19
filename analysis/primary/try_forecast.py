@@ -42,4 +42,19 @@ def example(out):
 if __name__=='__main__':
     args=argparse.ArgumentParser(description=__doc__)
     args.add_argument('--out',type=Path,required=True)
-    example(args.parse_args().out)
+    args.add_argument('--replay',action='store_true',help='Apply the same D7 predictor to every candidate bulletin and certify the hit gap versus Fusion.')
+    group=args.add_mutually_exclusive_group()
+    group.add_argument('--templates',action='store_true',help='Write all three input templates, without scoring. Requires --replay.')
+    group.add_argument('--model',type=Path,help="Trusted local Python file defining candidates('D7'). Requires --replay.")
+    group.add_argument('--from-csv',type=Path,help='Folder with calls.csv, valid.csv and options.csv. Requires --replay.')
+    a=args.parse_args()
+    if a.replay:
+        from bridge import bridge
+        try:
+            bridge(a.out,a.model,a.from_csv,a.templates)
+        except (OSError,ValueError,KeyError,ImportError,AttributeError,csv.Error,subprocess.CalledProcessError) as e:
+            args.error(str(e))
+    elif a.model or a.from_csv or a.templates:
+        args.error('Use --replay with --model, --templates or --from-csv.')
+    else:
+        example(a.out)

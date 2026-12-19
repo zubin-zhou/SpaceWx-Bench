@@ -1,8 +1,10 @@
 # SpaceWx-Bench | Start here
 
-[Primary scores, paired intervals and warning policies](analysis/README.md). Run **python analysis/audit.py** from the checkout root. For the Table 3 tests add **intervals**. For Table 6 add **warnings --out ../warnings**.
+[Use one predictor for D7 and R1](REPLAY.md) · [Verify the observation-history study](analysis/history/README.md) · [Primary scores, paired intervals and warning policies](analysis/README.md)
 
-To check the two opening examples, open [Evidence.html](Evidence.html) locally or run python evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](experiments/comparisons/external/README.md). These checks use different inputs.
+Run **python analysis/history/check.py** from the checkout root for the history and shared-outage results. Use **python analysis/audit.py** for the reference scores, **python analysis/audit.py intervals** for the paired comparisons and **python analysis/audit.py warnings --out ../warnings** for the original warning services. The [access guide](docs/ACCESS.md) covers the 249 provider files and two preserved JPL tables needed to prepare D1–D3.
+
+To check the coverage and archive examples, open [Evidence.html](Evidence.html) locally or run python evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](experiments/comparisons/external/README.md). These checks use different inputs.
 
 [External coverage and latency checks](experiments/comparisons/external/README.md) · [Audit model and input gains](experiments/comparisons/README.md) · [Compare warning services](Explore.html) · [Rebuild the paper results](experiments/findings/README.md) · [Use your own model](START-HERE.md)
 

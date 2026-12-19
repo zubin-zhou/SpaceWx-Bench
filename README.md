@@ -2,24 +2,40 @@
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Get the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Technical reference](docs/technical/README.md) · [Task registry](docs/TASKS.md) · [Data terms](SOURCES.md)
 
-SpaceWx-Bench pairs seven forecasting tasks on fixed schedules. Its 67,028 requests yield 23,489 verified primary forecasts. Three replays follow successive public forecasts into storm warnings, flare alerts and radio flux predictions.
+SpaceWx-Bench compares machine learning forecasts on seven fixed schedules. Its 67,028 calls yield 23,489 verified primary predictions. Three replays follow the same forecasts into geomagnetic warnings, flare alerts and radio flux predictions. Compare models on matched inputs, test how a change in information affects each model and see which differences survive when two services lose the same files.
 
-**Which change helped?** A public outlook already covers 15 of the 16 storms that fusion adds over measurements. A tree model improves average storm error while missing the depth of intense storms by a wider margin. Exact replay under shared file losses resolves 28 of 110 service comparisons by timely detections, up from 13 under separate bounds. See [the evidence behind each result](analysis/evidence/README.md).
+## From one forecast to storm warnings
 
-## Run a complete forecast comparison
-
-Use Python 3.11 in a fresh environment. Install NumPy once, then run the example offline in a new output directory.
+Use a fresh Python 3.11 environment. Run these commands at the root of the extracted starter or repository. After setup the comparison runs offline on a CPU. Choose a new output path each time.
 
 ~~~sh
 python -m pip install numpy==2.2.6
-python analysis/primary/try_forecast.py --out trial
+python analysis/primary/try_forecast.py --replay --out trial
 ~~~
 
-Open **trial/report/evaluation.md**. The example submits 9,664 test predictions and scores 4,840 at 24 hours. The two leads cover 4,824 common targets for storm warnings. Compare the entry with both ridge and a calibrated bulletin. Read **annual.csv** for utility against silence and **events.csv** for the notice given for each storm.
+Open **trial/overview.html**. The example fits a ridge model using the bulletin and lead time. It scores 9,664 forecasts, checks which of 104 storms received a timely warning and finds the shared file losses that most change the hit gap against Fusion. Fusion adds a measurement-based probability.
 
-[Enter your own CSV](EVALUATION.md) · [Check the paper](analysis/evidence/README.md) · [Rebuild the calendars](analysis/README.md) · [Data terms](SOURCES.md)
+| Check | What to expect in the standard example |
+|---|---|
+| D7 forecast error | Brier loss 0.044416 on 4,840 targets at 24 hours |
+| R1 warnings after recalibration | 22 timely hits and 813 false alarm hours over both windows |
+| R1 hit gap, example minus Fusion | From −1 to +1 in 2025 and −2 to +2 in 2026 |
 
-D4–D7 work offline. D1–D3 use registered provider files. Each run needs a fresh output path. These four checks work in the starter, full checkout or extracted paper source.
+[Try your own model or three CSVs](REPLAY.md) · [Score ordinary forecasts](EVALUATION.md) · [Check the historical study](analysis/history/README.md)
+
+## Check the observation-history study
+
+~~~sh
+python analysis/history/check.py
+~~~
+
+This offline check uses the released research tables. In the near-real-time archive proxy, the bulletin service caught 23 storms. Refitting with 24 hours of measurements caught 38, at a cost of 123 more false alarm hours. Its 24-hour Brier loss rose from 0.044416 to 0.045068. The gain in detections held under every shared outage allowed in each window. With the original measurement product the history model caught six fewer storms than its bulletin reference.
+
+The standard example uses the original product. The proxy study recomputes measurement inputs and recalibrates the services. Use each study's own reference when comparing hits. [See the inputs, checks and rebuild requirements](analysis/history/README.md).
+
+## Verify the paper
+
+The starter, checkout and paper source include the aggregate checks. Use [the evidence map](analysis/evidence/README.md) for individual figures and tables. To reproduce full fits or evaluate new entries, see the [analysis guide](analysis/README.md).
 
 ~~~sh
 python analysis/audit.py
@@ -27,6 +43,8 @@ python analysis/audit.py intervals
 python analysis/audit.py matched
 python analysis/evidence/check.py
 ~~~
+
+D4–D7 and R1–R3 run offline after setup. D1–D3 require [249 provider files and two bundled JPL tables](docs/ACCESS.md). Check [data use and credit](SOURCES.md) and [record the training and pretraining sources](docs/RELEASE.md) before sharing results. The [reference scores](analysis/primary/results/primary.csv) use fixed historical splits.
 
 ## More ways to start
 
@@ -39,7 +57,7 @@ python analysis/evidence/check.py
 | Compare two services | Open [Explore.html](Explore.html) locally and change the credit per hit | Browser, no network |
 | Fit the Dst models | Follow the [D2 selection guide](experiments/comparisons/external/README.md) | Full checkout, verified D2 data, wind series and LightGBM |
 
-Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely detections relative to Linear. In 2025 the default example ties on the intact archive. Depending on which files are missing, the difference ranges from −2 to +5 hits.
+The **start.py** walkthrough uses separate D7 and R1 adapter functions. Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely detections relative to Linear. Use [the linked replay](REPLAY.md) for one shared predictor against Fusion. In 2025 the default example ties on the intact archive. Depending on which files are missing, the difference ranges from −2 to +5 hits.
 
 [Submit a model](START-HERE.md) · [Notebook](walkthrough.ipynb) · [Prepare observations](docs/ACCESS.md) · [Versions and attribution](docs/RELEASE.md)
 
@@ -49,7 +67,7 @@ Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely
 
 ![Forecast coverage and model gaps](paper/atlas.png)
 
-**Compare at the same validation budget.** Combined catches 16 storms missed by Always Native, loses 19 and shares five. It saves 318 false hours. Against Bulletin, Combined gains one storm, loses two and saves 57 false hours. In the full checkout run **python analysis/audit.py warnings --out ../warnings** to rebuild the 104-event comparison. [Read the event counts](analysis/policy/results/r1_event_sets.csv).
+**Compare at the same validation budget.** On the original product, Fusion (Combined in the tables) catches 16 storms missed by Always Native, loses 19 and shares five. It saves 318 false hours. Against Bulletin, Combined gains one storm, loses two and saves 57 false hours. In the full checkout run **python analysis/audit.py warnings --out ../warnings** to rebuild the 104-event comparison. [Read the event counts](analysis/policy/results/r1_event_sets.csv).
 
 **Hold the warning rule fixed.** A bulletin-only rule calibrated in 2023 detects 9 of 36 storms in 2024 using NOAA records and 15 with Iowa Environmental Mesonet records. On eligible issue slots shared by both archives, each detects nine storms with 498 false alarm hours. In 2025 some shared values differ. [Yearly contrasts](experiments/atlas/archive/common.csv) · [Archive methods](experiments/atlas/archive/README.md)
 
@@ -79,15 +97,17 @@ The [transfer comparison](experiments/comparisons/transfer.csv) retains every sc
 
 ## More information or a better model?
 
+The same input can help two model families by different amounts. In five of 13 overlapping comparisons the difference in information gain between LightGBM and ridge survives Holm correction. Two of these have opposite point estimates. In the three radio-flux comparisons both models benefit. [Inspect the interaction checks](analysis/history/README.md).
+
 For Dst, making the 18-hour history six hours more recent reduces ridge and LightGBM errors by 0.930 and 0.882 nT. Both improve in all three years. The advantage over switching models is 0.378 nT for ridge (95% paired interval −0.024 to 0.747). In 2024 the gain for ridge was 0.698 nT, below the 0.823 nT from switching to LightGBM on the older inputs. For the Wind magnetic field, extending the history from six to 24 hours changes which model leads. [Input windows and intervals](experiments/comparisons/windows.csv) · [Reference losses](experiments/findings/matrix.csv)
 
 ![Paired RMSE changes on the Wind and Dst tasks](paper/inputs.png)
 
 ## What happens to the warnings?
 
-At 48 false hours per hit, Combined gains 111 hours against Always Native in 2026 but scores −36 against silence. A different logistic service, Linear, scores +84. [Compare information, alert policies and service choices](analysis/README.md). A single file can also replace another issue. Given the target and printed-time filters, the [WeatherBench-X selector](experiments/comparisons/external/replay.py) recovers all 21,557 ordered Kp links, including 12,539 backup references. [Check the file counts](experiments/comparisons/links.csv) · [Compare scores, hits and false hours](experiments/comparisons/translation.csv)
+On the original product, at 48 false hours per hit, Fusion gains 111 hours against Always Native in 2026 but scores −36 against silence. A different logistic service, Linear, scores +84. [Compare information, alert policies and service choices](analysis/README.md). A single file can also replace another issue. Given the target and printed-time filters, the [WeatherBench-X selector](experiments/comparisons/external/replay.py) recovers all 21,557 ordered Kp links, including 12,539 backup references. [Check the file counts](experiments/comparisons/links.csv) · [Compare scores, hits and false hours](experiments/comparisons/translation.csv)
 
-**Why store backups?** Even two services with identical first choices and terminal forecasts can change order under shared interruptions. The exact audit returns the files responsible. In the eleven-service comparison, shared failures identify 28 strict hit orderings across 110 comparisons, up from 13 with separate bounds. These apply to the observed storms. None of the 28 directions held in 95% of time resamples.
+**Why store backups?** Even two services with identical first choices and terminal forecasts can change order under shared interruptions. The exact audit returns the files responsible. In the eleven-service comparison, shared failures identify 28 strict hit orderings across 110 comparisons, up from 13 with separate bounds. The segment bound also matches all 220 hit endpoints. For the score with false alarm costs, one of its upper bounds exceeds the achievable difference by three hours. [Compare solvers and endpoints](analysis/history/README.md). These apply to the observed storms. None of the 28 directions held in 95% of time resamples.
 
 For flare days the [missing forecast rule](experiments/comparisons/zero_rule.csv) changes mean Brier loss in different directions in the two windows. For radio flux, neglecting later uses of the same file changes first place for 10,715 of 287,840 two-run placements in a seven-service check. The [average cost](experiments/comparisons/regret.csv) is just 0.000148 sfu.
 
@@ -113,7 +133,7 @@ python benchmark.py enter R2 --out alerts
 
 For a new service, inspect **alerts/report/summary.csv** and replay a limiting case from **alerts/report/witnesses.json**. The scorer applies the same file losses and alert rules to both services.
 
-Open **review/README.md** for the version audit and replay. **tables/table3.csv** reconstructs the 13 displayed panels and 102 numeric entries of the detailed model comparison. **tables/cells.csv** identifies the source of each entry. In **tables/matrix.csv**, compare history with TimesFM, bolt and chronos2 on the same available target history. The other ridge can use all allowed task predictors. [Edit one model file](experiments/value/entry.py) and pass it with `--model my.py`. D4–D7 and R1–R3 work offline after setup. D1–D3 need a full checkout and [verified upstream editions](experiments/value/README.md#which-editions-can-i-obtain).
+Open **review/README.md** for the version audit and replay. **tables/table3.csv** reconstructs the 13 displayed panels and 102 numeric entries of the detailed model comparison. **tables/cells.csv** identifies the source of each entry. In **tables/matrix.csv**, compare history with TimesFM, bolt and chronos2 on the same available target history. The other ridge can use all allowed task predictors. [Edit one model file](experiments/value/entry.py) and pass it with `--model my.py`. D4–D7 and R1–R3 work offline after setup. D1–D3 need [verified upstream editions](experiments/value/README.md#which-editions-can-i-obtain).
 
 ## Which rankings hold?
 

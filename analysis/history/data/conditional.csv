@@ -1,0 +1,10 @@
+control,metric,mean,low,median,high,observed,share_at_least,draws
+bulletin_random_ties,H,26.8244,23.0,27.0,30.0,38,0.0,5000
+bulletin_random_ties,F,1092.525,1017.0,1092.0,1164.0,1077,0.673,5000
+bulletin_random_ties,U48,195.0462,42.0,198.0,339.0,747,0.0,5000
+same_counts_by_lead,H,29.1956,24.0,29.0,35.0,38,0.0012,5000
+same_counts_by_lead,F,1157.8002,1122.0,1158.0,1194.0,1077,1.0,5000
+same_counts_by_lead,U48,243.5886,-30.0,243.0,531.0,747,0.0,5000
+same_counts_joint,H,32.9664,28.0,33.0,38.0,38,0.036,5000
+same_counts_joint,F,1088.7792,1068.0,1089.0,1110.0,1077,0.8974,5000
+same_counts_joint,U48,493.608,243.0,495.0,750.0,747,0.0296,5000

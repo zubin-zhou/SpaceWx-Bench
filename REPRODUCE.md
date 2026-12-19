@@ -1,6 +1,8 @@
 # Reproduce SpaceWx-Bench
 
-[Primary scores, paired intervals and warning policies](analysis/README.md). Run **python analysis/audit.py** from the checkout root. For the Table 3 tests add **intervals**. For Table 6 add **warnings --out ../warnings**.
+[Use one predictor for D7 and R1](REPLAY.md) · [Verify the observation-history study](analysis/history/README.md) · [Primary scores, paired intervals and warning policies](analysis/README.md)
+
+Run **python analysis/history/check.py** from the checkout root for the history and shared-outage results. Use **python analysis/audit.py** for the reference scores, **python analysis/audit.py intervals** for the paired comparisons and **python analysis/audit.py warnings --out ../warnings** for the original warning services. The [access guide](docs/ACCESS.md) covers the 249 provider files and two preserved JPL tables needed to prepare D1–D3.
 
 [Rebuild the sample selection, imputation and fallback controls](experiments/forecast-audit/README.md).
 
