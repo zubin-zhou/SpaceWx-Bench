@@ -14,9 +14,9 @@ import re
 
 import pymupdf as pdf
 
-REF = "5031e297fea0bc753142f5d84a15a5f5bf3dd16885b045fd21883a9ad6cd1304"
+REF = "decf7faf22a658fa70ca354b8f327918cad4c16fe2f93953b48f805383611cea"
 TITLE = "SpaceWx-Bench: Evaluating Space Weather Forecasts from Input Data to Storm Warnings"
-KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/blob/f626d22454c2cfdda1f650af598f34505afcb1c2/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/f626d22454c2cfdda1f650af598f34505afcb1c2/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/unified/stability/out/tracking.csv', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/analysis', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/analysis/matched', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/analysis/matched/results', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/docs/technical', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/atlas/models', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/certify', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/controls', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/findings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/replication', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/unified/time', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/f626d22454c2cfdda1f650af598f34505afcb1c2/kits/SpaceWx-Bench-Start.zip')
+KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/blob/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/experiments/unified/stability/out/tracking.csv', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/analysis/matched', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/analysis/matched/results', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/docs/technical', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/experiments/atlas/models', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/experiments/certify', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/experiments/controls', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/experiments/findings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/experiments/replication', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/experiments/unified/time', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/kits/SpaceWx-Bench-Start.zip')
 
 
 def inspect(document, digest):
@@ -72,8 +72,8 @@ def inspect(document, digest):
         raise ValueError("missing references")
     body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
-    for text in ('Abstract', '67,028', '24,089', '23,489', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'R1', 'R2', 'R3', '9,648', '7,841', 'Codex', '756', '999', '0.552', '1,192', '263', '287,840', 'DLinear', 'PatchTST', 'CatBoost', '104', '3.72%', 'WeatherBench-X', '21,557', '318', '1,074', '95%', '0.930', '0.882', '5.53', '3.61', '0.000148', '0.610', '0.007', '4,353', '5,841', 'SuryaBench', '0.152', '0.020', 'Holm', '0.044659', '0.044675', '20,000', '0.378', '0.024', '0.747', '35.05', '11.00', '412', '92.77%', '97.14%', '11.08%', '111', '1,004', 'annual.csv', '28', '110', '75 additional false hours'):
-        need(text in body, "main content " + text)
+    for text in ('Abstract', '67,028', '24,089', '23,489', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'R1', 'R2', 'R3', '9,648', '7,841', 'Codex', '756', '999', '1,192', '263', '287,840', 'DLinear', 'PatchTST', 'CatBoost', '104', '3.72%', 'WeatherBench-X', '21,557', '1,074', '95%', '5.53', '3.61', '0.000148', '0.007', 'SuryaBench', '0.152', '0.020', 'Holm', '0.044440', '0.044416', '20,000', '35.05', '11.00', '412', '111', '1,004', '110', '75 additional false hours', '38 of 104', '123', '0.045068', '0.000972', '0.000320', '597', '210', '264', '3.6%', 'Shared segments', 'Greedy search', '0.0013', '0.043923', '9,648', '0.338', '1,077', '.044683', '.045184', '4,824'):
+        need(text in body, 'main content ' + text)
     need(all(n in " ".join(pages[9:]) for n in ("8,844","17,688","0.541", "0.933", "10.231", "11.005", "35.054", "45,189,129", "4.369873", "22.430920", "101.140010", "0.044440", "4,590", "0.001337")), "appendix precision")
     need(all(v in " ".join(pages[9:]) for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")
     need(len(pages) == 19, "edition length")
@@ -128,10 +128,10 @@ def inspect(document, digest):
         all(
             cmd in full
             for cmd in (
-                "python analysis/primary/try_forecast.py --out trial",
-                "python bench.py template D7 --out t.csv",
-                "python bench.py validation-template D7 --out v.csv",
-                "python analysis/audit.py intervals",
+                "python try_forecast.py --replay --out trial",
+                "python try_forecast.py --replay --templates",
+                "python try_forecast.py --replay --from-csv blank",
+                "python analysis/history/check.py", "python analysis/audit.py intervals",
                 "python analysis/audit.py warnings --out ../warnings",
                 "python analysis/audit.py matched",
                 "python analysis/matched/replay.py ../warnings",
