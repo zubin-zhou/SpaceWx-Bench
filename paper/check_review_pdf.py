@@ -14,27 +14,9 @@ import re
 
 import pymupdf as pdf
 
-REF = "4704b0bfbe7fc7c230a595e2b8f03d37050ec4a917007b0f1f5e3f82f4d8df8a"
-TITLE = "SpaceWx-Bench: Evaluating Space Weather Forecasts from Measurements to Warnings"
-KEYS = (
-    "/blob/705ece8326306d88e5c72734ab24a5ec484ed7ba/SOURCES.md",
-    "/blob/705ece8326306d88e5c72734ab24a5ec484ed7ba/docs/DATA_CARD.md",
-    "/blob/705ece8326306d88e5c72734ab24a5ec484ed7ba/experiments/unified/stability/out/tracking.csv",
-    "/blob/705ece8326306d88e5c72734ab24a5ec484ed7ba/kits/SpaceWx-Bench-Start.zip",
-    "/tree/705ece8326306d88e5c72734ab24a5ec484ed7ba",
-    "/tree/705ece8326306d88e5c72734ab24a5ec484ed7ba/analysis",
-    "/tree/705ece8326306d88e5c72734ab24a5ec484ed7ba/analysis/matched",
-    "/tree/705ece8326306d88e5c72734ab24a5ec484ed7ba/analysis/matched/results",
-    "/tree/705ece8326306d88e5c72734ab24a5ec484ed7ba/docs/technical",
-    "/tree/705ece8326306d88e5c72734ab24a5ec484ed7ba/experiments/atlas/models",
-    "/tree/705ece8326306d88e5c72734ab24a5ec484ed7ba/experiments/certify",
-    "/tree/705ece8326306d88e5c72734ab24a5ec484ed7ba/experiments/controls",
-    "/tree/705ece8326306d88e5c72734ab24a5ec484ed7ba/experiments/findings",
-    "/tree/705ece8326306d88e5c72734ab24a5ec484ed7ba/experiments/replication",
-    "/tree/705ece8326306d88e5c72734ab24a5ec484ed7ba/experiments/resource",
-    "/tree/705ece8326306d88e5c72734ab24a5ec484ed7ba/experiments/unified/time",
-    "https://github.com/zubin-zhou/SpaceWx-Bench",
-)
+REF = "5031e297fea0bc753142f5d84a15a5f5bf3dd16885b045fd21883a9ad6cd1304"
+TITLE = "SpaceWx-Bench: Evaluating Space Weather Forecasts from Input Data to Storm Warnings"
+KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/blob/f626d22454c2cfdda1f650af598f34505afcb1c2/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/f626d22454c2cfdda1f650af598f34505afcb1c2/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/unified/stability/out/tracking.csv', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/analysis', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/analysis/matched', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/analysis/matched/results', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/docs/technical', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/atlas/models', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/certify', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/controls', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/findings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/replication', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/f626d22454c2cfdda1f650af598f34505afcb1c2/experiments/unified/time', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/f626d22454c2cfdda1f650af598f34505afcb1c2/kits/SpaceWx-Bench-Start.zip')
 
 
 def inspect(document, digest):
@@ -90,13 +72,12 @@ def inspect(document, digest):
         raise ValueError("missing references")
     body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
-    for text in ('Abstract', '67,028', '24,089', '23,489', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'R1', 'R2', 'R3', '9,648', '7,841', 'Codex', '756', '27-day', '999', '0.552', '1,192', '263', '287,840', 'DLinear', 'PatchTST', 'CatBoost', '104', '3.72%', 'WeatherBench-X', '21,557', '318', '1,074', '492', '432', '324', '321', '95%', '0.930', '0.882', '5.53', '3.61', '0.000148', '0.610', '0.506', '5,328', '0.007', '4,353', '5,841', 'SuryaBench', '0.152', '0.020', 'Holm', '0.044659', '0.044675', 'Always Native', '20,000', '0.378', '0.024', '0.747', '0.065', '35.05', '11.00', '0.774', '0.589', '412', '92.77%', '97.14%', '11.08%', '94,797,086', '10,792', '249', '0.455', '1.122', '111', '1,004'):
+    for text in ('Abstract', '67,028', '24,089', '23,489', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'R1', 'R2', 'R3', '9,648', '7,841', 'Codex', '756', '999', '0.552', '1,192', '263', '287,840', 'DLinear', 'PatchTST', 'CatBoost', '104', '3.72%', 'WeatherBench-X', '21,557', '318', '1,074', '95%', '0.930', '0.882', '5.53', '3.61', '0.000148', '0.610', '0.007', '4,353', '5,841', 'SuryaBench', '0.152', '0.020', 'Holm', '0.044659', '0.044675', '20,000', '0.378', '0.024', '0.747', '35.05', '11.00', '412', '92.77%', '97.14%', '11.08%', '111', '1,004', 'annual.csv', '28', '110', '75 additional false hours'):
         need(text in body, "main content " + text)
     need(all(n in " ".join(pages[9:]) for n in ("8,844","17,688","0.541", "0.933", "10.231", "11.005", "35.054", "45,189,129", "4.369873", "22.430920", "101.140010", "0.044440", "4,590", "0.001337")), "appendix precision")
-    need("Surya 1.0" in body and all(v in " ".join(pages[9:]) for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")
-    need(len(pages) == 18, "edition length")
-    need("https://github.com/zubin-zhou/SpaceWx-Bench" in pages[0] and any(
-        k.get("uri") == "https://github.com/zubin-zhou/SpaceWx-Bench" for k in document[0].get_links()), "visible repository on page 1")
+    need(all(v in " ".join(pages[9:]) for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")
+    need(len(pages) == 19, "edition length")
+    need(any("kits/SpaceWx-Bench-Start.zip" in k.get("uri", "") for k in document[0].get_links()), "starter on the first page")
     level1 = [(t, p) for level, t, p in document.get_toc() if level == 1]
     main = [int(t.split()[0]) for t, p in level1 if p <= 8 and re.match(r"\d+ ", t)]
     need(main == list(range(1, 10)), "main sections 1 to 9")
@@ -107,7 +88,7 @@ def inspect(document, digest):
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
     need(numbers == Counter(range(1, 46)), "numbered references 1 to 45")
     captions = {}
-    for label, total, inside in (("Figure", 6, 5), ("Table", 17, 7)):
+    for label, total, inside in (("Figure", 7, 6), ("Table", 21, 8)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)
@@ -147,9 +128,9 @@ def inspect(document, digest):
         all(
             cmd in full
             for cmd in (
-                "python bench.py example --tasks D7 --out demo",
-                "python bench.py template D7 --out calls.csv",
-                "python bench.py score D7 --csv demo/D7/calls.csv --out b",
+                "python analysis/primary/try_forecast.py --out trial",
+                "python bench.py template D7 --out t.csv",
+                "python bench.py validation-template D7 --out v.csv",
                 "python analysis/audit.py intervals",
                 "python analysis/audit.py warnings --out ../warnings",
                 "python analysis/audit.py matched",
@@ -158,7 +139,7 @@ def inspect(document, digest):
         ),
         "replay commands",
     )
-    need("technical reference" in full.lower() and "10,792" in body, "technical reference and provider access")
+    need("technical reference" in full.lower() and "249" in full and "python analysis/evidence/check.py" in full, "technical reference and provider access")
     need("–out" not in full and "–model" not in full and "–external" not in full, "CLI punctuation")
     top = pages[0].partition("Abstract")[0]
     has_contact = "@" in top
