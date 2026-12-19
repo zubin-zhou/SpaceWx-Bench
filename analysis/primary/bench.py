@@ -57,6 +57,12 @@ def report_primary(folder):
         w.writeheader();w.writerows(records)
     print('Primary scores:',folder/'primary.csv')
 
+def diagnostics(root,t,ds,folder,keys,values,validation=None,thresholds=None):
+    import numpy as np
+    sys.path.insert(0,str(root/'experiments/controls'))
+    from entry_review import perform
+    perform(t,ds,folder,keys,np.array(values),validation,thresholds)
+
 def table(a,root):
     from spacewx import core
     import start
@@ -74,6 +80,12 @@ def table(a,root):
             w.writerows(row(panel,k)+[''] for panel,k in keys)
         print(t,len(keys),'calls. Fill prediction only. Do not edit IDs or timestamps.')
         return
+    if a.validation and t not in ('D5','D7'):raise ValueError('Validation forecasts apply only to D5 or D7')
+    if a.thresholds and (t!='D7' or not all(0<=v<=1 for v in a.thresholds)):raise ValueError('Supply two D7 probabilities')
+    if a.validation:
+        sys.path.insert(0,str(root/'experiments/controls'))
+        from entry_review import validate_keys,folds
+        a.validation=validate_keys(t,folds(t,ds)[0].val,using=a.validation)
     blob=a.csv.read_bytes()
     data=csv.reader(io.StringIO(blob.decode('utf-8-sig')),strict=True)
     require(next(data,None)==fields,'Use the template header from bench.py template')
@@ -98,6 +110,7 @@ def table(a,root):
     results=list(start.results(t,a.out))
     core.write(a.out/'scores.csv',results)
     report_primary(a.out)
+    diagnostics(root,t,ds,a.out,keys,[values[k] for k in code],a.validation,a.thresholds)
     meta=dict(task=t,scheduled=len(code),sha256=hashlib.sha256(blob).hexdigest(),note=a.note,
               evaluator=digest(root/'spacewx/core.py'),calendar=digest(ds.calendar/'checked.json') if t in LOCAL else None)
     (a.out/'receipt.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf8')
@@ -114,6 +127,12 @@ def main():
         if cmd=='score':
             p.add_argument('--csv',type=Path,required=True)
             p.add_argument('--note',default='')
+            g=p.add_mutually_exclusive_group()
+            g.add_argument('--validation',type=Path,help='Own D5/D7 predictions on validation-template keys')
+            g.add_argument('--thresholds',type=float,nargs=2,metavar=('Q24','Q48'),help='Externally frozen D7 thresholds')
+    p=subs.add_parser('validation-template',help='D5/D7 key template to calibrate your alert policy')
+    p.add_argument('task',choices=['D5','D7'])
+    p.add_argument('--out',type=Path,required=True)
     for cmd in ['inputs','prepare','example','replay']:
         p=subs.add_parser(cmd,help={'example':'Fit and score a development adapter','replay':'Score every eligible forecast option on the shared outage schedules',
                  'inputs':'List pinned source requirements or check a local folder offline','prepare':'Verify local files and build calendars, with optional explicit fetch'}[cmd])
@@ -131,6 +150,11 @@ def main():
     require(all((root/f).is_file() for f in ['benchmark.py','start.py','spacewx/core.py']),'Use --repo PATH before the command, or set SPACEWX_REPO to the full checkout.')
     sys.path.insert(0,str(root))
     os.environ.update(PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1')
+    if a.command=='validation-template':
+        sys.path.insert(0,str(root/'experiments/controls'))
+        from entry_review import validate_keys
+        from controlled import Controlled
+        return validate_keys(a.task,Controlled('KP' if a.task=='D7' else a.task).split.val,output=a.out)
     if a.command in ('template','score'): return table(a,root)
     require(len(set(a.tasks))==len(a.tasks),'Repeated task')
     def call(file,*args,quiet=False):
@@ -174,7 +198,21 @@ def main():
     call('start.py',*cmd)
     if a.command=='example':
         report_primary(a.out)
-        for t in a.tasks:example_csv(a.out/t)
+        from spacewx import core
+        for t in a.tasks:
+            folder=a.out/t
+            example_csv(folder)
+            ds=core.load_dataset('KP' if t=='D7' else t,calendar(t,a.calendars))
+            keys=list(schedule(ds,core))
+            with (folder/'calls.csv').open(encoding='utf8',newline='') as h:
+                values={r['call_id']:float(r['prediction']) for r in csv.DictReader(h)}
+            with (folder/'primary.csv').open('x',encoding='utf8',newline='') as h:
+                with (a.out/'primary.csv').open(encoding='utf8',newline='') as f:
+                    src=csv.DictReader(f)
+                    w=csv.DictWriter(h,fieldnames=src.fieldnames)
+                    w.writeheader()
+                    w.writerows(z for z in src if z['task']==t)
+            diagnostics(root,t,ds,folder,keys,[values[ident(p,k)] for p,k in keys])
         print('Ready-to-score calls.csv files are inside the task folders. Keep predictions private.')
     for t in a.tasks:require((a.out/t/('report/summary.csv' if t in R else 'selection.json')).is_file(),'Missing task result '+t)
     info=dict(adapter=digest(Path(__file__).resolve()),runner=digest(root/'start.py'),cli=digest(root/'benchmark.py'),

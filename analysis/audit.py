@@ -82,7 +82,7 @@ def warnings(out):
             for k,v in x.items():
                 if y[k]!=v:
                     require(math.isclose(float(y[k]),float(v),abs_tol=1e-8,rel_tol=0),f"{name} row {i} {k}")
-    print("Table 6 and paired event counts verified. Read", target / "r1_scores.csv")
+    print("Table 5 and paired event counts verified. Read", target / "r1_scores.csv")
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

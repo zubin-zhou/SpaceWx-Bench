@@ -18,10 +18,10 @@ The paper gives the main comparisons and their supporting evidence in Appendices
 
 ## Read the comparisons on the correct calendar
 
-* The three policies in the paper's Table 6 share a validation allowance. Their two test windows contain 64 and 40 storms. Combined gains 16 and loses 19 relative to Always Native. Against Bulletin it gains one and loses two. The Native fallback control in §4 switches routes on empty lists and therefore answers a different question.
-* The 110 comparisons in Table 16 come from eleven services and two windows. Holding the dates fixed, the change from separate to shared losses raises the strict hit count from 13 to 28. Across time resamples, none of the 28 passes the 95% retention criterion. In the output files T1, T2 and T3 correspond to R1, R2 and R3.
+* The three policies in the paper's Table 5 share a validation allowance. Their two test windows contain 64 and 40 storms. Combined gains 16 and loses 19 relative to Always Native. Against Bulletin it gains one and loses two. The Native fallback control in §4 switches routes on empty lists and therefore answers a different question.
+* The 110 comparisons in Table 20 come from eleven services and two windows. Holding the dates fixed, the change from separate to shared losses raises the strict hit count from 13 to 28. Across time resamples, none of the 28 passes the 95% retention criterion. In the output files T1, T2 and T3 correspond to R1, R2 and R3.
 * The selection example in §7 makes a new choice each February. Its 2026 evaluation excludes January and contains 33 storms. For the 40-storm comparison and file counts in Table 7 use [the full calendar](../../analysis/matched/results/r1_census.csv), with design up_to_two and metric U.
-* The D6 adaptation in Table 13 uses 81 daily measurements without a bulletin. Its history, training target and validation choices differ from the primary model roster. Compare the [losses by lead](../../analysis/matched/results/d6_scores.csv) before pooling.
+* The D6 adaptation in Table 17 uses 81 daily measurements without a bulletin. Its history, training target and validation choices differ from the primary model roster. Compare the [losses by lead](../../analysis/matched/results/d6_scores.csv) before pooling.
 
 ## Verify the printed values
 

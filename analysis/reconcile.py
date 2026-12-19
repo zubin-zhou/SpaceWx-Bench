@@ -1,4 +1,4 @@
-"""Reconcile Table 14, Figure 4 and the event overlap in Table 4.
+"""Reconcile Table 15, Section 6.3 and the fallback control in Appendix D.
 
 Usage: python reconcile.py CHECKOUT R1_OUTPUT [--csv NEW_FILE]
 Use the paper's pinned checkout, Python 3.11 and NumPy 2.2.6. First run
@@ -36,7 +36,7 @@ def contrasts(exp):
     mixed = [(r["task"], r["panel"]) for r in data
              if float(r["info_ridge_gain"]) * float(r["info_tree_gain"]) < 0]
     assert Counter(k for k, _ in mixed) == {"D1": 1, "D3": 1, "D4": 2, "D5": 1}
-    print("Table 14: both improve 7, opposite 5, both worsen 1", mixed)
+    print("Table 15: both improve 7, opposite 5, both worsen 1", mixed)
     windows = {(r["task"], r["model"]): r for r in rows(exp / "comparisons/windows.csv")
                if r["contrast"] == "restore_freshness_18" and r["year"] == "all"}
     for task, expected in [("D1", (.019, .011)), ("D2", (.930, .882))]:
@@ -46,7 +46,7 @@ def contrasts(exp):
         if task == "D2":
             start, alternative = [float(v["before"]) for v in values]
             assert round(start, 3) == 23.403 and round(start - alternative, 3) == .552
-            print("Figure 4: D2 from %.3f, fresher ridge %.3f, tree on old inputs %.3f"
+            print("Section 6.3: D2 from %.3f, fresher ridge %.3f, tree on old inputs %.3f"
                   % (start, gains[0], start - alternative))
 
 
@@ -158,4 +158,3 @@ if __name__ == "__main__":
             w = csv.DictWriter(f, fieldnames=list(events[0]))
             w.writeheader()
             w.writerows(events)
-

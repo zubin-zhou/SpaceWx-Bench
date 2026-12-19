@@ -37,7 +37,7 @@ def contrasts(exp):
     mixed = [(r["task"], r["panel"]) for r in data
              if float(r["info_ridge_gain"]) * float(r["info_tree_gain"]) < 0]
     assert Counter(k for k, _ in mixed) == {"D1": 1, "D3": 1, "D4": 2, "D5": 1}
-    print("Table 4: both improve 7, opposite 5, both worsen 1", mixed)
+    print("Table 15 | both improve 7, opposite 5, both worsen 1", mixed)
     windows = {(r["task"], r["model"]): r for r in rows(exp / "comparisons/windows.csv")
                if r["contrast"] == "restore_freshness_18" and r["year"] == "all"}
     for task, expected in [("D1", (.019, .011)), ("D2", (.930, .882))]:

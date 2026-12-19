@@ -1,5 +1,8 @@
 # SpaceWx-Bench | Compare two forecasts
 
+For one end-to-end forecast and warning report, [start with the paired evaluation](EVALUATION.md). The guide below also covers alternative forecast options and shared file losses.
+
+
 ## Try the primary evaluation
 
 Run these commands from this directory with Python 3.11 and NumPy 2.2.6. Use a new output directory for each run.

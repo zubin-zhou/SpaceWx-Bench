@@ -1,0 +1,7 @@
+path,year,events,ref_hits,hits,added,lost,shared,earlier,later,net_hits,lead_hours_change,ref_false_h,false_h,saved_h,u48_change
+V6,2025,64,16,15,0,1,15,0,0,-1,-48,492,432,60,12
+V6,2026,40,6,6,1,1,5,0,2,0,-42,321,324,-3,-3
+own_missing_fixed_cut,2025,64,15,14,0,1,14,0,0,-1,-48,459,405,54,6
+own_missing_fixed_cut,2026,40,6,6,1,1,5,0,2,0,-42,312,315,-3,-3
+own_missing_refit_cut,2025,64,15,15,0,0,15,0,0,0,0,543,612,-69,-69
+own_missing_refit_cut,2026,40,8,8,1,1,7,1,0,0,33,399,453,-54,-54

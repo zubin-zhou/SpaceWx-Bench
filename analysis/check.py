@@ -42,7 +42,7 @@ for condition, expected in [('all', (.603, .175, .943)),
     assert rounded(get('selection_d2_ci', scope=condition), 'shift lo hi', 3) == expected
 assert rounded(get('selection_d2_groups', sample='native_complete'),
                'n strong all_gap', 3) == (5328, 54, .506)
-print('Figure 2  ridge minus LightGBM (nT)   all 0.610   native 0.506   external 0.007')
+print('Section 6.2  ridge minus LightGBM (nT)   all 0.610   native 0.506   external 0.007')
 x = get('selection_rt_scores', inputs='joint', sample='all')
 assert rounded(x, 'gap filtered shrink low high', 3) == (.718, .301, .418, .041, .785)
 x = get('selection_rt_complete', inputs='joint')

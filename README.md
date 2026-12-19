@@ -2,25 +2,31 @@
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Get the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Technical reference](docs/technical/README.md) · [Task registry](docs/TASKS.md) · [Data terms](SOURCES.md)
 
-SpaceWx-Bench links 67,028 scheduled space weather forecasts across seven tasks (23,489 verified primary rows) to the inputs available at each deadline and the observations used for verification. Three linked evaluations follow file updates into warning decisions and backup choices.
+SpaceWx-Bench pairs seven forecasting tasks on fixed schedules. Its 67,028 requests yield 23,489 verified primary forecasts. Three replays follow successive public forecasts into storm warnings, flare alerts and radio flux predictions.
 
-**Which forecasts explain a model’s lead?** For Dst the gain over ridge falls from 0.610 to 0.007 nT with the same prediction files. Across seven tasks, adding inputs moves the errors of ridge and LightGBM in opposite directions in five of 13 comparisons. Combining measurements with an outlook changes the detection status of 35 storms relative to measurements alone, but only three relative to the bulletin service. [Rebuild the comparisons](analysis/README.md) or [read the paper](paper/README.md).
+**Which change helped?** A public outlook already covers 15 of the 16 storms that fusion adds over measurements. A tree model improves average storm error while missing the depth of intense storms by a wider margin. Exact replay under shared file losses resolves 28 of 110 service comparisons by timely detections, up from 13 under separate bounds. See [the evidence behind each result](analysis/evidence/README.md).
 
-[Download and extract the offline starter](kits/SpaceWx-Bench-Start.zip) or use the full checkout.
+## Run a complete forecast comparison
 
-## Try the primary evaluation
+Use Python 3.11 in a fresh environment. Install NumPy once, then run the example offline in a new output directory.
 
-Run these commands from this directory with Python 3.11 and NumPy 2.2.6. Use a new output directory for each run.
+~~~sh
+python -m pip install numpy==2.2.6
+python analysis/primary/try_forecast.py --out trial
+~~~
+
+Open **trial/report/evaluation.md**. The example submits 9,664 test predictions and scores 4,840 at 24 hours. The two leads cover 4,824 common targets for storm warnings. Compare the entry with both ridge and a calibrated bulletin. Read **annual.csv** for utility against silence and **events.csv** for the notice given for each storm.
+
+[Enter your own CSV](EVALUATION.md) · [Check the paper](analysis/evidence/README.md) · [Rebuild the calendars](analysis/README.md) · [Data terms](SOURCES.md)
+
+D4–D7 work offline. D1–D3 use registered provider files. Each run needs a fresh output path. These four checks work in the starter, full checkout or extracted paper source.
 
 ~~~sh
 python analysis/audit.py
 python analysis/audit.py intervals
 python analysis/audit.py matched
-python analysis/primary/bench.py example --tasks D7 --out demo
-python analysis/primary/bench.py score D7 --csv demo/D7/calls.csv --out checked
+python analysis/evidence/check.py
 ~~~
-
-Compare demo/primary.csv with checked/primary.csv. Expect 9,664 scheduled predictions and 4,840 verified 24-hour forecasts. [Score your own CSV or replay alternative inputs](analysis/README.md). [Check the input comparisons, storm overlap and outage counts](analysis/matched/README.md). The first command requires only standard Python. Rebuilding the warning policies requires the [full checkout](https://github.com/zubin-zhou/SpaceWx-Bench).
 
 ## More ways to start
 

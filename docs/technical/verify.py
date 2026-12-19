@@ -24,12 +24,12 @@ def model_checks():
     stats = [float(item[k]) for k in ("contrast", "lo", "hi", "p")]
     require(round(float(item["older_tree"]) - float(item["newer_ridge"]), 9)
             == round(stats[0], 9), "D2 cancellation")
-    print("Table 12 | D2 older tree minus newer ridge, limits, p", *[round(x, 4) for x in stats])
+    print("Table 13 | D2 older tree minus newer ridge, limits, p", *[round(x, 4) for x in stats])
     flux = rows(data + "d6_scores.csv", year="all")
     by_lead = {r["lead"]: r for r in flux}
     require(set(by_lead) == {"all", "21", "45", "69"} and len(flux) == 4, "D6 leads")
     require(all(int(r["n_dates"]) == 1004 for r in flux), "D6 dates")
-    print("Table 13 | MAE in sfu, 21 h, 45 h, 69 h, mean")
+    print("Table 17 | MAE in sfu, 21 h, 45 h, 69 h, mean")
     for target in ("level", "change"):
         for model in ("ridge", "lstm", "cnn"):
             k = model + "_" + target
@@ -43,19 +43,19 @@ def service_checks():
     ref = rows(base, task="R1", fit="pooled", year=2026, service="linear")
     score = {r["metric"]: float(r["intact"]) for r in ref}
     require(48 * score["H"] - score["F"] == score["U"] == 84, "R1 Linear")
-    print("Table 14 | Linear 2026, hits, false hours, utility", score["H"], score["F"], score["U"])
+    print("Table 18 | Linear 2026, hits, false hours, utility", score["H"], score["F"], score["U"])
     counts = {r["change"]: int(r["strict"]) for r in
               rows("experiments/findings/sensitivity.csv", task="R1")}
     grid = rows("experiments/unified/stability/out/summary.csv", cost=0)
     strict = {(r["group"], r["credit"], r["runs"]): int(r["strict"]) for r in grid}
     for k, v in (("cap5", "2"), ("runs4", "4"), ("runsfree", "free")):
         require(strict["3", "any", v] == counts[k], "R1 " + k)
-    print("Table 15 | cap 1/5/10 percent, runs 4/free, notice 6/24 h, quiet 24 h, onset only")
+    print("Table 19 | cap 1/5/10 percent, runs 4/free, notice 6/24 h, quiet 24 h, onset only")
     values = [counts[k] for k in ("cap1", "cap5", "cap10", "runs4", "runsfree", "notice6", "notice24")]
     values.extend((strict["24", "any", "2"], strict["3", "first", "2"]))
     require(values == [45, 28, 19, 8, 3, 28, 23, 55, 9], "R1 rule sensitivity")
     print(*values)
-    print("Table 16 | pairs, separate, shared, omission, 7/27/54 days, all lengths")
+    print("Table 20 | pairs, separate, shared, omission, 7/27/54 days, all lengths")
     timing = rows("experiments/unified/time/out/summary.csv")
     separate = {(r["task"], r["metric"]): int(r["strict"])
                 for r in timing if r["group"] == "separate"}
@@ -74,7 +74,7 @@ def provider_checks():
     require(len(summary) == 3 and len(panels) == 4, "provider tasks")
     require(sum(int(r["downloaded"]) for r in summary) == 249, "provider files")
     require(sum(int(r["bundled"]) for r in summary) == 2, "bundled files")
-    print("Table 17 | archived fit and CSV checks, no provider download")
+    print("Table 21 | archived fit and CSV checks, no provider download")
     for r in summary:
         sub = [p for p in panels if p["task"] == r["task"]]
         ref = float(r["reference"])
@@ -88,4 +88,3 @@ if __name__ == "__main__":
     model_checks()
     service_checks()
     provider_checks()
-
