@@ -1,6 +1,10 @@
 # SpaceWx-Bench: Evaluating Space Weather Forecasts from Input Data to Storm Warnings
 
-[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/kits/SpaceWx-Bench-Start.zip) · [Pinned analysis](https://github.com/zubin-zhou/SpaceWx-Bench/tree/08b9f71e7b86513715f8ad1c87a9c1062ffaf0c7/analysis) · [Submit your forecasts](../EVALUATION.md) · [Source terms](../SOURCES.md)
+[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/051c09fbe48c0c9a295f5df5e3df2fbfcc9a0428/kits/SpaceWx-Bench-Start.zip) · [Pinned analysis](https://github.com/zubin-zhou/SpaceWx-Bench/tree/051c09fbe48c0c9a295f5df5e3df2fbfcc9a0428/analysis) · [Submit your forecasts](../EVALUATION.md) · [Source terms](../SOURCES.md)
+
+## Trace a storm
+
+Run **python analysis/history/replay.py --out storms** with Python 3.11 from the extracted starter, the Overleaf source or the checkout. Open **storms/index.html** to inspect all 104 events. The [guide](../analysis/history/README.md) distinguishes replaying published records from fitting the underlying models.
 
 ## Check a result
 
@@ -17,7 +21,8 @@ python analysis/history/check.py
 | Paper | Evidence and expected result |
 |---|---|
 | Tables 1–3, Figures 2–3 | [Model comparisons](../analysis/evidence/README.md) cover 87 scores. The paired tests distinguish 24 of 70 common-feature and 263 of 585 open comparisons within tasks. |
-| Figure 1, Table 4, Table 16 | [The June event](../analysis/evidence/example.csv) compares the two archival policies. The one-field logistic reference fits only the primary lead. [Ridge and logistic additions](../analysis/evidence/effects.csv) pool both leads in training. |
+| Figure 1 | On 21 April 2025, History gave 48 hours of notice. [Event records](../analysis/history/data/event_effects.csv) show 12 of its 17 gains gave over a day of notice. |
+| Tables 4 and 16 | The one-field logistic reference fits only the primary lead. [Ridge and logistic additions](../analysis/evidence/effects.csv) pool both leads in training. |
 | Figures 4–5, Table 15 | Five [input effects](../analysis/history/data/interaction.csv) differ across models after adjustment. Inspect [storm minima](../analysis/evidence/event_scores.csv) separately from mean error. |
 | Figure 6, Tables 5–6 | [History and warnings](../analysis/history/README.md) gives a guided comparison. Against proxy Bulletin, ridge History adds 17 storms and loses two, with 123 additional false hours. [The event records](../analysis/history/data/notice.csv) include both products and the original scalar control. |
 | Tables 7–8 | [Attainable margins](../analysis/history/data/linked_bounds.csv) on the fixed dates and [method comparisons](../analysis/history/data/methods.csv) for the separate 11-service study. |
