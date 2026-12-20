@@ -1,10 +1,10 @@
 # SpaceWx-Bench: Evaluating Space Weather Forecasts from Input Data to Storm Warnings
 
-[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/051c09fbe48c0c9a295f5df5e3df2fbfcc9a0428/kits/SpaceWx-Bench-Start.zip) · [Pinned analysis](https://github.com/zubin-zhou/SpaceWx-Bench/tree/051c09fbe48c0c9a295f5df5e3df2fbfcc9a0428/analysis) · [Submit your forecasts](../EVALUATION.md) · [Source terms](../SOURCES.md)
+[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/4739f19063047c54f11fb9e952ec521a73766fa9/kits/SpaceWx-Bench-Start.zip) · [Pinned analysis](https://github.com/zubin-zhou/SpaceWx-Bench/tree/4739f19063047c54f11fb9e952ec521a73766fa9/analysis) · [Submit your forecasts](../EVALUATION.md) · [Source terms](../SOURCES.md)
 
 ## Trace a storm
 
-Run **python analysis/history/replay.py --out storms** with Python 3.11 from the extracted starter, the Overleaf source or the checkout. Open **storms/index.html** to inspect all 104 events. The [guide](../analysis/history/README.md) distinguishes replaying published records from fitting the underlying models.
+Run **python analysis/history/replay.py --out storms** with Python 3.11 from the extracted starter, the Overleaf source or the checkout. Open **storms/index.html** to inspect all 104 events. Compare the four services at 8.2, 18 and 48 false hours of credit per extra hit. The control changes utility while keeping all forecasts and cutoffs fixed. The [guide](../analysis/history/README.md) distinguishes replaying published records from fitting the underlying models.
 
 ## Check a result
 
@@ -24,7 +24,7 @@ python analysis/history/check.py
 | Figure 1 | On 21 April 2025, History gave 48 hours of notice. [Event records](../analysis/history/data/event_effects.csv) show 12 of its 17 gains gave over a day of notice. |
 | Tables 4 and 16 | The one-field logistic reference fits only the primary lead. [Ridge and logistic additions](../analysis/evidence/effects.csv) pool both leads in training. |
 | Figures 4–5, Table 15 | Five [input effects](../analysis/history/data/interaction.csv) differ across models after adjustment. Inspect [storm minima](../analysis/evidence/event_scores.csv) separately from mean error. |
-| Figure 6, Tables 5–6 | [History and warnings](../analysis/history/README.md) gives a guided comparison. Against proxy Bulletin, ridge History adds 17 storms and loses two, with 123 additional false hours. [The event records](../analysis/history/data/notice.csv) include both products and the original scalar control. |
+| Figure 6, Tables 5–6 | [History and warnings](../analysis/history/README.md) explains the decision curves. See [service totals](../analysis/history/data/services.csv) for all four proxy options and [coverage by lead](../analysis/history/data/lead_decomposition.csv) for overlap. Against proxy Bulletin, ridge History adds 17 storms and loses two, with 123 additional false hours. [The event records](../analysis/history/data/notice.csv) include both products and the original scalar control. |
 | Tables 7–8 | [Attainable margins](../analysis/history/data/linked_bounds.csv) on the fixed dates and [method comparisons](../analysis/history/data/methods.csv) for the separate 11-service study. |
 | Section 8 | [Evaluate a model](../REPLAY.md). The archival bulletin example follows the effect of switching the fallback and selecting both thresholds again. |
 | Figure 7 and Appendices A–F | [Probability bins](../analysis/matched/results/r1_bins.csv) and [technical reference](../docs/technical/README.md). The appendix gives derivations and provider verification receipts. |
