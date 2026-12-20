@@ -1,6 +1,10 @@
 # SpaceWx-Bench: Forecast Accuracy and Event Coverage in Space Weather Prediction
 
-[Read the paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Download the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/93becf3676e64abe9a3989af5390582bd7f2ad65/kits/SpaceWx-Bench-Start.zip) · [Test your model](../START-HERE.md)
+[Read the paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Download the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/03692b34eee3be981f3fe6afce4c00f8667d9d65/kits/SpaceWx-Bench-Start.zip) · [Test your model](../START-HERE.md)
+
+## Check a new predictor
+
+Run **python wxbench.py trial --omni --out ../demo** in the starter with NumPy 2.2.6. For the main proxy comparison use **python wxbench.py trial --source ../inputs --out ../proxy** with the [registered files and dependencies](../analysis/warnings/README.md). Both runs verify five outputs against a reversed CSV. Open verified.json for the files attaining the minimum. The proxy run also checks the reversal to 28 versus 26.
 
 ## Trace the first warning
 
@@ -40,7 +44,7 @@ python analysis/warnings/stress.py --out ../bounds.csv
 
 Open **../curve/report.html** locally to inspect each service at 231 validation allowances. Expand the event list to see what happens when measurements arrive late. The CSV tables give both test windows and pointwise intervals. The next command compares four services with issuing no warnings. The last solves Table 7A on the original dates and 999 paired draws for each run limit.
 
-For an independent tally using standard Python, run **python checks/recount_curve.py** from the paper source. To enter your own model, use the [matched replay guide](https://github.com/zubin-zhou/SpaceWx-Bench/tree/93becf3676e64abe9a3989af5390582bd7f2ad65/analysis/warnings). The starter supports Python models and CSV submissions with packaged OMNI probabilities. Only fitting the proxy model requires 154 registered inputs locally.
+For an independent tally using standard Python, run **python checks/recount_curve.py** from the paper source. To enter your own model, use the [matched replay guide](https://github.com/zubin-zhou/SpaceWx-Bench/tree/03692b34eee3be981f3fe6afce4c00f8667d9d65/analysis/warnings). The starter supports Python models and CSV submissions with packaged OMNI probabilities. Only fitting the proxy model requires 154 registered inputs locally.
 
 ## Check the sensitivity results
 

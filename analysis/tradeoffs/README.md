@@ -11,3 +11,8 @@ The checks aggregate stored predictions and scores. They do not train models, do
 - intervals.csv uses 3,000 paired resamples of circular 27-day blocks within years. Invalid denotes the last-edition diagnostic. Intervals are pointwise.
 - discrimination.csv records within-task Holm results for the original groups. Exclude D6 to recover Section 4. The final columns additionally show the sensitivity to removing only the D6 LightGBM and CatBoost entries, before and after recomputing Holm.
 
+## Trace individual warnings
+
+Run **python analysis/tradeoffs/allocation.py** with standard Python. It reconciles timely intervals with first hits and repeats. In allocation.csv, B uses the outlook and R adds measurement history. Each row records an onset in UTC, the best timely notice in hours (zero for no timely alert) and the number of timely intervals after merging leads. In burden.csv, flagged quiet targets equal flag24 + flag48 minus both. Each costs three false hours.
+
+The first four comparisons share 104 storms. Fixed, Cutoffs and Refit use the same subset of 39, with both deadlines from 9 January 2026. Cutoffs keeps the original ridge models and resets alert thresholds on February–November 2025. Refit trains through 2024 and calibrates on those same 2025 dates. All three use the original annual fallback stream. These rows support a recount. They contain no raw observations or model weights.
