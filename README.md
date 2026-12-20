@@ -4,6 +4,18 @@
 
 SpaceWx-Bench compares machine learning forecasts on seven fixed schedules. Its 67,028 calls yield 23,489 verified primary predictions. Three replays follow the same forecasts into geomagnetic warnings, flare alerts and radio flux predictions. Compare models on matched inputs, test how a change in information affects each model and see which differences survive when two services lose the same files.
 
+## Get a score in three commands
+
+Run at the package root with Python 3.11. The first command checks stored evidence offline. The last fits and scores the D7 ridge reference on a CPU.
+
+~~~sh
+python wxbench.py check
+python -m pip install numpy==2.2.6
+python wxbench.py run --out ../trial
+~~~
+
+Expect **0.044440 Brier loss** in **../trial/run/primary.csv**. [Use your own model or CSV](START-HERE.md) · [Get D1–D3 inputs](docs/ACCESS.md) · [Understand the seven tasks](docs/DATA_CARD.md)
+
 ## Reconstruct the 104 storm warnings
 
 Open [the offline event report](analysis/history/index.html) in a browser after extracting the package. For a fresh copy and four CSVs, run this at the root using Python 3.11 and the standard library.

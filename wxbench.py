@@ -1,0 +1,357 @@
+"""Run SpaceWx-Bench from a checkout or the extracted starter. No installation required for check."""
+import argparse
+import csv
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from importlib import metadata
+from pathlib import Path
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parent
+PRIMARY = ROOT / "analysis/primary"
+ALL = tuple("D" + str(i) for i in range(1, 8))
+EXTERNAL = ALL[:3]
+sys.path.insert(0, str(ROOT / "experiments/development"))
+
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def need(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def call(script, *args):
+    # Keep the caller's working directory so their file arguments retain their meaning.
+    env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1",
+               OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    subprocess.run([sys.executable, "-B", str(script), *map(str, args)], env=env, check=True)
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as out:
+        json.dump(data, out, indent=2, allow_nan=False)
+        out.write("\n")
+
+
+def inventory(tasks, cache):
+    from check_inputs import report
+    items = [report(t, cache / t if cache else None) for t in tasks]
+    for t in items:
+        for r in t["items"]:
+            if t["task"] == "D2":
+                r["url"] = "https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/" + r["file"]
+            elif r["part"] == "JPL table":
+                r["bundled"] = "experiments/support/companions/horizons-vectors/" + r["file"]
+            else:
+                r["url"] = r["provider"]
+    return items
+
+
+def show(items):
+    for task in items:
+        failures = [r for r in task["items"] if r.get("status", "ok") != "ok"]
+        print(task["task"], f"{len(task['items'])} files", task["counts"], flush=True)
+        for r in failures[:3]:
+            print("  ", r["status"], r["file"])
+        if len(failures) > 3:
+            print("   ...", len(failures) - 3, "more. Use --audit PATH for every file.")
+
+
+def check():
+    # Verify the kit before importing its evaluation modules. A checkout has a separate full manifest.
+    manifest = ROOT / "SHA256SUMS"
+    if not manifest.exists() and not (ROOT / "experiments/support/SHA256SUMS").exists():
+        raise ValueError("Missing SHA256SUMS. Extract the complete kit.")
+    if manifest.exists():
+        seen = set()
+        for line in manifest.read_text(encoding="utf-8").splitlines():
+            expected, name = line.split("  ", 1)
+            p = (ROOT / name).resolve()
+            need(ROOT in p.parents and name not in seen, "Invalid kit manifest path")
+            need(p.is_file() and digest(p) == expected, f"Kit mismatch: {name}. Extract a clean copy.")
+            seen.add(name)
+        need({"wxbench.py", "analysis/audit.py", "analysis/primary/results/panels.csv"} <= seen,
+             "Incomplete kit manifest")
+        print("Verified", len(seen), "starter files.", flush=True)
+    else:
+        print("No starter manifest. Checking the research tables only.", flush=True)
+    for cmd in (["analysis/audit.py"], ["analysis/audit.py", "matched"], ["analysis/history/check.py"]):
+        call(ROOT / cmd[0], *cmd[1:])
+    from collections import defaultdict
+    groups = defaultdict(list)
+    with (PRIMARY / "results/panels.csv").open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            groups[r["task"]].append(r)
+    need(sorted(groups) == list(ALL), "Missing task reference")
+    print("\nReleased ridge losses from stored panels (no fitting)")
+    for t, rows in sorted(groups.items()):
+        w = [1 if t in ("D3", "D6") else int(r["verified"]) for r in rows]
+        loss = sum(float(r["ridge"]) * m for r, m in zip(rows, w)) / sum(w)
+        print(t, rows[0]["metric"], f"{loss:.6f}", sum(int(r["verified"]) for r in rows))
+    print("Use python wxbench.py run --tasks D7 --out trial to fit a model.")
+
+
+def obtain(cache, records):
+    # Never overwrite a user's data or treat a changed edition as a benchmark input.
+    from fetch import acquire
+    jobs, skipped = [], []
+    with ZipFile(ROOT / "kits/calendar-input.zip") as z:
+        meta = json.loads(z.read("c5/core/results/receipts.json"))["files"]
+    for t in records:
+        task = t["task"]
+        folder = cache / task
+        if task == "D1":
+            folder /= "wind"
+        need(cache in folder.resolve().parents, "Cache path escapes its root")
+        folder.mkdir(parents=True, exist_ok=True)
+        for r in t["items"]:
+            if r["status"] == "ok":
+                continue
+            details = meta[r["receipt"][:-13]] if task == "D3" else None
+            # An existing data file without its D3 receipt can be verified locally.
+            if r["status"] not in ("missing", "missing receipt"):
+                skipped.append(r["file"])
+                continue
+            names = [r["file"]] + ([r["receipt"]] if details else [])
+            need(all(Path(n).name == n and not (folder/n).is_symlink() for n in names),
+                 "Unexpected path in cache")
+            if r["status"] == "missing" and details and (folder/r["receipt"]).exists():
+                skipped.append(r["file"])
+                continue
+            jobs.append((task, folder, r, details))
+    print("Items to recover:", len(jobs), "Existing conflicts left untouched:", len(skipped), flush=True)
+
+    def one(job):
+        task, folder, spec, details = job
+        name = spec["file"]
+        reuse = folder if spec["status"] == "missing receipt" else None
+        with tempfile.TemporaryDirectory(dir=folder) as tmp:
+            stage = Path(tmp)
+            row = acquire((task, stage, spec, details, reuse, False))
+            if not (stage/name).exists():
+                return row
+            if reuse:
+                if digest(folder/name) != digest(stage/name):
+                    return dict(row, status="existing bytes differ, use a fresh cache")
+            else:
+                install(stage/name, folder/name)
+            if details:
+                install(stage/spec["receipt"], folder/spec["receipt"])
+        return row
+
+    results = []
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for i, row in enumerate(pool.map(one, jobs), 1):
+            results.append(row)
+            if i % 10 == 0 or i == len(jobs):
+                print(f"Checked {i}/{len(jobs)}", flush=True)
+            if row["status"] not in ("exact", "verified prefix", "verified table"):
+                print(row["file"], row["status"], flush=True)
+    return results
+
+
+def install(src, dest):
+    # Atomic create, with an exclusive-copy fallback for filesystems without hard links.
+    try:
+        os.link(src, dest)
+    except FileExistsError:
+        raise ValueError(f"Cache changed during acquisition: {dest.name}")
+    except OSError:
+        with dest.open("xb") as f:
+            f.write(src.read_bytes())
+
+
+def data(tasks, cache, fetch, audit):
+    need(not audit or not audit.exists(), "Choose a new --audit filename.")
+    need(not fetch or cache, "Use --cache PATH with --fetch.")
+    if cache:
+        cache = cache.resolve()
+        need(not fetch or (cache != ROOT and ROOT not in cache.parents),
+             "Keep the observation cache outside the package.")
+        need(not cache.exists() or cache.is_dir(), "--cache must be a directory")
+    before = inventory(tasks, cache)
+    result = obtain(cache, before) if fetch else []
+    items = inventory(tasks, cache) if fetch else before
+    show(items)
+    if audit:
+        write_json(audit, dict(tasks=items, acquisition=result))
+    if cache and not all(t["matched"] for t in items):
+        raise ValueError("Inputs incomplete. Retry missing files with the same --cache and --fetch. "
+                         "For conflicting files use a clean cache or recover the pinned edition. "
+                         "See docs/ACCESS.md. D4-D7 remain available offline.")
+    return items
+
+
+def run(a):
+    tasks = a.tasks
+    ext = [t for t in tasks if t in EXTERNAL]
+    need(not a.out.exists(), "Choose a new --out directory.")
+    need(not (a.cache or a.calendars or a.fetch) or ext, "D4-D7 need no data options.")
+    need(not ext or a.calendars or a.cache, "For D1-D3 give --cache PATH or --calendars PATH.")
+    need(not a.fetch or a.cache, "--fetch requires --cache.")
+    need(not a.model or a.model.is_file(), "Missing --model adapter.")
+    model = a.model.resolve() if a.model else ROOT / "experiments/value/entry.py"
+    deps = ["numpy"] + (["pandas", "scipy", "scikit-learn", "xarray"] if ext else [])
+    versions = {}
+    for pkg in deps:
+        try:
+            versions[pkg] = metadata.version(pkg)
+        except metadata.PackageNotFoundError:
+            raise ValueError("Install the scalar dependencies with python -m pip install -r requirements-scalar.txt"
+                             if ext else "Install NumPy with python -m pip install numpy==2.2.6")
+    root = a.out.resolve()
+    root.mkdir(mode=0o700, parents=True)
+    cal = a.calendars
+    if ext and a.cache:
+        data(ext, a.cache, a.fetch, root / "inputs.json")
+        cal = root / "calendars"
+        call(PRIMARY / "bench.py", "prepare", "--tasks", *ext, "--sources", a.cache, "--out", cal)
+    args = ["example", "--tasks", *tasks, "--out", root / "run"]
+    if ext:
+        args.extend(["--calendars", cal])
+    if a.model:
+        args.extend(["--model", model])
+    if a.note:
+        args.extend(["--note", a.note])
+    call(PRIMARY / "bench.py", *args)
+    primary = root / "run/primary.csv"
+    with primary.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    need(sorted(r["task"] for r in rows) == sorted(tasks), "Missing task results")
+    if not a.model:
+        need(all(abs(float(r["ridge_minus_entry"])) < 1e-8 for r in rows), "Reference score mismatch")
+    hashes = {p.relative_to(ROOT).as_posix(): digest(p) for p in
+              (Path(__file__).resolve(), PRIMARY/"bench.py", PRIMARY/"results/panels.csv",
+               ROOT/"start.py", ROOT/"spacewx/core.py", ROOT/"spacewx/selection.py",
+               ROOT/"experiments/controls/controlled.py", ROOT/"experiments/value/workflow.py",
+               ROOT/"spacewx/development.py")}
+    receipt = dict(tasks=tasks, python=sys.version.split()[0], packages=versions, adapter_sha256=digest(model),
+                   inputs={t:digest(cal/t/"checked.json") for t in ext}, files=hashes,
+                   primary_sha256=digest(primary), primary=rows, reference_checked=not a.model)
+    write_json(root / "receipt.json", receipt)
+    print("\nPrimary losses (lower is better)")
+    for r in rows:
+        print(r["task"], r["metric"], f"{float(r['score']):.6f}", "verified", r["verified"])
+    print("Scores:", primary, "\nReceipt:", root / "receipt.json")
+
+
+def splits(task, calendars=None):
+    """Yield exactly the folds used by the primary scoring adapter, including training screens."""
+    need(task in ALL, "Use D1 through D7.")
+    sys.path.insert(0, str(ROOT / "experiments/controls"))
+    from controlled import Controlled
+    from spacewx.core import load_dataset
+    if task in ("D4", "D5", "D7"):
+        ds = Controlled("KP" if task == "D7" else task)
+    elif task in EXTERNAL:
+        need(calendars, "Pass --calendars RUN/calendars after preparing the task.")
+        calendar = Path(calendars).resolve() / task
+        need(json.loads((calendar / "checked.json").read_bytes()).get("status") == "passed",
+             "Calendar checks failed. Rebuild from pinned observations.")
+        ds = load_dataset(task, calendar)
+    else:
+        ds = load_dataset(task)
+    for fold in ds.splits():
+        need(fold.test.y is None, "Unexpected test labels")
+        yield fold
+
+
+def export(a):
+    need(not a.out.exists(), "Choose a new --out directory.")
+    need(a.calendars or not set(a.tasks).intersection(EXTERNAL),
+         "D1-D3 need --calendars PATH. Use run with --cache first.")
+    for t in a.tasks:
+        template = a.out / t / "template.csv"
+        template.parent.mkdir(parents=True)
+        call(PRIMARY / "bench.py", "template", t, "--out", template,
+             *(["--calendars", a.calendars] if t in EXTERNAL else []))
+        with template.open(encoding="utf-8", newline="") as f:
+            rows = csv.DictReader(f)
+            seen = set()
+            for fold in splits(t, a.calendars):
+                dest = template.parent / str(fold.fold)
+                fold.export(dest, a.format)
+                # Each test feature row gets one unambiguous key, even at repeated timestamps.
+                with (dest / "calls.csv").open("x", encoding="utf-8", newline="") as out:
+                    writer = csv.DictWriter(out, fieldnames=rows.fieldnames)
+                    writer.writeheader()
+                    test = fold.test
+                    for i, (issue, target) in enumerate(zip(test.issue, test.target, strict=True)):
+                        r = next(rows, None)
+                        need(r and r["issue_utc"] == issue and r["target_utc"] == target,
+                             "Test rows disagree with the scoring calendar")
+                        key = r["call_id"]
+                        need(key not in seen and not r["prediction"], "Duplicate or filled key")
+                        seen.add(key)
+                        if t == "D3":
+                            need(r["panel"] == fold.fold, "Wrong transfer direction")
+                        if t in ("D4", "D5", "D6", "D7"):
+                            parts = json.loads(key)
+                            group = "/".join(parts[3:5]) if t in ("D4", "D5") else parts[-1]
+                            need(group == str(test.group[i]), "Mismatched test group")
+                        writer.writerow(r)
+                print(t, fold.fold, "train", len(fold.train), "validation", len(fold.val),
+                      "test", len(fold.test), "no test labels")
+            need(next(rows, None) is None and seen, "Template length mismatch")
+
+
+def main(argv):
+    if argv and argv[0] in {"score", "template", "validation-template", "replay"}:
+        call(PRIMARY / "bench.py", *argv)
+        return
+    if argv and argv[0] == "storm":
+        call(PRIMARY / "try_forecast.py", "--replay", *argv[1:])
+        return
+    p = argparse.ArgumentParser(description=__doc__, epilog="Also: template, validation-template, score, storm (D7 to R1), replay (R1-R3). See START-HERE.md.")
+    sub = p.add_subparsers(dest="action", required=True)
+    sub.add_parser("check", help="Verify packaged evidence offline, standard library only")
+    for key in ("data", "run"):
+        q = sub.add_parser(key, help="Check or recover pinned inputs" if key == "data" else "Prepare calendars, fit and score")
+        q.add_argument("--tasks", nargs="+", choices=EXTERNAL if key == "data" else ALL,
+                       default=EXTERNAL if key == "data" else ["D7"])
+        g = q.add_mutually_exclusive_group()
+        g.add_argument("--cache", type=Path, help="Source folder with task subfolders, outside the kit")
+        q.add_argument("--fetch", action="store_true", help="Contact providers for missing inputs only")
+        if key == "data":
+            q.add_argument("--audit", type=Path, help="New JSON report, including missing or conflicting inputs")
+        else:
+            g.add_argument("--calendars", type=Path, help="Reuse prepared calendars")
+            q.add_argument("--out", type=Path, required=True)
+            q.add_argument("--model", type=Path, help="Trusted Python adapter defining candidates(task)")
+            q.add_argument("--note", default="")
+    q = sub.add_parser("export", help="Export screened feature matrices, split manifests and CSV keys")
+    q.add_argument("--tasks", nargs="+", choices=ALL, default=["D7"])
+    q.add_argument("--format", choices=["npz", "csv"], default="npz")
+    q.add_argument("--out", type=Path, required=True)
+    q.add_argument("--calendars", type=Path)
+    a = p.parse_args(argv)
+    if a.action == "check":
+        return check()
+    need(len(set(a.tasks)) == len(a.tasks), "Repeated task")
+    if a.action == "export":
+        return export(a)
+    if a.action == "data":
+        data(a.tasks, a.cache, a.fetch, a.audit)
+    else:
+        run(a)
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except (OSError, ValueError, ImportError, KeyError, subprocess.CalledProcessError) as exc:
+        sys.exit(f"SpaceWx-Bench: {exc}")
