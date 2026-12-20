@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "acee84d0e698f4bee9157c7e9c73c8a497c43f8d5eee41fd9afc1a0f706b809b"
+REF = "3526a12d3d8a528b31e90b9dc0b8bc64e936f009fe2e935a47ad029812fd6bf5"
 TITLE = "SpaceWx-Bench: Forecast Accuracy and Event Coverage in Space Weather Prediction"
 KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/93becf3676e64abe9a3989af5390582bd7f2ad65', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/93becf3676e64abe9a3989af5390582bd7f2ad65/experiments/support/benchmark/issue_grid', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/93becf3676e64abe9a3989af5390582bd7f2ad65/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/93becf3676e64abe9a3989af5390582bd7f2ad65/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/93becf3676e64abe9a3989af5390582bd7f2ad65/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/93becf3676e64abe9a3989af5390582bd7f2ad65/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/93becf3676e64abe9a3989af5390582bd7f2ad65/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/93becf3676e64abe9a3989af5390582bd7f2ad65/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
 

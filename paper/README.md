@@ -4,7 +4,7 @@
 
 ## Trace the first warning
 
-Figure 2 connects the seven forecast tasks to storm warnings, flare alerts and flux updates. Tables 5 and 7 on pages 6 and 7 separate event coverage from sensitivity to missing files. Page 8 shows how to score your own forecasts.
+Figure 2 follows four forecast calls from two bulletin slots to one storm. [Figure data and scripts](../analysis/tradeoffs/README.md) cover all five figures. Run **python analysis/tradeoffs/check.py** from the checkout or the extracted paper source for the four-learner comparison. Tables 5 and 7 on pages 6 and 7 separate event coverage from sensitivity to missing files. Page 8 shows how to score your own forecasts.
 
 From the starter or a checkout, run the first command with standard Python 3.11. It reads decision records and summarizes the stored bounds. The second command independently solves the two-run problem with NumPy 2.2.6.
 
@@ -59,7 +59,7 @@ python wxbench.py matched --omni --csv ../example/options.csv --out ../csv --str
 
 | Paper | Starting point |
 | --- | --- |
-| Figure 5 and Appendix D | [Coverage, cost and delayed inputs](../analysis/warnings/README.md#explore-the-main-result-offline) |
+| Figure 5 and Appendix D | [Four learners](../analysis/tradeoffs/README.md) and [ridge coverage, cost and delayed inputs](../analysis/warnings/README.md#explore-the-main-result-offline) |
 | Figures 1 and 2 and Tables 5–6 | [Event counts, notice and daily contributions](../analysis/decisions/README.md) |
 | Tables 1–3 and Figure 3 | [Forecast calendars and paired scores](../analysis/primary/DESIGN.md) and [evidence guide](../analysis/evidence/README.md) |
 | Figure 4 | [Input changes across learners](../analysis/history/data/interaction.csv) |

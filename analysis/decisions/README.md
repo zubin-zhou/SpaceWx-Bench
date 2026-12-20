@@ -31,14 +31,14 @@ The NumPy solver uses a backward scan on the local tables to recompute both extr
 
 ## Follow one storm
 
-Each row of storms.csv describes one service on one observed storm. For each model, count alerts for positive calls, merge them by target, remove intervals without an alert at least 12 hours before onset and credit each storm once. An alert for the third interval at a 48-hour lead gives 42 hours of notice. A miss receives zero hours. Figure 2 maps the seven tasks to the three replays. Both models flag 63 distinct intervals in time, spread over 29 or 38 storms.
+Each row of storms.csv describes one service on one observed storm. For each model, count alerts for positive calls, merge them by target, remove intervals without an alert at least 12 hours before onset and credit each storm once. An alert for the third interval at a 48-hour lead gives 42 hours of notice. A miss receives zero hours. Figure 2 traces two bulletin slots to the storm on 30 October 2025. Both models flag 63 distinct intervals in time, spread over 29 or 38 storms.
 
 | Onset (UTC) | Timely intervals with the outlook | With history | Notice, hours |
 |---|---:|---:|---|
 | 2025-06-02 06 | 11 | 3 | 36 for both |
 | 2025-10-30 09 | 0 | 2 | 0 and 48 |
 
-**storms.csv** supports Figures 1 and 5. **windows.csv** also includes false hours and the Brier loss over both leads. **daily.csv** assigns each hit to onset and charges false hours by target day. Error sums average the two squared errors per target before adding across a day. The interval command draws the paired 27-day blocks again. For vector figures run **python analysis/decisions/plot.py** with Matplotlib. The script writes coverage.pdf, inputs.pdf and events.pdf next to the CSV files. Figures 3 and 4 use the [primary](../primary/DESIGN.md) and [history](../history/README.md) analyses.
+**storms.csv** supports Figure 1. **windows.csv** also includes false hours and the Brier loss over both leads. **daily.csv** assigns each hit to onset and charges false hours by target day. Error sums average the two squared errors per target before adding across a day. The interval command draws the paired 27-day blocks again. For the current vector figures, see the [drawing scripts](../tradeoffs/README.md). The earlier plot.py renders the event diagnostics separately. Figures 3 and 4 use the [primary](../primary/DESIGN.md) and [history](../history/README.md) analyses.
 
 ## Recompute from model outputs
 
