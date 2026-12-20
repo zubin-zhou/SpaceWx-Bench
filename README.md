@@ -4,7 +4,17 @@
 
 SpaceWx-Bench compares machine learning forecasts on seven fixed schedules. Its 67,028 calls yield 23,489 verified primary predictions. Three replays follow the same forecasts into geomagnetic warnings, flare alerts and radio flux predictions. Compare models on matched inputs, test how a change in information affects each model and see which differences survive when two services lose the same files.
 
-## From one forecast to storm warnings
+## Reconstruct the 104 storm warnings
+
+Open [the offline event report](analysis/history/index.html) in a browser after extracting the package. For a fresh copy and two CSVs, run this at the root using Python 3.11 and the standard library.
+
+~~~sh
+python analysis/history/replay.py --out storms
+~~~
+
+Open **storms/index.html**. Start with 21 April 2025 at noon UTC. Of 17 storms gained over Bulletin, 12 received more than 24 hours of notice. The replay also lost two. Event identities, counts, issue times and notice come from the released storm records. The report uses stored false hours and Brier losses. [Rebuild from observations](analysis/history/REBUILD.md) to repeat model fitting. To score a new predictor on the archival inputs, use the next example.
+
+## Test a predictor on D7 and R1
 
 Use a fresh Python 3.11 environment. Run these commands at the root of the extracted starter or repository. After setup the comparison runs offline on a CPU. Choose a new output path each time.
 

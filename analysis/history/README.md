@@ -1,5 +1,17 @@
 # From 24-hour probabilities to timely storm warnings
 
+## Reconstruct the 104 storm warnings
+
+Open [the offline event report](index.html) in a browser after extracting the package. For a fresh copy and two CSVs, run this at the root using Python 3.11 and the standard library.
+
+~~~sh
+python analysis/history/replay.py --out storms
+~~~
+
+Open **storms/index.html**. Start with 21 April 2025 at noon UTC. Of 17 storms gained over Bulletin, 12 received more than 24 hours of notice. The replay also lost two. Event identities, counts, issue times and notice come from the released storm records. The report uses stored false hours and Brier losses. [Rebuild from observations](REBUILD.md) to repeat model fitting. Open events.csv to see both warning times on every storm. A zero denotes no timely warning. The summary file separates windows before pooling.
+
+## Check all study tables
+
 Run this from the root of the extracted source, starter or repository with Python 3.11. Only the standard library is needed.
 
 ~~~sh

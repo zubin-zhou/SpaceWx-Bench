@@ -4,7 +4,8 @@ In the source root, run **python analysis/evidence/check.py**. The check uses th
 
 | Paper | Files and definitions |
 |---|---|
-| Figure 1 | example.csv contains alternative forecasts for two positive bins on 5 June 2026. clock_check.csv identifies the eligible editions. The reference scores use the first eligible version. For the second interval the bulletin score equals the cutoff in ../policy/results/r1_calibration.csv. |
+| Figure 1 | Use [the storm ledger](../history/index.html) or run python analysis/history/replay.py. The proxy comparison uses Q_Ridge_B and Q_Ridge_R with rule any in notice.csv. The dots count the 17 additional storms by hours of advance notice. |
+| Archival counterexample in Appendix D | example.csv contains alternative forecasts for two positive bins on 5 June 2026. clock_check.csv identifies the eligible editions. The reference scores use the first eligible version. For the second interval the bulletin score equals the cutoff in ../policy/results/r1_calibration.csv. |
 | Table 2 and Figure 3 | scores.csv stores 87 losses, with hashes of the underlying predictions. In pairwise.csv and power.csv use days=28 or days=0 for orbits. Columns holm and global_holm use the two families in Appendix B. The diagnostic text_holm uses a superseded centering convention. ranks.csv records conditional resampling frequencies. |
 | Table 3 | Use the primary/results block sums in the parent analysis tree and the intervals command. The centered error subtracts the mean of the resampled differences. |
 | Table 4 | In binary.csv take period=all. bulletin_logit is the one-variable recalibration. thresholds.csv records its fits, and skill_intervals.csv reports gains and skill. These fits use only the primary lead. |

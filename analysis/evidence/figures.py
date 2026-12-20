@@ -46,25 +46,32 @@ def ci(x,y,l,r,k):
  for t in [l,r]:ln(t,y-3,t,y+3,k,1)
  dot(x,y,3,k)
 def finish():c.showPage();c.save()
-def june():
- start('june',240,134)
- ex=next(r for r in data('example') if r['target_utc']=='2026-06-05T15:00:00Z' and float(r['bulletin_kp'])>4)
- assert float(ex['latest'])==.07445807691247412
- bar(0,116,240,18,lt)
- txt(6,122,'4 JUNE 2026',8.4,navy,1);txt(234,122,'All times UTC',8.2,gray,0,'r')
- ln(8,106,8,84,teal,1.1)
- for y,t,m in [(103,'12:30','NOAA issues a Kp outlook'),(88,'15:00','Replay issues a forecast for 5 June at 15:00')]:
-  dot(8,y+2.8,2.9,teal);txt(17,y,t,8.5,teal,1);txt(50,y,m,8.6)
- txt(69,71,'Probability',8,gray,1);txt(128,71,'Threshold',8,gray,1)
- for i,(s,k,q,tag) in enumerate([('Bulletin','latest',.07445807691247412,'No alert'),('Fusion','both',.07448249508331978,'Alert')]):
-  y=57-i*15
-  bar(16,y-4,224,14,lg if i else lt)
-  txt(21,y,s,8.6,navy,1)
-  txt(69,y,'%.4f%%   %s   %.4f%%'%(float(ex[k])*100,'>' if i else '=',100*q),8.6)
-  txt(230,y,tag,8.6,teal if i else gray,1,'r')
- ln(8,84,8,14,teal,1.1);dot(8,15,3,teal)
- txt(17,24,'5 JUNE   /   12:00',8.4,navy,1)
- txt(17,8,'Onset',9,navy,1);txt(235,24,'5 JUNE   /   15:00',8.4,navy,1,'r');txt(235,8,'Forecast target (second bin)',8.5,teal,1,'r')
+def onsets():
+ from collections import Counter
+ events=[r for r in csv.DictReader((root.parent/'history/data/notice.csv').open(encoding='utf-8-sig')) if r['rule']=='any']
+ counts=Counter((int(r['Q_Ridge_B'])>0,int(r['Q_Ridge_R'])>0) for r in events)
+ added=Counter(int(r['Q_Ridge_R']) for r in events if int(r['Q_Ridge_R']) and not int(r['Q_Ridge_B']))
+ example=next(r for r in events if r['onset']=='2025-04-21T12:00:00Z')
+ assert (int(example['Q_Ridge_B']),int(example['Q_Ridge_R']))==(0,48)
+ assert len(events)==104 and sum(added.values())==17 and sum(n for h,n in added.items() if h>24)==12
+ start('onsets',243,151)
+ bar(0,101,243,50,lt)
+ txt(6,138,'19 APR 2025   /   12:00',8.3,navy,1)
+ txt(237,138,'21 APR   /   12:00 UTC',8.3,navy,1,'r')
+ ln(9,126,234,126,teal,1.35)
+ bar(98,119,47,15,teal);txt(121.5,123,'48 h',9,white,1,'c')
+ for x in [9,234]:dot(x,126,3.1,teal)
+ txt(6,108,'History alerts',8.9,teal,1);txt(237,108,'Storm begins',8.9,navy,1,'r')
+ for i,(label,idx,co) in enumerate([('Both',(1,1),navy),('History only',(0,1),teal),('Bulletin only',(1,0),rust),('Neither',(0,0),gray)]):
+  x=30.5+60.7*i
+  txt(x,87,label,8.1,co,1,'c')
+  txt(x,71,str(counts[idx]),12,co,1,'c')
+ ln(0,65,243,65)
+ txt(2,52,'Notice for the 17 storms only History caught',8.6,navy,1)
+ for i,h in enumerate(sorted(added)):
+  x=24+48.5*i
+  for j in range(added[h]):dot(x+(j%3-1)*9,27+9*(j//3),3.6,teal if h>24 else gray)
+  txt(x,9,str(h)+' h',8.6,navy,1,'c')
  finish()
 def res():
  start('resolution',240,149)
@@ -180,4 +187,4 @@ def events():
   if j==1:ln(0,y-6,243,y-6,line,.5)
  finish()
 if __name__=='__main__':
- for f in (june,res,inputs,events,dst,information,reliability):f()
+ for f in (onsets,res,inputs,events,dst,information,reliability):f()
