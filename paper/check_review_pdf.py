@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "3558f7717eca6348cdc98713124319d8aca34de1958ac1a786190fa4cf301f64"
+REF = "444644d0d2ca4f17b67be70678ca70285c7b72b0681e43587b40a11993f0c6e5"
 TITLE = "SpaceWx-Bench: Forecast Accuracy and Event Coverage in Space Weather Prediction"
 KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/006b49f358875143b03e07696f58a4dd4efc78d1', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/006b49f358875143b03e07696f58a4dd4efc78d1/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/006b49f358875143b03e07696f58a4dd4efc78d1/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/006b49f358875143b03e07696f58a4dd4efc78d1/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/006b49f358875143b03e07696f58a4dd4efc78d1/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/006b49f358875143b03e07696f58a4dd4efc78d1/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
 
@@ -72,9 +72,9 @@ def inspect(document, digest):
         raise ValueError("missing references")
     body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
-    for text in ('67,028', '24,089', '23,489', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'R1', 'R2', 'R3', '9,648', '7,841', 'Codex', '999', '263', '287,840', 'DLinear', 'PatchTST', 'CatBoost', '3.72%', 'WeatherBench-X', '21,557', '95%', '5.53', '3.61', '0.000148', '0.152', '0.020', 'Holm', '0.044440', '0.044416', '20,000', '35.05', '11.00', '412', '111', '1,004', '110', '38 of 104', '0.045068', '15.73', '7.55', '26.13', '21.88', '20.75', '136.96', '6,339', '34 repeats', '63', '29', '38', 'WSA', '0.000501', '127', '2,559', '4,824', '439 of 440'):
+    for text in ('67,028', '24,089', '23,489', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'R1', 'R2', 'R3', '9,648', '7,841', 'Codex', '999', '263', '287,840', 'DLinear', 'PatchTST', 'CatBoost', '3.72%', 'WeatherBench-X', '21,557', '95%', '5.53', '3.61', '0.000148', '0.152', '0.020', 'Holm', '0.044440', '0.044416', '20,000', '35.05', '11.00', '412', '111', '1,004', '110', '38 of 104', '0.045068', '15.73', '7.55', '26.13', '21.88', '20.75', '136.96', '6,339', '34 repeats', '63', '29', '38', 'WSA', '0.000501', '127', '2,559', '4,824', '439 of 440', '0.091', '5 of 39', '261', '9 January', '419', '349', 'eight more storms', 'one to twelve more storms'):
         need(text in body, 'main content ' + text)
-    need(all(n in " ".join(pages[9:]) for n in ("8,844","17,688","0.541","0.933","10.231","11.005","35.054","45,189,129","0.12486","0.12492","82,880","0.0036","0.0429")), "appendix precision")
+    need(all(n in " ".join(pages[9:]) for n in ("8,844","17,688","0.541","0.933","10.231","11.005","35.054","45,189,129","0.12486","0.12492","82,880","0.0036","0.0429","2,104","572","0.357","429","282","9,034","witnesses.csv")), "appendix precision")
     need(all(v in " ".join(pages[9:]) for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")
     need(len(pages) == 19, "edition length")
     need(any("kits/SpaceWx-Bench-Start.zip" in k.get("uri", "") for k in document[0].get_links()), "starter on the first page")

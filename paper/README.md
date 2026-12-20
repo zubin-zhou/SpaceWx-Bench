@@ -13,7 +13,11 @@ python analysis/decisions/check.py --intervals
 
 Each model flagged 127 of 2,559 quiet validation targets. In the proxy replay, the outlook model covered 29 of 104 storms. Adding observations covered 38. Both warned of 63 distinct active intervals at least 12 hours before onset. The outlook had 34 repeats within storms and the model with observations had 25. The storm on 2 June 2025 accounts for eight of the nine fewer repeats. See [the individual storms](../analysis/decisions/storms.csv) and [the warning and Dst checks](../analysis/decisions/README.md).
 
-At 48 hours of actual notice both models covered 13 storms. The separate common-ceiling comparison allows unequal validation use and gives 23 and 38 hits. Table 6 shows what changes with the input product and a later fit.
+At least a day before onset, the models cover 29 and 37 storms. At 48 hours both cover 13. Over both years, the lead for History ranges from 1 to 12 storms when both services lose the same bulletins, up to 5% in at most two runs per year. Table 20 compares these results with the original ceiling, which permits unequal validation use.
+
+## Check the sensitivity results
+
+Extract the [paper source](SpaceWx-Bench-KDD-2027-Overleaf.zip) and run **python checks/verify.py** there. The script counts actual notice from the event records and checks summary totals. The checks folder includes the eight file lists, the January 2026 calibration cutoff comparison, D3 coverage and a separate D6 paired comparison. Its README explains how to repeat the flux comparison with a benchmark checkout.
 
 ## Follow the evidence
 
