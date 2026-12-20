@@ -14,9 +14,9 @@ import re
 
 import pymupdf as pdf
 
-REF = "bf7633918ed8444aafa526753c383d1fd53da071727dc968bf75350d0ff0a0ef"
+REF = "acee84d0e698f4bee9157c7e9c73c8a497c43f8d5eee41fd9afc1a0f706b809b"
 TITLE = "SpaceWx-Bench: Forecast Accuracy and Event Coverage in Space Weather Prediction"
-KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/fd016451268981bd3d3247f139dd837eee63e07b', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/fd016451268981bd3d3247f139dd837eee63e07b/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/fd016451268981bd3d3247f139dd837eee63e07b/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/fd016451268981bd3d3247f139dd837eee63e07b/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/fd016451268981bd3d3247f139dd837eee63e07b/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/fd016451268981bd3d3247f139dd837eee63e07b/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/fd016451268981bd3d3247f139dd837eee63e07b/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
+KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/93becf3676e64abe9a3989af5390582bd7f2ad65', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/93becf3676e64abe9a3989af5390582bd7f2ad65/experiments/support/benchmark/issue_grid', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/93becf3676e64abe9a3989af5390582bd7f2ad65/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/93becf3676e64abe9a3989af5390582bd7f2ad65/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/93becf3676e64abe9a3989af5390582bd7f2ad65/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/93becf3676e64abe9a3989af5390582bd7f2ad65/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/93becf3676e64abe9a3989af5390582bd7f2ad65/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/93becf3676e64abe9a3989af5390582bd7f2ad65/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
 
 
 def inspect(document, digest):
@@ -72,9 +72,9 @@ def inspect(document, digest):
         raise ValueError("missing references")
     body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
-    for text in ('67,028', '24,089', '23,489', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'R1', 'R2', 'R3', '9,648', '7,841', 'Codex', '999', '263', '287,840', 'DLinear', 'PatchTST', 'CatBoost', '3.72%', 'WeatherBench-X', '21,557', '95%', '5.53', '3.61', '0.000148', '0.152', '0.020', 'Holm', '0.044440', '0.044416', '20,000', '35.05', '11.00', '412', '111', '1,004', '110', '38 of 104', '0.045068', '15.73', '7.55', '26.13', '21.88', '20.75', '136.96', '208', '34 repeats', '63', '29', '38', '10.25', '28.34', '127', '2,559', '4,824', '439 of 440', '0.091', '5 of 39', '261', '9 January', '419', '349', 'eight more events', '1–12 events', '28 versus 26', '987', '199', '1,818', '29,868', '--study', '--stress', '987 of 999', '3–9 hours', '127', 'coverage', 'Related work', 'WeatherBench-X', 'CCMC Flare Scoreboard', 'SuryaBench', 'MagNet', 'SWORD Track 1', 'SensorFault-Bench', 'Which cases enter the test?', 'Which inputs qualify?', 'Which warnings survive?'):
+    for text in ('67,028', '24,089', '23,489', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'R1', 'R2', 'R3', '9,648', '7,841', 'Codex', '999', '263', '287,840', 'DLinear', 'PatchTST', 'CatBoost', '3.72%', 'WeatherBench-X', '21,557', '95%', '5.53', '3.61', '0.000148', '0.152', '0.020', 'Holm', '0.044440', '0.044416', '20,000', '35.05', '11.00', '412', '111', '1,004', '110', '38 of 104', '0.045068', '15.73', '7.55', '26.13', '21.88', '20.75', '136.96', '208', '34 repeats', '63', '29', '38', '10.25', '28.34', '127', '2,559', '4,824', '439 of 440', '0.091', '5 of 39', '261', '9 January', '419', '349', 'eight more events', '1–12 events', '28 versus 26', '987', '199', '1,818', '29,868', '--study', '--stress', '987 of 999', '3–9 hours', '127', 'coverage', 'Related work', 'WeatherBench-X', 'CCMC Flare Scoreboard', 'SuryaBench', 'MagNet', 'SWORD Track 1', 'SensorFault-Bench', 'Which cases enter the test?', 'Which inputs qualify?', 'Which warnings survive?', '87-entry', '13 chronological splits', '87 through 239', '150 of these 153', '126, 127 and 128', '231 nested', '22.835', '0.044675', '7.951', '25.032', '8.065', '1,077', '2.083', '4,840', '63', '104', '29,868', '12 of 23 dates', '29 versus 38', '846', '894', '93becf36'):
         need(text in body, 'main content ' + text)
-    need(all(n in " ".join(pages[9:]) for n in ("8,844","17,688","0.541","0.933","10.231","11.005","35.054","45,189,129","0.12486","0.12492","82,880","6,339","WSA","2.7893","20,792","2,287","2,904","653","5.1875","0.0036","0.0429","2,104","572","0.357","429","282","9,034","witnesses.csv","0.000501","0.001256","0.000039")), "appendix precision")
+    need(all(n in " ".join(pages[9:]) for n in ("8,844","17,688","0.541","0.933","10.231","11.005","35.054","45,189,129","0.12486","0.12492","82,880","6,339","WSA","2.7893","20,792","2,287","2,904","653","5.1875","0.0036","0.0429","2,104","572","0.357","429","282","9,034","witnesses.csv","0.000501","0.001256","0.000039","3,289","8,791","0.06838","0.06103","9,018","435","398","1,311","1,314","1,116","1,014","978","21,557","0.80")), "appendix precision")
     need(all(v in " ".join(pages[9:]) for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")
     need(len(pages) == 19, "edition length")
     need(any("kits/SpaceWx-Bench-Start.zip" in k.get("uri", "") for k in document[0].get_links()), "starter on the first page")
@@ -126,7 +126,8 @@ def inspect(document, digest):
     full = " ".join(" ".join(pages).split())
     need(all(cmd in full for cmd in (
         "python wxbench.py check", "python wxbench.py coverage",
-        "python wxbench.py matched --study ../study", "--against History --out ../trial --stress",
+        "python wxbench.py matched --omni --out ../trial", "--model analysis/warnings/example.py --stress",
+        "python wxbench.py tradeoff --out ../curve", "python checks/recount_curve.py",
         "python analysis/warnings/stress.py --out ../bounds.csv",
         "python analysis/warnings/decision.py --out ../choices",
         "python analysis/decisions/coverage.py", "python analysis/decisions/check.py --intervals",
