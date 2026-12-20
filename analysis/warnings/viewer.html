@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpaceWx-Bench | Which storms receive a warning?</title>
+<style>
+:root{color-scheme:light dark;--bg:#f8f8f4;--paper:#fff;--ink:#172d41;--muted:#495d70;--line:#d5dce1;--blue:#3464b5;--teal:#007767;--stripe:#e1f1ec;--fill:#e2e9f1;--deep:#9c5114}
+@media(prefers-color-scheme:dark){:root{--bg:#13212d;--paper:#172938;--ink:#f0f6fa;--muted:#bdcedd;--line:#40596c;--blue:#9ebffa;--teal:#72d7c6;--stripe:#1a433e;--fill:#32495c;--deep:#fac482}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1130px;margin:auto;padding:34px 32px}header{display:flex;justify-content:space-between;align-items:baseline;color:var(--teal);font-size:13px;font-weight:650;letter-spacing:.06em}h1{font-size:clamp(27px,4vw,40px);letter-spacing:-.04em;margin:.35em 0 .1em;line-height:1.15}p{margin:.5em 0;color:var(--muted)}h2{font-size:22px;margin:.9em 0 .3em;letter-spacing:-.02em}h3{font-size:17px;margin:.1em 0 .3em;font-weight:650}section{margin:20px 0;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:12px}.row,.controls,.charts{display:flex;align-items:center;justify-content:space-between;gap:16px}.controls{flex-wrap:wrap;gap:10px}button,select{background:var(--paper);border:1px solid var(--line);border-radius:7px;color:var(--ink);padding:6px 12px;font:inherit;cursor:pointer;font-size:14px}button[aria-pressed=true]{background:var(--ink);color:var(--paper)}button:hover{border-color:var(--teal)}input{accent-color:var(--teal);width:100%;margin:15px 0 0;cursor:pointer}output{font-weight:650;color:var(--teal)}.small{font-size:14px}figure{margin:0;flex:1;min-width:0}svg{width:100%;display:block;font:13px system-ui;color:var(--muted)}.charts{align-items:start;gap:26px;margin:22px 0 0}.b{color:var(--blue)}.h{color:var(--teal)}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:600}thead th{font-size:13px;color:var(--muted)}.space{overflow:auto;margin:14px 0 8px}tr.active{background:var(--stripe)}details{margin-top:16px}summary{cursor:pointer;font-weight:600}footer{font-size:13px;color:var(--muted)}.metric{font-size:16px}.metric b{font-weight:650;color:var(--ink)}.charts p{margin:3px 0}.mark{font-weight:650}.key{font-size:14px}section h2:first-child{margin-top:0}
+@media(max-width:780px){main{padding:20px 12px}section{padding:14px}.charts{display:block}.charts figure+figure{margin-top:20px}header{display:block}.row{flex-wrap:wrap}.space{margin:8px 0}td,th{padding:6px;font-size:13px}button{padding:6px 9px}.metric{font-size:15px}}
+</style>
+<main>
+<header><span>SPACEWX-BENCH &nbsp; / &nbsp; D7 → R1</span><span>104 Kp events · 603 days · Historical proxy</span></header>
+<h1>Which storms receive a warning?</h1>
+<p>Choose how many quiet targets each service can flag in 2024. Each pair of rules stays fixed on the 2025 and 2026 test dates. A storm counts once with at least 12 hours of notice.</p>
+<section>
+<div class="controls">
+<label for="cap">Validation allowance &nbsp;<output for="cap" id="readout"></output></label>
+<div id="presets"><button data-cap="25">1%</button> <button data-cap="51">2%</button> <button data-cap="127">5% · main</button> <button data-cap="255">10%</button></div>
+</div>
+<input id="cap" type="range" min="25" max="255" value="127" step="1" aria-describedby="rule">
+<div class="row key"><span>25</span><span id="rule">Distinct negative targets out of 2,559</span><span>255</span></div>
+<div class="space"><table aria-live="polite">
+<thead><tr><th>Service</th><th>Events warned</th><th>False hours</th><th>≥24 h notice</th><th>48 h notice</th></tr></thead>
+<tbody id="score"></tbody></table></div>
+<p class="metric" id="detail"></p>
+<div class="charts">
+<figure><h3>Event coverage at observed cost</h3>
+<p class="small"><strong class="b">■ Bulletin</strong> &nbsp; <strong class="h">● History</strong> &nbsp; Markers share a validation allowance.</p>
+<svg id="cost" viewBox="0 0 456 278" role="img" aria-label="Events warned against false hours on test dates"></svg>
+<p class="small">Each false target costs three hours, even if both leads flag it. The two services can incur different test costs.</p></figure>
+<figure><h3>Extra events warned by History</h3>
+<p class="small">Shading gives pointwise 95% paired bootstrap intervals.</p>
+<svg id="gain" viewBox="0 0 456 278" role="img" aria-label="History minus Bulletin coverage by validation allowance"></svg>
+<p class="small" id="range"></p></figure>
+</div>
+</section>
+<section>
+<h2>What if measurements arrive later?</h2>
+<p>Fixed at the main allowance of 127. At baseline the last hourly bin starts two hours before issue. Both services use the same measurement fallback. Only History also uses the readings when a bulletin is available.</p>
+<div class="space"><table><thead><tr><th>Additional delay</th><th>Bulletin</th><th>History</th><th>Event difference [95%]</th><th>False hours Δ</th><th>Gains retained</th></tr></thead><tbody id="delay"></tbody></table></div>
+<p class="small"><b>Fixed</b> keeps the original rules and moves the test inputs back. <b>Adapted</b> also moves the training and validation inputs back, then refits the downstream models and alert thresholds. Annual upstream training stays unchanged.</p>
+<details><summary>Inspect individual events and notice times</summary>
+<div class="controls" style="margin-top:14px"><label>Scenario &nbsp;<select id="scenario"></select></label><label>Show &nbsp;<select id="filter"><option value="gain">Original gains</option><option value="change">Changed coverage</option><option value="all">All events</option></select></label></div>
+<div class="space"><table><thead><tr><th>Onset (UTC)</th><th>Original B / H</th><th>Selected B / H</th><th>Selected coverage</th></tr></thead><tbody id="event"></tbody></table></div>
+<p class="small">Notice in hours for Bulletin / History. A dash means no timely warning. “Changed coverage” includes any event for which either service changes hit status relative to baseline.</p></details>
+</section>
+<footer>SpaceWx-Bench · Feb–Dec 2025 and Jan–Sep 2026 · 27-day blocks within each test year · 3,000 paired draws. Adjacent allowances reuse the same events. The sweep and delay checks are sensitivity analyses on these dates.</footer>
+</main>
+<script>
+"use strict";
+const {curves,events,radius}=__RECORDS__;
+const $=x=>document.getElementById(x), sign=x=>x>0?"+"+x:x<0?"−"+(-x):"0";
+const base=curves.filter(r=>r.design==="base"), lag=curves.filter(r=>r.cap===127);
+const label=r=>r.design==="base"?"Baseline":(r.design==="fixed"?"Fixed":"Adapted")+" +"+(r.lag-2)+" h";
+const notices=r=>events.filter(e=>e.lag===r.lag && e.design===r.design);
+const orig=notices(lag[0]);
+const fmt=(s,t)=>'<tr><th scope="row">'+s+'</th>'+t.map(x=>'<td>'+x+'</td>').join("")+'</tr>';
+const blue="var(--blue)",teal="var(--teal)",ink="var(--ink)",grid="var(--line)";
+function line(x1,y1,x2,y2,c,w=1,d=""){return '<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+function text(x,y,t,a="middle",c="currentColor"){return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+c+'">'+t+'</text>'}
+function dot(x,y,c){return '<circle cx="'+x+'" cy="'+y+'" r="5" stroke="var(--paper)" stroke-width="1.4" fill="'+c+'"/>'}
+function axes(x,y,xx,yy,xName,yName){
+ let a=text(42,15,yName,"start")+text(240,272,xName);
+ for(const k of yy)a+=line(42,y(k),435,y(k),k===0?ink:grid,1)+text(33,y(k)+4,k,"end");
+ for(const k of xx)a+=text(x(k),249,k);
+ return a
+}
+function points(rows,fx,fy){return rows.map(r=>fx(r).toFixed(2)+","+fy(r).toFixed(2)).join(" ")}
+function plot(x,y,c){return '<polyline points="'+points(base,x,y)+'" stroke="'+c+'" stroke-width="2" stroke-linejoin="round" fill="none"/>'}
+function update(){
+ const n=+$("cap").value,r=base[n-25];
+ $("readout").textContent=n+" ("+(n*100/2559).toFixed(2)+"%)";
+ for(const b of $("presets").children)b.setAttribute("aria-pressed",+b.dataset.cap===n);
+ $("score").innerHTML=fmt('<span class="b">■ Bulletin</span>',[r.B_H,r.B_F,r.B_H24,r.B_H48])+fmt('<span class="h">● History</span>',[r.H_H,r.H_F,r.H_H24,r.H_H48])+fmt("History − Bulletin",[sign(r.dH),sign(r.dF),sign(r.H_H24-r.B_H24),sign(r.H_H48-r.B_H48)]);
+ $("detail").innerHTML="<b>"+r.gained+"</b> warned only by History · <b>"+r.lost+"</b> only by Bulletin · Paired 95% intervals for the differences <b>["+r.H_lo+", "+r.H_hi+"]</b> events and <b>["+r.F_lo+", "+r.F_hi+"]</b> hours.";
+ const x=k=>42+k*393/2450,y=k=>229-k*4;
+ $("cost").innerHTML=axes(x,y,[0,600,1200,1800,2400],[0,10,20,30,40,50],"False hours on test dates","Events warned")+plot(d=>x(d.B_F),d=>y(d.B_H),blue)+plot(d=>x(d.H_F),d=>y(d.H_H),teal)+line(x(r.B_F),y(r.B_H),x(r.H_F),y(r.H_H),ink,1.3,"3 2")+'<rect x="'+(x(r.B_F)-5)+'" y="'+(y(r.B_H)-5)+'" width="10" height="10" stroke="var(--paper)" fill="'+blue+'"/>'+dot(x(r.H_F),y(r.H_H),teal);
+ const a=k=>42+(k-25)*393/230, b=k=>229-(k+16)*5.45;
+ $("gain").innerHTML='<polygon fill="var(--fill)" points="'+points(base,d=>a(d.cap),d=>b(d.H_hi))+" "+points(base.slice().reverse(),d=>a(d.cap),d=>b(d.H_lo))+'"/>'+axes(a,b,[25,51,87,127,165,205,255],[-15,-10,-5,0,5,10,15,20],"Negative validation targets flagged","Event difference")+line(a(n),25,a(n),229,ink,1,"3 3")+plot(d=>a(d.cap),d=>b(d.dH),teal)+dot(a(n),b(r.dH),teal);
+ $("range").textContent="History covers more events at every allowance from 87 to 239 in these data. Across the full sweep the 95th percentile of the largest absolute bootstrap deviation is "+radius+" events.";
+}
+$("cap").addEventListener("input",update);
+for(const b of $("presets").children)b.onclick=()=>{$("cap").value=b.dataset.cap;update()};
+function showEvents(){
+ const chosen=lag[+$("scenario").value], view=$("filter").value, hh=e=>(e.bulletin||"–")+" / "+(e.history||"–");
+ $("event").innerHTML=notices(chosen).map((e,i)=>{
+  const old=orig[i];
+  if(view==="gain"&&old.original!==1)return "";
+  if(view==="change"&&!!e.history===!!old.history&&!!e.bulletin===!!old.bulletin)return "";
+  return fmt(e.onset.slice(0,13).replace("T"," ")+":00",[hh(old),hh(e),e.current===1?"History only":e.current===-1?"Bulletin only":e.history?"Both":"Neither"])
+ }).join("")||'<tr><td colspan="4">No changes from baseline</td></tr>';
+}
+if(lag.length<2)$("delay").closest("section").hidden=true;
+lag.forEach((r,i)=>{
+ const k=notices(r).filter(e=>e.original===1 && e.current===1).length;
+ $("delay").innerHTML+=fmt(label(r),[r.B_H,r.H_H,sign(r.dH)+" ["+r.H_lo+", "+r.H_hi+"]",sign(r.dF),k+" / 12"]);
+ $("scenario").add(new Option(label(r),i));
+});
+$("scenario").value=lag.length>1?"1":"0";
+$("scenario").onchange=$("filter").onchange=showEvents;
+update();showEvents();
+</script>
+</html>

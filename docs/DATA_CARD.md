@@ -10,6 +10,10 @@ Use **python wxbench.py data --audit ../inventory.json** for file identities and
 
 Compare forecasts made at specified times, isolate the information a predictor receives and test shared dependence on archived files. Seven development tasks produce 67,028 scheduled calls across 13 chronological splits. Separate verification clocks, products and repeated updates can refer to one physical outcome. These counts measure workload. Do not use them as the sample size for independent statistical tests.
 
+## Reuse the main example
+
+The [warning guide](../analysis/warnings/README.md) distinguishes three paths. The starter includes daily false hours and event notice changes for 231 validation allowances and four delay scenarios. It also includes retrospective OMNI probabilities and bulletin versions for new predictions. Fitting the main historical proxy requires 154 original files under their providers' terms. No proxy measurement series or individual proxy probabilities are bundled. The separate 251-file inventory below describes D1 through D3.
+
 ## What is included
 
 | Task | Source and target | Access and credit | Evaluation unit |

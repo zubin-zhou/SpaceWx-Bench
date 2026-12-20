@@ -1,10 +1,44 @@
-# Compare a new warning model with Table 5
+# Test a model on the warning comparison
 
-Use **matched** for proxy observations, the shared fallback and exactly 127 distinct negative validation targets per service. **coverage** checks the published comparison without fitting. **storm** has a separate retrospective clock and a strict threshold.
+How many **different storms** get a warning? At what cost in false hours? Table 5 compares services at the same validation allowance. Each can flag 127 distinct quiet targets out of 2,559 across both leads. The test data cover 104 events. The scorer keeps all model and alert choices fixed while removing the same bulletin files for both services.
 
-## Start with the released records
+## Try your model offline
 
-These two checks need only Python 3.11 and NumPy 2.2.6. Run from the extracted starter or repository root. Use fresh output names.
+Use Python 3.11 and NumPy 2.2.6 in the starter or repository root. The folders after --out must be new. These examples use the **retrospective OMNI** probabilities and bulletin alternatives in the starter. They need no original observations.
+
+~~~sh
+python wxbench.py matched --omni --out ../reference_omni
+python wxbench.py matched --omni --model analysis/warnings/example.py --out ../demo --stress
+python wxbench.py matched --omni --csv ../demo/options.csv --out ../again --stress
+~~~
+
+The first run gives Bulletin 22 hits and 846 false hours. Probability has 21 hits and 744 hours. The default predictor reproduces Probability. The example gives 23 hits and 894 hours, illustrating why both quantities matter. The CSV command repeats the example with the same IDs. To prepare a blank submission use **python wxbench.py matched --omni --template --out ../blank_omni**. The first column of the model input is omni_p. Choose Bulletin or Probability as the comparator with --against.
+
+The **historical proxy** uses different measurements, derived features, fallbacks and cutoffs. Reproduce its published outcomes offline below. To fit your own model against its four references, [prepare the original inputs](#prepare-private-inputs-once). The ID sets for the two feeds are disjoint. Keep results on different feeds separate.
+
+## Explore the main result offline
+
+~~~sh
+python wxbench.py coverage
+python wxbench.py tradeoff --out ../curve
+~~~
+
+The first command verifies the event totals using standard Python. Open **../curve/report.html** locally after the second command. Move the allowance to inspect paired test costs and event counts. Expand the event list to see which original hits persist with delayed inputs. The calculations use NumPy. All four result tables are CSV.
+
+| File | Contents |
+|---|---|
+| comparisons.csv | History minus Bulletin at each of 231 allowances and four delay settings, with pointwise 95% intervals |
+| windows.csv | Each service and test window, including hits with at least 24 and 48 hours of notice |
+| events.csv | Notice hours at the main allowance. Zero means no hit. Original and current give the difference of two hit indicators. |
+| bands.csv | The 95th percentile of the maximum absolute deviation from the observed difference over the whole sweep in 3,000 paired resamples |
+
+The scorer takes nested prefixes on validation negatives from 25 through 255. It counts a negative target once even if both leads flag it. The horizontal cost axis uses the resulting test hours. No threshold is tuned on test cost. One circular block draw of 27-day segments per year supplies weights to **every** allowance, lead and model. Resample dates by onset for hits and by target for false hours. These related checks describe sensitivity on the observed dates.
+
+[Daily hours](points/daily.csv) and [event notices](points/notices.csv) store each initial value, then only changes with increasing allowance. For lag 2 the last hourly bin begins two hours before issue. Lags 4 and 6 move the entire measurement window and the fallback inputs back two and four additional hours. Fixed holds the fitted rules and cutoffs unchanged. Adapted refits downstream training and calibration using correspondingly older inputs. The upstream training schedule and bulletin times stay fixed throughout.
+
+## Check the effects of missing files
+
+A separate file budget allows 33 missing issues in the first window and 27 in the second. The commands below vary how many runs those losses can occupy and check the value assigned to events.
 
 ~~~sh
 python analysis/warnings/stress.py --out ../bounds.csv
@@ -39,7 +73,18 @@ The runner rebuilds only the required ridge and fallback fits. It checks all fou
 | History | 38 | 1,077 | 13 | 0.045184 |
 | Both | 30 | 936 | 11 | 0.045269 |
 
-## Replace the predictor
+## Rebuild the delay and allowance records
+
+After preparing the study, use the reference environment in the [rebuild guide](../history/REBUILD.md) and one numerical thread. This also reconstructs the annual classifiers from the registered OMNI2 files. Omit --source for the original allowance sweep alone.
+
+~~~sh
+python analysis/warnings/build_points.py --study ../study --source ../inputs --out ../records
+python wxbench.py tradeoff --records ../records --out ../newcurve
+~~~
+
+Compare notices.csv and daily.csv to [the shipped records](points/). Keep the study and predictions local.
+
+## Replace the predictor on proxy measurements
 
 ~~~sh
 python wxbench.py matched --study ../study --model analysis/warnings/example.py --against History --out ../example
@@ -61,8 +106,8 @@ The first command writes 5,816 labelled training calls, queries.csv and a blank 
 
 ## How to interpret the result
 
-The 29,868 IDs include validation and test alternatives. At each deadline the runner picks the newest surviving eligible version. If none survives it supplies the common proxy fallback. This includes 630 test calls without any eligible bulletin. Both leads must exist for each target, leaving 9,648 of 9,664 test calls. The scorer alternates leads and breaks ties by the registered hash until their validation union includes 127 of 2,559 negative targets. It freezes the rule before reading test labels. Test false hours can differ. Each storm requires an alert at least 12 hours before onset for an interval inside the event.
+The 29,868 IDs include validation and test alternatives. At each deadline the runner picks the newest surviving eligible version. If none survives it supplies the fallback for the selected feed. This includes 630 test calls without any eligible bulletin. Both leads must exist for each target, leaving 9,648 of 9,664 test calls. The scorer alternates leads and breaks ties by the registered hash until their validation union includes 127 of 2,559 negative targets. It freezes the rule before reading test labels. Test false hours can differ. Each storm requires an alert at least 12 hours before onset for an interval inside the event.
 
-Read scores.csv, thresholds.csv and events.csv together. In endpoints.csv the difference is right minus left. Files name one shared outage attaining the specified extreme. The solver replays each list against both services. Sum annual endpoints for the same metric and side. Add --stress to compare two runs, four runs and unrestricted runs under the same file budget. Keep manifest.json with your local predictions. Record any use of test outcomes.
+Read scores.csv, thresholds.csv and events.csv together. **changes.csv** shows both notice times on intact dates and under one common file list attaining the minimum event difference. Group by year, left, right and runs. Summing outage gives the corresponding annual minimum in endpoints.csv. In endpoints.csv the difference is right minus left. Files name one shared outage attaining the specified extreme. The solver replays each list against both services. Sum annual endpoints for the same metric and side. Add --stress to compare two runs, four runs and unrestricted runs under the same file budget. Keep manifest.json with your local predictions. Record any use of test outcomes.
 
 The annual measurement classifier uses retrospective OMNI2 Kp up to 4 December of the preceding year. In 2026 this includes past 2025 targets. The common logistic fallback is fitted with 2023 labels and applied to the annual probabilities. The four ridge fits and the 2024 alert calibration stay fixed. The archive establishes target times and version identities, but it cannot verify delivery of all those OMNI editions by historical issue time. Treat this as a historical replay. See the [attribution notes](../../SOURCES.md).

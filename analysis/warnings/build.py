@@ -1,4 +1,4 @@
-"""Fit the four reference ridge services directly from a private prepared study."""
+"""Fit the reference services on a prepared proxy study or the packaged OMNI probabilities."""
 
 import hashlib
 import sys
@@ -55,6 +55,30 @@ def inputs(study):
 def rebuild(study):
     c, proxy, history = inputs(study)
     rows = read_csv(study / "walk/data/queries.csv")
+    return fit(c, proxy, history, rows)
+
+
+def packaged(split):
+    """Use the released D7 inputs and backup editions. No provider files or test labels."""
+    from entrant import queries
+
+    parts = (split.train, split.val, split.test)
+    require(split.test.y is None, "Unlabelled forecasts expected")
+    a = np.concatenate([part.x for part in parts])
+    c = Obj(
+        issue=np.concatenate([part.issue for part in parts]),
+        target=np.concatenate([part.target for part in parts]),
+        code=np.repeat(np.arange(3), [len(part) for part in parts]),
+        train=split.train.y, valid=split.val.y, b=a[:, 1], h=a[:, 2],
+    )
+    rows = list(queries())
+    data, _ = fit(c, a[:, 0], None, rows)
+    # Namespace the keys so a CSV for a private proxy study fails on OMNI and vice versa.
+    data["ids"] = np.array(["omni-" + v for v in data["ids"].astype(str)])
+    return data
+
+
+def fit(c, proxy, history, rows):
     keys = {(u, t): i for i, (u, t) in enumerate(zip(c.issue, c.target))}
     idx = np.array([keys[r["issue_utc"], r["target_utc"]] for r in rows])
     b = np.array([round(float(r["bulletin_kp"]) * 3) for r in rows])
@@ -73,7 +97,12 @@ def rebuild(study):
         "thirds": b.astype("i1"),
         "ids": np.array([r["id"] for r in rows], dtype="S24"),
     }
-    for name in ("Bulletin", "History", "Probability", "Both"):
+    names = ("Bulletin", "Probability")
+    if history is not None:
+        names += ("History", "Both")
+    else:
+        np.testing.assert_allclose(proxy[idx], [float(r["native"]) for r in rows], rtol=0, atol=1e-10)
+    for name in names:
         a = np.c_[c.b, c.h]
         if name in ("Probability", "Both"):
             a = np.c_[proxy, a]

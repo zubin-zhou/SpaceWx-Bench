@@ -1,4 +1,4 @@
-"""Evaluate a new predictor under the Table 5 proxy protocol."""
+"""Score a predictor with equal validation use on Table 5 OMNI or proxy inputs."""
 
 import argparse
 import hashlib
@@ -28,8 +28,15 @@ def sha(file):
     return hashlib.sha256(file.read_bytes()).hexdigest()
 
 
-def load(path=None, study=None, add_history=False):
-    if study:
+def load(path=None, study=None, add_history=False, omni=False):
+    split = bridge.Controlled("KP").split
+    names = ("Bulletin", "Probability") if omni else MODELS
+    probability = "omni_p" if omni else "proxy_p"
+    if omni:
+        from build import packaged
+
+        z = packaged(split)
+    elif study:
         from build import rebuild
 
         z, history = rebuild(study)
@@ -37,9 +44,8 @@ def load(path=None, study=None, add_history=False):
         require(path and sha(path) == DIGEST, "Check the sealed local reference archive")
         with np.load(path, allow_pickle=False) as f:
             z = dict(f)
-    for key in ("proxy", "fallback", *MODELS):
+    for key in ("proxy", "fallback", *names):
         require(np.all((z[key] >= 0) & (z[key] <= 1)), "Invalid reference probability")
-    split = bridge.Controlled("KP").split
     parts = [split.train, split.val, split.test]
     require(list(map(len, parts)) == [5816, 5312, 9664], "Unexpected split")
     u, t = [np.concatenate([getattr(p, k) for p in parts]) for k in ("issue", "target")]
@@ -68,6 +74,8 @@ def load(path=None, study=None, add_history=False):
             file = str(d["files"][ids[i, j]])
             k = ix[i]
             token = hashlib.sha256(f"{tag}|{u[k]}|{int(h[k])}|{file}".encode()).hexdigest()[:24]
+            if omni:
+                token = "omni-" + token
             a = lookup.pop(token)
             require(k == z["index"][a] and (j or b[k] == z["thirds"][a]), "Misaligned edition")
             loc[i, j] = a
@@ -80,7 +88,7 @@ def load(path=None, study=None, add_history=False):
                 "rank": int(j),
                 "file": file,
                 "kp_thirds": int(z["thirds"][a]),
-                "proxy_p": z["proxy"][k],
+                probability: z["proxy"][k],
             }
         panels.append(
             Obj(
@@ -102,7 +110,7 @@ def load(path=None, study=None, add_history=False):
     train = replace(
         split.train,
         x=np.c_[z["proxy"][: len(split.train)], split.train.x[:, 1:]],
-        columns=("proxy_p", "kp_thirds", "lead"),
+        columns=(probability, "kp_thirds", "lead"),
     )
     k = z["index"]
     batch = replace(
@@ -240,10 +248,42 @@ def evaluate(z, panels, options, budgets, against, fb):
     return scores, limits, events, endpoints
 
 
+def write_changes(dest, panels, events, endpoints, z, options, limits):
+    """Return per-event comparisons on intact files and replay each attainable low endpoint."""
+    notices = {(r["model"], r["onset"]): r["notice_h"] for r in events}
+    cut = {r["model"]: [(r["q24"], r["cut24"]), (r["q48"], r["cut48"])] for r in limits}
+    changes = []
+    for p in panels[1:]:
+        mapping = {name: i for i, name in enumerate(p.files)}
+        alert = {
+            model: decisions(p, score_options(p, option, z["fallback"]), cut[model])
+            for model, option in options.items()
+        }
+        for row in endpoints:
+            if row["year"] != p.year or row["side"] != "min" or row["metric"] != "H":
+                continue
+            left, right = row["left"], row["right"]
+            missing = [mapping[f] for f in row["files"].split()]
+            a, b = [outcome(p, alert[k], missing) for k in (left, right)]
+            require(int(b.hit.sum() - a.hit.sum()) == row["endpoint"], "Event ledger mismatch")
+            for j in a.onset:
+                t = p.t[j]
+                x, y = notices[left, t], notices[right, t]
+                changes.append(dict(
+                    year=p.year, left=left, right=right, runs=row["runs"], onset=t,
+                    left_h=x, right_h=y, left_outage_h=a.hours[j], right_outage_h=b.hours[j],
+                    intact=int(y > 0) - int(x > 0),
+                    outage=int(b.hours[j] > 0) - int(a.hours[j] > 0),
+                ))
+    save(dest / "changes.csv", changes)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="New result directory")
     src = parser.add_mutually_exclusive_group(required=True)
+    src.add_argument("--omni", action="store_true",
+                      help="Use packaged retrospective D7 probabilities and Kp forecasts offline")
     src.add_argument(
         "--study", type=Path, help="Private study from analysis/history/rebuild.py prepare"
     )
@@ -266,17 +306,29 @@ def main():
         not a.history or (a.study and not a.csv and not a.template),
         "Use --history with --study and a Python model",
     )
-    z, train, batch, rows, panels, valid_batch = load(a.archive, a.study, a.history)
+    names = {"Bulletin": "A_B", "Probability": "A_S"} if a.omni else {
+        "Bulletin": "Q_B", "Probability": "Q_S", "History": "Q_R", "Both": "Q_SR"
+    }
+    require(a.against in names, "OMNI offline references are Bulletin and Probability")
+    z, train, batch, rows, panels, valid_batch = load(a.archive, a.study, a.history, a.omni)
+    feed = "retrospective OMNI" if a.omni else "proxy"
+    if a.omni:
+        digest = hashlib.sha256()
+        for key, dtype in (("ids", "S29"), ("index", "<i4"), ("thirds", "i1"), ("proxy", "<f8")):
+            digest.update(z[key].astype(dtype).tobytes())
+        source_hash = digest.hexdigest()
+    else:
+        source_hash = sha(a.archive or a.study / "hourly.npz")
     meta = {
-        "protocol": "Table 5 proxy",
-        "source_sha256": sha(a.archive or a.study / "hourly.npz"),
+        "protocol": "Table 5 " + feed,
+        "source_sha256": source_hash,
         "features": train.columns,
         "numpy": np.__version__,
         "training": len(train),
         "editions": len(rows),
         "validation_negatives": 2559,
         "matched": 127,
-        "fallback": "shared proxy",
+        "fallback": "shared " + feed,
         "notice_h": 12,
         "against": a.against,
     }
@@ -288,7 +340,7 @@ def main():
                 {
                     "issue_utc": u,
                     "target_utc": t,
-                    "proxy_p": x[0],
+                    train.columns[0]: x[0],
                     "kp_thirds": int(x[1]) if np.isfinite(x[1]) else "",
                     "lead_h": int(x[2]),
                     "y": int(y),
@@ -296,6 +348,7 @@ def main():
                 for u, t, x, y in zip(train.issue, train.target, train.x, train.y)
             ],
         )
+        (a.out / "manifest.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf8")
         save(a.out / "queries.csv", rows)
         bridge.save_options(a.out / "options.csv", rows, [""] * len(rows))
         print("Fill options.csv with 29,868 probabilities. Return it with --csv.")
@@ -307,24 +360,24 @@ def main():
     else:
         opt, selection = fit_model(a.model, train, batch, valid_batch)
         meta.update(selection)
-    options = {name: z[name] for name in MODELS}
+    options = {name: z[name] for name in names}
     options["User"] = opt
     budgets = [2, 4, 0] if a.stress else [2]
     scores, limits, events, endpoints = evaluate(
         z, panels, options, budgets, a.against, z["fallback"]
     )
-    stored = {(r["model"], r["onset"]): int(r["notice_h"]) for r in read_csv(DEC / "storms.csv")}
-    require(
-        stored
-        == {
-            (r["model"].lower(), r["onset"]): int(r["notice_h"])
-            for r in events
-            if r["model"] != "User"
-        },
-        "Archived event notices changed",
-    )
+    if not a.omni:
+        stored = {(r["model"], r["onset"]): int(r["notice_h"]) for r in read_csv(DEC / "storms.csv")}
+        require(
+            stored
+            == {
+                (r["model"].lower(), r["onset"]): int(r["notice_h"])
+                for r in events
+                if r["model"] != "User"
+            },
+            "Archived event notices changed",
+        )
     # The reference arms and their joint false-target usage must match the released evidence.
-    names = {"Bulletin": "Q_B", "History": "Q_R", "Probability": "Q_S", "Both": "Q_SR"}
     expected = {
         (r["model"], r["year"]): r
         for r in read_csv(DEC / "policies.csv")
@@ -354,11 +407,12 @@ def main():
         ("scores", "thresholds", "events", "endpoints"), (scores, limits, events, endpoints)
     ):
         save(a.out / (name + ".csv"), data)
-    print("Proxy | 127 validation negatives each | 4,824 test targets")
+    write_changes(a.out, panels, events, endpoints, z, options, limits)
+    print(feed.capitalize() if not a.omni else "Retrospective OMNI", "| 127 validation negatives each | 4,824 test targets")
     for r in scores:
         if r["year"] == "all":
             print("{model:12s} H={H}/104  F={F} h  H48={H48}  Brier={brier:.6f}".format(**r))
-    for right in ("History", "User"):
+    for right in (("User",) if a.omni else ("History", "User")):
         ref = "Bulletin" if right == "History" else a.against
         for runs in budgets:
             lines = [r for r in endpoints if r["right"] == right and r["runs"] == (runs or "free")]

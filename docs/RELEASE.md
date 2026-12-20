@@ -6,6 +6,10 @@ See the [three reproduction paths](../experiments/forecast-audit/README.md). To 
 
 [First run](../START-HERE.md) · [Task definitions](TASKS.md) · [Data card](DATA_CARD.md) · [Access inventory](access.json) · [Credits](../SOURCES.md)
 
+## Reproduce the event comparison
+
+Run **python wxbench.py tradeoff --out ../curve** offline for the proxy sensitivity checks. To replace a predictor directly, use **python wxbench.py matched --omni --out ../comparison** with the packaged retrospective features. Keep manifest.json, thresholds.csv and the event and endpoint files together. The [warning guide](../analysis/warnings/README.md) explains how to fit a proxy model with the 154 source files. The original seven-task data release is unchanged. Identify the runner and the new derived records by the Git commit or starter checksum.
+
 ## Use a fixed release
 
 Use the commit linked in the paper for the exact inputs and starter. The main branch can change. Verify the extracted archive with **python wxbench.py check** and run **python wxbench.py coverage** to reconstruct the main comparison. If a provider file changes, keep the hash warning and report the mismatch. Recover the registered version or label a new evaluation separately. Keep derived scores for distinct calendars separate. Source terms are in [SOURCES.md](../SOURCES.md) and access requirements in the [data card](DATA_CARD.md).

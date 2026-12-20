@@ -6,17 +6,19 @@ Run from the extracted starter or repository with Python 3.11. The first command
 python wxbench.py coverage
 ~~~
 
-Both models flag **63 timely intervals**. They cover **29 and 38 of 104 events**. The 12 gains all last 3–9 hours. There are three losses. [See each event](analysis/decisions/storms.csv) and [compare the rules](analysis/decisions/README.md).
+On the historical proxy, Bulletin and History each flag **63 timely positive intervals**. They cover **29 and 38 of 104 events**. The 12 gains all last 3–9 hours. There are three losses. [See each event](analysis/decisions/storms.csv) and [compare the rules](analysis/decisions/README.md).
 
 | Goal | Command | What to expect |
 |---|---|---|
 | Verify the main example from records | python wxbench.py coverage | 29 → 38 events at matched validation use |
 | Recompute paired bounds with NumPy | python wxbench.py coverage --solve | +1 to +12 on the observed dates, positive lower bound in 199/999 resamples |
 | Fit the D7 reference with NumPy | python wxbench.py run --out ../trial | 0.044440 Brier loss over 4,840 targets |
-| [Use Table 5 with your own model](analysis/warnings/README.md) | python wxbench.py matched --study ../study --out ../matched | Prepare the registered proxy inputs once |
+| [Explore coverage and false hours](analysis/warnings/README.md#explore-the-main-result-offline) | python wxbench.py tradeoff --out ../curve | Open report.html for all allowances and delays |
+| [Score your model offline](analysis/warnings/README.md#try-your-model-offline) | python wxbench.py matched --omni --out ../example_omni | Table 5 retrospective inputs, 22 and 21 events for the references |
+| [Score a model on the historical proxy](analysis/warnings/README.md) | python wxbench.py matched --study ../study --out ../matched | Prepare the registered proxy inputs once |
 | [Test a custom warning service](REPLAY.md) | python wxbench.py storm --out ../warnings | A different calibration and fallback example |
 
-Use NumPy 2.2.6 for scoring. The matched study also needs the [private preparation step](analysis/warnings/README.md#prepare-private-inputs-once). Install it with **python -m pip install numpy==2.2.6**. Output folders must be new.
+Use NumPy 2.2.6 for scoring. Install it with **python -m pip install numpy==2.2.6**. Only the proxy fit needs the [154 original files and extra packages](analysis/warnings/README.md#prepare-private-inputs-once). Output folders must be new.
 
 [Data card](docs/DATA_CARD.md) · [Provider terms](SOURCES.md) · [Event and Dst evidence](analysis/decisions/README.md)
 

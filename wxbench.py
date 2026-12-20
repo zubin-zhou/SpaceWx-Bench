@@ -89,8 +89,14 @@ def check():
         print("Verified", len(seen), "starter files.", flush=True)
     else:
         print("No starter manifest. Checking the research tables only.", flush=True)
-    for cmd in (["analysis/audit.py"], ["analysis/audit.py", "matched"], ["analysis/history/check.py"]):
-        call(ROOT / cmd[0], *cmd[1:])
+    for file in ("analysis/audit.py", "analysis/history/check.py", "analysis/decisions/coverage.py"):
+        call(ROOT / file)
+    from importlib.util import find_spec
+    if find_spec("numpy") is None:
+        print("Standard checks complete. To also recompute the matched resampling tests, "
+              "install NumPy 2.2.6 and rerun check.")
+    else:
+        call(ROOT / "analysis/audit.py", "matched")
     from collections import defaultdict
     groups = defaultdict(list)
     with (PRIMARY / "results/panels.csv").open(encoding="utf-8", newline="") as f:
@@ -315,6 +321,8 @@ def main(argv):
         return
     if argv and argv[0] == "matched":
         return call(ROOT / "analysis/warnings/matched.py", *argv[1:])
+    if argv and argv[0] == "tradeoff":
+        return call(ROOT / "analysis/warnings/tradeoff.py", *argv[1:])
     if argv and argv[0] == "coverage":
         return call(ROOT / "analysis/decisions/coverage.py", *argv[1:])
     if argv and argv[0] == "storm":
@@ -322,7 +330,8 @@ def main(argv):
         return
     p = argparse.ArgumentParser(description=__doc__, epilog="Also: template, validation-template, score, storm (D7 to R1), replay (R1-R3). See START-HERE.md.")
     sub = p.add_subparsers(dest="action", required=True)
-    sub.add_parser("matched", help="Compare your model under Table 5 with a prepared proxy study")
+    sub.add_parser("matched", help="Score your model under Table 5 on packaged OMNI or prepared proxy inputs")
+    sub.add_parser("tradeoff", help="Reproduce the budget and measurement-delay comparisons")
     sub.add_parser("coverage", help="Reproduce the matched warning example (add --solve for outage bounds)")
     sub.add_parser("check", help="Verify packaged evidence offline, standard library only")
     for key in ("data", "run"):
