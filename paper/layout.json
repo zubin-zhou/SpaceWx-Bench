@@ -1,5 +1,5 @@
 {
-  "sha256": "6f089ae379466f85b6fe45715167353b4dd7d29dd8d11f8c11e8e2cff238816a",
+  "sha256": "3558f7717eca6348cdc98713124319d8aca34de1958ac1a786190fa4cf301f64",
   "reference_preview": true,
   "pages": 19,
   "headings": {
@@ -18,17 +18,17 @@
   },
   "captions": {
     "Figure": {
-      "total": 7,
-      "in_main": 6
+      "total": 5,
+      "in_main": 5
     },
     "Table": {
-      "total": 21,
+      "total": 22,
       "in_main": 8
     }
   },
   "references": 47,
-  "font_objects": 32,
-  "internal_destinations": 131,
+  "font_objects": 27,
+  "internal_destinations": 125,
   "uri_annotations": 95,
   "issues": [],
   "possible_placeholder": false,
