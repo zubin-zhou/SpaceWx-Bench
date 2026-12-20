@@ -14,9 +14,9 @@ import re
 
 import pymupdf as pdf
 
-REF = "3a12cfbb12853b6d40d9bf698de4ea3f420f0530eb4187660578ee2e5422afed"
+REF = "bf7633918ed8444aafa526753c383d1fd53da071727dc968bf75350d0ff0a0ef"
 TITLE = "SpaceWx-Bench: Forecast Accuracy and Event Coverage in Space Weather Prediction"
-KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/949575ba6c07824bf58f1dbea486401847a1023f', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/949575ba6c07824bf58f1dbea486401847a1023f/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/949575ba6c07824bf58f1dbea486401847a1023f/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/949575ba6c07824bf58f1dbea486401847a1023f/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/949575ba6c07824bf58f1dbea486401847a1023f/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/949575ba6c07824bf58f1dbea486401847a1023f/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
+KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/fd016451268981bd3d3247f139dd837eee63e07b', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/fd016451268981bd3d3247f139dd837eee63e07b/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/fd016451268981bd3d3247f139dd837eee63e07b/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/fd016451268981bd3d3247f139dd837eee63e07b/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/fd016451268981bd3d3247f139dd837eee63e07b/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/fd016451268981bd3d3247f139dd837eee63e07b/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/fd016451268981bd3d3247f139dd837eee63e07b/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
 
 
 def inspect(document, digest):
@@ -72,9 +72,9 @@ def inspect(document, digest):
         raise ValueError("missing references")
     body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
-    for text in ('67,028', '24,089', '23,489', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'R1', 'R2', 'R3', '9,648', '7,841', 'Codex', '999', '263', '287,840', 'DLinear', 'PatchTST', 'CatBoost', '3.72%', 'WeatherBench-X', '21,557', '95%', '5.53', '3.61', '0.000148', '0.152', '0.020', 'Holm', '0.044440', '0.044416', '20,000', '35.05', '11.00', '412', '111', '1,004', '110', '38 of 104', '0.045068', '15.73', '7.55', '26.13', '21.88', '20.75', '136.96', '6,339', '34 repeats', '63', '29', '38', 'WSA', '127', '2,559', '4,824', '439 of 440', '0.091', '5 of 39', '261', '9 January', '419', '349', 'eight more events', 'one to twelve more events', '34 repeats', '987', '199', '653', '987 of 999', '3–9 hours', '127', 'coverage', 'Related work', 'WeatherBench-X', 'CCMC Flare Scoreboard', 'SuryaBench', 'MagNet', 'SWORD Track 1', 'SensorFault-Bench', 'Which cases enter the test?', 'Which inputs were available?', 'Which warnings survive?'):
+    for text in ('67,028', '24,089', '23,489', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'R1', 'R2', 'R3', '9,648', '7,841', 'Codex', '999', '263', '287,840', 'DLinear', 'PatchTST', 'CatBoost', '3.72%', 'WeatherBench-X', '21,557', '95%', '5.53', '3.61', '0.000148', '0.152', '0.020', 'Holm', '0.044440', '0.044416', '20,000', '35.05', '11.00', '412', '111', '1,004', '110', '38 of 104', '0.045068', '15.73', '7.55', '26.13', '21.88', '20.75', '136.96', '208', '34 repeats', '63', '29', '38', '10.25', '28.34', '127', '2,559', '4,824', '439 of 440', '0.091', '5 of 39', '261', '9 January', '419', '349', 'eight more events', '1–12 events', '28 versus 26', '987', '199', '1,818', '29,868', '--study', '--stress', '987 of 999', '3–9 hours', '127', 'coverage', 'Related work', 'WeatherBench-X', 'CCMC Flare Scoreboard', 'SuryaBench', 'MagNet', 'SWORD Track 1', 'SensorFault-Bench', 'Which cases enter the test?', 'Which inputs qualify?', 'Which warnings survive?'):
         need(text in body, 'main content ' + text)
-    need(all(n in " ".join(pages[9:]) for n in ("8,844","17,688","0.541","0.933","10.231","11.005","35.054","45,189,129","0.12486","0.12492","82,880","0.0036","0.0429","2,104","572","0.357","429","282","9,034","witnesses.csv","0.000501","0.001256","0.000039")), "appendix precision")
+    need(all(n in " ".join(pages[9:]) for n in ("8,844","17,688","0.541","0.933","10.231","11.005","35.054","45,189,129","0.12486","0.12492","82,880","6,339","WSA","2.7893","20,792","2,287","2,904","653","5.1875","0.0036","0.0429","2,104","572","0.357","429","282","9,034","witnesses.csv","0.000501","0.001256","0.000039")), "appendix precision")
     need(all(v in " ".join(pages[9:]) for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")
     need(len(pages) == 19, "edition length")
     need(any("kits/SpaceWx-Bench-Start.zip" in k.get("uri", "") for k in document[0].get_links()), "starter on the first page")
@@ -125,12 +125,12 @@ def inspect(document, digest):
     )
     full = " ".join(" ".join(pages).split())
     need(all(cmd in full for cmd in (
-        "python wxbench.py check", "python wxbench.py coverage", "python wxbench.py coverage --solve", "python test_bench.py", "python wxbench.py run --out ../trial",
-        "python wxbench.py storm --out ../warnings",
-        "python analysis/decisions/check.py",
-        "python wxbench.py data --cache ../raw --fetch",
-        "python analysis/decisions/check.py --intervals",
-        "python wxbench.py run --tasks D1 D2 D3",
+        "python wxbench.py check", "python wxbench.py coverage",
+        "python wxbench.py matched --study ../study", "--against History --out ../trial --stress",
+        "python analysis/warnings/stress.py --out ../bounds.csv",
+        "python analysis/warnings/decision.py --out ../choices",
+        "python analysis/decisions/coverage.py", "python analysis/decisions/check.py --intervals",
+        "python wxbench.py data --cache ../raw --fetch", "python wxbench.py run --tasks D1 D2 D3",
     )), "replay commands")
     need("technical reference" in full.lower() and "249" in full and
          "wxbench.py check" in full, "technical reference and provider access")

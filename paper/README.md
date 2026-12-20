@@ -1,6 +1,6 @@
 # SpaceWx-Bench: Forecast Accuracy and Event Coverage in Space Weather Prediction
 
-[Read the paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Download the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/949575ba6c07824bf58f1dbea486401847a1023f/kits/SpaceWx-Bench-Start.zip) · [Test your model](../START-HERE.md)
+[Read the paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Download the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/fd016451268981bd3d3247f139dd837eee63e07b/kits/SpaceWx-Bench-Start.zip) · [Test your model](../START-HERE.md)
 
 ## Trace the first warning
 
@@ -20,9 +20,24 @@ In the extracted Overleaf package use **python analysis/decisions/coverage.py** 
 | Which events received notice? | Bulletin and History at 127 negative validation targets each | 63 timely intervals each, 29 → 38 events |
 | Where did coverage change? | The [104 events](../analysis/decisions/storms.csv) grouped by [duration and intensity](../analysis/decisions/coverage/episodes.csv) | 20 → 30 short events, 9 → 8 longer events |
 | Can a common outage remove the lead? | Same dates, up to 5% of bulletins in two runs per year | 1 to 12 more events for History |
+| Can the lead reverse at the same file cap? | Allow four runs per year | A shared outage gives 28 versus 26 events |
+| Which alert rule earns the largest credit? | Compare the four fixed policies with silence, at equal credit per event | Silence below 1,077/38 hours and History above it |
 | What if the dates carry different weights? | Recompute the lower bound in 999 paired 27-day block draws | 987 positive margins intact, 199 strictly positive under every allowed loss |
 
 The matched replay uses archived operational observations as a proxy. With strict thresholds the same models cover 23 and 38 events. With retrospective OMNI inputs and matched validation use they cover 22 and 16. The separate **storm** tutorial tests an alternative fallback. The count of 199 measures stability across date weights. It cannot tell us how often a real outage occurs.
+
+## Reproduce the service choices and Table 7A
+
+Use Python 3.11 and NumPy 2.2.6. Run from this directory with fresh output names. The scripts use only the released decision records.
+
+~~~sh
+python analysis/warnings/decision.py --out ../choices
+python analysis/warnings/stress.py --out ../bounds.csv
+~~~
+
+The first command compares the four fixed proxy services with issuing no warnings. The second recomputes both endpoints for the observed dates and 999 paired draws at each run limit. A positive minimum means History leads for every permitted set of missing files on those dates.
+
+To evaluate a new model under the Table 5 protocol, use the [matched replay guide](https://github.com/zubin-zhou/SpaceWx-Bench/tree/fd016451268981bd3d3247f139dd837eee63e07b/analysis/warnings). The starter supports Python models and CSV predictions. This step requires 154 registered inputs in a private folder.
 
 ## Check the sensitivity results
 
@@ -36,7 +51,7 @@ Extract the [paper source](SpaceWx-Bench-KDD-2027-Overleaf.zip) and run **python
 | Tables 1–3 and Figure 3 | [Forecast calendars and paired scores](../analysis/primary/DESIGN.md) and [evidence guide](../analysis/evidence/README.md) |
 | Figure 4 | [Input changes across learners](../analysis/history/data/interaction.csv) |
 | Table 4 | [Depth and timing on 24 Dst storms](../analysis/decisions/timing.csv) |
-| Table 7A | [Recompute matched bounds](../analysis/decisions/coverage.py) and [inspect stored extrema](../analysis/decisions/coverage/bounds.csv) |
+| Table 7A | [Recompute matched bounds](../analysis/decisions/coverage.py) and [compare all three outage designs](../analysis/warnings/README.md) |
 | Table 7B | [Comparisons under shared file loss](../analysis/history/data/methods.csv) |
 | Table 8 | [Data retrieval, input versions and model access](../docs/ACCESS.md) |
 
