@@ -168,23 +168,47 @@ def information():
  finish()
 
 def events():
- start('events',243,147)
- bar(0,128,W,19,lt)
- txt(4,134,'Additional hours of warning value',8.6,navy,1)
- txt(238,134,'95% interval',8.2,navy,1,'r')
- def X(z):return 83+92*(z+360)/1440
- for t in [-300,0,300,600,900]:
-  x=X(t);ln(x,22,x,126,gray if t==0 else line,.7 if t==0 else .36)
-  txt(x,11,str(t).replace('-','−'),7.9,gray,0,'c')
- for j,r in enumerate(data('utility')):
-  y=111-19*j
-  col=teal if float(r['low'])>0 else gray
-  txt(2,y,r['label'],8.2,navy)
-  a,b,m=[float(r[k]) for k in ('low','high','delta')]
-  ci(X(m),y+2.8,X(a),X(b),col)
-  txt(190,y,'%+d'%m,8.15,col,1,'r')
-  txt(242,y,('[%d, %d]'%(round(a),round(b))).replace('-','−'),8.05,col,0,'r')
-  if j==1:ln(0,y-6,243,y-6,line,.5)
+ # Net hours for each fixed service relative to Bulletin. Keep credits on a linear scale.
+ with (root.parent/'history/data/services.csv').open(encoding='utf-8-sig') as f:
+  r={x['arm']:(int(x['hits']), int(x['false_h'])) for x in csv.DictReader(f)
+     if (x['rule'],x['product'],x['family'],x['year'])==('any','Q','Ridge','all')}
+ def gain(arm,v):
+  h,f=r[arm]; hb,fb=r['B']
+  return (h-hb)*v-(f-fb)
+ h,f=r['R'];h2,f2=r['SR']
+ cut=(f-f2)/(h-h2)
+ assert cut==18 and gain('R',cut)==gain('SR',cut)==147
+ assert gain('R',48)==597 and gain('SR',48)==387
+ assert all(r['SR'][0]>r[a][0] and r['SR'][1]<r[a][1] for a in ('B','S'))
+ start('events',243,154)
+ def X(v):return 27+152*v/48
+ def Y(v):return 51+v*.132
+ bar(0,137,W,17,lt)
+ txt(5,142,'Gain over Bulletin (hours)',8.65,navy,1)
+ for y in [0,200,400,600]:
+  ln(27,Y(y),179,Y(y),gray if y==0 else line,.65 if y==0 else .36)
+  txt(21,Y(y)-2.5,str(y),7.85,gray,0,'r')
+ for v in [0,12,18,24,36,48]:
+  ln(X(v),31,X(v),34,gray,.5)
+  txt(X(v),22,str(v),8.05,navy if v==18 else gray,v==18,'c')
+ ln(27,34,179,34,line,.5)
+ c.setDash(2,2)
+ ln(X(cut),34,X(cut),Y(147),gray,.85)
+ c.setDash()
+ for a,name,col in [('SR','Both additions',rust),('R','History',teal)]:
+  y=Y(gain(a,48))
+  if a=='SR':c.setDash(4,1.75)
+  ln(X(0),Y(gain(a,0)),X(48),y,col,1.65)
+  c.setDash()
+  dot(X(48),y,2.3,col)
+  txt(185,y-2,name,7.95,col,1)
+  txt(185,y-12,'+%d h'%gain(a,48),8.25,col,1)
+ dot(X(cut),Y(147),3.35,white);dot(X(cut),Y(147),2.3,navy)
+ ln(72,94,X(cut)-1.4,Y(147)+4,navy,.65)
+ txt(32,108,'Equal gain',8,navy,1)
+ txt(32,98,'at 18 h',8.1,navy,1)
+ txt(121.5,5,'False hours accepted per extra hit',8.35,navy,1,'c')
  finish()
+
 if __name__=='__main__':
  for f in (onsets,res,inputs,events,dst,information,reliability):f()

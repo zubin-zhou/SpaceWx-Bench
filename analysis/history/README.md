@@ -2,13 +2,21 @@
 
 ## Reconstruct the 104 storm warnings
 
-Open [the offline event report](index.html) in a browser after extracting the package. For a fresh copy and two CSVs, run this at the root using Python 3.11 and the standard library.
+Open [the offline event report](index.html) in a browser after extracting the package. For a fresh copy and four CSVs, run this at the root using Python 3.11 and the standard library.
 
 ~~~sh
 python analysis/history/replay.py --out storms
 ~~~
 
-Open **storms/index.html**. Start with 21 April 2025 at noon UTC. Of 17 storms gained over Bulletin, 12 received more than 24 hours of notice. The replay also lost two. Event identities, counts, issue times and notice come from the released storm records. The report uses stored false hours and Brier losses. [Rebuild from observations](REBUILD.md) to repeat model fitting. Open events.csv to see both warning times on every storm. A zero denotes no timely warning. The summary file separates windows before pooling.
+Open **storms/index.html** and change the number of false alarm hours you would accept per extra detection. At 8.2 hours History and Bulletin tie. At 18 hours History and the model using both additions tie for first place among four fixed services. At 48 hours History leads. This changes the value assigned to a hit and keeps forecasts and thresholds fixed.
+
+**allocation.csv** separates repeated alerts for one interval from repeated detections of one storm. **policies.csv** reports hits, false hours and differences from Bulletin in each window and overall. For a credit c the gain is c times delta_hits minus delta_false_h. **events.csv** and **summary.csv** retain the original Bulletin and History comparison.
+
+ Start with 21 April 2025 at noon UTC. Of 17 storms gained over Bulletin, 12 received more than 24 hours of notice. The replay also lost two. Event identities, counts, issue times and notice come from the released storm records. The report uses stored false hours and Brier losses. [Rebuild from observations](REBUILD.md) to repeat model fitting. Open events.csv to see both warning times on every storm. A zero denotes no timely warning. The summary file separates windows before pooling.
+
+## Read the crossing in Figure 6
+
+Compare Q, Ridge, all, any in [services](data/services.csv). Relative to B, the gains in hours are **c − 33** for S (Fusion), **8c + 3** for SR (both additions) and **15c − 123** for R (History). R gains seven hits at 126 additional false hours over SR. The ratio is 18 in the pooled replay, 15 in 2025 and 25.5 in 2026. These are observed ratios. The 95% intervals in Table 5 compare each option with Bulletin at 48 hours of credit. They do not estimate uncertainty in the crossing.
 
 ## Check all study tables
 
