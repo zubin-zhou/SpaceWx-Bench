@@ -6,6 +6,8 @@ D7 asks how close your probabilities are to the outcomes. R1 asks how many storm
 
 ## Choose a comparison
 
+[Use your own model under the matched proxy protocol](analysis/warnings/README.md). The new **matched** command accepts a prepared local study and either a Python adapter or a file of edition predictions.
+
 For Table 5 use **python wxbench.py coverage**. It uses the archived proxy observations, a common fallback and exactly 127 negative validation targets per model. **storm** below is a tutorial for user predictions on the retrospective inputs. Its first 23 hits use the example’s own fallback. Switching to the common fallback spends 155 negative validation targets. Recalibration brings its hit count to 22. These settings answer different questions.
 
 ## Run the bulletin example

@@ -13,9 +13,10 @@ Both models flag **63 timely intervals**. They cover **29 and 38 of 104 events**
 | Verify the main example from records | python wxbench.py coverage | 29 → 38 events at matched validation use |
 | Recompute paired bounds with NumPy | python wxbench.py coverage --solve | +1 to +12 on the observed dates, positive lower bound in 199/999 resamples |
 | Fit the D7 reference with NumPy | python wxbench.py run --out ../trial | 0.044440 Brier loss over 4,840 targets |
+| [Use Table 5 with your own model](analysis/warnings/README.md) | python wxbench.py matched --study ../study --out ../matched | Prepare the registered proxy inputs once |
 | [Test a custom warning service](REPLAY.md) | python wxbench.py storm --out ../warnings | A different calibration and fallback example |
 
-The last three commands use NumPy 2.2.6. Install it with **python -m pip install numpy==2.2.6**. Output folders must be new.
+Use NumPy 2.2.6 for scoring. The matched study also needs the [private preparation step](analysis/warnings/README.md#prepare-private-inputs-once). Install it with **python -m pip install numpy==2.2.6**. Output folders must be new.
 
 [Data card](docs/DATA_CARD.md) · [Provider terms](SOURCES.md) · [Event and Dst evidence](analysis/decisions/README.md)
 

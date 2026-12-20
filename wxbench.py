@@ -313,6 +313,8 @@ def main(argv):
     if argv and argv[0] in {"score", "template", "validation-template", "replay"}:
         call(PRIMARY / "bench.py", *argv)
         return
+    if argv and argv[0] == "matched":
+        return call(ROOT / "analysis/warnings/matched.py", *argv[1:])
     if argv and argv[0] == "coverage":
         return call(ROOT / "analysis/decisions/coverage.py", *argv[1:])
     if argv and argv[0] == "storm":
@@ -320,6 +322,7 @@ def main(argv):
         return
     p = argparse.ArgumentParser(description=__doc__, epilog="Also: template, validation-template, score, storm (D7 to R1), replay (R1-R3). See START-HERE.md.")
     sub = p.add_subparsers(dest="action", required=True)
+    sub.add_parser("matched", help="Compare your model under Table 5 with a prepared proxy study")
     sub.add_parser("coverage", help="Reproduce the matched warning example (add --solve for outage bounds)")
     sub.add_parser("check", help="Verify packaged evidence offline, standard library only")
     for key in ("data", "run"):
