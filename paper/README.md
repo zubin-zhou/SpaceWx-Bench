@@ -2,6 +2,10 @@
 
 [Read the paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Download the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/006b49f358875143b03e07696f58a4dd4efc78d1/kits/SpaceWx-Bench-Start.zip) · [Test your model](../START-HERE.md)
 
+## Read the comparison
+
+Table 1A gives the seven task calendars. Table 1B pairs six related resources with the questions tested here. Section 2.3 explains which cases enter each comparison, which forecasts were available and how the loss of a shared bulletin can affect several warnings for one storm.
+
 ## Reproduce the event comparison
 
 From the extracted starter, paper source or repository root, run the first command with Python 3.11. The second recomputes paired intervals with NumPy 2.2.6.
