@@ -316,6 +316,8 @@ def export(a):
 
 
 def main(argv):
+    if argv and argv[0] == "trial":
+        return call(ROOT / "analysis/warnings/trial.py", *argv[1:])
     if argv and argv[0] in {"score", "template", "validation-template", "replay"}:
         call(PRIMARY / "bench.py", *argv)
         return
@@ -324,12 +326,16 @@ def main(argv):
     if argv and argv[0] == "tradeoff":
         return call(ROOT / "analysis/warnings/tradeoff.py", *argv[1:])
     if argv and argv[0] == "coverage":
-        return call(ROOT / "analysis/decisions/coverage.py", *argv[1:])
+        call(ROOT / "analysis/decisions/coverage.py", *argv[1:])
+        if not {"-h", "--help"}.intersection(argv):
+            call(ROOT / "analysis/tradeoffs/allocation.py")
+        return
     if argv and argv[0] == "storm":
         call(PRIMARY / "try_forecast.py", "--replay", *argv[1:])
         return
     p = argparse.ArgumentParser(description=__doc__, epilog="Also: template, validation-template, score, storm (D7 to R1), replay (R1-R3). See START-HERE.md.")
     sub = p.add_subparsers(dest="action", required=True)
+    sub.add_parser("trial", help="Verify a model, shuffled CSV and outage replay on OMNI or proxy data")
     sub.add_parser("matched", help="Score your model under Table 5 on packaged OMNI or prepared proxy inputs")
     sub.add_parser("tradeoff", help="Reproduce the budget and measurement-delay comparisons")
     sub.add_parser("coverage", help="Reproduce the matched warning example (add --solve for outage bounds)")

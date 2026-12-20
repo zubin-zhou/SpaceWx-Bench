@@ -14,6 +14,8 @@ python wxbench.py coverage
 
 On the historical proxy, Bulletin and History each flag **63 timely positive intervals**. They cover **29 and 38 of 104 events**. The 12 gains all last 3–9 hours. There are three losses. [See each event](analysis/decisions/storms.csv) and [compare the rules](analysis/decisions/README.md).
 
+**[Run a verified example](START-HERE.md#verify-a-model-and-replay-a-shared-outage)** with **python wxbench.py trial --omni --out ../demo** after installing NumPy 2.2.6. This uses the retrospective feed. To reproduce the proxy fits from 154 local files, use **--source ../inputs** in place of **--omni**. Study the four model families and the 39-storm update test offline with **coverage** above.
+
 | Goal | Command | What to expect |
 |---|---|---|
 | Verify the main example from records | python wxbench.py coverage | 29 → 38 events at matched validation use |
