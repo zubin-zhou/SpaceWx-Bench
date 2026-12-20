@@ -1,23 +1,28 @@
 # SpaceWx-Bench: Forecast Accuracy and Event Coverage in Space Weather Prediction
 
-[Read the paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Download the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/006b49f358875143b03e07696f58a4dd4efc78d1/kits/SpaceWx-Bench-Start.zip) · [Test your model](../START-HERE.md)
+[Read the paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Download the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/949575ba6c07824bf58f1dbea486401847a1023f/kits/SpaceWx-Bench-Start.zip) · [Test your model](../START-HERE.md)
 
-## Read the comparison
+## Trace the first warning
 
-Table 1A gives the seven task calendars. Table 1B pairs six related resources with the questions tested here. Section 2.3 explains which cases enter each comparison, which forecasts were available and how the loss of a shared bulletin can affect several warnings for one storm.
+Figure 2 connects the seven forecast tasks to storm warnings, flare alerts and flux updates. Tables 5 and 7 on pages 6 and 7 separate event coverage from sensitivity to missing files. Page 8 shows how to score your own forecasts.
 
-## Reproduce the event comparison
-
-From the extracted starter, paper source or repository root, run the first command with Python 3.11. The second recomputes paired intervals with NumPy 2.2.6.
+From the starter or a checkout, run the first command with standard Python 3.11. It reads decision records and summarizes the stored bounds. The second command independently solves the two-run problem with NumPy 2.2.6.
 
 ~~~sh
-python analysis/decisions/check.py
-python analysis/decisions/check.py --intervals
+python wxbench.py coverage
+python wxbench.py coverage --solve
 ~~~
 
-Each model flagged 127 of 2,559 quiet validation targets. In the proxy replay, the outlook model covered 29 of 104 storms. Adding observations covered 38. Both warned of 63 distinct active intervals at least 12 hours before onset. The outlook had 34 repeats within storms and the model with observations had 25. The storm on 2 June 2025 accounts for eight of the nine fewer repeats. See [the individual storms](../analysis/decisions/storms.csv) and [the warning and Dst checks](../analysis/decisions/README.md).
+In the extracted Overleaf package use **python analysis/decisions/coverage.py** with the same optional **--solve** flag. See [file definitions and settings](../analysis/decisions/README.md). To check the separate paired intervals run **python analysis/decisions/check.py --intervals**.
 
-At least a day before onset, the models cover 29 and 37 storms. At 48 hours both cover 13. Over both years, the lead for History ranges from 1 to 12 storms when both services lose the same bulletins, up to 5% in at most two runs per year. Table 20 compares these results with the original ceiling, which permits unequal validation use.
+| Question | Comparison | Expected output |
+|---|---|---|
+| Which events received notice? | Bulletin and History at 127 negative validation targets each | 63 timely intervals each, 29 → 38 events |
+| Where did coverage change? | The [104 events](../analysis/decisions/storms.csv) grouped by [duration and intensity](../analysis/decisions/coverage/episodes.csv) | 20 → 30 short events, 9 → 8 longer events |
+| Can a common outage remove the lead? | Same dates, up to 5% of bulletins in two runs per year | 1 to 12 more events for History |
+| What if the dates carry different weights? | Recompute the lower bound in 999 paired 27-day block draws | 987 positive margins intact, 199 strictly positive under every allowed loss |
+
+The matched replay uses archived operational observations as a proxy. With strict thresholds the same models cover 23 and 38 events. With retrospective OMNI inputs and matched validation use they cover 22 and 16. The separate **storm** tutorial tests an alternative fallback. The count of 199 measures stability across date weights. It cannot tell us how often a real outage occurs.
 
 ## Check the sensitivity results
 
@@ -31,7 +36,8 @@ Extract the [paper source](SpaceWx-Bench-KDD-2027-Overleaf.zip) and run **python
 | Tables 1–3 and Figure 3 | [Forecast calendars and paired scores](../analysis/primary/DESIGN.md) and [evidence guide](../analysis/evidence/README.md) |
 | Figure 4 | [Input changes across learners](../analysis/history/data/interaction.csv) |
 | Table 4 | [Depth and timing on 24 Dst storms](../analysis/decisions/timing.csv) |
-| Table 7 | [Comparisons under shared file loss](../analysis/history/data/methods.csv) |
+| Table 7A | [Recompute matched bounds](../analysis/decisions/coverage.py) and [inspect stored extrema](../analysis/decisions/coverage/bounds.csv) |
+| Table 7B | [Comparisons under shared file loss](../analysis/history/data/methods.csv) |
 | Table 8 | [Data retrieval, input versions and model access](../docs/ACCESS.md) |
 
 To typeset the paper, import the source ZIP into Overleaf and select main.tex with pdfLaTeX and BibTeX. [Layout checks](layout.json) refer to the PDF linked above.
