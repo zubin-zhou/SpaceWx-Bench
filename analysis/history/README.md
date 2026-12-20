@@ -1,5 +1,7 @@
 # From 24-hour probabilities to timely storm warnings
 
+This study uses a joint ceiling with strict thresholds. For the matched validation allowance and event counts in the main comparison, start with the [decision analysis](../decisions/README.md).
+
 ## Reconstruct the 104 storm warnings
 
 Open [the offline event report](index.html) in a browser after extracting the package. For a fresh copy and four CSVs, run this at the root using Python 3.11 and the standard library.
@@ -14,7 +16,7 @@ Open **storms/index.html** and change the number of false alarm hours you would 
 
  Start with 21 April 2025 at noon UTC. Of 17 storms gained over Bulletin, 12 received more than 24 hours of notice. The replay also lost two. Event identities, counts, issue times and notice come from the released storm records. The report uses stored false hours and Brier losses. [Rebuild from observations](REBUILD.md) to repeat model fitting. Open events.csv to see both warning times on every storm. A zero denotes no timely warning. The summary file separates windows before pooling.
 
-## Read the crossing in Figure 6
+## Read the crossing under strict cutoffs
 
 Compare Q, Ridge, all, any in [services](data/services.csv). Relative to B, the gains in hours are **c − 33** for S (Fusion), **8c + 3** for SR (both additions) and **15c − 123** for R (History). R gains seven hits at 126 additional false hours over SR. The ratio is 18 in the pooled replay, 15 in 2025 and 25.5 in 2026. These are observed ratios. The 95% intervals in Table 5 compare each option with Bulletin at 48 hours of credit. They do not estimate uncertainty in the crossing.
 

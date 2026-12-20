@@ -1,5 +1,7 @@
 # Run a forecast and check its score
 
+[Matched-use warnings and Dst controls](analysis/decisions/README.md) · Run **python analysis/decisions/check.py** to verify the event counts offline.
+
 Use Python 3.11 at the root of the extracted starter or checkout. Give each run a new output path. Keep predictions and local data outside the package.
 
 ## 1. Reproduce D7 on a CPU

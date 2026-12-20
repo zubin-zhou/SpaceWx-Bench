@@ -16,7 +16,20 @@ python wxbench.py run --out ../trial
 
 Expect **0.044440 Brier loss** in **../trial/run/primary.csv**. [Use your own model or CSV](START-HERE.md) · [Get D1–D3 inputs](docs/ACCESS.md) · [Understand the seven tasks](docs/DATA_CARD.md)
 
-## Reconstruct the 104 storm warnings
+## Reproduce the matched warning comparison
+
+At the same validation use, two ridge models warn of **63 timely intervals each**. Those intervals cover 29 storms using the outlook alone and 38 with a day of observations. For both models 13 storms receive 48 hours of notice. Refit on a later window and the hit counts tie. See [event records, code and controls](analysis/decisions/README.md).
+
+~~~sh
+python analysis/decisions/check.py
+python analysis/decisions/check.py --intervals
+~~~
+
+The first command requires only standard Python. The second uses NumPy for the paired intervals. The analysis also checks how accurately a forecast predicts the depth and timing of a Dst storm.
+
+## Explore the separate common-ceiling comparison
+
+This interactive example keeps strict cutoffs and leaves some validation slots unused. The outlook detects 23 storms here. Use the matched comparison above for the main event results.
 
 Open [the offline event report](analysis/history/index.html) in a browser after extracting the package. For a fresh copy and four CSVs, run this at the root using Python 3.11 and the standard library.
 
@@ -49,7 +62,7 @@ Open **trial/overview.html**. The example fits a ridge model using the bulletin 
 
 [Try your own model or three CSVs](REPLAY.md) · [Score ordinary forecasts](EVALUATION.md) · [Check the historical study](analysis/history/README.md)
 
-## Check the observation-history study
+## Check the common-ceiling history study
 
 ~~~sh
 python analysis/history/check.py

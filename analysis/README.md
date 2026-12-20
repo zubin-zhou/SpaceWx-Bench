@@ -1,5 +1,7 @@
 # SpaceWx-Bench | Score a forecast or reproduce a result
 
+[Matched-use warnings and Dst controls](decisions/README.md) · Run **python analysis/decisions/check.py** to verify the event counts offline.
+
 [D7 to R1 guide](../REPLAY.md) · [History study](history/README.md) · [D1–D3 access](../docs/ACCESS.md) · [Evidence map](evidence/README.md)
 
 From the extracted starter or checkout root, run **python analysis/primary/try_forecast.py --replay --out trial**. Open **trial/overview.html** for probability errors, warning thresholds, storm-level changes and attainable hit gaps against Fusion. For the intact forecast report alone, omit **--replay** and open **trial/report/evaluation.md**. Use [the CSV guide](../EVALUATION.md) to submit predictions.
