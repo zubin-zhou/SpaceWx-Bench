@@ -60,7 +60,14 @@ def rebuild(study):
 
 def packaged(split):
     """Use the released D7 inputs and backup editions. No provider files or test labels."""
-    from entrant import queries
+    # Training imports prepend other directories. Resolve entrant's local replay.py
+    # ahead of the unrelated repository launcher, which the starter omits.
+    paths = sys.path.copy()
+    try:
+        sys.path.insert(0, str(ROOT / "experiments/choice/src"))
+        from entrant import queries
+    finally:
+        sys.path[:] = paths
 
     parts = (split.train, split.val, split.test)
     require(split.test.y is None, "Unlabelled forecasts expected")
