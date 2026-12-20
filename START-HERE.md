@@ -1,6 +1,23 @@
 # Run a forecast and check its score
 
-[Matched-use warnings and Dst controls](analysis/decisions/README.md) · Run **python analysis/decisions/check.py** to verify the event counts offline.
+Run from the extracted starter or repository with Python 3.11. The first command needs no packages, internet access or provider data.
+
+~~~sh
+python wxbench.py coverage
+~~~
+
+Both models flag **63 timely intervals**. They cover **29 and 38 of 104 events**. The 12 gains all last 3–9 hours. There are three losses. [See each event](analysis/decisions/storms.csv) and [compare the rules](analysis/decisions/README.md).
+
+| Goal | Command | What to expect |
+|---|---|---|
+| Verify the main example from records | python wxbench.py coverage | 29 → 38 events at matched validation use |
+| Recompute paired bounds with NumPy | python wxbench.py coverage --solve | +1 to +12 on the observed dates, positive lower bound in 199/999 resamples |
+| Fit the D7 reference with NumPy | python wxbench.py run --out ../trial | 0.044440 Brier loss over 4,840 targets |
+| [Test a custom warning service](REPLAY.md) | python wxbench.py storm --out ../warnings | A different calibration and fallback example |
+
+The last three commands use NumPy 2.2.6. Install it with **python -m pip install numpy==2.2.6**. Output folders must be new.
+
+[Data card](docs/DATA_CARD.md) · [Provider terms](SOURCES.md) · [Event and Dst evidence](analysis/decisions/README.md)
 
 Use Python 3.11 at the root of the extracted starter or checkout. Give each run a new output path. Keep predictions and local data outside the package.
 

@@ -4,6 +4,10 @@
 
 D7 asks how close your probabilities are to the outcomes. R1 asks how many storms your service catches when it can fall back to an older bulletin. The linked runner applies one fitted predictor to the ordinary forecasts and to every eligible replacement. The evaluator controls the file losses, terminal fallback and alert calibration.
 
+## Choose a comparison
+
+For Table 5 use **python wxbench.py coverage**. It uses the archived proxy observations, a common fallback and exactly 127 negative validation targets per model. **storm** below is a tutorial for user predictions on the retrospective inputs. Its first 23 hits use the example’s own fallback. Switching to the common fallback spends 155 negative validation targets. Recalibration brings its hit count to 22. These settings answer different questions.
+
 ## Run the bulletin example
 
 Work from the extracted starter or checkout root with Python 3.11 and NumPy 2.2.6. Each output directory must be new.

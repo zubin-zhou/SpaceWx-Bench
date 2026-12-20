@@ -9,16 +9,36 @@ python analysis/decisions/check.py
 python analysis/decisions/check.py --intervals
 ~~~
 
+## Start with the matched comparison
+
+From this package root run **python analysis/decisions/coverage.py**. The starter and the full checkout also provide **python wxbench.py coverage**. Standard Python 3.11 suffices. The command reconstructs event counts from the released decisions and summarizes the stored annual extrema. For independent optimization install NumPy 2.2.6 and add **--solve**. Use **--block 7** or **--block 54** for the shorter or longer blocks. The default is 27 days.
+
+| Observation product | Validation rule | Fallback | Covered events |
+|---|---|---|---|
+| Archived operational proxy (Q) | Equal use of 127 negative targets | Shared measurement model | 29 → 38 |
+| Same proxy | Strict ceiling, 111 vs 126 used | Same | 23 → 38 |
+| Retrospective OMNI (A) | Equal use of 127 | Shared within OMNI | 22 → 16 |
+
+Bulletin and History use frozen ridge fits. Their difference is the addition of 24 hours of measurements. Each event consists of consecutive Kp ≥ 5 intervals. Only alerts issued at least 12 hours before onset for a target within the event count. The [event descriptors](coverage/episodes.csv) give the peak Kp in thirds, the lowest hourly Dst during the event (nT), the hours since the preceding event in the same window and the onset and two notice times after requiring a 24-hour quiet gap. Zero notice means no timely warning. Dst and duration groups are retrospective diagnostics. They never enter the alert rule.
+
+### Rebuild the shared outage bounds
+
+The [annual extrema](coverage/bounds.csv) give History minus Bulletin for event counts H and the illustrative score U = 48H − false hours. Row zero uses the observed dates. Rows 1–999 within each block length use circular resampling separately by year. Weight a hit on its onset date and a false alert on the target date. Repeated dates keep the same files. Use the same draw number when adding annual endpoints. The score can stay positive without additional outages yet lose its guarantee under the most adverse permitted outage. These fractions measure stability under date reweighting.
+
+The [2025](coverage/score2025.json) and [2026](coverage/score2026.json) response tables supply the local changes for each affected event or negative target. Each row contains the UTC time, sorted zero-based file IDs and an array of changes relative to the intact margin. Array index bit j marks the loss of file j in that row. The hours field records changes in **negative** false hours. Constant rows contribute through daily.csv alone. File indices at gaps start a new run even if the preceding file is missing. Each year permits two runs and at most floor(files/20) lost bulletins. Each candidate loss set applies to both services.
+
+The NumPy solver uses a backward scan on the local tables to recompute both extrema. It checks all 999 annual pairs of draws and the original dates against the archived output for both scores. For the 27-day blocks, 987 draws have a positive intact coverage difference. The worst permitted difference is positive in 199, zero in 147 and negative in 653. To refit from observation files, see the separate instructions below.
+
 ## Follow one storm
 
-Each row of storms.csv describes one service on one observed storm. For each model, count alerts for positive calls, merge them by target, remove intervals without an alert at least 12 hours before onset and credit each storm once. An alert for the third interval at a 48-hour lead gives 42 hours of notice. A miss receives zero hours. Both models flag 63 distinct intervals in time, spread over 29 or 38 storms.
+Each row of storms.csv describes one service on one observed storm. For each model, count alerts for positive calls, merge them by target, remove intervals without an alert at least 12 hours before onset and credit each storm once. An alert for the third interval at a 48-hour lead gives 42 hours of notice. A miss receives zero hours. Figure 2 maps the seven tasks to the three replays. Both models flag 63 distinct intervals in time, spread over 29 or 38 storms.
 
 | Onset (UTC) | Timely intervals with the outlook | With history | Notice, hours |
 |---|---:|---:|---|
 | 2025-06-02 06 | 11 | 3 | 36 for both |
 | 2025-10-30 09 | 0 | 2 | 0 and 48 |
 
-**storms.csv** supports Figures 1, 2 and 5. **windows.csv** also includes false hours and the Brier loss over both leads. **daily.csv** assigns each hit to onset and charges false hours by target day. Error sums average the two squared errors per target before adding across a day. The interval command draws the paired 27-day blocks again. For vector figures run **python analysis/decisions/plot.py** with Matplotlib. The script writes coverage.pdf, inputs.pdf and events.pdf next to the CSV files. Figures 3 and 4 use the [primary](../primary/DESIGN.md) and [history](../history/README.md) analyses.
+**storms.csv** supports Figures 1 and 5. **windows.csv** also includes false hours and the Brier loss over both leads. **daily.csv** assigns each hit to onset and charges false hours by target day. Error sums average the two squared errors per target before adding across a day. The interval command draws the paired 27-day blocks again. For vector figures run **python analysis/decisions/plot.py** with Matplotlib. The script writes coverage.pdf, inputs.pdf and events.pdf next to the CSV files. Figures 3 and 4 use the [primary](../primary/DESIGN.md) and [history](../history/README.md) analyses.
 
 ## Recompute from model outputs
 

@@ -6,6 +6,10 @@ See the [three reproduction paths](../experiments/forecast-audit/README.md). To 
 
 [First run](../START-HERE.md) · [Task definitions](TASKS.md) · [Data card](DATA_CARD.md) · [Access inventory](access.json) · [Credits](../SOURCES.md)
 
+## Use a fixed release
+
+Use the commit linked in the paper for the exact inputs and starter. The main branch can change. Verify the extracted archive with **python wxbench.py check** and run **python wxbench.py coverage** to reconstruct the main comparison. If a provider file changes, keep the hash warning and report the mismatch. Recover the registered version or label a new evaluation separately. Keep derived scores for distinct calendars separate. Source terms are in [SOURCES.md](../SOURCES.md) and access requirements in the [data card](DATA_CARD.md).
+
 ## Record the comparison
 
 Record the Git commit or the SHA-256 of the downloaded Start ZIP. Keep the adapter, run.json and the scores or endpoint tables. Use git rev-parse HEAD in a Git checkout. For the starter, check the ZIP digest against experiments/support/SHA256SUMS at the commit linked in the paper. To verify an extracted kit before editing, run the following from the directory containing start.py.

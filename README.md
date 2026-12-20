@@ -4,7 +4,26 @@
 
 SpaceWx-Bench compares machine learning forecasts on seven fixed schedules. Its 67,028 calls yield 23,489 verified primary predictions. Three replays follow the same forecasts into geomagnetic warnings, flare alerts and radio flux predictions. Compare models on matched inputs, test how a change in information affects each model and see which differences survive when two services lose the same files.
 
-## Get a score in three commands
+## Reproduce the storm comparison
+
+Run from the extracted starter or repository with Python 3.11. The first command needs no packages, internet access or provider data.
+
+~~~sh
+python wxbench.py coverage
+~~~
+
+Both models flag **63 timely intervals**. They cover **29 and 38 of 104 events**. The 12 gains all last 3–9 hours. There are three losses. [See each event](analysis/decisions/storms.csv) and [compare the rules](analysis/decisions/README.md).
+
+| Goal | Command | What to expect |
+|---|---|---|
+| Verify the main example from records | python wxbench.py coverage | 29 → 38 events at matched validation use |
+| Recompute paired bounds with NumPy | python wxbench.py coverage --solve | +1 to +12 on the observed dates, positive lower bound in 199/999 resamples |
+| Fit the D7 reference with NumPy | python wxbench.py run --out ../trial | 0.044440 Brier loss over 4,840 targets |
+| [Test a custom warning service](REPLAY.md) | python wxbench.py storm --out ../warnings | A different calibration and fallback example |
+
+The last three commands use NumPy 2.2.6. Install it with **python -m pip install numpy==2.2.6**. Output folders must be new. For new forecasts, use the [model and CSV guide](START-HERE.md). Keep a record of the commit or ZIP checksum, data versions, inputs, validation rule and fallback. These public dates support research comparisons. They are visible to model developers.
+
+## Fit a reference model
 
 Run at the package root with Python 3.11. The first command checks stored evidence offline. The last fits and scores the D7 ridge reference on a CPU.
 
