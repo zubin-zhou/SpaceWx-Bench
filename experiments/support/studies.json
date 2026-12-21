@@ -14,33 +14,34 @@
     "experiments/ranking/README.md",
     "experiments/generalization/README.md",
     "analysis/freeze.py",
-    "docs/PROTOCOL.md"
+    "docs/PROTOCOL.md",
+    "ml/compare.py"
   ],
   "renames": {
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
     "docs/requirements/scalar.txt": "requirements-scalar.txt"
   },
-  "manifest": "b0eed7474abbf06bfbcbfad069e23768e3a6c0e5e5b33325285d2bef39dcd37b",
+  "manifest": "86d3aa1810d6d25a278e4f4fc5ef31150dd1e773db3852ccc32524bacfd574bf",
   "edits": {
     "README.md": [
       [
-        5764,
-        5888,
+        5906,
+        6030,
         "| [experiments/](experiments/README.md) | Supporting studies with their scripts and result tables |\n"
       ],
       [
-        4811,
-        4976,
+        4953,
+        5118,
         "| Refit the historical proxy | [Verify provider editions](analysis/history/REBUILD.md) | 154 external inputs and [proxy dependencies](requirements-proxy.txt) |\n"
       ],
       [
-        3534,
-        3818,
+        3676,
+        3960,
         "Extract the [starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) or use a checkout. Run these commands in its root with **Python 3.11**. Both use only the standard library and bundled records.\n"
       ],
       [
         377,
-        1835,
+        1977,
         "[Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Add a model](START-HERE.md#3-bring-a-predictor) · [Reference scores](docs/LEADERBOARD.md) · [Data access](docs/ACCESS.md)\n"
       ],
       [
@@ -108,13 +109,13 @@
     ],
     "START-HERE.md": [
       [
-        12835,
-        13285,
+        12977,
+        13427,
         "Install [proxy requirements](requirements-proxy.txt) or [D1–D3 requirements](requirements-scalar.txt) in a separate environment for the selected route. With verified proxy inputs, run `python wxbench.py trial --source ../inputs --out ../proxy`. The example gets 36 storms at 1,818 false hours. **The paper's proxy comparison, the example predictor and the bundled OMNI trial use different models or inputs.** Their scores need not match.\n"
       ],
       [
         37,
-        536,
+        678,
         ""
       ]
     ],

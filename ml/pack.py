@@ -18,7 +18,7 @@ def build(root):
         shutil.copy(Path(folder)/"LICENSE", root)
         shutil.copy(Path(folder)/"requirements-scalar.txt", root)
     for name in ("README.md", "RIGHTS.md", "inputs.csv", "mlp.py", "train.py",
-                 "prepare.py", "pack.py", "requirements.txt"):
+                 "prepare.py", "compare.py", "pack.py", "requirements.txt"):
         shutil.copy(HERE/name, root)
     files = sorted(p for p in root.rglob("*") if p.is_file())
     with zipfile.ZipFile("SpaceWx-Bench-ML.zip", "x", zipfile.ZIP_DEFLATED) as z:

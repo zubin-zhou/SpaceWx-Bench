@@ -8,6 +8,18 @@ Predict whether Kp reaches 5 in a target interval. Then see which storms your pr
 
 Open **forecast/primary.csv** in the printed run folder for 24 h Brier loss (lower is better). **summary.json** connects the forecast and warning populations. **warning/endpoints.csv** contains the stress results. Storm hits and false warning hours must be read together. The warning scorer has its own matched targets and fallback rules.
 
+## Can the test calendar separate your models?
+
+Every training run writes **resolution.html** and **resolution.json** in the printed folder. Open the HTML locally to compare your model with ridge on the official forecast score. Positive gains favor your model. The interval describes uncertainty in the observed difference. If it includes zero the ordering is unresolved. The detectable gain estimates how large a shift this comparison can detect at 80% power. It is specific to the pair. D3 uses whole orbits within each transfer direction. Other tasks show 28-day blocks first and repeat with 14 and 56 days.
+
+To compare two D7 runs directly, replace the sample paths below. You can also use CSV submissions with the same header and keys. The script reads predictions only. It pairs them by call ID, then uses the pinned scorer for 20,000 draws. A comparison takes NumPy and the same data dependencies as scoring that task. No PyTorch is needed to compare saved predictions.
+
+~~~sh
+python compare.py --task D7 --entry new/calls.csv --reference old/calls.csv --out comparison
+~~~
+
+Omit --reference for ridge. For D1 through D6 use paths such as new/run/D2/calls.csv and set --task accordingly. For D1 through D3 add --calendars full/scalar/calendars. Choose a fresh --out. Keep training rules and inputs comparable. This is a pointwise comparison conditional on the fitted models. Trying many models requires separate selection and multiplicity controls. Use the warning outputs to check event coverage.
+
 ## Replace the network
 
 Copy [mlp.py](mlp.py) to my_model.py. Edit build_model(width), for example:

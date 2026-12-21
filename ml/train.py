@@ -57,4 +57,6 @@ if __name__ == "__main__":
             if a.calendars:
                 args.extend(["--calendars", a.calendars.resolve()])
             run("run", "--tasks", a.task, *args)
+    from compare import summarize
+    summarize(a.out.resolve(), a.task)
     print(f"Completed in {time.perf_counter()-start:.1f}s. Results in {a.out.resolve()}")

@@ -2,6 +2,8 @@
 
 **Train your own PyTorch model** with the [ML download](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip) and [three-step guide](ml/README.md). Start with prepared D7 arrays, then score the same model on forecasts and warnings. For all seven tasks, follow the [local data setup](ml/README.md#prepare-all-seven-tasks).
 
+[Compare two models](ml/README.md#can-the-test-calendar-separate-your-models) on the same calls, with paired intervals and detectable gains.
+
 [Read the evaluation protocol](docs/PROTOCOL.md) for training cutoffs, annual inputs, service names and the frozen-classifier comparison.
 
 Use Python 3.11 in the extracted starter or repository root. All examples work locally except the optional provider request with **--fetch**. Installing packages may require a connection. Use a new output folder for each run and keep your models and private inputs outside the package.
