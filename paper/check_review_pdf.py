@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "ee4515884133a990813134376bbc7e8db28e917ed10af50b2edbaf7c7f33d912"
+REF = "bea3b3210d774905f12502336a16be83412a8fb86776a82a73138006605f8f39"
 TITLE = "SpaceWx-Bench: A Benchmark for Space Weather Forecasts and the Warnings They Support"
 KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/support/benchmark/issue_grid', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
 
@@ -188,7 +188,7 @@ def inspect(document, digest):
     need(all("Figure " + str(i) + ":" in pages[p-1] for i,p in enumerate([1,2,3,4,6],1)), "main figure placement")
     need(all("Table " + str(i) + ":" in pages[p-1] for i,p in enumerate([2,3,4,5,6,7,7],1)), "main table placement")
     need(any("/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/" in u and u.endswith("START-HERE.md") for u in urls), "model example link")
-    need(any(u.endswith("/d4e749a808669da2d87c51ca328e85b5c9c448c2/kits/SpaceWx-Bench-ML.zip") for u in urls)
+    need(any(u.endswith("/22ad17c26ddb9463bb265a59380fcb74af8b9f19/kits/SpaceWx-Bench-ML.zip") for u in urls)
          and "train.py" in guide and "mlp.py" in guide, "ML example")
     need(all(t in body for t in ('0.052%', '66 annual', '16 strict orders', '399 fewer','0.152 nT', '4,594')),
          'external comparisons and rule sensitivity')
