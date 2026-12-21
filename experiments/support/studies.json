@@ -18,7 +18,7 @@
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
     "docs/requirements/scalar.txt": "requirements-scalar.txt"
   },
-  "manifest": "720b7febe0c890cc172419d635798237e5d2aef730215a10512ca990584799c3",
+  "manifest": "cd823fc9b4f87b86c01f582a98821bb9394b0866676a6dfd78074b7d75bbc572",
   "edits": {
     "README.md": [
       [
@@ -101,8 +101,8 @@
     ],
     "START-HERE.md": [
       [
-        8701,
-        9151,
+        10411,
+        10861,
         "Install [proxy requirements](requirements-proxy.txt) or [D1–D3 requirements](requirements-scalar.txt) in a separate environment for the selected route. With verified proxy inputs, run `python wxbench.py trial --source ../inputs --out ../proxy`. The example gets 36 storms at 1,818 false hours. **The paper's proxy comparison, the example predictor and the bundled OMNI trial use different models or inputs.** Their scores need not match.\n"
       ]
     ],
@@ -114,6 +114,11 @@
       ]
     ],
     "docs/ACCESS.md": [
+      [
+        2605,
+        2659,
+        "python -m pip install -r requirements-scalar.txt\n"
+      ],
       [
         643,
         697,
@@ -2698,8 +2703,8 @@
     ],
     "wxbench.py": [
       [
-        19709,
-        19809,
+        21785,
+        21885,
         "        req = \"requirements-proxy.txt\" if route == \"proxy\" else \"requirements-scalar.txt\"\n"
       ],
       [

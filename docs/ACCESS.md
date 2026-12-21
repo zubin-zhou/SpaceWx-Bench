@@ -32,6 +32,23 @@ python wxbench.py run --tasks D1 D2 D3 --cache ../observations --out ../scalar
 
 Only **--fetch** enables observation requests. The first command checks all 251 items and requests at most 249 files on an empty cache, with retries for transient failures. The last two commands use local inputs only. To fit all seven tasks, add **D4 D5 D6 D7** to the task list. To inventory every expected file without accessing your cache use **python wxbench.py data --audit ../inventory.json**.
 
+## Rebuild both paths
+
+For a full local reproduction, start in the extracted starter or checkout with Python 3.11. Check [provider conditions](../SOURCES.md) first. Use fresh output paths and keep the two private caches for subsequent runs.
+
+~~~sh
+python -m pip install -r docs/requirements/scalar.txt
+python wxbench.py data --cache ../observations --fetch --audit ../scalar-files.json
+python wxbench.py run --tasks D1 D2 D3 D4 D5 D6 D7 --cache ../observations --out ../scalar
+python wxbench.py proxy --source ../inputs --reuse-d2 ../observations --fetch --audit ../proxy-files.json
+python wxbench.py doctor proxy --source ../inputs
+python wxbench.py trial --source ../inputs --out ../proxy
+~~~
+
+The first cache needs 249 external files and two bundled vector tables. Of 154 proxy inputs, 15 match D2 by name and SHA-256. With a complete D2 cache this leaves 139 provider files, or **388 distinct external inputs** across both paths. Reuse creates independent copies. A revised cache entry is never replaced. Retry failed fetches with the same cache and a fresh audit path. Omit `--fetch` for offline checks. Inspect `../scalar/run/primary.csv` for all seven scores and `../proxy/verified.json` for the warning trial. The example predictor and the paper's History reference are different models.
+
+**Provenance and use.** The proxy includes 46 monthly ISWA responses for each of quicklook Dst, solar wind plasma and magnetic field. These are historical research inputs. The OMNI2 Dst status in the source guide applies to a different series. Check [WDC Kyoto's rules](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html), including prior contact for publications or presentations using quicklook Dst, and [NASA CCMC's ISWA publication guidance](https://ccmc.gsfc.nasa.gov/tools/ISWA/). Credit the [OMNI and COHO products](https://omniweb.gsfc.nasa.gov/html/citing.html) and retain the access date. Archive the exact editions privately with the receipts and record the release used. For public results share code, source credits, checksums and aggregate scores. Do not include observations in a code release.
+
 ## If verification stops
 
 - **Interrupted or missing file**. Retry with the same cache and a new audit filename or output directory. Completed files that pass verification are skipped. A missing D3 receipt can be reconstructed from matching bytes.

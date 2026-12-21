@@ -37,6 +37,29 @@ Use **NumPy 2.2.6** for these four paths. Install it once with `python -m pip in
 
 ## 3. Bring a predictor
 
+**Inspect a fold first.** From the package root, run this in Python with NumPy installed. D4–D7 use bundled inputs. For D1–D3, pass a second argument such as `wxbench.splits("D2", "../scalar/calendars")` after [rebuilding the calendars](docs/ACCESS.md). Iterate over all folds for a reported score.
+
+~~~python
+import wxbench
+fold = next(wxbench.splits("D7"))
+print(fold.train.columns, fold.train.x.shape, fold.val.x.shape, fold.test.x.shape)
+assert fold.test.y is None and fold.test.weight is None
+~~~
+
+Expect 5,816 training, 5,312 validation and 9,664 test rows with three columns each. Use `fold.train.x`, `.y` and `.weight` with NumPy or scikit-learn. Fit any imputer and scaler on training rows alone. `.mask` marks finite entries.
+
+**PyTorch is optional.** After installing a compatible PyTorch build, continue in the same session.
+
+~~~python
+train = fold.train.loader(batch_size=64, shuffle=True, seed=17)
+test = fold.test.loader(batch_size=256)
+batch = next(iter(train))
+assert set(batch) == {"x", "mask", "index", "y", "weight"}
+assert sum(len(b["index"]) for b in test) == 9664
+~~~
+
+The loader zero-fills missing features and returns the mask separately. Keep the index to preserve row order. For external tools, use `wxbench.py export` to get keyed CSV or NPZ files. Use `wxbench.splits` for the screened training rows used by the primary scorer.
+
 **Start with one predictor on bundled OMNI.** These commands use the same [example](analysis/warnings/example.py). Run them unchanged first. Then copy the example outside the package, edit its **predict** function or replace its fitting code, and pass your copy to both commands with new output paths.
 
 ~~~sh
@@ -87,6 +110,8 @@ This offline check writes a receipt even when files are missing. A nonzero exit 
 python wxbench.py proxy --source ../inputs --fetch --audit ../retrieval-proxy.json
 python wxbench.py doctor proxy --source ../inputs
 ~~~
+
+**Already have D2?** Add `--reuse-d2 ../observations` to the proxy command to copy the 15 matching OMNI2 editions. Only 139 other inputs remain. Reuse works offline too. The helper checks up to three files at a time. Use `--workers 1` on a slow connection. [Rebuild both paths](docs/ACCESS.md#rebuild-both-paths) with a single Python environment.
 
 The helper saves a file only after its digest matches. It never replaces a conflicting file. Retry interrupted requests with a new audit filename. For **different edition** or a provider revision, keep the newer copy separate and recover the registered version from an authorized archive. If that is impossible, report the refit as unavailable. You can still check the published event counts offline with `python wxbench.py coverage`.
 

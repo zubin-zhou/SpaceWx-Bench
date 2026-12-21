@@ -50,7 +50,7 @@ class BenchTest(unittest.TestCase):
         conflict.write_bytes(b"revised")
         audit = self.root / "audit.json"
         with patch.object(bench, "proxy_inventory", return_value=[annual, prefix, month]), \
-                patch("urllib.request.urlopen") as fetch, patch("builtins.print"):
+                patch("urllib.request.urlopen") as fetch, patch("builtins.print"), patch("time.sleep"):
             fetch.side_effect = [io.BytesIO(raw + b"later"), io.BytesIO(b"changed")]
             with self.assertRaises(ValueError):
                 bench.prepare_proxy(folder, True, audit)
@@ -62,13 +62,13 @@ class BenchTest(unittest.TestCase):
             statuses = [r["status"] for r in json.loads(audit.read_bytes())["files"]]
             self.assertEqual(statuses, ["different edition", "fetched", "failed"])
             conflict.write_bytes(raw)
-            fetch.side_effect = [TimeoutError(), io.BytesIO(raw)]
+            fetch.side_effect = [TimeoutError(), TimeoutError(), TimeoutError(), io.BytesIO(raw)]
             with self.assertRaises(ValueError):
                 bench.prepare_proxy(folder, True, None)
             self.assertFalse((folder / month["file"]).exists())
             bench.prepare_proxy(folder, True, None)
             bench.prepare_proxy(folder, True, None)
-            self.assertEqual(fetch.call_count, 4)
+            self.assertEqual(fetch.call_count, 6)
             self.assertIsNone(bench.proxy_problem(folder, month))
             (folder / month["file"]).write_bytes(b"corrupt")
             self.assertEqual(bench.proxy_problem(folder, month), "unreadable")
@@ -76,6 +76,49 @@ class BenchTest(unittest.TestCase):
                 bench.prepare_proxy(folder, True, audit)
 
 
+
+    def test_d2_reuse_is_offline_and_independent(self):
+        import hashlib
+        folder, source = self.root / "private", self.root / "D2"
+        source.mkdir()
+        inventory = bench.proxy_inventory(bench.ROOT / "analysis/history/data/input_manifest.csv")
+        expected = json.loads((bench.ROOT / "spacewx/data/pins.json").read_bytes())["omni"]
+        self.assertEqual(sum(expected.get(r["file"]) == r["sha"] for r in inventory), 15)
+        raw = b"sample\r\n"
+        items = [dict(r, bytes=str(len(raw)), sha=hashlib.sha256(raw).hexdigest()) for r in inventory[:2]]
+        first, second = [r["file"] for r in items]
+        (source / first).write_bytes(raw)
+        (source / second).write_bytes(b"wrong")
+        with patch.object(bench, "proxy_inventory", return_value=items), \
+                patch("urllib.request.urlopen", side_effect=AssertionError), patch("builtins.print"):
+            with self.assertRaises(ValueError):
+                bench.prepare_proxy(folder, False, self.root / "audit.json", self.root, 3)
+            self.assertFalse((folder / second).exists())
+            self.assertEqual((folder / first).read_bytes(), raw)
+            (source / first).write_bytes(b"changed after copy")
+            (source / second).write_bytes(raw)
+            bench.prepare_proxy(folder, False, None, self.root, 2)
+            self.assertEqual((folder / first).read_bytes(), raw)
+            self.assertEqual((folder / second).read_bytes(), raw)
+            self.assertEqual([r["status"] for r in json.loads((self.root / "audit.json").read_bytes())["files"]],
+                             ["reused", "missing"])
+
+    def test_loader(self):
+        try:
+            import torch
+        except ImportError:
+            self.skipTest("PyTorch optional")
+        fold = next(bench.splits("D7"))
+        tr = next(iter(fold.train.loader(batch_size=32, shuffle=True, seed=17)))
+        self.assertEqual(set(tr), {"x", "mask", "index", "weight", "y"})
+        self.assertTrue(torch.isfinite(tr["x"]).all())
+        with self.assertRaises((ValueError, AssertionError, RuntimeError)):
+            fold.test.loader(shuffle=True)
+        indices = []
+        for batch in fold.test.loader(batch_size=512):
+            self.assertEqual(set(batch), {"x", "mask", "index"})
+            indices.extend(batch["index"].tolist())
+        self.assertEqual(indices, list(range(9664)))
 
     def test_inventory(self):
         self.cli("data", "--audit", "inputs.json")

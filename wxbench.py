@@ -377,33 +377,73 @@ def fetch_proxy_file(folder, item):
         install(staged, folder / name)
 
 
-def prepare_proxy(folder, fetch, audit):
+def prepare_proxy(folder, fetch, audit, reuse_d2=None, workers=1):
     import http.client
+    import time
+    from urllib.error import HTTPError
     manifest = ROOT / "analysis/history/data/input_manifest.csv"
     rows = proxy_inventory(manifest)
+    need(workers in (1, 2, 3), "Choose 1 to 3 workers.")
     if audit:
         need(not audit.exists() and audit.resolve() not in {(folder / r["file"]).resolve() for r in rows},
              "Use a new audit path separate from input files.")
     need(not folder.exists() or folder.is_dir(), "Use a directory for --source")
-    if fetch:
+    if reuse_d2:
+        need((reuse_d2 / "D2").is_dir(), "--reuse-d2 expects the parent of D2.")
+        need(folder.resolve() != (reuse_d2 / "D2").resolve(), "Use a separate proxy folder.")
+        if audit:
+            need((reuse_d2 / "D2").resolve() not in audit.resolve().parents, "Keep audits outside D2.")
+    if fetch or reuse_d2:
+        need(ROOT != folder.resolve() and ROOT not in folder.resolve().parents,
+             "Keep your private proxy cache outside the package.")
         folder.mkdir(mode=0o700, parents=True, exist_ok=True)
-    records = []
-    for item in rows:
+
+    def check_item(item):
+        name = item["file"]
         problem = proxy_problem(folder, item)
-        record = dict(file=item["file"], url=item["url"], expected_sha256=item["sha"],
+        record = dict(file=name, url=item["url"], expected_sha256=item["sha"],
                       bytes=int(item["bytes"]), status=problem or "verified")
-        if fetch and problem == "missing":
-            try:
-                fetch_proxy_file(folder, item)
-                record["status"] = proxy_problem(folder, item) or "fetched"
-            except (OSError, ValueError, http.client.HTTPException) as exc:
-                record.update(status="failed", reason=str(exc))
-        records.append(record)
-    failed = [r for r in records if r["status"] not in ("verified", "fetched")]
+        if problem != "missing":
+            return record
+        if reuse_d2 and item["product"] == "OMNI2":
+            source = reuse_d2 / "D2"
+            if proxy_problem(source, item) is None:
+                # Copy rather than link so editing one cache cannot change the other.
+                with tempfile.TemporaryDirectory(dir=folder) as tmp:
+                    staged = Path(tmp) / name
+                    staged.write_bytes((source / name).read_bytes())
+                    need(proxy_problem(Path(tmp), item) is None, "D2 changed while copying " + name)
+                    install(staged, folder / name)
+                record["status"] = "reused"
+                return record
+        if fetch:
+            for attempt in range(2):
+                try:
+                    fetch_proxy_file(folder, item)
+                    record["status"] = proxy_problem(folder, item) or "fetched"
+                    break
+                except (OSError, ValueError, http.client.HTTPException) as exc:
+                    transient = not isinstance(exc, ValueError) and (
+                        not isinstance(exc, HTTPError) or exc.code in {408, 500, 502, 503, 504})
+                    if transient and not attempt:
+                        time.sleep(1)
+                        continue
+                    record.update(status="failed", reason=str(exc))
+                    break
+        return record
+
+    records = []
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for i, record in enumerate(pool.map(check_item, rows), 1):
+            records.append(record)
+            if fetch and (i % 10 == 0 or i == len(rows)):
+                print(f"Checked {i}/{len(rows)} proxy inputs", flush=True)
+    failed = [r for r in records if r["status"] not in ("verified", "fetched", "reused")]
     count = len(records) - len(failed)
     if audit:
         write_json(audit, dict(manifest_sha256=digest(manifest), verified=count, files=records))
-    print(f"Proxy inputs verified: {count}/{len(records)}. Newly fetched: "
+    print(f"Proxy inputs verified: {count}/{len(records)}. Reused from D2: "
+          f"{sum(r['status'] == 'reused' for r in records)}. Newly fetched: "
           f"{sum(r['status'] == 'fetched' for r in records)}.")
     for r in failed[:3]:
         print(r["file"], r["status"], r.get("reason", ""))
@@ -411,8 +451,6 @@ def prepare_proxy(folder, fetch, audit):
         raise ValueError("Use --audit FILE for details. After reviewing provider terms, --fetch requests "
                          "missing files only. Keep revised copies separate. See analysis/history/REBUILD.md.")
     print("Next, run python wxbench.py doctor proxy --source with the same folder.")
-
-
 
 
 def doctor(args):
@@ -531,6 +569,8 @@ def main(argv):
     sub = p.add_subparsers(dest="action", required=True)
     q = sub.add_parser("proxy", help="Check 154 historical files offline or fetch missing copies on request")
     q.add_argument("--source", type=Path, required=True, help="Private flat folder for the proxy files")
+    q.add_argument("--reuse-d2", type=Path, help="Copy matching files from D2 under this observation cache")
+    q.add_argument("--workers", type=int, choices=(1, 2, 3), default=3, help="Maximum concurrent checks (default 3)")
     q.add_argument("--audit", type=Path, help="New JSON receipt with provider URLs, expected hashes and status")
     q.add_argument("--fetch", action="store_true", help="Request missing files only after checking provider terms")
     q = sub.add_parser("doctor", help="Check local prerequisites without downloading, training or scoring")
@@ -566,7 +606,7 @@ def main(argv):
     q.add_argument("--calendars", type=Path)
     a = p.parse_args(argv)
     if a.action == "proxy":
-        return prepare_proxy(a.source, a.fetch, a.audit)
+        return prepare_proxy(a.source, a.fetch, a.audit, a.reuse_d2, a.workers)
     if a.action == "doctor":
         return doctor(a)
     if a.action == "check":
