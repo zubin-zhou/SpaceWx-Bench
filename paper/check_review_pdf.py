@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "6b713365a7e38d099bfd3d819b90d1d5e1a84e5cd4d0d891154f1a9a10c88680"
+REF = "8fc652e220c3b61543dca2cb1aa4beb5af59de35f0af7e0000183ab72891c094"
 TITLE = "SpaceWx-Bench: A Benchmark for Space Weather Forecasts and the Warnings They Support"
 KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/support/benchmark/issue_grid', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
 
@@ -85,7 +85,7 @@ def inspect(document, digest):
         '87 through 239', '150 of these 153', '231 nested', '141 false hours', '1,077',
         '4,840', '29 versus 38', 'about 18 false hours', 'Benchmark access and reproducibility',
     ):
-        moved = ('0.000501', '210', '192', '0.001256', '87 through 239', '150 of these 153', '231 nested')
+        moved = ('0.044416', '0.045068', '111', '0.000501', '210', '192', '0.001256', '87 through 239', '150 of these 153', '231 nested')
         need(text in (" ".join(" ".join(pages[9:]).split()) if text in moved else body), 'result ' + text)
     need(all(t in body for t in ("resolution.html", "compare.py", "detectable gain", "13%", "exploratory")), "paired report")
     need(all(n in " ".join(pages[9:]) for n in ("25.032", "8.065", "126, 127 and 128","8,844","17,688","0.541","0.933","10.231","11.005","35.054","45,189,129","0.12486","0.12492","82,880","6,339","WSA","2.7893","20,792","2,287","2,904","653","5.1875","0.0036","0.0429","2,104","572","0.357","429","282","9,034","154 registered files","model/changes.csv","verified.json","0.000501","0.001256","0.000039","3,289","8,791","0.06838","0.06103","435","398","1,311","1,314","1,116","1,014","978","21,557","0.80")), "appendix precision")
@@ -116,8 +116,9 @@ def inspect(document, digest):
         captions[label] = dict(
             total=len(entries), in_main=sum(i < headings["References"][0] for x, i in entries)
         )
-    need(all(x in body for x in ("59 groups", "104 storms", "24 h quiet gap", "Onset only", "7 / 2", "8 / 3", "981 complete issues", "12.31", "2.64%", "7.11%", "Following an event.")), "group definitions, flux and gaps")
-    need(all(x in body for x in ("From a prediction to a service", "Seven tasks and three replays", "3,289", "127", "24 had identical notice", "The same ridge fit")), "protocol and scope")
+    need(all(x in " ".join(" ".join(pages[9:]).split()) for x in ("2.64%", "7.11%", "3,289", "7,841", "9,648", "37 versus 38")), "outage and edition details")
+    need(all(x in body for x in ("59 groups", "104 storms", "24 h quiet gap", "Onset only", "7 / 2", "8 / 3", "981 complete issues", "12.31", "Following an event.")), "group definitions, flux and gaps")
+    need(all(x in body for x in ("From a prediction to a service", "Seven tasks and three replays", "127", "24 had identical notice", "The same ridge fit")), "protocol and scope")
     need(all(x in pages[19] for x in ("Table 23:", "12.502", "12.310", "1.784", "1.821", "0.109",
               "589,824", "Earlier bulletin coverage", "32,269", "Chronos-2")), "Appendix G")
     need(all(x in pages[17] for x in ("121–123", "143–154", "480–481", "551–553")), "outage list")
@@ -199,6 +200,7 @@ def inspect(document, digest):
     need(all(any(u.endswith("/3cc51099ccefe31bf649ae075a8ec2254de6dcf3/" + k) for u in urls) for k in ("docs/PROTOCOL.md", "analysis/freeze.py")), "protocol links")
     need(all(t in body for t in ("Fixed split", "Annual folds", "What stays frozen?", "R1 comparison", "Joint ceiling", "8,311")), "input and policy guide")
     need(all(t in full for t in ("2,279","1,008 and 945","Reserve","Score only")), "classifier sensitivity and controls")
+    need(all(t in pages[2] for t in ("Forecast scores.", "Service decisions.", "D5/R2", "D6/R3")), "results guide")
     top = pages[0].partition("Abstract")[0]
     has_contact = "@" in top
     placeholder = bool(re.search(
