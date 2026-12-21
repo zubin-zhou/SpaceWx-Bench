@@ -16,7 +16,7 @@ On the historical proxy, Bulletin and History each flag **63 timely positive int
 | [Explore coverage and false hours](analysis/warnings/README.md#explore-the-main-result-offline) | python wxbench.py tradeoff --out ../curve | Open report.html for all allowances and delays |
 | [Score your model offline](analysis/warnings/README.md#try-your-model-offline) | python wxbench.py matched --omni --out ../example_omni | Table 5 retrospective inputs, 22 and 21 events for the references |
 | [Score a model on the historical proxy](analysis/warnings/README.md) | python wxbench.py matched --study ../study --out ../matched | Prepare the registered proxy inputs once |
-| [Test a custom warning service](REPLAY.md) | python wxbench.py storm --out ../warnings | A different calibration and fallback example |
+| [Test a custom warning service](docs/REPLAY.md) | python wxbench.py storm --out ../warnings | A different calibration and fallback example |
 
 Use NumPy 2.2.6 for scoring. Install it with **python -m pip install numpy==2.2.6**. Only the proxy fit needs the [154 original files and extra packages](analysis/warnings/README.md#prepare-private-inputs-once). Output folders must be new.
 
@@ -49,16 +49,16 @@ python wxbench.py run --out ../trial
 
 Open **../trial/run/primary.csv** for scores and **../trial/receipt.json** for package versions, model and code hashes. To run all offline tasks together, use **python wxbench.py run --tasks D4 D5 D6 D7 --out ../offline**. For [D1–D3](docs/ACCESS.md), add a verified observation cache and the [scalar dependencies](requirements-scalar.txt).
 
-Run **python test_bench.py** for offline regression tests of input checks, training masks, prediction keys and score recovery.
+Run **python tests/test_bench.py** for offline regression tests of input checks, training masks, prediction keys and score recovery.
 
 ## 2. Bring a model
 
 Choose one route. Use validation data for preprocessing choices, early stopping and model selection. Report external training data, dates and tuning decisions. These are open historical evaluations. The code separates test labels from features and cannot establish training provenance.
 
-**Python adapter.** Copy [example.py](example.py) outside the package. Edit candidates(task) to return a dictionary mapping each name to a function that fits on train and returns predict(batch). Use train.x, train.mask, train.y and train.weight. Return one finite number per row of batch.x. Use probabilities in [0,1] for D4, D5 and D7 and nonnegative flux for D6. The scorer chooses the candidate separately in each fold. Only run Python code you trust.
+**Python adapter.** Copy [examples/example.py](examples/example.py) outside the package. Edit candidates(task) to return a dictionary mapping each name to a function that fits on train and returns predict(batch). Use train.x, train.mask, train.y and train.weight. Return one finite number per row of batch.x. Use probabilities in [0,1] for D4, D5 and D7 and nonnegative flux for D6. The scorer chooses the candidate separately in each fold. Only run Python code you trust.
 
 ~~~sh
-python wxbench.py run --tasks D7 --model example.py --out ../custom
+python wxbench.py run --tasks D7 --model examples/example.py --out ../custom
 ~~~
 
 **Arrays or CSV.** For external tools, export the same screened inputs that the adapter receives. Use **--format csv** for text tables. In Python, iterate over **wxbench.splits("D7")** after importing wxbench.
@@ -78,6 +78,6 @@ The NPZ files include feature names, finite-value masks and row times. Only trai
 python wxbench.py storm --out ../warnings
 ~~~
 
-Open **../warnings/overview.html**. This example uses bulletin and lead time, a separate D7 specification with Brier loss **0.044416**. After recalibration it detects 22 of 104 storms with 813 false alarm hours. A primary CSV has one prediction per call. Replaying missing files requires additional predictions for alternative inputs. Use the [linked predictor guide](REPLAY.md) for your own model or option-level CSVs.
+Open **../warnings/overview.html**. This example uses bulletin and lead time, a separate D7 specification with Brier loss **0.044416**. After recalibration it detects 22 of 104 storms with 813 false alarm hours. A primary CSV has one prediction per call. Replaying missing files requires additional predictions for alternative inputs. Use the [linked predictor guide](docs/REPLAY.md) for your own model or option-level CSVs.
 
-[Score details](EVALUATION.md) · [R1–R3 and evidence](analysis/README.md) · [Observation history](analysis/history/README.md) · [Sources and credits](SOURCES.md) · [Reproducibility](docs/RELEASE.md)
+[Score details](docs/EVALUATION.md) · [R1–R3 and evidence](analysis/README.md) · [Observation history](analysis/history/README.md) · [Sources and credits](SOURCES.md) · [Reproducibility](docs/RELEASE.md)

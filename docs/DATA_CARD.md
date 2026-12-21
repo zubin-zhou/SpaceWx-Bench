@@ -56,7 +56,7 @@ The repository maintainers review corrections through [issues](https://github.co
 
 ## Interpreting comparisons
 
-The [training disclosure guide](RELEASE.md#training-and-pretraining-disclosure) distinguishes checkpoint availability from the last training observation. Disclose unknown pretraining overlap. The [linked example](../REPLAY.md) uses the standard measurement probability. The [observation-history study](../analysis/history/README.md) separately tests richer inputs on two measurement products.
+The [training disclosure guide](RELEASE.md#training-and-pretraining-disclosure) distinguishes checkpoint availability from the last training observation. Disclose unknown pretraining overlap. The [linked example](REPLAY.md) uses the standard measurement probability. The [observation-history study](../analysis/history/README.md) separately tests richer inputs on two measurement products.
 
 The 67,028 scheduled calls in D1–D7 include repeated targets, clock variants and unavailable labels. R1, R2 and R3 reuse D7, D5 and D6. R1 has 104 events across two partial windows, of which ten reach Kp 7. R2 has 22 positive days among 598 verified days. R3 has 981 complete issues. The same bulletin can affect multiple services. Samples and comparisons overlap.
 

@@ -22,7 +22,7 @@ def staged():
         for name in files:
             src = SUPPORT / name
             if not src.exists():
-                src = ROOT / name
+                src = ROOT / ("docs/START.md" if name == "START.md" else name)
             if not src.resolve().is_relative_to(ROOT) or ".." in Path(name).parts:
                 raise ValueError(name)
             target = stage / name
@@ -40,7 +40,7 @@ def staged():
                         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         text = (ROOT / "pyproject.toml").read_text(encoding="utf8")
         (stage / "pyproject.toml").write_text(
-            text.replace('build-backend = "backend"', 'build-backend = "setuptools.build_meta"')
+            text.replace('readme = "README.md"', 'readme = "START.md"').replace('build-backend = "backend"', 'build-backend = "setuptools.build_meta"')
             .replace('backend-path = ["experiments/support"]', ""), encoding="utf8")
         try:
             os.chdir(stage)

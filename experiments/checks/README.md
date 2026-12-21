@@ -2,7 +2,7 @@
 
 Appendix O is in the [task protocols](../../paper/Protocols.pdf). The [current paper](../../paper/README.md) has separate numbering.
 
-[Start with a model](../../START.md) · [Design](DESIGN.md) · [Release clocks](../episodes/OUTAGES.md) · [Original experiments](../linked/README.md) · [Sources and credit](../episodes/CREDIT.md)
+[Start with a model](../../docs/START.md) · [Design](DESIGN.md) · [Release clocks](../episodes/OUTAGES.md) · [Original experiments](../linked/README.md) · [Sources and credit](../episodes/CREDIT.md)
 
 Use the intact repository. From this folder run **python -B verify.py** in CPython 3.11 with NumPy 2.2.6. The script uses a temporary folder and requires neither internet nor an accelerator. Keep Python assertions enabled. For persistent tables run the following in order with fresh output names.
 

@@ -2,9 +2,9 @@
 
 [Matched-use warnings and Dst controls](decisions/README.md) · Run **python analysis/decisions/check.py** to verify the event counts offline.
 
-[D7 to R1 guide](../REPLAY.md) · [History study](history/README.md) · [D1–D3 access](../docs/ACCESS.md) · [Evidence map](evidence/README.md)
+[D7 to R1 guide](../docs/REPLAY.md) · [History study](history/README.md) · [D1–D3 access](../docs/ACCESS.md) · [Evidence map](evidence/README.md)
 
-From the extracted starter or checkout root, run **python analysis/primary/try_forecast.py --replay --out trial**. Open **trial/overview.html** for probability errors, warning thresholds, storm-level changes and attainable hit gaps against Fusion. For the intact forecast report alone, omit **--replay** and open **trial/report/evaluation.md**. Use [the CSV guide](../EVALUATION.md) to submit predictions.
+From the extracted starter or checkout root, run **python analysis/primary/try_forecast.py --replay --out trial**. Open **trial/overview.html** for probability errors, warning thresholds, storm-level changes and attainable hit gaps against Fusion. For the intact forecast report alone, omit **--replay** and open **trial/report/evaluation.md**. Use [the CSV guide](../docs/EVALUATION.md) to submit predictions.
 
 The [history study](history/README.md) checks a separate comparison using a proxy archive and refitted models. Use a fresh output path for each run. Standard examples and aggregate checks work offline after setup. Use normal Python with assertions enabled. The paper source supports the aggregate checks only.
 
@@ -51,7 +51,7 @@ python analysis/primary/bench.py prepare --sources raw --out calendars
 python analysis/primary/bench.py example --tasks D1 D2 D3 --calendars calendars --out scalar
 ~~~
 
-For a dedicated replay adapter, provide an alternative forecast for each eligible option. For one D7 predictor across all options, see [linked replay](../REPLAY.md). The evaluator supplies the terminal forecast when no option survives. Always Native is a separate policy control in the warning analysis. It keeps the measurement model on every call and selects thresholds again on the same validation budget. A standard entrant cannot change the terminal forecast.
+For a dedicated replay adapter, provide an alternative forecast for each eligible option. For one D7 predictor across all options, see [linked replay](../docs/REPLAY.md). The evaluator supplies the terminal forecast when no option survives. Always Native is a separate policy control in the warning analysis. It keeps the measurement model on every call and selects thresholds again on the same validation budget. A standard entrant cannot change the terminal forecast.
 
 ~~~sh
 python analysis/primary/bench.py replay --tasks R1 R2 R3 --out replay

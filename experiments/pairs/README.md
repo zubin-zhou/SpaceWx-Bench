@@ -1,6 +1,6 @@
 # Comparing models on one shared list of missing reports
 
-[Quick start](../../START.md) · [Paired notebook](../support/examples/notebooks/Paired.ipynb) · [Task protocols](../../paper/Protocols.pdf) · [Study design](DESIGN.md) · [Source terms](../../SOURCES.md)
+[Quick start](../../docs/START.md) · [Paired notebook](../support/examples/notebooks/Paired.ipynb) · [Task protocols](../../paper/Protocols.pdf) · [Study design](DESIGN.md) · [Source terms](../../SOURCES.md)
 
 ## Reproduce Figure 1 and Table 5
 

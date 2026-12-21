@@ -6,7 +6,7 @@ Three complementary capabilities matter.
 
 1. A schedule or a latency rule identifies the eligible issue at each decision.
 2. Reverse links identify every use of a given file, even when it serves as a backup for another call.
-3. Predictions for eligible alternatives and an event definition let the evaluator rescore both services with a single missing-file list. The [notebook](../../walkthrough.ipynb) reads such a list and checks both services against it.
+3. Predictions for eligible alternatives and an event definition let the evaluator rescore both services with a single missing-file list. The [notebook](../../examples/walkthrough.ipynb) reads such a list and checks both services against it.
 
 ## Reproduce the opening comparison
 

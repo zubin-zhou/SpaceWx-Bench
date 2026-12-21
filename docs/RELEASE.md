@@ -1,8 +1,8 @@
 # Reusing a SpaceWx-Bench result
 
-See the [three reproduction paths](../experiments/forecast-audit/README.md). To check the coverage and archive examples, open [Evidence.html](../Evidence.html) locally or run python evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](../experiments/comparisons/external/README.md). These checks use different inputs.
+See the [three reproduction paths](../experiments/forecast-audit/README.md). To check the coverage and archive examples, open [Evidence.html](reports/Evidence.html) locally or run python evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](../experiments/comparisons/external/README.md). These checks use different inputs.
 
-[External coverage and latency checks](../experiments/comparisons/external/README.md) · [Audit model and input gains](../experiments/comparisons/README.md) · [Compare warning services](../Explore.html) · [Rebuild the paper results](../experiments/findings/README.md) · [Use your own model](../START-HERE.md)
+[External coverage and latency checks](../experiments/comparisons/external/README.md) · [Audit model and input gains](../experiments/comparisons/README.md) · [Compare warning services](reports/Explore.html) · [Rebuild the paper results](../experiments/findings/README.md) · [Use your own model](../START-HERE.md)
 
 [First run](../START-HERE.md) · [Task definitions](TASKS.md) · [Data card](DATA_CARD.md) · [Access inventory](access.json) · [Credits](../SOURCES.md)
 
@@ -29,7 +29,7 @@ for line in Path("SHA256SUMS").read_text(encoding="utf8").splitlines():
 print("All listed files match.")
 ~~~
 
-In the **start.py** workflow, the companion_for field in run.json identifies the underlying input release. The model and CLI hashes describe the local run. The [linked runner](../REPLAY.md) records the selected model or CSV route, software versions and result hashes in run.json. Keep that file, the submitted code or CSV hashes and the training declaration together. Report the task and split, target clock, label source, coverage, metric and comparator. For replay, include notice, calibration and file budgets, fallback and decision grouping. Report both endpoints alongside the intact score. Specify the subtraction order. Keep the original order when reading witness lists.
+In the **start.py** workflow, the companion_for field in run.json identifies the underlying input release. The model and CLI hashes describe the local run. The [linked runner](REPLAY.md) records the selected model or CSV route, software versions and result hashes in run.json. Keep that file, the submitted code or CSV hashes and the training declaration together. Report the task and split, target clock, label source, coverage, metric and comparator. For replay, include notice, calibration and file budgets, fallback and decision grouping. Report both endpoints alongside the intact score. Specify the subtraction order. Keep the original order when reading witness lists.
 
 ## Training and pretraining disclosure
 

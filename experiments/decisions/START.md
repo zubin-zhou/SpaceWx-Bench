@@ -2,7 +2,7 @@
 
 For the first model run [download the starter kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) and see the [task guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/START.md). Use **python -m spacewx demo D5 --out trial** in the extracted starter folder. The detailed study below retains its own commands.
 
-[Run the offline model](README.md) · [Paper and replication](../../REPRODUCE.md) · [Task keys and clocks](../support/benchmark/update-tasks.json)
+[Run the offline model](README.md) · [Paper and replication](../../docs/REPRODUCE.md) · [Task keys and clocks](../support/benchmark/update-tasks.json)
 
 Pick a question before downloading observations. A new submission needs the correct calendar and fields. Historical recomputation can use frozen losses. Refitting a learner can require provider files of an exact vintage. The rows below identify representative routes, not a single interchangeable split.
 

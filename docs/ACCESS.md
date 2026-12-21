@@ -46,7 +46,7 @@ Only **--fetch** enables observation requests. The first command checks all 251 
 
 Run `python benchmark.py inputs --json` without network access. The optional `python benchmark.py fetch --tasks D2 --out private` retrieves pinned historical files into a fresh private directory, writes audit.csv and returns a nonzero status on incomplete access.
 
-For these additional commands, use a full checkout. For the environment see [setup](../START.md). Use a fresh output path for each run.
+For these additional commands, use a full checkout. For the environment see [setup](START.md). Use a fresh output path for each run.
 
 ```sh
 python benchmark.py catalog

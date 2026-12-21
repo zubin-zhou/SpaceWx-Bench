@@ -10,7 +10,7 @@ For shared file outages on R1, R2 or R3, use [one CSV interface](../experiments/
 
 [Neural models, costs and paired comparisons](../experiments/neural/README.md) · [Scores](../experiments/neural/results/scores.csv) · [Validation and training costs](../experiments/neural/results/cost.csv)
 
-[Setup](../START.md) · [Runnable example](../experiments/support/examples/notebooks/Develop.ipynb) · [All 13 folds](../experiments/development/manifest.csv) · [Reference scores](LEADERBOARD.md) · [Contribute](../.github/CONTRIBUTING.md)
+[Setup](START.md) · [Runnable example](../experiments/support/examples/notebooks/Develop.ipynb) · [All 13 folds](../experiments/development/manifest.csv) · [Reference scores](LEADERBOARD.md) · [Contribute](../.github/CONTRIBUTING.md)
 
 Use CPython 3.11 and NumPy 2.2.6 for the reference run. In a fresh folder try the **real D5 example**. It fits three models, chooses one by validation Brier loss and scores one fixed test schedule. Each output directory must be new.
 
@@ -38,7 +38,7 @@ All times are UTC. Counts are **forecast decisions**, including unverified test 
 
 **Available offline** after setup are D4, D5, D6 and KP. KP reuses upstream forecasts. It is a downstream blending task. D4 and D5 have a nominal header clock and a five-minute archival allowance. Only values available at that decision can be used. Repeated updates for the same target stay together.
 
-**D1–D3** require [pinned inputs and local preparation](../START.md#local-scalar-training) for real scores. Wind needs 219 files, OMNI2 needs 16 original annual files and D3 needs 14 COHO files plus both trajectories and receipts. Exact versions may disappear. Respect [source terms](../SOURCES.md). Keep local arrays and individual predictions private. You can test shapes and batching first with artificial data in arbitrary units. This fixture has no forecast score.
+**D1–D3** require [pinned inputs and local preparation](START.md#local-scalar-training) for real scores. Wind needs 219 files, OMNI2 needs 16 original annual files and D3 needs 14 COHO files plus both trajectories and receipts. Exact versions may disappear. Respect [source terms](../SOURCES.md). Keep local arrays and individual predictions private. You can test shapes and batching first with artificial data in arbitrary units. This fixture has no forecast score.
 
 ~~~python
 from spacewx import sample
@@ -68,7 +68,7 @@ python experiments/development/check_inputs.py D2 --source PATH --json
 python experiments/development/check_inputs.py D3 --source PATH --json
 ~~~
 
-D1 checks 219 Wind files, D2 checks 16 OMNI2 files, and D3 checks 14 COHO inputs plus two trajectory files and their provenance. Inspect missing files, changed digests and mismatched receipts separately. A Wind prefix match alone requires a separate copy of the original length verified against its digest. Keep newer editions separate. Passing the identity check is only a preparation step. See [local training](../START.md#local-scalar-training) and [access terms](../SOURCES.md).
+D1 checks 219 Wind files, D2 checks 16 OMNI2 files, and D3 checks 14 COHO inputs plus two trajectory files and their provenance. Inspect missing files, changed digests and mismatched receipts separately. A Wind prefix match alone requires a separate copy of the original length verified against its digest. Keep newer editions separate. Passing the identity check is only a preparation step. See [local training](START.md#local-scalar-training) and [access terms](../SOURCES.md).
 
 ## Use a model
 

@@ -1,6 +1,6 @@
 # SpaceWx-Bench · When Do Forecast Updates Help?
 
-[Paper, 8 pages plus references and appendices](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable ACM source](../../paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Six tasks and source requirements](../decisions/START.md) · [Checks and hashes](platforms.json)
+[Paper, 8 pages plus references and appendices](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Six tasks and source requirements](../decisions/START.md) · [Checks and hashes](platforms.json)
 
 **Would you add another sensor, keep an update during outages or act on more warnings?** Hold the prediction deadline and target fixed, replace one component, and keep the alternative available at that time. A missing input calls for a backup. A missing verification calls for a bound or an explicit change of population.
 
@@ -25,4 +25,4 @@ python -IBS experiments/decisions/participant.py reference demo
 
 1. Run [Decisions](../decisions/README.md#recompute-the-entire-supplement) on the untouched kit for D2, D6 and the example in Section 8. This also checks all input keys, negative cases, two paired block implementations and forward versus reverse outage optimization.
 2. Extract [Alerts](../../kits/SpaceWx-Bench-Alerts.zip) separately. Follow [METHODS.md](METHODS.md) to reproduce daily forecasts, ROC diagnostics, historical decision rules and orbit summaries for Appendix L. Rebuilding the D3 join requires the restricted historical files.
-3. See the [study index](../../REPRODUCE.md) for the other numerical comparisons. The [layout checker](check_review_pdf.py) uses PyMuPDF 1.26.5. Exit code 2 indicates pending bylines.
+3. See the [study index](../../docs/REPRODUCE.md) for the other numerical comparisons. The [layout checker](check_review_pdf.py) uses PyMuPDF 1.26.5. Exit code 2 indicates pending bylines.

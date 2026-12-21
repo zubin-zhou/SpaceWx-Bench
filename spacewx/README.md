@@ -1,6 +1,6 @@
 # The Python package
 
-From the parent folder run `python -m spacewx list`. See the [CLI guide](../START.md) for runnable examples. A full checkout and the extracted starter both include the following modules.
+From the parent folder run `python -m spacewx list`. See the [CLI guide](../docs/START.md) for runnable examples. A full checkout and the extracted starter both include the following modules.
 
 | Layer | Read first | Responsibility |
 |---|---|---|

@@ -27,7 +27,7 @@ python experiments/unified/time/run_all.py time-out
 
 [Public Kp and D5 comparison](fair/README.md) keeps the same outages for every entry. Conditional Kp audits can change the eligible set when the protected roster changes.
 
-[First score](../START.md) · [Reproduce a figure](../REPRODUCE.md) · [Python package](../spacewx/README.md) · [Examples](support/examples/README.md)
+[First score](../docs/START.md) · [Reproduce a figure](../docs/REPRODUCE.md) · [Python package](../spacewx/README.md) · [Examples](support/examples/README.md)
 
 For the paper, start with [boundary](boundary/README.md) for shared losses across services and policies, [choice](choice/README.md#add-one-service-with-a-csv) for entering a service or **development/ridge** for the five rosters. The **pairs** study supports the separate [task protocols](../paper/Protocols.pdf). For comparisons on explicit train, validation and test partitions start with **development**, then **neural**. **stressnet** evaluates selected models on the same missing files. Its [order study](stressnet/orders/README.md) changes which candidates enter validation first.
 

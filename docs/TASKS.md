@@ -1,6 +1,6 @@
 # Task registry
 
-[Use one model for D7 and R1](../REPLAY.md) · [Check the history study](../analysis/history/README.md) · [Access the data](ACCESS.md)
+[Use one model for D7 and R1](REPLAY.md) · [Check the history study](../analysis/history/README.md) · [Access the data](ACCESS.md)
 
 The paper uses R1, R2 and R3 for reliability evaluations of D7, D5 and D6. Stored codes T1, T2 and T3 remain valid. Use R2 for the matched flare fit. The all and matrix commands use the wider development fit.
 

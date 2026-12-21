@@ -1,26 +1,26 @@
 # SpaceWx-Bench | Start here
 
-[Use one predictor for D7 and R1](REPLAY.md) · [Verify the observation-history study](analysis/history/README.md) · [Primary scores, paired intervals and warning policies](analysis/README.md)
+[Use one predictor for D7 and R1](REPLAY.md) · [Verify the observation-history study](../analysis/history/README.md) · [Primary scores, paired intervals and warning policies](../analysis/README.md)
 
-Run **python analysis/history/check.py** from the checkout root for the history and shared-outage results. Use **python analysis/audit.py** for the reference scores, **python analysis/audit.py intervals** for the paired comparisons and **python analysis/audit.py warnings --out ../warnings** for the original warning services. The [access guide](docs/ACCESS.md) covers the 249 provider files and two preserved JPL tables needed to prepare D1–D3.
+Run **python analysis/history/check.py** from the checkout root for the history and shared-outage results. Use **python analysis/audit.py** for the reference scores, **python analysis/audit.py intervals** for the paired comparisons and **python analysis/audit.py warnings --out ../warnings** for the original warning services. The [access guide](ACCESS.md) covers the 249 provider files and two preserved JPL tables needed to prepare D1–D3.
 
-To check the coverage and archive examples, open [Evidence.html](Evidence.html) locally or run python evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](experiments/comparisons/external/README.md). These checks use different inputs.
+To check the coverage and archive examples, open [Evidence.html](reports/Evidence.html) locally or run python tools/evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](../experiments/comparisons/external/README.md). These checks use different inputs.
 
-[External coverage and latency checks](experiments/comparisons/external/README.md) · [Audit model and input gains](experiments/comparisons/README.md) · [Compare warning services](Explore.html) · [Rebuild the paper results](experiments/findings/README.md) · [Use your own model](START-HERE.md)
+[External coverage and latency checks](../experiments/comparisons/external/README.md) · [Audit model and input gains](../experiments/comparisons/README.md) · [Compare warning services](reports/Explore.html) · [Rebuild the paper results](../experiments/findings/README.md) · [Use your own model](../START-HERE.md)
 
-[Run the starter](START-HERE.md) · [Notebook](walkthrough.ipynb) · [Versions and credit](docs/RELEASE.md) · [Paper and reproduction map](paper/README.md) · [Historical checks](experiments/atlas/README.md)
+[Run the starter](../START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Versions and credit](RELEASE.md) · [Paper and reproduction map](../paper/README.md) · [Historical checks](../experiments/atlas/README.md)
 
-[Paper and figure sources](paper/README.md) · [Data card](docs/DATA_CARD.md) · [Event cases and validation](experiments/validation/README.md) · Use `python benchmark.py validate --out checks` with Python 3.11 and NumPy 2.2.6.
+[Paper and figure sources](../paper/README.md) · [Data card](DATA_CARD.md) · [Event cases and validation](../experiments/validation/README.md) · Use `python benchmark.py validate --out checks` with Python 3.11 and NumPy 2.2.6.
 
-[Single-command examples for D1–D7 and R1–R3](experiments/value/README.md) · [Resource comparison](experiments/value/COMPARISON.md)
+[Single-command examples for D1–D7 and R1–R3](../experiments/value/README.md) · [Resource comparison](../experiments/value/COMPARISON.md)
 
 Run `python benchmark.py tables --out tables` with Python alone. With NumPy 2.2.6 run `python benchmark.py audit --out review`. Open review/README.md for the results.
 
 ## Detailed workflows
 
-[Task registry](docs/TASKS.md) · [Scores, outages and physical references](experiments/unified/scope/README.md)
+[Task registry](TASKS.md) · [Scores, outages and physical references](../experiments/unified/scope/README.md)
 
-[Paper and figure guide](paper/README.md) · [Protocol sensitivity](experiments/unified/stability/README.md) · [Later decisions](experiments/unified/decision/README.md)
+[Paper and figure guide](../paper/README.md) · [Protocol sensitivity](../experiments/unified/stability/README.md) · [Later decisions](../experiments/unified/decision/README.md)
 
 Use R1 (Kp), R2 (X1+ flare days) and R3 (F10.7), stored as T1, T2 and T3, with python benchmark.py core --out numbered. T2 uses training rows matched to entrants. The core is a small example with six T1 services. Rebuild the paper's eleven-service study and the paired time analysis from the repository root in an x64 MSVC tools shell.
 
@@ -29,30 +29,30 @@ python benchmark.py study --out scores
 python experiments/unified/time/run_all.py time-out
 ~~~
 
-[Time blocks, omissions and fixed actions](experiments/unified/time/README.md) · [Figures and tables](paper/README.md#locate-the-evidence)
+[Time blocks, omissions and fixed actions](../experiments/unified/time/README.md) · [Figures and tables](../paper/README.md#locate-the-evidence)
 
-**Start with the [three-task evaluator](experiments/unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python benchmark.py matrix --out core` to check the separate 48-pair development comparison with the broader D5 fit. The checkout and current comparison kit use joint KP calibration. KP demo and compare accept --per-lead for separate caps.
+**Start with the [three-task evaluator](../experiments/unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python benchmark.py matrix --out core` to check the separate 48-pair development comparison with the broader D5 fit. The checkout and current comparison kit use joint KP calibration. KP demo and compare accept --per-lead for separate caps.
 
 ## Additional studies and tools
 
-[Ranking reliability, additional services, event definitions and external tasks](experiments/reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. Use the full repository for the protocol sweep and annual decision tests.
+[Ranking reliability, additional services, event definitions and external tasks](../experiments/reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. Use the full repository for the protocol sweep and annual decision tests.
 
-**Compare two models on KP, D5 or D6.** [Prepare, submit and replay](experiments/certify/README.md) from the repository or [comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip). Use `python experiments/certify/run.py demo D5 --out trial-days` with NumPy 2.2.6.
+**Compare two models on KP, D5 or D6.** [Prepare, submit and replay](../experiments/certify/README.md) from the repository or [comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip). Use `python experiments/certify/run.py demo D5 --out trial-days` with NumPy 2.2.6.
 
-[Explore detection curves, false coverage and outage-aware training](experiments/cost/README.md) on the same calendars.
+[Explore detection curves, false coverage and outage-aware training](../experiments/cost/README.md) on the same calendars.
 
 Use the folder containing **spacewx/**. Start with D5 for a complete offline example, including verification. Each command that creates results expects an unused output path.
 
 | I want to | Start here | Requirements |
 |---|---|---|
 | Get a score | [First demonstration](#get-a-score-offline) · [Choose a task](#choose-a-task) | Python 3.11 |
-| Work interactively | [Nine notebooks](experiments/support/examples/notebooks/README.md) | Jupyter kernel |
-| Train and select a model | [Splits and exports](docs/DATASETS.md) · [Reference scores](docs/LEADERBOARD.md) | NumPy for D4, D5, D6 and KP |
+| Work interactively | [Nine notebooks](../experiments/support/examples/notebooks/README.md) | Jupyter kernel |
+| Train and select a model | [Splits and exports](DATASETS.md) · [Reference scores](LEADERBOARD.md) | NumPy for D4, D5, D6 and KP |
 | Bring predictions | [CSV or Python](#try-your-own-model) · [D1–D3 setup](#local-scalar-training) | Additional local files for D1–D3 |
-| Run a saved network | [Predict without training](experiments/neural/README.md) | NumPy |
-| Test common outages | [Paired scorer](#compare-models-on-the-same-missing-reports) · [Neural study](experiments/stressnet/README.md) · [Candidate order](experiments/stressnet/orders/README.md) | NumPy |
+| Run a saved network | [Predict without training](../experiments/neural/README.md) | NumPy |
+| Test common outages | [Paired scorer](#compare-models-on-the-same-missing-reports) · [Neural study](../experiments/stressnet/README.md) · [Candidate order](../experiments/stressnet/orders/README.md) | NumPy |
 
-For numerical checks use NumPy 2.2.6. The wheel installs the Python package. Use the extracted starter or a checkout for notebooks, experiment scripts and [checks](experiments/support/examples/tests/README.md).
+For numerical checks use NumPy 2.2.6. The wheel installs the Python package. Use the extracted starter or a checkout for notebooks, experiment scripts and [checks](../experiments/support/examples/tests/README.md).
 
 ## Get a score offline
 
@@ -63,13 +63,13 @@ python -m spacewx demo D5 --model alternative --out second
 python -m spacewx.selftest
 ```
 
-Compare **trial/scores/scores.csv** and **second/scores/scores.csv** by period, clock, cycle and label source. Lower Brier loss is better. Both use 4,840 test decisions, including repeated forecasts for the same day. The first uses the latest value with a training-rate fallback. The second fits a smoothed event rate per value bin using dated training examples. These four commands need no packages, account, model download or accelerator. For a guided example open [D5.ipynb](experiments/support/examples/notebooks/D5.ipynb) with a Python kernel in this folder.
+Compare **trial/scores/scores.csv** and **second/scores/scores.csv** by period, clock, cycle and label source. Lower Brier loss is better. Both use 4,840 test decisions, including repeated forecasts for the same day. The first uses the latest value with a training-rate fallback. The second fits a smoothed event rate per value bin using dated training examples. These four commands need no packages, account, model download or accelerator. For a guided example open [D5.ipynb](../experiments/support/examples/notebooks/D5.ipynb) with a Python kernel in this folder.
 
-**Reproduce the paired example in the technical guide.** [Compare models on the same missing reports](#compare-models-on-the-same-missing-reports) with NumPy. The additional [paired notebook](experiments/support/examples/notebooks/Paired.ipynb) accepts a forecast for every possible surviving report.
+**Reproduce the paired example in the technical guide.** [Compare models on the same missing reports](#compare-models-on-the-same-missing-reports) with NumPy. The additional [paired notebook](../experiments/support/examples/notebooks/Paired.ipynb) accepts a forecast for every possible surviving report.
 
 ## Replay the current paper
 
-To test an external probability file, follow [one CSV from training to joint warning bounds](experiments/choice/README.md#add-one-service-with-a-csv). For a sample bilingual report, run `python experiments/choice/entrant.py joint --demo --panel fixed-year25 --lost 175 535 --out view` and open view/index.html.
+To test an external probability file, follow [one CSV from training to joint warning bounds](../experiments/choice/README.md#add-one-service-with-a-csv). For a sample bilingual report, run `python experiments/choice/entrant.py joint --demo --panel fixed-year25 --lost 175 535 --out view` and open view/index.html.
 
 Use a full checkout or [extract the complete choice kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip). This study has its own calendar, forecast bank and participant interface. From that root with NumPy 2.2.6, try the following examples. For a no-install view, download the [interactive page](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html) and open it locally.
 
@@ -79,11 +79,11 @@ python experiments/choice/replay.py --panel fixed-year26 --case unchanged --out 
 python experiments/choice/compare.py --case third-run
 ~~~
 
-The first command checks both shortest examples with the same false alerts and all ranks preserved. The second keeps the 2026 leader first but drops six timely detections. The third compares an updated fit to alerting at a numerical bulletin value of Kp 5. These are three distinct tests. To try your own model, supply probabilities for every candidate bulletin in [the CSV interface](experiments/choice/README.md#add-one-service-with-a-csv). [Paper, tables and code](paper/README.md)
+The first command checks both shortest examples with the same false alerts and all ranks preserved. The second keeps the 2026 leader first but drops six timely detections. The third compares an updated fit to alerting at a numerical bulletin value of Kp 5. These are three distinct tests. To try your own model, supply probabilities for every candidate bulletin in [the CSV interface](../experiments/choice/README.md#add-one-service-with-a-csv). [Paper, tables and code](../paper/README.md)
 
 ## Choose a task
 
-The table below describes the original demo and export commands. The separate [development workflow](docs/DATASETS.md) splits those historical pools and supplies extra D6 history.
+The table below describes the original demo and export commands. The separate [development workflow](DATASETS.md) splits those historical pools and supplies extra D6 history.
 
 | Code | First available problem | Training and evaluation | Files you supply |
 |---|---|---|---|
@@ -99,17 +99,17 @@ Each row describes a supported experiment. For the other clocks, targets, longer
 
 ### If an upstream edition changes
 
-Use the exact edition specified in the source manifests and follow [source-specific terms](SOURCES.md). D1–D3 keep observations local. If a provider replaces Wind, OMNI2, COHO or ephemeris files, use a verified local copy or the [published comparisons](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/REPRODUCE.md). A published summary cannot grade a new prediction. For an immediately trainable example use the KP training split or the D4/D5 alternative. For a continuous target try D6. These are different tasks and must retain their own labels. D4–D6 and KP include the eligible historical views and held-out verification needed for the listed examples.
+Use the exact edition specified in the source manifests and follow [source-specific terms](../SOURCES.md). D1–D3 keep observations local. If a provider replaces Wind, OMNI2, COHO or ephemeris files, use a verified local copy or the [published comparisons](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/REPRODUCE.md). A published summary cannot grade a new prediction. For an immediately trainable example use the KP training split or the D4/D5 alternative. For a continuous target try D6. These are different tasks and must retain their own labels. D4–D6 and KP include the eligible historical views and held-out verification needed for the listed examples.
 
 ## Guided notebooks
 
-[D1](experiments/support/examples/notebooks/D1.ipynb) · [D2](experiments/support/examples/notebooks/D2.ipynb) · [D3](experiments/support/examples/notebooks/D3.ipynb) · [D4](experiments/support/examples/notebooks/D4.ipynb) · [D5](experiments/support/examples/notebooks/D5.ipynb) · [D6](experiments/support/examples/notebooks/D6.ipynb) · [KP](experiments/support/examples/notebooks/KP.ipynb)
+[D1](../experiments/support/examples/notebooks/D1.ipynb) · [D2](../experiments/support/examples/notebooks/D2.ipynb) · [D3](../experiments/support/examples/notebooks/D3.ipynb) · [D4](../experiments/support/examples/notebooks/D4.ipynb) · [D5](../experiments/support/examples/notebooks/D5.ipynb) · [D6](../experiments/support/examples/notebooks/D6.ipynb) · [KP](../experiments/support/examples/notebooks/KP.ipynb)
 
-Open a notebook from experiments/support/examples/notebooks/ or the repository root. See the [notebook guide](experiments/support/examples/notebooks/README.md). For D1–D3 follow the local **prepare** step below. The other four work with just a Python kernel. The CLI does not require Jupyter.
+Open a notebook from experiments/support/examples/notebooks/ or the repository root. See the [notebook guide](../experiments/support/examples/notebooks/README.md). For D1–D3 follow the local **prepare** step below. The other four work with just a Python kernel. The CLI does not require Jupyter.
 
 ## Train a model on historical data
 
-[Task cards and split rules](docs/DATASETS.md) · [Notebook](experiments/support/examples/notebooks/Develop.ipynb) · [Reference scores](docs/LEADERBOARD.md) · [Contribute](.github/CONTRIBUTING.md)
+[Task cards and split rules](DATASETS.md) · [Notebook](../experiments/support/examples/notebooks/Develop.ipynb) · [Reference scores](LEADERBOARD.md) · [Contribute](../.github/CONTRIBUTING.md)
 
 D4, D5, D6 and the linked KP task include training, validation and test inputs. D1–D3 offer artificial practice windows offline and use pinned local observations for scoring. Use CPython 3.11 with NumPy 2.2.6 for the reference examples.
 
@@ -119,13 +119,13 @@ python -m spacewx develop D5 --out first-fit
 python -m spacewx export-splits D5 --format npz --out arrays-d5
 ~~~
 
-For D5 expect **2,832 train / 2,544 validation / 4,840 test**. Inspect first-fit/selection.json and first-fit/scores/scores.csv. Test exports omit verification labels. Read [how to fit your own model](docs/DATASETS.md#use-a-model) before comparing results.
+For D5 expect **2,832 train / 2,544 validation / 4,840 test**. Inspect first-fit/selection.json and first-fit/scores/scores.csv. Test exports omit verification labels. Read [how to fit your own model](DATASETS.md#use-a-model) before comparing results.
 
 To work outside this folder, install from the extracted root with **python -m pip install .** or download the [wheel](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/spacewx_bench-2026.12.17-py3-none-any.whl) and run **python -m pip install spacewx_bench-2026.12.17-py3-none-any.whl**. The wheel needs NumPy. PyArrow and PyTorch are optional for Parquet and DataLoader respectively. The [standard-library demo](#get-a-score-offline) runs directly from source.
 
 ## Run a pretrained neural model
 
-[Neural models, costs and paired comparisons](experiments/neural/README.md) · [Scores](experiments/neural/results/scores.csv) · [Validation and training costs](experiments/neural/results/cost.csv)
+[Neural models, costs and paired comparisons](../experiments/neural/README.md) · [Scores](../experiments/neural/results/scores.csv) · [Validation and training costs](../experiments/neural/results/cost.csv)
 
 From the extracted root with Python 3.11 and NumPy, run the following. No PyTorch installation or new data is needed for the four packaged tasks. Try D4, D5, D6 or KP and choose a new output directory each time.
 
@@ -175,11 +175,11 @@ Use `for train, cases in data.folds()` to inspect a fold. For bulletin tasks tra
 
 ### Check a local edition
 
-From the full checkout, run `python experiments/development/check_inputs.py D1` to list the expected files. Add `--source PATH --json` to inspect a local source folder. Use D2 or D3 to check their editions. This does not download, alter, or truncate source files. See [how to read the report](docs/DATASETS.md#verify-local-editions).
+From the full checkout, run `python experiments/development/check_inputs.py D1` to list the expected files. Add `--source PATH --json` to inspect a local source folder. Use D2 or D3 to check their editions. This does not download, alter, or truncate source files. See [how to read the report](DATASETS.md#verify-local-editions).
 
 ## Compare warnings without compiling
 
-[Fixed public comparison](experiments/fair/README.md) accepts your probabilities for Kp or daily flare peaks. [Conditional replay](experiments/boundary/README.md) instead preserves selected model orders.
+[Fixed public comparison](../experiments/fair/README.md) accepts your probabilities for Kp or daily flare peaks. [Conditional replay](../experiments/boundary/README.md) instead preserves selected model orders.
 
 ## Local scalar training
 
@@ -207,7 +207,7 @@ D3 **orbit** separately compares against a 72 h forecast with a 400 km/s termina
 
 ## Compare models on the same missing reports
 
-With CPython 3.11 and NumPy 2.2.6, run from the extracted folder. All the inputs for these commands are included. No accelerator or network is needed. [Walk through a submission](experiments/support/examples/notebooks/Paired.ipynb).
+With CPython 3.11 and NumPy 2.2.6, run from the extracted folder. All the inputs for these commands are included. No accelerator or network is needed. [Walk through a submission](../experiments/support/examples/notebooks/Paired.ipynb).
 
 ~~~sh
 python -m spacewx paper --out paper-test
@@ -219,7 +219,7 @@ python -m spacewx.paired.test
 
 Read **summary.csv** first. Positive favors the first model. A positive minimum means it wins for every allowed list on this archive. A negative minimum with a positive maximum means the order can reverse. **report.json** identifies both missing lists, the fallback, sample sizes, integer scale and forecast hash. Each **min.csv** or **max.csv** trace gives the selected option and both forecasts for every scheduled use. Divide the sum of gain_units by the denominator. **replay** checks the sealed forecasts and traces and solves both endpoints again. File hashes detect changes relative to the saved report. They do not prevent use of future information by a submitter.
 
-**paper** tests [Figure 1 and Table 5 in the task protocols](paper/Protocols.pdf), the 2025 header example, 24 and 48 h with equal weight. The joint model gains 2.182 over raw native, 1.424 over calibration on all training rows and 1.473 over calibration on the same covered training rows, in Brier points times 1,000. Against the last comparator the minima are +0.597, −0.232 and −1.131 at one, two and unrestricted runs of up to 33 losses in total. The first unrestricted nonpositive result is at ten. Against tuned the two-run minimum is +0.197. Against boost it is +0.168. Neither comparison stays positive with unrestricted runs. These are outcome-informed historical stresses. Actual delivery probabilities are unknown.
+**paper** tests [Figure 1 and Table 5 in the task protocols](../paper/Protocols.pdf), the 2025 header example, 24 and 48 h with equal weight. The joint model gains 2.182 over raw native, 1.424 over calibration on all training rows and 1.473 over calibration on the same covered training rows, in Brier points times 1,000. Against the last comparator the minima are +0.597, −0.232 and −1.131 at one, two and unrestricted runs of up to 33 losses in total. The first unrestricted nonpositive result is at ten. Against tuned the two-run minimum is +0.197. Against boost it is +0.168. Neither comparison stays positive with unrestricted runs. These are outcome-informed historical stresses. Actual delivery probabilities are unknown.
 
 ### Submit forecasts in a CSV
 
@@ -246,7 +246,7 @@ The following teaching example **stress KP** uses the raw classifier as its refe
 
 ## When can the same missing reports change three rankings?
 
-[Shared outage study](experiments/stressnet/README.md) · [All paired ranges](experiments/stressnet/results/ranges.csv) · [Joint counts](experiments/stressnet/results/joint.csv)
+[Shared outage study](../experiments/stressnet/README.md) · [All paired ranges](../experiments/stressnet/results/ranges.csv) · [Joint counts](../experiments/stressnet/results/joint.csv)
 
 From the starter root with Python 3.11 and NumPy 2.2.6 replay a list of 21 missing NOAA reports. Inspect **joint-demo/summary.csv** for the three seed-specific contrasts and their mean. The ranking switches under the mean losses on all three tasks. This example takes two runs in eligible file order but three if gaps break a run. The result depends on candidate selection and fallback.
 
@@ -270,10 +270,10 @@ D6 stress covers 981 complete active release days, not all 1,004 days. Losing to
 
 ## Datasets
 
-The [task cards](docs/DATASETS.md#task-cards) use D1, D2 and D3 for source identifiers C1, C2 and C5. SEP and CME have separate event protocols. See [source records](SOURCES.md) before redistributing inputs.
+The [task cards](DATASETS.md#task-cards) use D1, D2 and D3 for source identifiers C1, C2 and C5. SEP and CME have separate event protocols. See [source records](../SOURCES.md) before redistributing inputs.
 
 ## Reuse and credit
 
-See [data sources and rights](SOURCES.md), [bulletin providers](docs/UPDATE-SOURCES.md), [radio sources](experiments/records/solar/SOURCES.md), [credits](experiments/episodes/CREDIT.md) and [licence](LICENSE). Retain attribution and source-specific restrictions. Original code is MIT. No receipt logs or restricted observations are provided. Internal replay does not demonstrate external adoption.
+See [data sources and rights](../SOURCES.md), [bulletin providers](UPDATE-SOURCES.md), [radio sources](../experiments/records/solar/SOURCES.md), [credits](../experiments/episodes/CREDIT.md) and [licence](../LICENSE). Retain attribution and source-specific restrictions. Original code is MIT. No receipt logs or restricted observations are provided. Internal replay does not demonstrate external adoption.
 
 **Troubleshooting.** Run `python -m spacewx list` at the extracted root. For an existing output choose another directory. A provider error affects only that local task. Official paper comparisons, annual D2 validation and sensitivity intervals have their own [reproduction guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/REPRODUCE.md).

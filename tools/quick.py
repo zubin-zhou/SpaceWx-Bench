@@ -1,7 +1,7 @@
 """Compare two precomputed R1 services. Requires only Python 3.9+."""
 import csv,hashlib,argparse,sys
 from pathlib import Path
-here=Path(__file__).resolve().parent
+here=Path(__file__).resolve().parents[1]
 def load(key):
  with (here/'results'/key).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 def value(r,c,gap=False):
@@ -28,7 +28,7 @@ def main():
  x=ap.parse_args()
  if x.a==x.b:ap.error('Choose two different services.')
  if x.verify:
-  entries=(here/'SHA256SUMS').read_text(encoding='utf8').splitlines()
+  entries=(here/'experiments/support/SHA256SUMS').read_text(encoding='utf8').splitlines()
   for line in entries:
    file=here/line[66:]
    if not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest()!=line[:64]:ap.error('Checksum failed for '+line[66:])
@@ -37,5 +37,5 @@ def main():
  print('R1',x.year,'|',x.a,'minus',x.b,'|',('utility in hours at '+str(x.cost)+' h/hit') if x.cost else 'timely hits')
  print('Intact %+d | Actual slot deletion %+d | Shared stress [%+d, %+d]'%r)
  print('Positive favors',x.a+'.','Stress allows up to 5% of files in at most two runs.')
- print('The recorded gap pattern is evaluated separately. Open Explore.html for all services.')
+ print('The recorded gap pattern is evaluated separately. Open docs/reports/Explore.html for all services.')
 if __name__=='__main__':main()

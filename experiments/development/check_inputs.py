@@ -156,7 +156,7 @@ def main():
                 print(
                     "Wind has extra rows. In a separate cache retain only the verified prefix length shown by --json."
                 )
-            print("If unavailable, use the practice data or published summaries. See START.md.")
+            print("If unavailable, use the practice data or published summaries. See docs/START.md.")
         else:
             print("Inventory only. Use --source to check local files.")
     return 2 if out["matched"] is False else 0

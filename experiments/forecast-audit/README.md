@@ -22,7 +22,7 @@ Times are rounded examples on Windows, excluding setup, data acquisition and cal
 
 ## Rebuild inputs
 
-Use the [project environment](../../START.md) with Python 3.11 and NumPy 2.2.6 for loading and scoring. R1 needs no Torch or LightGBM. For D2 add LightGBM 4.6.0 and SciPy 1.15.3. For D3 point --torch-python at the executable in a second environment with NumPy 2.0.2 and PyTorch 2.7.0. The original CPU fits used Python 3.9.2. Training results can vary with the numerical libraries. The script writes the scores before comparing them with the published estimates.
+Use the [project environment](../../docs/START.md) with Python 3.11 and NumPy 2.2.6 for loading and scoring. R1 needs no Torch or LightGBM. For D2 add LightGBM 4.6.0 and SciPy 1.15.3. For D3 point --torch-python at the executable in a second environment with NumPy 2.0.2 and PyTorch 2.7.0. The original CPU fits used Python 3.9.2. Training results can vary with the numerical libraries. The script writes the scores before comparing them with the published estimates.
 
 To prepare D2 or D3 from verified local provider files, run the applicable line with a new destination. Substitute your input paths. The D2 wind directory must contain the exact train.csv, test.csv and README.md identified by [the wind manifest](../comparisons/external/sources.json). The [D2 guide](../comparisons/external/README.md) describes acquisition and checksum checks.
 

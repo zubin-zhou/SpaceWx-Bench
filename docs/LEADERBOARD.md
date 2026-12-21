@@ -23,11 +23,11 @@ The table below covers two introductory baselines. See the neural comparison abo
 | D6 21 h | 1,004 / 1,004 | MAE sfu | 77.96722 | 7.95055 |
 | KP 2025 header 24 h GFZ | 2,664 / 2,664 | Brier | 0.05324 | 0.05160 |
 
-The constant is the fold's weighted training average, including for MAE. It is a basic check. In D1 it beats the example ridge. Solar activity changes sharply between D6 development and test. The full scorer also compares persistence, which achieves **7.71414 sfu** at 21 h and beats the example ridge. Differences here have no uncertainty or significance guarantee. For conclusions about report loss use the separate [paired experiment](../START.md#compare-models-on-the-same-missing-reports).
+The constant is the fold's weighted training average, including for MAE. It is a basic check. In D1 it beats the example ridge. Solar activity changes sharply between D6 development and test. The full scorer also compares persistence, which achieves **7.71414 sfu** at 21 h and beats the example ridge. Differences here have no uncertainty or significance guarantee. For conclusions about report loss use the separate [paired experiment](START.md#compare-models-on-the-same-missing-reports).
 
 ## Reproduce
 
-Run at the extracted root with CPython 3.11 and NumPy 2.2.6. The first command covers the four packaged tasks. The second uses all seven entries after [preparing](../START.md#local-scalar-training) local/D1, local/D2 and local/D3. Compare the two files under each output's summary directory with the linked CSVs for matching tasks. Small solver differences may affect the last decimals.
+Run at the extracted root with CPython 3.11 and NumPy 2.2.6. The first command covers the four packaged tasks. The second uses all seven entries after [preparing](START.md#local-scalar-training) local/D1, local/D2 and local/D3. Compare the two files under each output's summary directory with the linked CSVs for matching tasks. Small solver differences may affect the last decimals.
 
 ~~~sh
 python experiments/development/board.py --offline --out offline

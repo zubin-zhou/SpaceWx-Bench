@@ -1,6 +1,6 @@
 # SpaceWx-Bench · What must a forecast archive keep?
 
-**Code checkout.** [Get the two numerical archives and a checked copy of this directory](../../REPRODUCE.md) before running the studies. The three-file toy runs here as supplied.
+**Code checkout.** [Get the two numerical archives and a checked copy of this directory](../../docs/REPRODUCE.md) before running the studies. The three-file toy runs here as supplied.
 
 A release can be today's update and tomorrow's backup. If two services look identical in every test that removes a **single** release, do they still agree when two releases in a row go missing? Try [the offline explorer](Explore.html) or [the two-decision example](TOOL.md). No provider account or network is needed.
 

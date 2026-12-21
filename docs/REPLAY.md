@@ -1,12 +1,12 @@
 # Use one predictor for D7 and R1
 
-[Start](README.md) · [Ordinary forecasts](EVALUATION.md) · [Other tasks](START-HERE.md) · [Study with observation histories](analysis/history/README.md)
+[Start](../README.md) · [Ordinary forecasts](EVALUATION.md) · [Other tasks](../START-HERE.md) · [Study with observation histories](../analysis/history/README.md)
 
 D7 asks how close your probabilities are to the outcomes. R1 asks how many storms your service catches when it can fall back to an older bulletin. The linked runner applies one fitted predictor to the ordinary forecasts and to every eligible replacement. The evaluator controls the file losses, terminal fallback and alert calibration.
 
 ## Choose a comparison
 
-[Compare your model under the Table 5 rule](analysis/warnings/README.md). Use **python wxbench.py matched --omni --out ../trial_omni** with the packaged retrospective probabilities. Add --model or --csv for your model. Use --study with locally prepared measurements for the historical proxy. In each run, changes.csv traces which events lose or gain a warning under one shared file list.
+[Compare your model under the Table 5 rule](../analysis/warnings/README.md). Use **python wxbench.py matched --omni --out ../trial_omni** with the packaged retrospective probabilities. Add --model or --csv for your model. Use --study with locally prepared measurements for the historical proxy. In each run, changes.csv traces which events lose or gain a warning under one shared file list.
 
 For Table 5 use **python wxbench.py coverage**. It uses the archived proxy observations, a common fallback and exactly 127 negative validation targets per model. **storm** below is a tutorial for user predictions on the retrospective inputs. Its first 23 hits use the example’s own fallback. Switching to the common fallback spends 155 negative validation targets. Recalibration brings its hit count to 22. These settings answer different questions.
 
@@ -43,16 +43,16 @@ The two services lose the same files. The cap is 5% of each window's files, roun
 ## Try your own Python model
 
 ~~~sh
-python analysis/primary/try_forecast.py --replay --model guide_model.py --out example
+python analysis/primary/try_forecast.py --replay --model examples/guide_model.py --out example
 ~~~
 
-The [example adapter](guide_model.py) includes Fusion. The selected model matches the reference, so expect a zero hit gap at both endpoints. To try your own approach, copy this file and replace the factories in **candidates("D7")**. Load only Python files you trust.
+The [example adapter](../examples/guide_model.py) includes Fusion. The selected model matches the reference, so expect a zero hit gap at both endpoints. To try your own approach, copy this file and replace the factories in **candidates("D7")**. Load only Python files you trust.
 
 1. Each factory accepts a training partition with **x**, **y**, **mask** and **weight**. It returns a function that maps a batch to a vector of finite probabilities in [0, 1].
 2. The three columns of **x** are the Native measurement probability, the bulletin Kp in integer thirds and the lead in hours. Missing outlooks are NaN. Fit preprocessing on the training partition. A held-out batch has no supplied labels or weights.
 3. The smallest validation Brier loss across both leads selects the factory, with dictionary order breaking ties. Keep predictions deterministic and independent of batch composition. Retain the selected fit across file replacements.
 
-The separate [start.py walkthrough](START-HERE.md) calls an R1 **fit** function and compares with Linear. The linked runner only uses **candidates("D7")** and compares with Fusion.
+The separate [start.py walkthrough](../START-HERE.md) calls an R1 **fit** function and compares with Linear. The linked runner only uses **candidates("D7")** and compares with Fusion.
 
 ## Use predictions from another system
 
@@ -84,7 +84,7 @@ To test this round trip without editing any files, replace **blank** with **tria
 - **notice.csv** gives warning time in hours for 104 storms. Consecutive positive 3-hour targets form one event bounded by quiet observations. A forecast for any member must be issued at least 12 hours before onset to count. Zero means no timely alarm.
 - **stages.csv** lists threshold pairs and outcomes by window. A false alert at either or both leads costs three hours per negative target. Utility U48 credits each hit with 48 hours and subtracts false hours.
 - For a row of **endpoints.csv**, use **witness_key** to locate the files and changed events in **outage/witnesses.json**. In the raw report **other** denotes Fusion. The raw A/B order can change.
-- **run.json** records hashes and the selected candidate or CSV route. Keep it with a [training and input declaration](docs/RELEASE.md). The scorer checks submissions for consistency. It cannot verify how an external model was trained.
+- **run.json** records hashes and the selected candidate or CSV route. Keep it with a [training and input declaration](RELEASE.md). The scorer checks submissions for consistency. It cannot verify how an external model was trained.
 
 If a run fails, check the first reported key, restore missing rows from the templates and rerun in a new directory. Only a completed replay generates overview.html. Keep raw per-call outputs private unless their release is permitted.
 

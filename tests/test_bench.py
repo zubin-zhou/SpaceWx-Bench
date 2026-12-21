@@ -1,4 +1,4 @@
-"""Run python test_bench.py with Python 3.11 and NumPy. No network or provider cache needed."""
+"""Run python tests/test_bench.py with Python 3.11 and NumPy. No network or provider cache needed."""
 import csv
 import json
 import subprocess
@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import wxbench as bench
 
 

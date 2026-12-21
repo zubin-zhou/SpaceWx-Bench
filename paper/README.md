@@ -1,6 +1,6 @@
 # SpaceWx-Bench: Forecast Accuracy and Event Coverage in Space Weather Prediction
 
-[Read the paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Download the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/03692b34eee3be981f3fe6afce4c00f8667d9d65/kits/SpaceWx-Bench-Start.zip) · [Test your model](../START-HERE.md)
+[Read the paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/03692b34eee3be981f3fe6afce4c00f8667d9d65/kits/SpaceWx-Bench-Start.zip) · [Test your model](../START-HERE.md)
 
 ## Check a new predictor
 
@@ -8,7 +8,7 @@ Run **python wxbench.py trial --omni --out ../demo** in the starter with NumPy 2
 
 ## Trace the first warning
 
-Figure 2 follows four forecast calls from two bulletin slots to one storm. [Figure data and scripts](../analysis/tradeoffs/README.md) cover all five figures. Run **python analysis/tradeoffs/check.py** from the checkout or the extracted paper source for the four-learner comparison. Tables 5 and 7 on pages 6 and 7 separate event coverage from sensitivity to missing files. Page 8 shows how to score your own forecasts.
+Figure 2 follows four forecast calls from two bulletin slots to one storm. [Figure data and scripts](../analysis/tradeoffs/README.md) cover all five figures. Run **python analysis/tradeoffs/check.py** from the checkout for the four-learner comparison. Tables 5 and 7 on pages 6 and 7 separate event coverage from sensitivity to missing files. Page 8 shows how to score your own forecasts.
 
 From the starter or a checkout, run the first command with standard Python 3.11. It reads decision records and summarizes the stored bounds. The second command independently solves the two-run problem with NumPy 2.2.6.
 
@@ -17,7 +17,7 @@ python wxbench.py coverage
 python wxbench.py coverage --solve
 ~~~
 
-In the extracted Overleaf package use **python analysis/decisions/coverage.py** with the same optional **--solve** flag. See [file definitions and settings](../analysis/decisions/README.md). To check the separate paired intervals run **python analysis/decisions/check.py --intervals**.
+In the repository use **python analysis/decisions/coverage.py** with the same optional **--solve** flag. See [file definitions and settings](../analysis/decisions/README.md). To check the separate paired intervals run **python analysis/decisions/check.py --intervals**.
 
 | Question | Comparison | Expected output |
 |---|---|---|
@@ -34,7 +34,7 @@ The matched replay uses archived operational observations as a proxy. With stric
 
 ## Follow an event across the alert rules
 
-Use Python 3.11 and NumPy 2.2.6 in a checkout, the starter or the extracted paper source. Use new output names.
+Use Python 3.11 and NumPy 2.2.6 in a checkout or the starter. Use new output names.
 
 ~~~sh
 python analysis/warnings/tradeoff.py --out ../curve
@@ -44,11 +44,11 @@ python analysis/warnings/stress.py --out ../bounds.csv
 
 Open **../curve/report.html** locally to inspect each service at 231 validation allowances. Expand the event list to see what happens when measurements arrive late. The CSV tables give both test windows and pointwise intervals. The next command compares four services with issuing no warnings. The last solves Table 7A on the original dates and 999 paired draws for each run limit.
 
-For an independent tally using standard Python, run **python checks/recount_curve.py** from the paper source. To enter your own model, use the [matched replay guide](https://github.com/zubin-zhou/SpaceWx-Bench/tree/03692b34eee3be981f3fe6afce4c00f8667d9d65/analysis/warnings). The starter supports Python models and CSV submissions with packaged OMNI probabilities. Only fitting the proxy model requires 154 registered inputs locally.
+To enter your own model, use the [matched replay guide](https://github.com/zubin-zhou/SpaceWx-Bench/tree/03692b34eee3be981f3fe6afce4c00f8667d9d65/analysis/warnings). The starter supports Python models and CSV submissions with packaged OMNI probabilities. Only fitting the proxy model requires 154 registered inputs locally.
 
 ## Check the sensitivity results
 
-Extract the [paper source](SpaceWx-Bench-KDD-2027-Overleaf.zip) and run **python checks/verify.py** there. The script counts actual notice from the event records and checks summary totals. The checks folder includes the eight file lists, the January 2026 calibration cutoff comparison, D3 coverage and a separate D6 paired comparison. Its README explains how to repeat the flux comparison with a benchmark checkout.
+Run **python wxbench.py coverage --solve** with NumPy 2.2.6 to recompute the paired limits. See [event records](../analysis/decisions/README.md) and [sensitivity checks](../analysis/tradeoffs/README.md).
 
 ## Use your own predictor
 
@@ -72,4 +72,4 @@ python wxbench.py matched --omni --csv ../example/options.csv --out ../csv --str
 | Table 7B | [Comparisons under shared file loss](../analysis/history/data/methods.csv) |
 | Table 8 | [Data retrieval, input versions and model access](../docs/ACCESS.md) |
 
-To typeset the paper, import the source ZIP into Overleaf and select main.tex with pdfLaTeX and BibTeX. [Layout checks](layout.json) refer to the PDF linked above.
+[Layout checks](layout.json) refer to the PDF linked above.

@@ -39,7 +39,7 @@ python experiments/neural/sensitivity.py D5 --run fitted --out additional
 
 The first command needs only the standard library. It checks the released tables, validation winners, costs and score receipts. It cannot independently reconstruct predictions. The following commands fit the candidates, reload the selected states, evaluate paired predictions, compare with the original scorer and run additional checks. Read **comparison/D5/choices.csv**, **comparison/D5/cost.csv** and **comparison/D5/scores.csv**. Repeated runs in different environments can vary in their last digits or select different checkpoints. Restore in the same runtime and thread configuration used for fitting.
 
-To cover the full set, replace D5 with **D1 D2 D3 D4 D5 D6 KP** in all five experiment commands after [preparing local calendars](../../START.md#local-scalar-training). The default paths are local/D1 through local/D3. Point --local at their parent if needed. Use the locked environment for preparing and officially scoring the scalar tasks. The scripts import the included source tree directly. Keep restricted observations, split arrays, fitted states and predictions local. No downloads are required by these scripts.
+To cover the full set, replace D5 with **D1 D2 D3 D4 D5 D6 KP** in all five experiment commands after [preparing local calendars](../../docs/START.md#local-scalar-training). The default paths are local/D1 through local/D3. Point --local at their parent if needed. Use the locked environment for preparing and officially scoring the scalar tasks. The scripts import the included source tree directly. Keep restricted observations, split arrays, fitted states and predictions local. No downloads are required by these scripts.
 
 ## A model you can reuse
 

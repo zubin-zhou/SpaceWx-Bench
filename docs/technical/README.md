@@ -1,6 +1,6 @@
 # SpaceWx-Bench technical reference
 
-[Read the technical reference](SpaceWx-Bench-Technical-Reference.pdf) · [Download the source](Technical-Reference-Source.zip) · [Check the primary results](../../analysis/README.md) · [Input access](../ACCESS.md) · [Terms](../../SOURCES.md)
+[Read the technical reference](SpaceWx-Bench-Technical-Reference.pdf) · [Check the primary results](../../analysis/README.md) · [Input access](../ACCESS.md) · [Terms](../../SOURCES.md)
 
 The paper gives the main comparisons and their supporting evidence in Appendices A–F. This companion collects model configurations, alternative protocols, the search algorithms and additional evaluations. Choose a question to go directly to the relevant files.
 

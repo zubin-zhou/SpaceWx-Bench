@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+*Overleaf*.zip
+*Source.zip
+paper/*.zip
+*.tex
+*.bib
+*.bst
+*.cls
+*.aux
+*.synctex.gz

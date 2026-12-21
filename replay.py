@@ -27,6 +27,8 @@ def export(destination):
         if not source.is_relative_to(ROOT) or not source.is_file():
             raise ValueError(key)
         target = key.removeprefix("experiments/support/")
+        if target in ("docs/START.md", "docs/REPRODUCE.md"):
+            target = Path(target).name
         if target in ("layout.json", "backend.py", "README.support.md"):
             continue
         path = (dest / target).resolve()

@@ -15,7 +15,7 @@ For Figure 2 including the native-complete sample, see the [storm comparison](..
 
 | Goal | What to run | Requirements |
 |---|---|---|
-| See the two coverage controls | Open [Evidence.html](../../../Evidence.html) locally | Browser only |
+| See the two coverage controls | Open [Evidence.html](../../../docs/reports/Evidence.html) locally | Browser only |
 | Recompute gaps and archive differences | Run python evidence.py from the project root | Standard Python, released aggregates |
 | Score your own model | Follow [START-HERE](../../../START-HERE.md) | Python 3.11 and NumPy 2.2.6 for the offline tasks |
 | Check the original speed target | Run the speed-only commands below | Two published tables, Python and NumPy |

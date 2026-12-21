@@ -84,7 +84,7 @@ def main():
     if not prepared:
      if not raw and not args.fetch:raise ValueError('supply --sources, --calendars or explicitly enable --fetch')
      missing=[k for k in ['numpy','sklearn','scipy','pandas','xarray'] if not importlib.util.find_spec(k)]
-     if missing:raise ValueError('install the full scalar environment per START.md: '+', '.join(missing))
+     if missing:raise ValueError('install the full scalar environment per docs/START.md: '+', '.join(missing))
      if not args.inspect:
       if args.fetch and not a['matched']:
        dest=out/('fetch-'+t)
