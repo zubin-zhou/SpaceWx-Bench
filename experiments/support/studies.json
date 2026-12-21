@@ -12,7 +12,9 @@
     "experiments/updates/README.md",
     "experiments/warnings/README.md",
     "experiments/ranking/README.md",
-    "experiments/generalization/README.md"
+    "experiments/generalization/README.md",
+    "analysis/freeze.py",
+    "docs/PROTOCOL.md"
   ],
   "renames": {
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
@@ -22,23 +24,23 @@
   "edits": {
     "README.md": [
       [
-        5625,
-        5749,
+        5764,
+        5888,
         "| [experiments/](experiments/README.md) | Supporting studies with their scripts and result tables |\n"
       ],
       [
-        4672,
-        4837,
+        4811,
+        4976,
         "| Refit the historical proxy | [Verify provider editions](analysis/history/REBUILD.md) | 154 external inputs and [proxy dependencies](requirements-proxy.txt) |\n"
       ],
       [
-        3395,
-        3679,
+        3534,
+        3818,
         "Extract the [starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) or use a checkout. Run these commands in its root with **Python 3.11**. Both use only the standard library and bundled records.\n"
       ],
       [
         377,
-        1696,
+        1835,
         "[Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Add a model](START-HERE.md#3-bring-a-predictor) · [Reference scores](docs/LEADERBOARD.md) · [Data access](docs/ACCESS.md)\n"
       ],
       [
@@ -106,13 +108,13 @@
     ],
     "START-HERE.md": [
       [
-        12696,
-        13146,
+        12835,
+        13285,
         "Install [proxy requirements](requirements-proxy.txt) or [D1–D3 requirements](requirements-scalar.txt) in a separate environment for the selected route. With verified proxy inputs, run `python wxbench.py trial --source ../inputs --out ../proxy`. The example gets 36 storms at 1,818 false hours. **The paper's proxy comparison, the example predictor and the bundled OMNI trial use different models or inputs.** Their scores need not match.\n"
       ],
       [
         37,
-        397,
+        536,
         ""
       ]
     ],
