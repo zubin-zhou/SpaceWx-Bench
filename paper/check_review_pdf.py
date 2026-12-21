@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "cb184432c58594998d895dae5423c6ca160375c15ef6f6a179318e68ecfec6c4"
+REF = "9002971851b7af47d5e612a03007d3649e7bde500ffdd0ffe511a005bc26f713"
 TITLE = "SpaceWx-Bench: Forecast Accuracy and Event Coverage in Space Weather Prediction"
 KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/7ae99bb8a8984050c5f099c7af83fc81c2ff7ece', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/7ae99bb8a8984050c5f099c7af83fc81c2ff7ece/experiments/support/benchmark/issue_grid', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/7ae99bb8a8984050c5f099c7af83fc81c2ff7ece/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/7ae99bb8a8984050c5f099c7af83fc81c2ff7ece/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/7ae99bb8a8984050c5f099c7af83fc81c2ff7ece/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/7ae99bb8a8984050c5f099c7af83fc81c2ff7ece/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/7ae99bb8a8984050c5f099c7af83fc81c2ff7ece/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/7ae99bb8a8984050c5f099c7af83fc81c2ff7ece/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
 
@@ -86,7 +86,7 @@ def inspect(document, digest):
     need(headings["References"] == [9], "references must start after main text")
     need([p for t, p in level1 if t.startswith("A ")] == [headings["References"][0] + 1], "appendix start")
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
-    need(numbers == Counter(range(1, 48)), "numbered references 1 to 47")
+    need(numbers == Counter(range(1, 51)), "numbered references 1 to 50")
     captions = {}
     for label, total, inside in (("Figure", 5, 5), ("Table", 22, 7)):
         entries = [
@@ -102,6 +102,7 @@ def inspect(document, digest):
         captions[label] = dict(
             total=len(entries), in_main=sum(i < headings["References"][0] for x, i in entries)
         )
+    need(all(x in body for x in ("59 groups", "104 storms", "24 h quiet gap", "Onset only", "7 / 2", "8 / 3", "981 complete issues", "12.502", "2.64%", "7.11%", "Following an event.")), "group definitions, flux and gaps")
     names = document.resolve_names()
     links = [link for page in document for link in page.get_links()]
     internal = [k for k in links if k["kind"] in (pdf.LINK_GOTO, pdf.LINK_NAMED)]

@@ -28,10 +28,11 @@ To inspect the example in Figure 2, find **30 October 2025 at 09:00 UTC** in [th
 | Tables 1–3 and Figure 3 | [Task definitions](../docs/TASKS.md), [primary scores](../analysis/primary/results/primary.csv) and [matched comparisons](../analysis/primary/DESIGN.md) |
 | Figure 4 and Section 4 | [Gains from new inputs](../analysis/history/data/interaction.csv) and [case selection](../analysis/evidence/README.md) |
 | Table 4 | [Depth and timing on 24 Dst storms](../analysis/decisions/timing.csv) |
-| Figures 1–2 and Table 5 | [Timely hits, repeats and first warnings](../analysis/decisions/README.md) · [Storm intensity and duration](../analysis/decisions/coverage/episodes.csv) |
+| Figures 1–2 and Table 5 | [Timely hits, repeats and first warnings](../analysis/decisions/README.md) · [Storm intensity and 24-hour grouping](../analysis/decisions/coverage/episodes.csv) |
 | Figure 5 and Table 6 | [Validation allowance and false hours](../analysis/tradeoffs/README.md) · [Explore the tradeoff](../analysis/warnings/README.md#explore-the-main-result-offline) |
 | Table 7 | [Coverage bounds](../analysis/decisions/coverage.py) · [All three outage designs](../analysis/warnings/stress.py) · [Solver comparison](../analysis/history/data/methods.csv) |
 | Appendix A | [Data availability and original inputs](../docs/ACCESS.md) |
+| Section 7.2 and Appendix E.2 | [Unmatched archive slots](../experiments/findings/archive.csv) and [hit counts after removing those files](../experiments/findings/gap_models.csv) for the eleven services in Table 7B. [Simulated gap patterns](../analysis/primary/results/gap_design.csv) use the pooled fit. |
 | Appendix E.4 | [Fixed missing-file lists](../analysis/decisions/joint_files.csv) · [Service interruption check](../analysis/decisions/notice.py) |
 | Appendix F | [Step-by-step guide](../START-HERE.md) · [Version and checksum checks](../docs/RELEASE.md) |
 
