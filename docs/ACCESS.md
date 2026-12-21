@@ -1,5 +1,7 @@
 # Rebuild D1–D3 from provider observations
 
+For the separate D7 to R1 historical proxy, use the [154-file check and optional retrieval](../START-HERE.md#4-rebuild-from-provider-files). D4–D7 forecast examples and the OMNI warning trial work offline.
+
 [Start](../START-HERE.md) · [Credits and usage conditions](../SOURCES.md) · [Data card](DATA_CARD.md) · [Access inventory](access.json)
 
 Use a separate Python 3.11 environment. Run from the root of the extracted starter or checkout. Keep raw observations, receipts and predictions outside the project. Review the source terms before requesting any data.

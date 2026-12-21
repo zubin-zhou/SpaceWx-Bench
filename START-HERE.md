@@ -1,6 +1,6 @@
 # From a forecast to a storm warning
 
-Use Python 3.11 in the extracted starter or repository root. The commands below operate on local files. Installing packages may require a connection. Use a new output folder for each run and keep your models and private inputs outside the package.
+Use Python 3.11 in the extracted starter or repository root. All examples work locally except the optional provider request with **--fetch**. Installing packages may require a connection. Use a new output folder for each run and keep your models and private inputs outside the package.
 
 ## 1. Verify the paper offline
 
@@ -37,6 +37,23 @@ Use **NumPy 2.2.6** for these four paths. Install it once with `python -m pip in
 
 ## 3. Bring a predictor
 
+**Start with one predictor on bundled OMNI.** These commands use the same [example](analysis/warnings/example.py). Run them unchanged first. Then copy the example outside the package, edit its **predict** function or replace its fitting code, and pass your copy to both commands with new output paths.
+
+~~~sh
+python wxbench.py run --tasks D7 --model analysis/warnings/example.py --out ../forecast
+python wxbench.py trial --omni --model analysis/warnings/example.py --out ../warning
+~~~
+
+| Check | Where to look | What is being compared |
+|---|---|---|
+| D7 forecast | `../forecast/run/primary.csv` | Brier loss on 4,840 targets at 24 h. Submit all 9,664 calls. |
+| R1 warning | `../warning/model/scores.csv` | 4,824 targets with both leads. Check storms covered and false hours together. The example reaches 23 storms at 894 false hours. |
+| R1 replay | `../warning/verified.json` and `../warning/model/changes.csv` | The same predictions must give the same result after reversing CSV order. Inspect the individual storms gained and lost. |
+
+**Python interface.** `candidates(task)` returns a dictionary from candidate names to fitting functions. Each `fit(train)` returns `predict(batch)`. Learn from `train.x` and `train.y`. Read `batch.x` in row order. Labels are hidden at prediction time. For this three-column example the inputs are a measurement probability, Kp in thirds (15 means Kp 5) and lead in hours. Check `batch.columns` before changing features. Return a one-dimensional array with one finite value per row. D4, D5 and D7 require probabilities in [0,1]. D6 requires nonnegative flux. Keep preprocessing inside each fit. The runner uses validation data to choose among candidates.
+
+**CSV interface.** Use the forecast keys for D7. A separate R1 template lists the alternatives for every eligible bulletin. Generate it with `python wxbench.py matched --omni --template --out ../options`. Fill **id,p** using the provided IDs. Never transfer option IDs across feeds.
+
 **For a forecast score**, start from [the forecast adapter](examples/example.py). Return one prediction per call. Alternatively use the template and keep every **call_id**, including repeated target times.
 
 ~~~sh
@@ -45,7 +62,7 @@ python wxbench.py run --tasks D7 --model examples/example.py --out ../custom
 python wxbench.py score D7 --csv ../custom/run/D7/calls.csv --out ../rescored
 ~~~
 
-The first command exports features and keys. For your own CSV, fill the prediction column and join by **call_id** before scoring. Use only training and validation records when fitting or choosing settings. See [forecast scoring](docs/EVALUATION.md) for fold and range checks.
+The first command exports features and keys. Keep the header **call_id,panel,issue_utc,target_utc,prediction**, preserve all keys and fill only the prediction column. Match by **call_id** even if row order changes. Use only training and validation records when fitting or choosing settings. See [forecast scoring](docs/EVALUATION.md) for fold and range checks.
 
 **For a warning comparison**, use [the warning adapter](analysis/warnings/example.py). A primary forecast CSV cannot tell the scorer what your model would have predicted after a bulletin disappeared. This adapter scores the alternative editions too.
 
@@ -57,6 +74,21 @@ python wxbench.py matched --omni --csv ../candidate/options.csv --out ../csv-che
 Copy the adapter outside the package before editing. Use only trusted Python files. Compare models within the same feed and alert rule. Keep the option IDs, cutoffs, fallback, event records and missing-file lists. See [warning model and CSV instructions](analysis/warnings/README.md).
 
 ## 4. Rebuild from provider files
+
+Skip this step to verify the paper from saved alerts or try a model on OMNI. The historical proxy requires the original provider editions. The following helper ships with the current starter. The paper's fixed edition 7ae99bb8 supports the manual [rebuild guide](analysis/history/REBUILD.md).
+
+~~~sh
+python wxbench.py proxy --source ../inputs --audit ../inventory-proxy.json
+~~~
+
+This offline check writes a receipt even when files are missing. A nonzero exit means the cache is incomplete or differs from the registered bytes. Check **status** and **expected_sha256**. To request missing copies after reviewing [source terms](SOURCES.md), run the first command below. Skip it if you have the files. Install the proxy requirements linked below before running the second command.
+
+~~~sh
+python wxbench.py proxy --source ../inputs --fetch --audit ../retrieval-proxy.json
+python wxbench.py doctor proxy --source ../inputs
+~~~
+
+The helper saves a file only after its digest matches. It never replaces a conflicting file. Retry interrupted requests with a new audit filename. For **different edition** or a provider revision, keep the newer copy separate and recover the registered version from an authorized archive. If that is impossible, report the refit as unavailable. You can still check the published event counts offline with `python wxbench.py coverage`.
 
 | Goal | Input and check | If a file is missing |
 |---|---|---|

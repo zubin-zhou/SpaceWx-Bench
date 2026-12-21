@@ -1,8 +1,10 @@
 # SpaceWx-Bench
 
-**Which storms get a first warning?** SpaceWx-Bench compares space weather forecasts on fixed dates, follows each forecast to the input versions eligible at its deadline, and tests what happens when two services lose the same files.
+Compare models and inputs on fixed dates across seven space weather tasks. Replay three decisions, trace a storm warning to its first alert and test both services under the same missing files.
 
 [Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Add a model](START-HERE.md#3-bring-a-predictor) · [Reference scores](docs/LEADERBOARD.md) · [Data access](docs/ACCESS.md)
+
+**First run** · From the extracted starter or checkout, run `python wxbench.py coverage` with Python 3.11. Expect 63 timely intervals for each service, covering 29 versus 38 storms. [Use one model for D7 and R1](START-HERE.md#3-bring-a-predictor) or [check the 154 historical inputs](START-HERE.md#4-rebuild-from-provider-files).
 
 ## Seven forecast tasks
 

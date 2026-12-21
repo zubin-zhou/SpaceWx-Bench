@@ -29,6 +29,54 @@ class BenchTest(unittest.TestCase):
                                 capture_output=True, cwd=self.root, encoding="utf-8", errors="replace")
         self.assertEqual(result.returncode == 0, ok, result.stdout[-500:] + result.stderr[-500:])
 
+    def test_proxy_inventory_is_offline(self):
+        self.cli("proxy", "--source", "empty", "--audit", "missing.json", ok=False)
+        audit = json.loads((self.root / "missing.json").read_bytes())
+        self.assertEqual((audit["verified"], len(audit["files"])), (0, 154))
+        self.assertTrue(all(a["status"] == "missing" for a in audit["files"]))
+        self.assertFalse((self.root / "empty").exists())
+
+    def test_proxy_snapshot_recovery(self):
+        import io
+        import hashlib
+        raw = b"test\r\n"
+        inventory = bench.proxy_inventory(bench.ROOT / "analysis/history/data/input_manifest.csv")
+        annual, prefix, month = [dict(inventory[i], bytes=str(len(raw)), sha=hashlib.sha256(raw).hexdigest())
+                                 for i in (0, 15, 16)]
+        self.assertEqual(prefix["file"], "omni2_2026_Jan-Sep.dat")
+        folder = self.root / "cache"
+        folder.mkdir()
+        conflict = folder / annual["file"]
+        conflict.write_bytes(b"revised")
+        audit = self.root / "audit.json"
+        with patch.object(bench, "proxy_inventory", return_value=[annual, prefix, month]), \
+                patch("urllib.request.urlopen") as fetch, patch("builtins.print"):
+            fetch.side_effect = [io.BytesIO(raw + b"later"), io.BytesIO(b"changed")]
+            with self.assertRaises(ValueError):
+                bench.prepare_proxy(folder, True, audit)
+            self.assertEqual(fetch.call_count, 2)
+            self.assertEqual(fetch.call_args_list[0].args[0].get_header("Range"), "bytes=0-5")
+            self.assertEqual(conflict.read_bytes(), b"revised")
+            self.assertFalse((folder / month["file"]).exists())
+            self.assertEqual((folder / prefix["file"]).read_bytes(), raw)
+            statuses = [r["status"] for r in json.loads(audit.read_bytes())["files"]]
+            self.assertEqual(statuses, ["different edition", "fetched", "failed"])
+            conflict.write_bytes(raw)
+            fetch.side_effect = [TimeoutError(), io.BytesIO(raw)]
+            with self.assertRaises(ValueError):
+                bench.prepare_proxy(folder, True, None)
+            self.assertFalse((folder / month["file"]).exists())
+            bench.prepare_proxy(folder, True, None)
+            bench.prepare_proxy(folder, True, None)
+            self.assertEqual(fetch.call_count, 4)
+            self.assertIsNone(bench.proxy_problem(folder, month))
+            (folder / month["file"]).write_bytes(b"corrupt")
+            self.assertEqual(bench.proxy_problem(folder, month), "unreadable")
+            with self.assertRaises(ValueError):
+                bench.prepare_proxy(folder, True, audit)
+
+
+
     def test_inventory(self):
         self.cli("data", "--audit", "inputs.json")
         tasks = json.loads((self.root / "inputs.json").read_bytes())["tasks"]

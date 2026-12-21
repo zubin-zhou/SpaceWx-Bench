@@ -315,31 +315,104 @@ def export(a):
             need(next(rows, None) is None and seen, "Template length mismatch")
 
 
-def proxy_status(folder, manifest):
-    """Use the same decompressed bytes as analysis/history/rebuild.py."""
-    import gzip
-    import zlib
+def proxy_inventory(manifest):
     with manifest.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     need(len(rows) == len({r["file"] for r in rows}) == 154, "Unexpected proxy inventory")
-    problems = []
     for item in rows:
         name = item["file"]
         need(name and Path(name).name == name and name not in (".", ".."), "Bad inventory path")
-        problem = "missing"
-        if folder and (folder / name).is_file():
-            try:
-                opener = gzip.open if name.endswith(".gz") else open
-                size = int(item["bytes"])
-                with opener(folder / name, "rb") as src:
-                    raw = src.read(size + 1)
-                if len(raw) == size and hashlib.sha256(raw).hexdigest() == item["sha"]:
-                    continue
-                problem = "different edition"
-            except (OSError, EOFError, zlib.error):
-                problem = "unreadable"
-        problems.append(dict(file=name, status=problem, expected_sha256=item["sha"]))
+    return rows
+
+
+def proxy_problem(folder, item):
+    """Use the same decompressed bytes as analysis/history/rebuild.py."""
+    import gzip
+    import zlib
+    name = item["file"]
+    if not folder or not (folder / name).exists():
+        return "missing"
+    if not (folder / name).is_file():
+        return "unreadable"
+    try:
+        opener = gzip.open if name.endswith(".gz") else open
+        size = int(item["bytes"])
+        with opener(folder / name, "rb") as src:
+            raw = src.read(size + 1)
+        if len(raw) != size or hashlib.sha256(raw).hexdigest() != item["sha"]:
+            return "different edition"
+    except (OSError, EOFError, zlib.error):
+        return "unreadable"
+    return None
+
+
+def proxy_status(folder, manifest):
+    rows = proxy_inventory(manifest)
+    problems = [dict(file=r["file"], status=p, expected_sha256=r["sha"])
+                for r in rows if (p := proxy_problem(folder, r))]
     return len(rows), problems
+
+
+def fetch_proxy_file(folder, item):
+    """Create one verified cache entry. Never replace a user's local version."""
+    import gzip
+    from urllib.request import Request, urlopen
+    name, size, url = item["file"], int(item["bytes"]), item["url"]
+    monthly = name.endswith(".gz")
+    prefix = name == "omni2_2026_Jan-Sep.dat"
+    base = ("https://iswa.gsfc.nasa.gov/IswaSystemWebApp/hapi/data?" if monthly else
+            "https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/")
+    need(url.startswith(base) and size > 0, "Unexpected provider or size")
+    headers = {"Accept-Encoding": "identity"}
+    if prefix:
+        headers["Range"] = f"bytes=0-{size - 1}"
+    with urlopen(Request(url, headers=headers), timeout=60) as stream:
+        # Some servers return a full year even for a range request.
+        raw = stream.read(size if prefix else size + 1)
+    need(len(raw) == size and hashlib.sha256(raw).hexdigest() == item["sha"],
+         "Source differs from the registered bytes. Recover the exact edition from an authorized archive.")
+    with tempfile.TemporaryDirectory(dir=folder) as tmp:
+        staged = Path(tmp) / name
+        staged.write_bytes(gzip.compress(raw, mtime=0) if monthly else raw)
+        install(staged, folder / name)
+
+
+def prepare_proxy(folder, fetch, audit):
+    import http.client
+    manifest = ROOT / "analysis/history/data/input_manifest.csv"
+    rows = proxy_inventory(manifest)
+    if audit:
+        need(not audit.exists() and audit.resolve() not in {(folder / r["file"]).resolve() for r in rows},
+             "Use a new audit path separate from input files.")
+    need(not folder.exists() or folder.is_dir(), "Use a directory for --source")
+    if fetch:
+        folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+    records = []
+    for item in rows:
+        problem = proxy_problem(folder, item)
+        record = dict(file=item["file"], url=item["url"], expected_sha256=item["sha"],
+                      bytes=int(item["bytes"]), status=problem or "verified")
+        if fetch and problem == "missing":
+            try:
+                fetch_proxy_file(folder, item)
+                record["status"] = proxy_problem(folder, item) or "fetched"
+            except (OSError, ValueError, http.client.HTTPException) as exc:
+                record.update(status="failed", reason=str(exc))
+        records.append(record)
+    failed = [r for r in records if r["status"] not in ("verified", "fetched")]
+    count = len(records) - len(failed)
+    if audit:
+        write_json(audit, dict(manifest_sha256=digest(manifest), verified=count, files=records))
+    print(f"Proxy inputs verified: {count}/{len(records)}. Newly fetched: "
+          f"{sum(r['status'] == 'fetched' for r in records)}.")
+    for r in failed[:3]:
+        print(r["file"], r["status"], r.get("reason", ""))
+    if failed:
+        raise ValueError("Use --audit FILE for details. After reviewing provider terms, --fetch requests "
+                         "missing files only. Keep revised copies separate. See analysis/history/REBUILD.md.")
+    print("Next, run python wxbench.py doctor proxy --source with the same folder.")
+
+
 
 
 def doctor(args):
@@ -396,7 +469,7 @@ def doctor(args):
         inputs, problems = proxy_status(args.source, ROOT / "analysis/history/data/input_manifest.csv")
         issues.extend(problems)
         if problems:
-            actions.append("Use doctor proxy --source DIR with one flat folder. See analysis/history/REBUILD.md. "
+            actions.append("Check missing inputs with python wxbench.py proxy --source DIR --audit FILE. See analysis/history/REBUILD.md. "
                            "For the published counts without those files, use python wxbench.py coverage.")
         command = "trial --source " + quote(args.source or "../inputs") + " --out ../proxy"
     elif route in EXTERNAL:
@@ -456,6 +529,10 @@ def main(argv):
         return
     p = argparse.ArgumentParser(description=__doc__, epilog="Also: template, validation-template, score, storm (D7 to R1), replay (R1-R3). See START-HERE.md.")
     sub = p.add_subparsers(dest="action", required=True)
+    q = sub.add_parser("proxy", help="Check 154 historical files offline or fetch missing copies on request")
+    q.add_argument("--source", type=Path, required=True, help="Private flat folder for the proxy files")
+    q.add_argument("--audit", type=Path, help="New JSON receipt with provider URLs, expected hashes and status")
+    q.add_argument("--fetch", action="store_true", help="Request missing files only after checking provider terms")
     q = sub.add_parser("doctor", help="Check local prerequisites without downloading, training or scoring")
     q.add_argument("route", nargs="?", choices=("coverage", "solve", "omni", "proxy", *EXTERNAL),
                    default="coverage", help="Choose a workflow. The default checks the offline example.")
@@ -488,6 +565,8 @@ def main(argv):
     q.add_argument("--out", type=Path, required=True)
     q.add_argument("--calendars", type=Path)
     a = p.parse_args(argv)
+    if a.action == "proxy":
+        return prepare_proxy(a.source, a.fetch, a.audit)
     if a.action == "doctor":
         return doctor(a)
     if a.action == "check":

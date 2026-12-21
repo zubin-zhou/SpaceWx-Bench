@@ -18,18 +18,28 @@
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
     "docs/requirements/scalar.txt": "requirements-scalar.txt"
   },
-  "manifest": "4d628545bc70a08556ee2f0bde98bff981d473e5f2105f59db5e83f72856f86a",
+  "manifest": "720b7febe0c890cc172419d635798237e5d2aef730215a10512ca990584799c3",
   "edits": {
     "README.md": [
       [
-        4451,
-        4575,
+        4743,
+        4867,
         "| [experiments/](experiments/README.md) | Supporting studies with their scripts and result tables |\n"
       ],
       [
-        3498,
-        3663,
+        3790,
+        3955,
         "| Refit the historical proxy | [Verify provider editions](analysis/history/REBUILD.md) | 154 external inputs and [proxy dependencies](requirements-proxy.txt) |\n"
+      ],
+      [
+        518,
+        850,
+        ""
+      ],
+      [
+        17,
+        210,
+        "**Which storms get a first warning?** SpaceWx-Bench compares space weather forecasts on fixed dates, follows each forecast to the input versions eligible at its deadline, and tests what happens when two services lose the same files.\n"
       ]
     ],
     "SOURCES.md": [
@@ -91,8 +101,8 @@
     ],
     "START-HERE.md": [
       [
-        5237,
-        5687,
+        8701,
+        9151,
         "Install [proxy requirements](requirements-proxy.txt) or [D1–D3 requirements](requirements-scalar.txt) in a separate environment for the selected route. With verified proxy inputs, run `python wxbench.py trial --source ../inputs --out ../proxy`. The example gets 36 storms at 1,818 false hours. **The paper's proxy comparison, the example predictor and the bundled OMNI trial use different models or inputs.** Their scores need not match.\n"
       ]
     ],
@@ -105,8 +115,8 @@
     ],
     "docs/ACCESS.md": [
       [
-        434,
-        488,
+        643,
+        697,
         "python -m pip install -r requirements-scalar.txt\n"
       ]
     ],
@@ -2688,8 +2698,8 @@
     ],
     "wxbench.py": [
       [
-        16405,
-        16505,
+        19709,
+        19809,
         "        req = \"requirements-proxy.txt\" if route == \"proxy\" else \"requirements-scalar.txt\"\n"
       ],
       [
