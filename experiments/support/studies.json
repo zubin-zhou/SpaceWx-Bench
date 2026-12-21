@@ -21,7 +21,7 @@
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
     "docs/requirements/scalar.txt": "requirements-scalar.txt"
   },
-  "manifest": "9c361d6af2b67255d57bf8daebf5e087d4f87d3f8f7a58e3845adb0da164c07b",
+  "manifest": "ad44ab65ecfbf69e82827ee5163b386658251fcc1a22a8fa89334386b8fd942d",
   "edits": {
     "README.md": [
       [

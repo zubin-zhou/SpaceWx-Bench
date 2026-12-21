@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "8fc652e220c3b61543dca2cb1aa4beb5af59de35f0af7e0000183ab72891c094"
+REF = "38492a754821acfe4948f2926b55eb4a7a68937c9b37a28213f39ab6245f4d0d"
 TITLE = "SpaceWx-Bench: A Benchmark for Space Weather Forecasts and the Warnings They Support"
 KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/support/benchmark/issue_grid', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
 
@@ -117,7 +117,7 @@ def inspect(document, digest):
             total=len(entries), in_main=sum(i < headings["References"][0] for x, i in entries)
         )
     need(all(x in " ".join(" ".join(pages[9:]).split()) for x in ("2.64%", "7.11%", "3,289", "7,841", "9,648", "37 versus 38")), "outage and edition details")
-    need(all(x in body for x in ("59 groups", "104 storms", "24 h quiet gap", "Onset only", "7 / 2", "8 / 3", "981 complete issues", "12.31", "Following an event.")), "group definitions, flux and gaps")
+    need(all(x in body for x in ("59 groups", "104 storms", "24 h quiet gap", "Onset only", "7 / 2", "8 / 3", "981 complete issues", "12.31", "Published approach", "SWAN-SF", "SWORD", "MagNet")), "group definitions, flux and gaps")
     need(all(x in body for x in ("From a prediction to a service", "Seven tasks and three replays", "127", "24 had identical notice", "The same ridge fit")), "protocol and scope")
     need(all(x in pages[19] for x in ("Table 23:", "12.502", "12.310", "1.784", "1.821", "0.109",
               "589,824", "Earlier bulletin coverage", "32,269", "Chronos-2")), "Appendix G")
@@ -185,7 +185,7 @@ def inspect(document, digest):
     for task, replay in (("D7", "R1"), ("D5", "R2"), ("D6", "R3")):
         need(task in words and replay in words and words[task][0] < words[replay][0]
              and abs(words[task][1] - words[replay][1]) < 2, "Figure 2 " + task + " to " + replay)
-    for word in ("Holding inputs and dates fixed", "disagree on ten storms", "18 false hours per hit",
+    for word in ("To compare architectures", "disagree on ten storms", "18 false hours per hit",
                  "accounting for report reuse", "148 targets without either forecast"):
         need(word in body, "ML reporting " + word)
     need(all("Figure " + str(i) + ":" in pages[p-1] for i,p in enumerate([1,2,3,4,6],1)), "main figure placement")
@@ -201,6 +201,8 @@ def inspect(document, digest):
     need(all(t in body for t in ("Fixed split", "Annual folds", "What stays frozen?", "R1 comparison", "Joint ceiling", "8,311")), "input and policy guide")
     need(all(t in full for t in ("2,279","1,008 and 945","Reserve","Score only")), "classifier sensitivity and controls")
     need(all(t in pages[2] for t in ("Forecast scores.", "Service decisions.", "D5/R2", "D6/R3")), "results guide")
+    need(all(t in " ".join(pages[1].split()) for t in ("three physical settings", "D4", "D7", "Solar Orbiter")), "physical coverage")
+    need(all(t in " ".join(pages[7].split()) for t in ("Replay and metric", "R2 Flare days", "R3 Flux MAE", "0.091", "3.72%")), "replay and baselines")
     top = pages[0].partition("Abstract")[0]
     has_contact = "@" in top
     placeholder = bool(re.search(
