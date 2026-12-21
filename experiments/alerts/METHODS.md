@@ -11,7 +11,7 @@ python -m pip install --only-binary=:all: --require-hashes --no-deps -r requirem
 python -IB check.py fresh
 ~~~
 
-In a source checkout run the same files from experiments/alerts, passing the original [Fractions ZIP](../../kits/SpaceWx-Bench-Fractions.zip) as the second argument to check.py after a new output folder. The archive digest is checked before extraction. For a different model, try the separate [Kp tutorial](../decisions).
+In a source checkout run the same files from experiments/alerts, passing the original [Fractions ZIP](../../kits/studies/SpaceWx-Bench-Fractions.zip) as the second argument to check.py after a new output folder. The archive digest is checked before extraction. For a different model, try the separate [Kp tutorial](../decisions).
 
 ## One UTC day, one event
 

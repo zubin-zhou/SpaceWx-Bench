@@ -128,7 +128,7 @@ The **start.py** walkthrough uses separate D7 and R1 adapter functions. Open **f
 
 **Hold the forecasts fixed.** Requiring a complete day of external solar wind history retains 74.5% of the overlapping Dst calls and 43.1% of severe times. The LightGBM lead over ridge is 0.610 nT overall and 0.506 nT with complete native inputs. The external condition leaves 0.007 nT. On the selected calls, substituting the three common fields changes each RMSE by less than 0.001 nT. The shift concentrates in 2024. This history rule belongs to our downstream Dst test.
 
-![Forecast coverage and model gaps](../paper/atlas.png)
+![Forecast coverage and model gaps](../paper/illustrations/atlas.png)
 
 **Compare at the same validation budget.** On the original product, Fusion (Combined in the tables) catches 16 storms missed by Always Native, loses 19 and shares five. It saves 318 false hours. Against Bulletin, Combined gains one storm, loses two and saves 57 false hours. In the full checkout run **python analysis/audit.py warnings --out ../warnings** to rebuild the 104-event comparison. [Read the event counts](../analysis/policy/results/r1_event_sets.csv).
 
@@ -156,7 +156,7 @@ On Solar Orbiter, PatchTST beats ridge by 5.53 km/s on all 419 verified targets.
 
 The [transfer comparison](../experiments/comparisons/transfer.csv) retains every scheduled request. Unverified outcomes stay out of the loss. Missing inputs remain in the primary evaluation. The reversal on Solar Orbiter persists under equal weight per row. None of the three time-series models switches sides in the reverse transfer.
 
-![Ridge advantage changes with sample selection and transfer direction](../paper/backup.png)
+![Ridge advantage changes with sample selection and transfer direction](../paper/illustrations/backup.png)
 
 ## More information or a better model?
 
@@ -164,7 +164,7 @@ The same input can help two model families by different amounts. In five of 13 o
 
 For Dst, making the 18-hour history six hours more recent reduces ridge and LightGBM errors by 0.930 and 0.882 nT. Both improve in all three years. The advantage over switching models is 0.378 nT for ridge (95% paired interval −0.024 to 0.747). In 2024 the gain for ridge was 0.698 nT, below the 0.823 nT from switching to LightGBM on the older inputs. For the Wind magnetic field, extending the history from six to 24 hours changes which model leads. [Input windows and intervals](../experiments/comparisons/windows.csv) · [Reference losses](../experiments/findings/matrix.csv)
 
-![Paired RMSE changes on the Wind and Dst tasks](../paper/inputs.png)
+![Paired RMSE changes on the Wind and Dst tasks](../paper/illustrations/inputs.png)
 
 ## What happens to the warnings?
 

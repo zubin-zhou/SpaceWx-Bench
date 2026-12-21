@@ -4,7 +4,7 @@ Start with two historical choices. Then try a different prediction function or b
 
 ## Two minutes with Python
 
-Use CPython 3.11. In the repository, work in `experiments/linked`. The [self-contained kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Linked.zip) has the same layout. Extract to a short path and work in `experiments/linked` there. The input is `../../kits/SpaceWx-Bench-Decisions.zip`. Leave this inner archive intact. The following commands use only the standard library.
+Use CPython 3.11. In the repository, work in `experiments/linked`. The [self-contained kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/kits/studies/SpaceWx-Bench-Linked.zip) has the same layout. Extract to a short path and work in `experiments/linked` there. The input is `../../kits/SpaceWx-Bench-Decisions.zip`. Leave this inner archive intact. The following commands use only the standard library.
 
 ~~~sh
 python -IBS quick.py

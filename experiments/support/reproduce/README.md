@@ -1,6 +1,6 @@
 # Reproduction utilities
 
-Start with the [paper-to-command guide](../../../REPRODUCE.md). Run commands at the repository root. Some helpers require source observations or generated intermediates. Select the relevant workflow before running individual files.
+Start with the [paper-to-command guide](../../../docs/REPRODUCE.md). Run commands at the repository root. Some helpers require source observations or generated intermediates. Select the relevant workflow before running individual files.
 
 | Question | Entry points |
 |---|---|

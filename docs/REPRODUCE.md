@@ -1,4 +1,6 @@
-# Reproduce SpaceWx-Bench
+# Reproduction details for supporting studies
+
+For the paper, start with the [offline walkthrough](../START-HERE.md) or [evidence by table and figure](../paper/README.md#locate-the-evidence). The studies below can use different calendars, model names and thresholds.
 
 [Use one predictor for D7 and R1](REPLAY.md) · [Verify the observation-history study](../analysis/history/README.md) · [Primary scores, paired intervals and warning policies](../analysis/README.md)
 
@@ -6,7 +8,7 @@ Run **python analysis/history/check.py** from the checkout root for the history 
 
 [Rebuild the sample selection, imputation and fallback controls](../experiments/forecast-audit/README.md).
 
-To explore the coverage and bulletin examples, open [Evidence.html](reports/Evidence.html) locally or run python tools/evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](../experiments/comparisons/external/README.md). These checks use different inputs.
+To explore the coverage and bulletin examples, open [Evidence.html](reports/Evidence.html) locally or run python tools/evidence.py from the checkout or python evidence.py from the extracted starter. For training from provider data see the [Dst reproduction guide](../experiments/comparisons/external/README.md). These checks use different inputs.
 
 [External coverage and latency checks](../experiments/comparisons/external/README.md) · [Audit model and input gains](../experiments/comparisons/README.md) · [Compare warning services](reports/Explore.html) · [Rebuild the paper results](../experiments/findings/README.md) · [Use your own model](../START-HERE.md)
 
@@ -63,7 +65,7 @@ python experiments/certify/reproduce.py rebuilt
 
 The conditional audit below holds selected outcomes fixed. Its feasible lists differ from the public comparison.
 
-[Get the choice kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip) · [Add a model](../experiments/choice/README.md#add-one-service-with-a-csv)
+[Get the choice kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/studies/SpaceWx-Bench-Choice.zip) · [Add a model](../experiments/choice/README.md#add-one-service-with-a-csv)
 
 **Conditional warning audit.** Use the full checkout or extract the choice kit. From its root use Python 3.11 and NumPy 2.2.6. The first command directly replays all examples, including the score and backup controls. The second repeats the entire two-run search with a C++17 compiler. Use new output filenames. See the [boundary guide](../experiments/boundary/README.md) to interpret [the reference output](../experiments/boundary/results.json).
 
@@ -82,7 +84,7 @@ python experiments/choice/entrant.py joint --demo --compare linear --out inspect
 
 Open inspect/index.html locally. For a compiler-free first look, see the [CSV guide](../experiments/choice/README.md#add-one-service-with-a-csv).
 
-**Shortest check.** Run `python -IBS paper/explorer/audit.py` in this checkout, or extract the [small warning kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Warnings.zip) and run `python audit.py`. Both use the standard library. See [what is verified](../paper/explorer/README.md). The steps below also cover longer outages, model entry and the complete analysis.
+**Shortest check.** Run `python -IBS paper/explorer/audit.py` in this checkout, or extract the [small warning kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/studies/SpaceWx-Bench-Warnings.zip) and run `python audit.py`. Both use the standard library. See [what is verified](../paper/explorer/README.md). The steps below also cover longer outages, model entry and the complete analysis.
 
 Extract the whole choice kit or use this checkout. In the following commands use 64-bit Python 3.11, NumPy 2.2.6 and unused output names. The first block runs offline without training or compilation.
 
@@ -150,7 +152,7 @@ Download the repository, keep its directory layout and run `python -IBS replay.p
 
 ## Score a forecast or reproduce the interruption and alert studies
 
-For your own data use the [small kit](../kits/Forecast-Runs.zip) and [field guide](../experiments/episodes/GUIDE.md). For the historical checks download the [standalone archive](../kits/SpaceWx-Bench-Episodes.zip) and extract it. From its root or this repository run the following commands in a Python 3.11 environment.
+For your own data use the [small kit](../kits/studies/Forecast-Runs.zip) and [field guide](../experiments/episodes/GUIDE.md). For the historical checks download the [standalone archive](../kits/studies/SpaceWx-Bench-Episodes.zip) and extract it. From its root or this repository run the following commands in a Python 3.11 environment.
 
 ~~~sh
 python -m pip install --require-hashes -r experiments/episodes/requirements.txt
@@ -163,7 +165,7 @@ See the [study guide](../experiments/episodes/README.md) for the two CSV convers
 
 At the repository root, `python -IBS replay.py linked` verifies the manifest, recomputes the Kp examples from archived forecasts, checks the reported study contrasts, tests all 4,824 threshold profiles and inspects two exported decisions. The last steps check a distributed result. To obtain a new minimum directly from the input files use the full numerical procedure below.
 
-For a smaller download, take the [standalone kit](../kits/SpaceWx-Bench-Linked.zip), extract once and keep its inner ZIP intact. Its SHA-256 is `b5a3090f3fd6c7857225e55a99d113175a316e1e39ddf470f8eee9579526c42f`. The same commands work from the repository root. Use a fresh CPython 3.11 environment and leave assertions enabled.
+For a smaller download, take the [standalone kit](../kits/studies/SpaceWx-Bench-Linked.zip), extract once and keep its inner ZIP intact. Its SHA-256 is `b5a3090f3fd6c7857225e55a99d113175a316e1e39ddf470f8eee9579526c42f`. The same commands work from the repository root. Use a fresh CPython 3.11 environment and leave assertions enabled.
 
 ~~~sh
 cd experiments/linked
@@ -185,11 +187,11 @@ The [external reader example](../experiments/support/examples/kp-client/README.m
 | Study | Procedure |
 |---|---|
 | [Decisions](../kits/SpaceWx-Bench-Decisions.zip) | Follow the [participant and full replay commands](../experiments/decisions/README.md). The participant uses only the standard library. The full run includes D2 block contrasts and D6 dynamic programming. |
-| [Alerts](../kits/SpaceWx-Bench-Alerts.zip) | Follow [METHODS](../experiments/alerts/METHODS.md) to install the locked dependencies and run the matched warning and orbit checks. |
-| [Models](../kits/SpaceWx-Bench-Models.zip) | Use the study environment and run experiments/models/replay.py then experiments/models/audit.py. [Weights](../experiments/support/weights) are grouped by evaluation year. |
-| [Access](../kits/SpaceWx-Bench-Access.zip) | Run python -IBS experiments/access/start.py for a real-data example. [Training and model adapter](../experiments/access/README.md). |
-| [Records](../kits/SpaceWx-Bench-Records.zip) and [Horizons](../kits/SpaceWx-Bench-Horizons.zip) | Use the included README and check scripts for linked uses, UK electricity demand and user weights. [Scoring guide](../experiments/support/scoring/SCORING.md). |
-| [Fractions](../kits/SpaceWx-Bench-Fractions.zip) | Six-task input and update decomposition. D3 replay starts at the published orbit cells. Rebuilding the cells also requires restricted inputs. |
+| [Alerts](../kits/studies/SpaceWx-Bench-Alerts.zip) | Follow [METHODS](../experiments/alerts/METHODS.md) to install the locked dependencies and run the matched warning and orbit checks. |
+| [Models](../kits/studies/SpaceWx-Bench-Models.zip) | Use the study environment and run experiments/models/replay.py then experiments/models/audit.py. [Weights](../experiments/support/weights) are grouped by evaluation year. |
+| [Access](../kits/studies/SpaceWx-Bench-Access.zip) | Run python -IBS experiments/access/start.py for a real-data example. [Training and model adapter](../experiments/access/README.md). |
+| [Records](../kits/SpaceWx-Bench-Records.zip) and [Horizons](../kits/studies/SpaceWx-Bench-Horizons.zip) | Use the included README and check scripts for linked uses, UK electricity demand and user weights. [Scoring guide](../experiments/support/scoring/SCORING.md). |
+| [Fractions](../kits/studies/SpaceWx-Bench-Fractions.zip) | Six-task input and update decomposition. D3 replay starts at the published orbit cells. Rebuilding the cells also requires restricted inputs. |
 
 The numerical archives are immutable inputs. Use the local files listed below in place of download instructions inside them. Keep all bundled notices. See [task-specific sources and limitations](../experiments/decisions/START.md).
 
@@ -197,30 +199,30 @@ The numerical archives are immutable inputs. Use the local files listed below in
 
 The [calendar input](../kits/calendar-input.zip) and [ephemerides](../experiments/support/companions/horizons-vectors) supply fixed splits, scoring assets and spacecraft positions. The [calendar workflow](../experiments/support/reproduce/CALENDAR.md) explains which original observations are needed for refits. Use the [locked classifier parameters](../experiments/support/companions/refresh/models) when checking published D2 classifiers.
 
-- [SpaceWx-Bench-Access.zip](../kits/SpaceWx-Bench-Access.zip)
-- [SpaceWx-Bench-Action.zip](../kits/SpaceWx-Bench-Action.zip)
-- [SpaceWx-Bench-Alerts.zip](../kits/SpaceWx-Bench-Alerts.zip)
-- [SpaceWx-Bench-Audit.zip](../kits/SpaceWx-Bench-Audit.zip)
-- [SpaceWx-Bench-Conditional.zip](../kits/SpaceWx-Bench-Conditional.zip)
-- [SpaceWx-Bench-Deadlines.zip](../kits/SpaceWx-Bench-Deadlines.zip)
+- [SpaceWx-Bench-Access.zip](../kits/studies/SpaceWx-Bench-Access.zip)
+- [SpaceWx-Bench-Action.zip](../kits/studies/SpaceWx-Bench-Action.zip)
+- [SpaceWx-Bench-Alerts.zip](../kits/studies/SpaceWx-Bench-Alerts.zip)
+- [SpaceWx-Bench-Audit.zip](../kits/studies/SpaceWx-Bench-Audit.zip)
+- [SpaceWx-Bench-Conditional.zip](../kits/studies/SpaceWx-Bench-Conditional.zip)
+- [SpaceWx-Bench-Deadlines.zip](../kits/studies/SpaceWx-Bench-Deadlines.zip)
 - [SpaceWx-Bench-Decisions.zip](../kits/SpaceWx-Bench-Decisions.zip)
-- [SpaceWx-Bench-Direction.zip](../kits/SpaceWx-Bench-Direction.zip)
-- [SpaceWx-Bench-Fractions.zip](../kits/SpaceWx-Bench-Fractions.zip)
-- [SpaceWx-Bench-Horizons.zip](../kits/SpaceWx-Bench-Horizons.zip)
-- [SpaceWx-Bench-Increments.zip](../kits/SpaceWx-Bench-Increments.zip)
-- [SpaceWx-Bench-Inspection.zip](../kits/SpaceWx-Bench-Inspection.zip)
-- [SpaceWx-Bench-Joint.zip](../kits/SpaceWx-Bench-Joint.zip)
-- [SpaceWx-Bench-Lead-Audit.zip](../kits/SpaceWx-Bench-Lead-Audit.zip)
-- [SpaceWx-Bench-Linked.zip](../kits/SpaceWx-Bench-Linked.zip)
-- [SpaceWx-Bench-Models.zip](../kits/SpaceWx-Bench-Models.zip)
-- [SpaceWx-Bench-Paired.zip](../kits/SpaceWx-Bench-Paired.zip)
-- [SpaceWx-Bench-Radio.zip](../kits/SpaceWx-Bench-Radio.zip)
+- [SpaceWx-Bench-Direction.zip](../kits/studies/SpaceWx-Bench-Direction.zip)
+- [SpaceWx-Bench-Fractions.zip](../kits/studies/SpaceWx-Bench-Fractions.zip)
+- [SpaceWx-Bench-Horizons.zip](../kits/studies/SpaceWx-Bench-Horizons.zip)
+- [SpaceWx-Bench-Increments.zip](../kits/studies/SpaceWx-Bench-Increments.zip)
+- [SpaceWx-Bench-Inspection.zip](../kits/studies/SpaceWx-Bench-Inspection.zip)
+- [SpaceWx-Bench-Joint.zip](../kits/studies/SpaceWx-Bench-Joint.zip)
+- [SpaceWx-Bench-Lead-Audit.zip](../kits/studies/SpaceWx-Bench-Lead-Audit.zip)
+- [SpaceWx-Bench-Linked.zip](../kits/studies/SpaceWx-Bench-Linked.zip)
+- [SpaceWx-Bench-Models.zip](../kits/studies/SpaceWx-Bench-Models.zip)
+- [SpaceWx-Bench-Paired.zip](../kits/studies/SpaceWx-Bench-Paired.zip)
+- [SpaceWx-Bench-Radio.zip](../kits/studies/SpaceWx-Bench-Radio.zip)
 - [SpaceWx-Bench-Records.zip](../kits/SpaceWx-Bench-Records.zip)
-- [SpaceWx-Bench-Recovery.zip](../kits/SpaceWx-Bench-Recovery.zip)
-- [SpaceWx-Bench-Refresh.zip](../kits/SpaceWx-Bench-Refresh.zip)
-- [SpaceWx-Bench-Stream.zip](../kits/SpaceWx-Bench-Stream.zip)
-- [SpaceWx-Bench-Transfer.zip](../kits/SpaceWx-Bench-Transfer.zip)
-- [SpaceWx-Bench-Value.zip](../kits/SpaceWx-Bench-Value.zip)
+- [SpaceWx-Bench-Recovery.zip](../kits/studies/SpaceWx-Bench-Recovery.zip)
+- [SpaceWx-Bench-Refresh.zip](../kits/studies/SpaceWx-Bench-Refresh.zip)
+- [SpaceWx-Bench-Stream.zip](../kits/studies/SpaceWx-Bench-Stream.zip)
+- [SpaceWx-Bench-Transfer.zip](../kits/studies/SpaceWx-Bench-Transfer.zip)
+- [SpaceWx-Bench-Value.zip](../kits/studies/SpaceWx-Bench-Value.zip)
 
 ## Additional replay commands
 

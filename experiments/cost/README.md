@@ -6,7 +6,7 @@ A single upstream file can affect several models, forecasts and backups. Compare
 
 ## Explore offline
 
-In the checkout or [extracted kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip) run either command with Python 3.11 and NumPy 2.2.6. Choose a fresh output path. Open index.html and switch between English and Chinese. No compiler, network or accelerator is needed.
+In the checkout or [extracted kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/studies/SpaceWx-Bench-Choice.zip) run either command with Python 3.11 and NumPy 2.2.6. Choose a fresh output path. Open index.html and switch between English and Chinese. No compiler, network or accelerator is needed.
 
 ~~~sh
 python experiments/cost/profiles.py KP --out storms

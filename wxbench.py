@@ -1,4 +1,4 @@
-"""Run SpaceWx-Bench from a checkout or the extracted starter. No installation required for check."""
+"""Run SpaceWx-Bench from a checkout or the extracted starter. Use doctor to check a workflow offline."""
 import argparse
 import csv
 import hashlib
@@ -315,6 +315,127 @@ def export(a):
             need(next(rows, None) is None and seen, "Template length mismatch")
 
 
+def proxy_status(folder, manifest):
+    """Use the same decompressed bytes as analysis/history/rebuild.py."""
+    import gzip
+    import zlib
+    with manifest.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    need(len(rows) == len({r["file"] for r in rows}) == 154, "Unexpected proxy inventory")
+    problems = []
+    for item in rows:
+        name = item["file"]
+        need(name and Path(name).name == name and name not in (".", ".."), "Bad inventory path")
+        problem = "missing"
+        if folder and (folder / name).is_file():
+            try:
+                opener = gzip.open if name.endswith(".gz") else open
+                size = int(item["bytes"])
+                with opener(folder / name, "rb") as src:
+                    raw = src.read(size + 1)
+                if len(raw) == size and hashlib.sha256(raw).hexdigest() == item["sha"]:
+                    continue
+                problem = "different edition"
+            except (OSError, EOFError, zlib.error):
+                problem = "unreadable"
+        problems.append(dict(file=name, status=problem, expected_sha256=item["sha"]))
+    return len(rows), problems
+
+
+def doctor(args):
+    """Read-only readiness check. Never download inputs, import models or run a score."""
+    import shlex
+    route = args.route
+    need(args.source is None or route == "proxy", "--source is only for proxy")
+    need(args.cache is None or route in EXTERNAL, "--cache is only for D1, D2 and D3")
+    actions = []
+    issues = []
+    packages = {}
+    inputs, inspected = 0, 0
+    if sys.version_info[:2] != (3, 11):
+        actions.append("Use Python 3.11 to match the reference environment.")
+    pins = []
+    if route in ("solve", "omni"):
+        pins = ["numpy==2.2.6"]
+    if route in EXTERNAL or route == "proxy":
+        req = "requirements-proxy.txt" if route == "proxy" else "requirements-scalar.txt"
+        pins = [v.strip() for v in (ROOT / req).read_text().splitlines()
+                if v.strip() and not v.startswith("#")]
+    for pin in pins:
+        name, expected = pin.split("==")
+        try:
+            found = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            found = None
+        packages[name] = dict(expected=expected, found=found)
+    if any(p["expected"] != p["found"] for p in packages.values()):
+        install = "-r " + req if route in EXTERNAL or route == "proxy" else "numpy==2.2.6"
+        actions.append("In a fresh environment run python -m pip install " + install)
+    checksum = ROOT / "SHA256SUMS"
+    if checksum.is_file():
+        seen = set()
+        for line in checksum.read_text(encoding="utf8").splitlines():
+            expected, rel = line.split("  ", 1)
+            file = (ROOT / rel).resolve()
+            need(ROOT in file.parents and rel not in seen, "Unexpected starter manifest path")
+            seen.add(rel)
+            if not file.is_file() or digest(file) != expected:
+                issues.append(dict(file=rel, status="missing or changed starter file"))
+        required = {"wxbench.py", "analysis/decisions/storms.csv",
+                    "analysis/decisions/coverage.py", "analysis/warnings/trial.py"}
+        need(required <= seen, "Incomplete starter manifest. Extract a clean copy.")
+        inspected = len(seen)
+        if issues:
+            actions.append("Extract a clean starter in a new folder. Keep your own adapter outside it.")
+    else:
+        need((ROOT / "experiments/support/SHA256SUMS").is_file(),
+             "Missing starter manifest. Extract the complete ZIP.")
+    def quote(path):
+        return subprocess.list2cmdline([str(path)]) if os.name == "nt" else shlex.quote(str(path))
+    if route == "proxy":
+        inputs, problems = proxy_status(args.source, ROOT / "analysis/history/data/input_manifest.csv")
+        issues.extend(problems)
+        if problems:
+            actions.append("Use doctor proxy --source DIR with one flat folder. See analysis/history/REBUILD.md. "
+                           "For the published counts without those files, use python wxbench.py coverage.")
+        command = "trial --source " + quote(args.source or "../inputs") + " --out ../proxy"
+    elif route in EXTERNAL:
+        task, = inventory([route], args.cache)
+        inputs = len(task["items"])
+        for row in task["items"]:
+            if row.get("status") != "ok":
+                issues.append(dict(file=row["file"], status=row.get("status", "no cache supplied")))
+        if not task["matched"]:
+            actions.extend(task["errors"])
+            actions.append("Use the parent cache folder with --cache. See docs/ACCESS.md for " + route + ".")
+        command = "run --tasks " + route + " --cache " + quote(args.cache or "../observations") + " --out ../result"
+    else:
+        command = {"coverage": "coverage", "solve": "coverage --solve",
+                   "omni": "trial --omni --out ../demo"}[route]
+    result = dict(route=route, ready=not actions and not issues, python=sys.version.split()[0],
+                  packages=packages, starter_files_checked=inspected, registered_inputs=inputs,
+                  problems=issues, actions=actions, next_command="python wxbench.py " + command)
+    if args.json:
+        print(json.dumps(result, indent=2))
+    else:
+        print("SpaceWx-Bench |", route, "|", "READY" if result["ready"] else "NEEDS ATTENTION")
+        print("Python", result["python"], "|", f"{inspected} starter files checked" if inspected
+              else "Repository checkout (no starter ZIP check)", "|", inputs, "registered inputs")
+        for name, pair in packages.items():
+            print(" ", name, pair["found"] or "missing", "(reference", pair["expected"] + ")")
+        for item in issues[:4]:
+            print(" ", item["file"], "-", item["status"])
+        if len(issues) > 4:
+            print(" ", len(issues) - 4, "more. Add --json for the full list.")
+        for instruction in actions:
+            print(" ", instruction)
+        if result["ready"]:
+            print("Next command (use a new output folder if applicable)")
+            print(result["next_command"])
+    if not result["ready"]:
+        raise SystemExit(1)
+
+
 def main(argv):
     if argv and argv[0] == "trial":
         return call(ROOT / "analysis/warnings/trial.py", *argv[1:])
@@ -335,6 +456,13 @@ def main(argv):
         return
     p = argparse.ArgumentParser(description=__doc__, epilog="Also: template, validation-template, score, storm (D7 to R1), replay (R1-R3). See START-HERE.md.")
     sub = p.add_subparsers(dest="action", required=True)
+    q = sub.add_parser("doctor", help="Check local prerequisites without downloading, training or scoring")
+    q.add_argument("route", nargs="?", choices=("coverage", "solve", "omni", "proxy", *EXTERNAL),
+                   default="coverage", help="Choose a workflow. The default checks the offline example.")
+    source = q.add_mutually_exclusive_group()
+    source.add_argument("--source", type=Path, help="Flat folder with 154 proxy inputs")
+    source.add_argument("--cache", type=Path, help="Parent of the D1, D2 or D3 input folder")
+    q.add_argument("--json", action="store_true", help="List all issues in JSON for automation")
     sub.add_parser("trial", help="Verify a model, shuffled CSV and outage replay on OMNI or proxy data")
     sub.add_parser("matched", help="Score your model under Table 5 on packaged OMNI or prepared proxy inputs")
     sub.add_parser("tradeoff", help="Reproduce the budget and measurement-delay comparisons")
@@ -360,6 +488,8 @@ def main(argv):
     q.add_argument("--out", type=Path, required=True)
     q.add_argument("--calendars", type=Path)
     a = p.parse_args(argv)
+    if a.action == "doctor":
+        return doctor(a)
     if a.action == "check":
         return check()
     need(len(set(a.tasks)) == len(a.tasks), "Repeated task")

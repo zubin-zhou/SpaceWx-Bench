@@ -8,7 +8,7 @@ A group selecting a forecasting service can ask two different questions. Which f
 
 Open [scores.csv](results/scores.csv). Choose a period, a service and member `service`. Lower W means better performance after the wind update. Subtract W from O to measure the gain against its own fallback. Compare this with using one fixed fallback for everyone. The [pair table](results/pairs.csv) does both calculations. A negative sign on one comparison and a positive sign on the other indicates a change of ordering. Look for `robust_opposite` before interpreting that change.
 
-The [offline kit](../../kits/SpaceWx-Bench-Models.zip) contains the analytic data, sources and fixed refresh dependency. All commands start in its root or the repository root. With CPython 3.11 on Windows or Linux x86-64, use a fresh environment. For offline installation add `--no-index --find-links WHEELS` to the first command after downloading the matching wheels.
+The [offline kit](../../kits/studies/SpaceWx-Bench-Models.zip) contains the analytic data, sources and fixed refresh dependency. All commands start in its root or the repository root. With CPython 3.11 on Windows or Linux x86-64, use a fresh environment. For offline installation add `--no-index --find-links WHEELS` to the first command after downloading the matching wheels.
 
 ~~~sh
 python -m pip install --require-hashes --no-deps --only-binary=:all: -r experiments/refresh/requirements.txt

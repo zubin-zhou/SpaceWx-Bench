@@ -16,7 +16,7 @@ python portable.py example --cap 2 --segments 2 --out audit.json --html audit.ht
 python check_portable.py
 ```
 
-For an offline copy download [the small tool](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/kits/Forecast-Runs.zip) or [the research package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Episodes.zip). The research package includes the historical inputs needed for the distributed comparisons. Extract it and run the next command in `experiments/episodes`. The same layout works in the repository. No GPU, account, remote service or new data is required.
+For an offline copy download [the small tool](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/kits/studies/Forecast-Runs.zip) or [the research package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/kits/studies/SpaceWx-Bench-Episodes.zip). The research package includes the historical inputs needed for the distributed comparisons. Extract it and run the next command in `experiments/episodes`. The same layout works in the repository. No GPU, account, remote service or new data is required.
 
 ```sh
 python reproduce.py replay

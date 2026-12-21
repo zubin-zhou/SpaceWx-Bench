@@ -24,5 +24,5 @@ python -IBS experiments/decisions/participant.py reference demo
 ## Audit the paper
 
 1. Run [Decisions](../decisions/README.md#recompute-the-entire-supplement) on the untouched kit for D2, D6 and the example in Section 8. This also checks all input keys, negative cases, two paired block implementations and forward versus reverse outage optimization.
-2. Extract [Alerts](../../kits/SpaceWx-Bench-Alerts.zip) separately. Follow [METHODS.md](METHODS.md) to reproduce daily forecasts, ROC diagnostics, historical decision rules and orbit summaries for Appendix L. Rebuilding the D3 join requires the restricted historical files.
+2. Extract [Alerts](../../kits/studies/SpaceWx-Bench-Alerts.zip) separately. Follow [METHODS.md](METHODS.md) to reproduce daily forecasts, ROC diagnostics, historical decision rules and orbit summaries for Appendix L. Rebuilding the D3 join requires the restricted historical files.
 3. See the [study index](../../docs/REPRODUCE.md) for the other numerical comparisons. The [layout checker](check_review_pdf.py) uses PyMuPDF 1.26.5. Exit code 2 indicates pending bylines.

@@ -12,7 +12,7 @@ Open the resulting file in a browser. All forecasts, cutoffs, target values, ref
 
 ## Verify uniqueness with the standard library
 
-[Download the quick check](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Warnings.zip) for the offline page and verification script in one ZIP. Run `python audit.py` from the extracted folder. From the root of a full checkout use the following commands.
+[Download the quick check](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/studies/SpaceWx-Bench-Warnings.zip) for the offline page and verification script in one ZIP. Run `python audit.py` from the extracted folder. From the root of a full checkout use the following commands.
 
 ~~~sh
 python -IBS paper/explorer/audit.py

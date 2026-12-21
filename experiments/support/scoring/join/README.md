@@ -21,8 +21,8 @@ In the recent US archive with 98 losses and 69 h fixed, the first tie along the 
 From the extracted article kit, with the three numerical packages in `kits`, run these commands. No external dependencies are required.
 
 ```sh
-python -IBS join/rejoin.py kits/SpaceWx-Bench-Horizons.zip new-links
-python -IBS join/attest.py kits/SpaceWx-Bench-Horizons.zip new-links new-check.json
+python -IBS join/rejoin.py kits/studies/SpaceWx-Bench-Horizons.zip new-links
+python -IBS join/attest.py kits/studies/SpaceWx-Bench-Horizons.zip new-links new-check.json
 ```
 
 Compare the first output to `join/expected.json` and the second to `join/attested.json`. The two scripts read the original score inputs separately. The checker validates each bijection and its ordering, uses integer histograms for the minima and certifies zero at every finite tie. It also exhausts small synthetic cases. `results.zip` contains the following CSVs.

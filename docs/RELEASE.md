@@ -1,35 +1,28 @@
-# Reusing a SpaceWx-Bench result
+# Reproduce and cite a result
 
-See the [three reproduction paths](../experiments/forecast-audit/README.md). To check the coverage and archive examples, open [Evidence.html](reports/Evidence.html) locally or run python evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](../experiments/comparisons/external/README.md). These checks use different inputs.
+[First run](../START-HERE.md) · [Provider inputs](ACCESS.md) · [Data card](DATA_CARD.md) · [Source terms](../SOURCES.md)
 
-[External coverage and latency checks](../experiments/comparisons/external/README.md) · [Audit model and input gains](../experiments/comparisons/README.md) · [Compare warning services](reports/Explore.html) · [Rebuild the paper results](../experiments/findings/README.md) · [Use your own model](../START-HERE.md)
+## Verify the files before scoring
 
-[First run](../START-HERE.md) · [Task definitions](TASKS.md) · [Data card](DATA_CARD.md) · [Access inventory](access.json) · [Credits](../SOURCES.md)
+| Starting point | Check | Record with the result |
+|---|---|---|
+| Extracted starter | `python wxbench.py doctor` verifies the package manifest. | The SHA-256 digest of the downloaded ZIP and the task or replay. |
+| Full Git checkout | `python -IBS replay.py` checks the distribution manifest. | The output of `git rev-parse HEAD` and any local modifications. |
+| Inputs from providers | `python wxbench.py doctor proxy --source ../inputs` or `python wxbench.py doctor D2 --cache ../observations` | File editions, any differences from the registry and the clock used for eligibility. |
 
-## Reproduce the event comparison
+Use Python 3.11. Add `--json` to a doctor command for the full list of unmet prerequisites. If an input differs, preserve the registered digest. Recover the exact edition from an authorized source, or label the evaluation as using another version.
 
-Run **python wxbench.py tradeoff --out ../curve** offline for the proxy sensitivity checks. To replace a predictor directly, use **python wxbench.py matched --omni --out ../comparison** with the packaged retrospective features. Keep manifest.json, thresholds.csv and the event and endpoint files together. The [warning guide](../analysis/warnings/README.md) explains how to fit a proxy model with the 154 source files. The original seven-task data release is unchanged. Identify the runner and the new derived records by the Git commit or starter checksum.
+The [paper's fixed version](https://github.com/zubin-zhou/SpaceWx-Bench/tree/7ae99bb8a8984050c5f099c7af83fc81c2ff7ece) supports the commands in Appendix F. The current package adds `doctor` and `analysis/decisions/notice.py` for convenience. The starter's own SHA256SUMS covers its extracted files. Compare the ZIP digest with the entry for **kits/SpaceWx-Bench-Start.zip** in **experiments/support/SHA256SUMS** at the same Git revision.
 
-## Use a fixed release
+## Report a comparison
 
-Use the commit linked in the paper for the exact inputs and starter. The main branch can change. Verify the extracted archive with **python wxbench.py check** and run **python wxbench.py coverage** to reconstruct the main comparison. If a provider file changes, keep the hash warning and report the mismatch. Recover the registered version or label a new evaluation separately. Keep derived scores for distinct calendars separate. Source terms are in [SOURCES.md](../SOURCES.md) and access requirements in the [data card](DATA_CARD.md).
+1. Identify the task, target times, split, feature clock, training cutoff, model choices and validation rule. Include the number of verified calls and any missing outputs.
+2. Keep the model or CSV digest and input receipts. Keep raw observations and restricted predictions private. For external submissions, use the [forecast](../START-HERE.md#3-bring-a-predictor) or [warning interface](../analysis/warnings/README.md).
+3. Compare predictions on the same calendar and feed. When using a filter, record which cases it removes. For R1, report storms gained and lost, notice on shared hits, and false hours separately.
+4. For outages, label the subtraction order, file budget, maximum runs and fallback. Keep the intact score, the two attainable endpoints and the file lists. A worst case over fixed dates and a date-resampling interval answer different questions.
 
-## Record the comparison
+Credit the [software](../CITATION.cff) and the providers of the inputs you used. The benchmark provides historical references and local evaluation. Submitted results are not automatically added to a leaderboard.
 
-Record the Git commit or the SHA-256 of the downloaded Start ZIP. Keep the adapter, run.json and the scores or endpoint tables. Use git rev-parse HEAD in a Git checkout. For the starter, check the ZIP digest against experiments/support/SHA256SUMS at the commit linked in the paper. To verify an extracted kit before editing, run the following from the directory containing start.py.
-
-~~~python
-from pathlib import Path
-from hashlib import sha256
-
-for line in Path("SHA256SUMS").read_text(encoding="utf8").splitlines():
-    expected, name = line.split("  ", 1)
-    if sha256(Path(name).read_bytes()).hexdigest() != expected:
-        raise ValueError(name)
-print("All listed files match.")
-~~~
-
-In the **start.py** workflow, the companion_for field in run.json identifies the underlying input release. The model and CLI hashes describe the local run. The [linked runner](REPLAY.md) records the selected model or CSV route, software versions and result hashes in run.json. Keep that file, the submitted code or CSV hashes and the training declaration together. Report the task and split, target clock, label source, coverage, metric and comparator. For replay, include notice, calibration and file budgets, fallback and decision grouping. Report both endpoints alongside the intact score. Specify the subtraction order. Keep the original order when reading witness lists.
 
 ## Training and pretraining disclosure
 

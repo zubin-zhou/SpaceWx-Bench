@@ -29,6 +29,13 @@ The [2025](coverage/score2025.json) and [2026](coverage/score2026.json) response
 
 The NumPy solver uses a backward scan on the local tables to recompute both extrema. It checks all 999 annual pairs of draws and the original dates against the archived output for both scores. For the 27-day blocks, 987 draws have a positive intact coverage difference. The worst permitted difference is positive in 199, zero in 147 and negative in 653. To refit from observation files, see the separate instructions below.
 
+
+## Check Table 5B and first warnings
+
+From the current package root run **python analysis/decisions/notice.py** with Python 3.11. This joins the storm and peak records by onset, separates first warnings from repeat hits, and compares notice only on shared hits.
+
+For the optional interruption scenarios in Appendix E.4, first [prepare a proxy study](../warnings/README.md) using the 154 registered inputs. From the root run **python analysis/decisions/notice.py --repo . --study ../proxy/study**. The [missing-file lists](joint_files.csv) describe fixed scenarios. This check requires the local proxy study and cannot estimate actual outage rates.
+
 ## Follow one storm
 
 Each row of storms.csv describes one service on one observed storm. For each model, count alerts for positive calls, merge them by target, remove intervals without an alert at least 12 hours before onset and credit each storm once. An alert for the third interval at a 48-hour lead gives 42 hours of notice. A miss receives zero hours. Figure 2 traces two bulletin slots to the storm on 30 October 2025. Both models flag 63 distinct intervals in time, spread over 29 or 38 storms.

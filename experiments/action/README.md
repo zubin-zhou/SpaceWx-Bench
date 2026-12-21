@@ -2,7 +2,7 @@
 
 One forecast file can serve several lead times. A delivery failure at one receiver affects **all uses at that decision**. A table of lead-specific errors loses that fact unless it preserves the mapping back to the file. This study adds executable action tests and two time periods to [SpaceWx-Bench](https://github.com/ZubinZhou/SpaceWx-Bench).
 
-[Download the standalone study](../../kits/SpaceWx-Bench-Action.zip) and extract once. The commands below start in the folder containing `action` and `data`. Use a new output directory for each run. All computations after installation are offline.
+[Download the standalone study](../../kits/studies/SpaceWx-Bench-Action.zip) and extract once. The commands below start in the folder containing `action` and `data`. Use a new output directory for each run. All computations after installation are offline.
 
 ## Start with two reports
 

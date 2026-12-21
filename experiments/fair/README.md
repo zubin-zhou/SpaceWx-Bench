@@ -8,7 +8,7 @@
 
 ## Get an offline report
 
-From the repository or [extracted kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip), use Python 3.11 and NumPy 2.2.6. No compiler, server or training is needed for these two reports. Use fresh output folders.
+From the repository or [extracted kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/studies/SpaceWx-Bench-Choice.zip), use Python 3.11 and NumPy 2.2.6. No compiler, server or training is needed for these two reports. Use fresh output folders.
 
 ~~~sh
 python experiments/choice/entrant.py fair --out kp

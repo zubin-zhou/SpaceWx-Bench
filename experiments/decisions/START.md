@@ -1,6 +1,6 @@
 # Six tasks, three ways to use the benchmark
 
-For the first model run [download the starter kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) and see the [task guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/START.md). Use **python -m spacewx demo D5 --out trial** in the extracted starter folder. The detailed study below retains its own commands.
+For the first model run [download the starter kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/studies/SpaceWx-Start.zip) and see the [task guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/START.md). Use **python -m spacewx demo D5 --out trial** in the extracted starter folder. The detailed study below retains its own commands.
 
 [Run the offline model](README.md) · [Paper and replication](../../docs/REPRODUCE.md) · [Task keys and clocks](../support/benchmark/update-tasks.json)
 

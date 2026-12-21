@@ -1,4 +1,6 @@
-# SpaceWx-Bench | Start here
+# Command reference and supporting workflows
+
+For the paper, start with the [offline walkthrough](../START-HERE.md) or [evidence by table and figure](../paper/README.md#locate-the-evidence). The studies below can use different calendars, model names and thresholds.
 
 [Use one predictor for D7 and R1](REPLAY.md) · [Verify the observation-history study](../analysis/history/README.md) · [Primary scores, paired intervals and warning policies](../analysis/README.md)
 
@@ -71,7 +73,7 @@ Compare **trial/scores/scores.csv** and **second/scores/scores.csv** by period, 
 
 To test an external probability file, follow [one CSV from training to joint warning bounds](../experiments/choice/README.md#add-one-service-with-a-csv). For a sample bilingual report, run `python experiments/choice/entrant.py joint --demo --panel fixed-year25 --lost 175 535 --out view` and open view/index.html.
 
-Use a full checkout or [extract the complete choice kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip). This study has its own calendar, forecast bank and participant interface. From that root with NumPy 2.2.6, try the following examples. For a no-install view, download the [interactive page](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html) and open it locally.
+Use a full checkout or [extract the complete choice kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/studies/SpaceWx-Bench-Choice.zip). This study has its own calendar, forecast bank and participant interface. From that root with NumPy 2.2.6, try the following examples. For a no-install view, download the [interactive page](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html) and open it locally.
 
 ~~~sh
 python experiments/development/ridge/witness.py

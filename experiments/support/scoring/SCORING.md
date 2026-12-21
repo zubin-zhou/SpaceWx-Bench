@@ -1,10 +1,10 @@
 # Try a different forecast
 
-Paper and checks · [Complete scoring interface](../../../REPRODUCE.md) · [Terms](RIGHTS.md)
+Paper and checks · [Complete scoring interface](../../../docs/REPRODUCE.md) · [Terms](RIGHTS.md)
 
 ## Test one weight
 
-Extract [the Horizons study](../../../kits/SpaceWx-Bench-Horizons.zip) into a new subdirectory called `study` in the extracted article kit. The following examples assume you are in the article kit with a `study` subdirectory. You can instead substitute its path. Use the numerical environment in the guide.
+Extract [the Horizons study](../../../kits/studies/SpaceWx-Bench-Horizons.zip) into a new subdirectory called `study` in the extracted article kit. The following examples assume you are in the article kit with a `study` subdirectory. You can instead substitute its path. Use the numerical environment in the guide.
 
 ```sh
 python -IB study/weights.py --panel N24 --scope triples --contract P --budget 98 --shares 3,1,1 --out flip.json

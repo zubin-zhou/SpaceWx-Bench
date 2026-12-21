@@ -35,26 +35,58 @@ ln(54+188*29/63,39,54+188*29/63,46,teal,1,(0,(1.5,1.5)))
 ln(54+188*38/63,39,54+188*38/63,46,teal,1,(0,(1.5,1.5)))
 save('coverage')
 
-# Schedule labels denote UTC bulletin slots. Branches map forecast calls, not observed alerts.
-start(504,92)
-for x,s in [(1,'NOAA bulletin slot'),(137,'D7   Forecast deadline'),(274,'30 Oct   Target intervals'),(414,'R1   Coverage')]:
- t(x,7,s,8.3,True)
-ln(0,16,504,16,ink,1)
-for y,date,h,c,bg in [(32,'28 Oct',48,ink,ice),(59,'29 Oct',24,teal,pale)]:
- box(1,y-10,103,20,bg);t(52,y,date+'   00:30',8.8,True,c,'center')
- arrow(105,y,129,y,c)
- t(136,y,str(h)+' h',8.6,True,c)
- for k in range(2):
-  x=166+k*44;box(x,y-9,40,18,bg);t(x+20,y,['09:00','12:00'][k],8.2,True,c,'center')
- arrow(251,y,268,y,c)
- for k in range(2):
-  x=272+k*61;box(x,y-9,58,18,bg);t(x+29,y,['09–12','12–15'][k],8.5,True,c,'center')
- ln(392,y,401,y,ink,1)
-ln(401,32,401,59,ink,1);arrow(401,45.5,412,45.5,ink)
-t(417,36,'One storm',10,True,teal);t(417,50,'Count at most',8.1);t(417,60,'one timely hit',8.1)
-ln(0,74,504,74)
-t(1,84,'Remove the 28 Oct file',8.1,True)
-t(134,84,'Both 48 h calls fall back. Both 24 h calls still use the 29 Oct file.',8.3)
+# Figure 2. Shared protocol, the three source tasks for replay, and one R1 case.
+start(504,157)
+# A single clock rule applies to each task's registered forecast calendar.
+box(0,0,504,19,ink)
+t(10,9.5,'Fix the forecast calendar',8.35,True,'white')
+arrow(135,9.5,151,9.5,'white')
+t(161,9.5,'Select inputs by the issue deadline',8.35,True,'white')
+arrow(333,9.5,349,9.5,'white')
+t(359,9.5,'Score every verified target',8.35,True,'white')
+for x,end,label in [(0,206,'Seven forecast tasks'),(227,344,'Three decision replays'),(369,504,'Exact paired comparison')]:
+ t(x+1,30,label,8.85,True)
+ ln(x,38,end,38,ink,.85)
+box(0,42,103,55,'#f0f5f8')
+for i,label in enumerate(['Field strength','Dst index','Wind speed','Kp updates']):
+ y=49+13.5*i
+ t(5,y,'D'+str(i+1),8.1,True,ink)
+ t(25,y,label,8.1,False,ink)
+for i,(task,name,replay,target) in enumerate([('D7','Kp fusion','R1','Storm warnings'),('D5','X1+ flares','R2','Flare days'),('D6','Radio flux','R3','Flux errors')]):
+ y=50.5+19*i
+ co=teal if i==0 else ink
+ bg=pale if i==0 else '#f0f5f8'
+ for x,end,code,label in [(108,206,task,name),(227,344,replay,target)]:
+  box(x,y-8.5,end-x,17,bg)
+  t(x+5,y,code,8.3,True,co)
+  t(x+25,y,label,8.15,i==0,co)
+ arrow(208,y,225,y,co)
+ ln(345,y,353,y,slate,.9)
+ln(353,50.5,353,88.5,slate,.9)
+arrow(353,69.5,367,69.5,slate)
+box(369,42,135,55,'#eef4f8')
+t(436.5,50,'Remove the same files',8.1,True,ink,'center')
+t(436.5,61,'Apply each fallback',8,False,slate,'center')
+arrow(436.5,67,436.5,74,teal)
+t(436.5,80,'Dynamic program',8.25,True,teal,'center')
+t(436.5,91,'Min/max gap and lost files',7.95,False,ink,'center')
+# The same bulletin drives two issue times on each date.
+ln(0,103,504,103,rule,.8)
+for x,label in [(1,'NOAA file (UTC)'),(104,'D7 lead'),(166,'09:00 issue'),(238,'12:00 issue'),(335,'R1   Storm on 30 Oct 2025')]:
+ t(x,112,label,8.15,True,teal if x==335 else ink)
+for i,(d,lead,flags) in enumerate([('28 Oct   00:30','48 h',('First alert','Repeat')),('29 Oct   00:30','24 h',('No alert','No alert'))]):
+ y=129+i*18
+ c,bg=(teal,pale) if i==0 else (slate,ice)
+ box(0,y-8,83,16,bg);t(41.5,y,d,8.1,True,c,'center')
+ arrow(85,y,100,y,c)
+ t(107,y,lead,8.3,True,c)
+ arrow(139,y,159,y,c)
+ for xpos,flag in zip([166,238],flags):t(xpos,y,flag,8.25,i==0,c)
+ ln(294,y,307,y,slate,.85)
+ln(307,129,307,147,slate,.85)
+arrow(307,138,328,138,slate)
+t(335,129,'History warns 48 h ahead',8.55,True,teal)
+t(335,147,'Without the 28 Oct file, no warning.',8.1,False,ink)
 save('inputs')
 
 start(240,144)
@@ -75,9 +107,9 @@ start(504,192)
 with (Path(__file__).resolve().parents[1]/'history/data/interaction.csv').open() as f:
  rows=[r for r in csv.DictReader(f) if r['span']=='28']
 assert len(rows)==13
-for x,s,a in [(1,'Added input','left'),(99,'Panel','left'),(142,'Unit','left'),(228,'Ridge','right'),(268,'Tree','right'),(316,'Tree − ridge','center'),(385,'95% interval','center'),(437,'0','center'),(501,'Adj. p','right')]:
- t(x,8,s,7.9,True,ink,a)
-ln(0,17,504,17,ink,1)
+for x,s,a in [(1,'Added input','left'),(99,'Panel','left'),(145,'Unit','left'),(234,'Ridge','right'),(278,'Tree','right'),(335,'Ridge > tree','center'),(380,'0','center'),(425,'Tree > ridge','center'),(502,'Diff.','right')]:
+ t(x,8,s,7.85,True,ink,a)
+ln(0,17,504,17,ink,.9)
 labels=['Plasma + field','Solar wind','History length','Kp updates','Flare updates','Flux outlook','Kp outlook']
 units=['nT','nT','km/s','Brier × 10³','Brier × 10³','sfu','Brier × 10³']
 panels=['Wind','Dst','to SolO','to PSP','2025','2026','2025','2026','21 h','45 h','69 h','2025','2026']
@@ -88,20 +120,22 @@ for i,r in enumerate(rows):
  if k%2==0:box(0,y-6.55,504,13.1,'#f0f5f8')
  if first:
   if i:ln(0,y-6.55,504,y-6.55,rule,.55)
-  t(1,y,r['task'],7.8,True);t(20,y,labels[k],7.8,True);t(142,y,units[k],7.65,False,slate)
- t(99,y,panels[i],7.85)
+  t(1,y,r['task'],7.9,True);t(20,y,labels[k],7.9,True);t(145,y,units[k],7.7,False,slate)
+ t(99,y,panels[i],7.9)
  factor=1000 if r['metric']=='Brier' else 1
  a,b,g,l,h=[float(r[m])*factor for m in ('ridge','tree','gain','lo','hi')]
  p=float(r['adjusted']);strong=p<.05
- for x,v in [(228,a),(268,b)]:
-  t(x,y,fmt(v),7.85,False,teal if v>0 else rust,'right')
- t(322,y,fmt(g),7.85,strong,ink,'right')
- t(331,y,'['+fmt(l)+', '+fmt(h)+']',7.75,False,slate)
- scale=20/[.25,1,8,14,4,3,2][k];mid=437
- ln(mid,y-6.4,mid,y+6.4,'#8aa1b2',.75)
- c=teal if strong else slate
- ln(mid+l*scale,y,mid+h*scale,y,c,1.25)
- ax.plot(mid+g*scale,y,marker='D' if strong else 'o',ms=4,mec=c,mew=.8,mfc=c if strong else 'white')
- t(501,y,f'{p:.4f}',7.9,strong,c,'right')
+ for x,v in [(234,a),(278,b)]:t(x,y,fmt(v),7.9,False,ink,'right')
+ mid=380; scale=55/[.25,1,8,14,4,3,2][k]
+ ln(mid,y-6.55,mid,y+6.55,'#7b96ab',.85)
+ if first:
+  span=['0.25','1','8','14','4','3','2'][k]
+  t(321,y,'−'+span,7.4,False,slate,'right');t(439,y,'+'+span,7.4,False,slate,'left')
+ ln(mid-55,y,mid+55,y,'#d4dfe6',.6)
+ c=(teal if g>0 else rust) if strong else slate
+ ln(mid+l*scale,y,mid+h*scale,y,c,1.45)
+ for v in [l,h]:ln(mid+v*scale,y-1.85,mid+v*scale,y+1.85,c,.8)
+ ax.plot(mid+g*scale,y,marker='D' if strong else 'o',ms=4.4,mec=c,mew=.9,mfc=c if strong else 'white')
+ t(502,y,fmt(g),8,strong,c,'right')
 ln(0,189,504,189,ink,.9)
 save('information')

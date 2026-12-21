@@ -1,83 +1,71 @@
-# Run a forecast and check its score
+# From a forecast to a storm warning
 
-Run from the extracted starter or repository with Python 3.11. The first command needs no packages, internet access or provider data.
+Use Python 3.11 in the extracted starter or repository root. The commands below operate on local files. Installing packages may require a connection. Use a new output folder for each run and keep your models and private inputs outside the package.
+
+## 1. Verify the paper offline
 
 ~~~sh
+python wxbench.py doctor
 python wxbench.py coverage
 ~~~
 
-On the historical proxy, Bulletin and History each flag **63 timely positive intervals**. They cover **29 and 38 of 104 events**. The 12 gains all last 3–9 hours. There are three losses. [See each event](analysis/decisions/storms.csv) and [compare the rules](analysis/decisions/README.md).
+Both commands use the standard library. The first checks readiness. The second reads the saved predictions and event records. It does not fit a model. Look for these counts from the historical proxy in Table 5.
 
-| Goal | Command | What to expect |
+| Service | Timely intervals | Repeats | Storms warned (of 104) | Test false hours |
+|---|---:|---:|---:|---:|
+| Bulletin | 63 | 34 | 29 | 1,089 |
+| History | 63 | 25 | 38 | 1,077 |
+
+**Why do the counts differ?** Each storm contributes at most one hit. History reaches 12 storms missed by Bulletin and loses three that Bulletin reached. A warning counts when it comes at least 12 hours before onset. Coverage and lead time answer different questions.
+
+To inspect a case, filter [storms.csv](analysis/decisions/storms.csv) to the same onset for **bulletin** and **history**. Start with 30 October 2025. A positive **timely_bins** value means the storm was covered. Compare **notice_h** only for shared hits. Join [episodes.csv](analysis/decisions/coverage/episodes.csv) by **onset** for storm intensity. Divide **peak_thirds** by three for peak Kp.
+
+For a breakdown by duration, peak Kp and notice on shared storms, run `python analysis/decisions/notice.py`. This uses the current package and the standard library.
+
+## 2. Choose a question
+
+| Goal | Command after setup | What to check |
 |---|---|---|
-| Verify the main example from records | python wxbench.py coverage | 29 → 38 events at matched validation use |
-| Recompute paired bounds with NumPy | python wxbench.py coverage --solve | +1 to +12 on the observed dates, positive lower bound in 199/999 resamples |
-| Fit the D7 reference with NumPy | python wxbench.py run --out ../trial | 0.044440 Brier loss over 4,840 targets |
-| [Explore coverage and false hours](analysis/warnings/README.md#explore-the-main-result-offline) | python wxbench.py tradeoff --out ../curve | Open report.html for all allowances and delays |
-| [Score your model offline](analysis/warnings/README.md#try-your-model-offline) | python wxbench.py matched --omni --out ../example_omni | Table 5 retrospective inputs, 22 and 21 events for the references |
-| [Score a model on the historical proxy](analysis/warnings/README.md) | python wxbench.py matched --study ../study --out ../matched | Prepare the registered proxy inputs once |
-| [Test a custom warning service](docs/REPLAY.md) | python wxbench.py storm --out ../warnings | A different calibration and fallback example |
+| Recompute the two-run bounds (Table 7A) | `python wxbench.py coverage --solve` | On the observed dates the range is +1 to +12 storms. The lower bound stays positive in 199 of 999 date resamples. |
+| Explore validation rules and costs (Figure 5) | `python wxbench.py tradeoff --out ../curve` | Open **../curve/report.html** to compare false hours and coverage. |
+| Score the D7 reference (Table 2) | `python wxbench.py run --tasks D7 --out ../trial` | **../trial/run/primary.csv** reports Brier loss 0.044440 on 4,840 targets at 24 h. |
+| Test the R1 model interface on bundled OMNI | `python wxbench.py trial --omni --out ../demo` | **../demo/verified.json** checks model and CSV agreement. The example predicts 23 storms at 894 false hours. |
 
-Use NumPy 2.2.6 for scoring. Install it with **python -m pip install numpy==2.2.6**. Only the proxy fit needs the [154 original files and extra packages](analysis/warnings/README.md#prepare-private-inputs-once). Output folders must be new.
+Use **NumPy 2.2.6** for these four paths. Install it once with `python -m pip install numpy==2.2.6`. Check the exact environment with `python wxbench.py doctor solve` or `python wxbench.py doctor omni`.
 
-[Data card](docs/DATA_CARD.md) · [Provider terms](SOURCES.md) · [Event and Dst evidence](analysis/decisions/README.md)
+**Keep three quantities separate.** The matched alert rule allows 127 of 2,559 quiet validation targets per service (5% rounded down). False hours count flagged quiet targets in the test window, three hours each. A separate 5% cap limits how many bulletin files may be removed each year. Paired replay removes the same files from both services and applies their respective fallbacks.
 
-Use Python 3.11 at the root of the extracted starter or checkout. Give each run a new output path. Keep predictions and local data outside the package.
+## 3. Bring a predictor
 
-## Verify a model and replay a shared outage
-
-Choose **one** input source. Use Python 3.11 from the extracted starter or repository. Pick a new output folder outside the package. No command below downloads observations.
-
-| Input | Command | Reference → example (storms / false hours) |
-|---|---|---|
-| Retrospective OMNI, included with NumPy 2.2.6 installed | python wxbench.py trial --omni --out ../demo | Bulletin 22 / 846 → 23 / 894 |
-| Historical proxy, [154 registered files](analysis/history/REBUILD.md) in ../inputs | python wxbench.py trial --source ../inputs --out ../proxy | History 38 / 1077 → 36 / 1818 |
-
-For the proxy run, first install **python -m pip install -r requirements-proxy.txt**. A missing or revised input stops the run. For a new model, reuse the prepared inputs with **python wxbench.py trial --study ../proxy/study --model my_model.py --out ../mine**. Use only trusted model files.
-
-Open **verified.json**. The command scores a Python model, reverses 29,868 predictions and scores them again by CSV ID. Five result files must match. The proxy run also checks that losing the same files in at most four runs per year changes Bulletin versus History from 29 versus 38 to 28 versus 26. Find those file lists in four_run_minima and trace each affected storm in model/changes.csv. Keep the output private. For a single run or an external CSV, use [matched](analysis/warnings/README.md#try-your-model-offline).
-
-## 1. Reproduce D7 on a CPU
+**For a forecast score**, start from [the forecast adapter](examples/example.py). Return one prediction per call. Alternatively use the template and keep every **call_id**, including repeated target times.
 
 ~~~sh
-python wxbench.py check
-python -m pip install numpy==2.2.6
-python wxbench.py run --out ../trial
-~~~
-
-**check** uses only standard Python. It checks the starter checksums and recalculates summaries from stored results. **run** fits ridge models, selects the penalty on validation data and scores all scheduled calls. Expect a Brier loss of **0.044440** on 4,840 verified 24-hour targets. The other calls stay in the schedule.
-
-Open **../trial/run/primary.csv** for scores and **../trial/receipt.json** for package versions, model and code hashes. To run all offline tasks together, use **python wxbench.py run --tasks D4 D5 D6 D7 --out ../offline**. For [D1–D3](docs/ACCESS.md), add a verified observation cache and the [scalar dependencies](requirements-scalar.txt).
-
-Run **python tests/test_bench.py** for offline regression tests of input checks, training masks, prediction keys and score recovery.
-
-## 2. Bring a model
-
-Choose one route. Use validation data for preprocessing choices, early stopping and model selection. Report external training data, dates and tuning decisions. These are open historical evaluations. The code separates test labels from features and cannot establish training provenance.
-
-**Python adapter.** Copy [examples/example.py](examples/example.py) outside the package. Edit candidates(task) to return a dictionary mapping each name to a function that fits on train and returns predict(batch). Use train.x, train.mask, train.y and train.weight. Return one finite number per row of batch.x. Use probabilities in [0,1] for D4, D5 and D7 and nonnegative flux for D6. The scorer chooses the candidate separately in each fold. Only run Python code you trust.
-
-~~~sh
+python wxbench.py export --tasks D7 --format csv --out ../features
 python wxbench.py run --tasks D7 --model examples/example.py --out ../custom
+python wxbench.py score D7 --csv ../custom/run/D7/calls.csv --out ../rescored
 ~~~
 
-**Arrays or CSV.** For external tools, export the same screened inputs that the adapter receives. Use **--format csv** for text tables. In Python, iterate over **wxbench.splits("D7")** after importing wxbench.
+The first command exports features and keys. For your own CSV, fill the prediction column and join by **call_id** before scoring. Use only training and validation records when fitting or choosing settings. See [forecast scoring](docs/EVALUATION.md) for fold and range checks.
+
+**For a warning comparison**, use [the warning adapter](analysis/warnings/example.py). A primary forecast CSV cannot tell the scorer what your model would have predicted after a bulletin disappeared. This adapter scores the alternative editions too.
 
 ~~~sh
-python wxbench.py export --tasks D7 --out ../features
-python wxbench.py score D7 --csv ../trial/run/D7/calls.csv --out ../rescored
+python wxbench.py matched --omni --model analysis/warnings/example.py --out ../candidate --stress
+python wxbench.py matched --omni --csv ../candidate/options.csv --out ../csv-check --stress
 ~~~
 
-The second command checks the reference predictions from step 1. Expect the same loss. For your own submission, fill prediction in each fold's calls.csv in test row order. Combine folds by call_id using the task's template.csv. Replace the path after **--csv** with your completed file. Preserve every row, including repeated target times. Use **--calendars ../scalar/calendars** for export and scoring on rebuilt tasks.
+Copy the adapter outside the package before editing. Use only trusted Python files. Compare models within the same feed and alert rule. Keep the option IDs, cutoffs, fallback, event records and missing-file lists. See [warning model and CSV instructions](analysis/warnings/README.md).
 
-The NPZ files include feature names, finite-value masks and row times. Only train and val include labels and weights. D4, D5 and D7 screen 80, 10 and 15 training cells. D4 and D5 also hold the clock feature at zero. The [data card](docs/DATA_CARD.md) explains schedules, transfer directions and primary subsets.
+## 4. Rebuild from provider files
 
-## 3. Follow a predictor into warnings
+| Goal | Input and check | If a file is missing |
+|---|---|---|
+| Refit the R1 proxy | Put the 16 OMNI2 files and 138 compressed monthly responses in one folder. Run `python wxbench.py doctor proxy --source ../inputs`. | Match [these registered editions](analysis/history/data/input_manifest.csv) using the [rebuild guide](analysis/history/REBUILD.md). The monthly digest uses decompressed bytes. |
+| Rebuild D1, D2 or D3 | Use `python wxbench.py doctor D2 --cache ../observations` with a parent folder containing D2. Substitute D1 or D3 as needed. | The [access guide](docs/ACCESS.md) covers all 249 provider files and two bundled trajectory tables. Start with D2 for a 16-file example. |
 
-~~~sh
-python wxbench.py storm --out ../warnings
-~~~
+Install [proxy requirements](requirements-proxy.txt) or [D1–D3 requirements](requirements-scalar.txt) in a separate environment for the selected route. With verified proxy inputs, run `python wxbench.py trial --source ../inputs --out ../proxy`. The example gets 36 storms at 1,818 false hours. **The paper's proxy comparison, the example predictor and the bundled OMNI trial use different models or inputs.** Their scores need not match.
 
-Open **../warnings/overview.html**. This example uses bulletin and lead time, a separate D7 specification with Brier loss **0.044416**. After recalibration it detects 22 of 104 storms with 813 false alarm hours. A primary CSV has one prediction per call. Replaying missing files requires additional predictions for alternative inputs. Use the [linked predictor guide](docs/REPLAY.md) for your own model or option-level CSVs.
+Add **--json** to any doctor command for the full list of problems. Exit code 0 means the checked prerequisites match. Code 1 indicates a problem. The command does not download data, run models or change input files. It checks the ZIP manifest after extraction. In a checkout it checks the requested prerequisites without verifying the whole Git tree. Use a matching historical edition for a changed file. If the original cannot be recovered, identify the new version and report that comparison separately.
 
-[Score details](docs/EVALUATION.md) · [R1–R3 and evidence](analysis/README.md) · [Observation history](analysis/history/README.md) · [Sources and credits](SOURCES.md) · [Reproducibility](docs/RELEASE.md)
+[Data card](docs/DATA_CARD.md) · [Source terms](SOURCES.md) · [Version verification](docs/RELEASE.md) · [Task definitions](docs/TASKS.md) · [Citation](CITATION.cff)
+

@@ -1,60 +1,60 @@
 # SpaceWx-Bench
 
-Compare space weather forecasts on the same targets, then trace each warning back to the observations and bulletins available at forecast time.
+**Which storms get a first warning?** SpaceWx-Bench compares space weather forecasts on fixed dates, follows each forecast to the input versions eligible at its deadline, and tests what happens when two services lose the same files.
 
-[Paper (PDF)](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Try a model](START-HERE.md) · [Data access](docs/ACCESS.md) · [Reference scores](docs/LEADERBOARD.md)
+[Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Add a model](START-HERE.md#3-bring-a-predictor) · [Reference scores](docs/LEADERBOARD.md) · [Data access](docs/ACCESS.md)
 
-## Datasets and tasks
+## Seven forecast tasks
 
-The seven tasks cover **67,028 scheduled forecasts** and **23,489 verified primary forecasts**. The table reports the primary evaluation for each task. R1–R3 replay decisions on three of these datasets. They reuse the same records.
+The calendar contains **67,028 scheduled calls**. The primary evaluations have **23,489 verified calls**. A call is a forecast request at a specific issue time for a specific target. Several calls can share a target.
 
-| Task | Data sources | Prediction target | Primary evaluation | Verified targets |
-| --- | --- | --- | --- | ---: |
-| [D1 · Magnetic field](experiments/support/examples/notebooks/D1.ipynb) | Wind MFI and plasma measurements | Solar wind magnetic field magnitude | 72 h · RMSE | 671 |
-| [D2 · Geomagnetic activity](experiments/support/examples/notebooks/D2.ipynb) | OMNI2 and Kyoto Dst | Dst index | 24 h · RMSE | 8,760 |
-| [D3 · Spacecraft transfer](experiments/support/examples/notebooks/D3.ipynb) | Parker Solar Probe and Solar Orbiter, JPL trajectories | Radial solar wind speed across missions | 24 h · orbit-weighted RMSE | 768 |
-| [D4 · Geomagnetic outlook](experiments/support/examples/notebooks/D4.ipynb) | NOAA SWPC bulletins and Kp records | Kp ≥ 5 in a three-hour interval | Third update · Brier score | 4,840 |
-| [D5 · Solar flares](experiments/support/examples/notebooks/D5.ipynb) | NOAA SWPC outlooks and flare catalogs | X1 or stronger flare on a UTC day | Third update · Brier score | 598 |
-| [D6 · Solar radio flux](experiments/support/examples/notebooks/D6.ipynb) | NOAA SWPC radio flux reports | Daily F10.7 flux | 21, 45 and 69 h · MAE | 3,012 |
-| [D7 · Combined forecast](docs/REPLAY.md) | Kp outlooks, solar wind and geomagnetic history | Probability of Kp ≥ 5 | 24 h · Brier score | 4,840 |
+| Task | Forecast target | Inputs | Primary score | Verified calls |
+|---|---|---|---|---:|
+| [D1](experiments/support/examples/notebooks/D1.ipynb) | Solar wind magnetic field strength | Wind field and plasma observations | 72 h · RMSE | 671 |
+| [D2](experiments/support/examples/notebooks/D2.ipynb) | Geomagnetic Dst index | OMNI2 and Kyoto Dst | 24 h · RMSE | 8,760 |
+| [D3](experiments/support/examples/notebooks/D3.ipynb) | Radial solar wind speed across missions | Parker Solar Probe, Solar Orbiter and JPL trajectories | 24 h · orbit-weighted RMSE | 768 |
+| [D4](experiments/support/examples/notebooks/D4.ipynb) | Kp ≥ 5 in a three-hour interval | NOAA outlooks and Kp records | Third update · Brier | 4,840 |
+| [D5](experiments/support/examples/notebooks/D5.ipynb) | X1 or stronger flare on a UTC day | NOAA outlooks and flare catalogs | Third update · Brier | 598 |
+| [D6](experiments/support/examples/notebooks/D6.ipynb) | Daily F10.7 radio flux | NOAA radio flux reports | 21, 45 and 69 h · MAE | 3,012 |
+| [D7](docs/REPLAY.md) | Probability of Kp ≥ 5 | Kp outlooks and measurement history | 24 h · Brier | 4,840 |
 
-**Which data do I need?** The starter includes derived records for D4–D7 and offline practice examples. Formal D1–D3 scores require [matching local files](docs/DATASETS.md#verify-local-editions). Refitting the real-time proxy in the paper requires [154 registered files](analysis/warnings/README.md). See [provider terms](SOURCES.md) before redistributing data.
+Three tasks also support **decision replay**. [D7 → R1](analysis/decisions/README.md) counts first warnings for 104 storms, [D5 → R2](docs/TASKS.md) counts flare days across updates, and [D6 → R3](docs/TASKS.md) tracks flux errors when successive forecasts reuse a report.
 
-| Decision replay | Uses | What is counted? |
-| --- | --- | --- |
-| [R1 · Storm warnings](analysis/decisions/README.md) | D7 at 24 and 48 h | Timely warnings for 104 distinct storms and false alert hours |
-| [R2 · Flare warnings](docs/TASKS.md) | D5 across three updates | 598 verified days, including 22 X1+ days |
-| [R3 · Radio flux](docs/TASKS.md) | D6 at three leads | Forecast error over 981 complete issues |
+## Reproduce the main result offline
 
-[External checks](docs/TASKS.md) use New York electricity load (E1) and eastern Pacific cyclone intensity (E2). They are separate from the seven space weather tasks.
-
-## Reproduce the main result
-
-Download and extract the [starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) or clone this repository. From its root, run the following with Python 3.11. This step uses only the standard library.
+Extract the [starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) or use a checkout. Run these commands in its root with **Python 3.11**. Both use only the standard library and bundled records.
 
 ```sh
+python wxbench.py doctor
 python wxbench.py coverage
 ```
 
-Both services flagged **63 storm intervals** in time. The bulletin model repeated 34 hits within storms it had already covered. Adding measurement history reduced repeats to 25. That left **29 versus 38 distinct storms** with a timely warning. [Inspect the 12 gains and 3 losses](analysis/decisions/storms.csv) or [compare false alert costs](analysis/tradeoffs/README.md).
+| Historical proxy · Table 5 | Timely intervals | Repeats | Storms warned | Test false hours |
+|---|---:|---:|---:|---:|
+| Bulletin | 63 | 34 | 29 of 104 | 1,089 |
+| History | 63 | 25 | 38 of 104 | 1,077 |
 
-## Try a model
+Each storm counts once. At the same validation allowance, History reached 12 storms that Bulletin missed and lost three that Bulletin caught. None of the 26 shared warnings came earlier. [Inspect the events](analysis/decisions/storms.csv) · [Trace the paper's figures and tables](paper/README.md)
 
-Use a fresh output directory for each run. The example uses retrospective OMNI data, so its scores differ from the proxy comparison above.
+## Choose a workflow
 
-```sh
-python -m pip install numpy==2.2.6
-python wxbench.py trial --omni --out ../demo
-```
+| Goal | Start here | Requirements |
+|---|---|---|
+| Recompute outage bounds | [Solve the two-run case](START-HERE.md#2-choose-a-question) | Bundled records and NumPy 2.2.6 |
+| Evaluate a model or CSV | [Forecast adapter](examples/example.py) · [Warning adapter](analysis/warnings/example.py) · [Walkthrough](START-HERE.md#3-bring-a-predictor) | D4–D7 and the OMNI trial run offline with NumPy |
+| Refit the historical proxy | [Verify provider editions](analysis/history/REBUILD.md) | 154 external inputs and [proxy dependencies](requirements-proxy.txt) |
+| Rebuild D1–D3 | [Start with D2](docs/ACCESS.md) | 16 provider files for D2 alone, 249 for all three tasks plus two bundled trajectory tables |
 
-[Submit predictions or a Python model](START-HERE.md) · [Fit the proxy model](analysis/warnings/README.md) · [Run the seven tasks](analysis/primary/DESIGN.md)
+The offline OMNI trial and the historical proxy use different data feeds. Compare your model with a reference on the **same feed, dates and alert rule**. The [data card](docs/DATA_CARD.md) explains coverage and source restrictions.
 
-## Repository guide
+## Repository map
 
-| I want to… | Start here |
-| --- | --- |
-| Choose inputs and check time splits | [Data card](docs/DATA_CARD.md) · [Task registry](docs/TASKS.md) · [Access and checksums](docs/ACCESS.md) |
-| Train or score a model | [Examples](examples/) · [Python API](spacewx/README.md) · [Evaluation](docs/EVALUATION.md) |
-| Reproduce a table or figure | [Paper guide](paper/README.md) · [Analysis](analysis/README.md) · [Technical reference](docs/technical/README.md) |
-| Explore baselines and robustness | [Experiment guide](docs/EXPERIMENTS.md) · [Reproduction instructions](docs/REPRODUCE.md) |
-| Cite or contribute | [Citation](CITATION.cff) · [Code license](LICENSE) · [Contributing](.github/CONTRIBUTING.md) |
+| Directory | What you will find |
+|---|---|
+| [spacewx/](spacewx/README.md) · [examples/](examples/) · [tests/](tests/) | Python API, adapters and checks |
+| [docs/](docs/README.md) · [kits/](kits/README.md) | Guides, input requirements and downloads |
+| [paper/](paper/README.md) · [analysis/](analysis/README.md) | Current paper, evidence by figure and table, and replay scripts |
+| [experiments/](experiments/README.md) · [results/](results/) · [tools/](tools/) | Supporting studies, comparison tables and utilities |
+
+[Cite](CITATION.cff) · [Code license](LICENSE) · [Data credits and terms](SOURCES.md) · [Contribute](.github/CONTRIBUTING.md) · [Record a reproducible run](docs/RELEASE.md)
+

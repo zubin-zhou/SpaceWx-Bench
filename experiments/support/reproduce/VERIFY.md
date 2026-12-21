@@ -12,7 +12,7 @@ On Windows use [the Windows lock](wheels/requirements-c2-win64.lock) instead. Se
 
 ## 2. Verify the records
 
-Run python -IBS replay.py from the root to check the distributed bytes. The calendar input and orbital vectors are bundled. [Independent study checks](../../../REPRODUCE.md) operate on locked numerical inputs.
+Run python -IBS replay.py from the root to check the distributed bytes. The calendar input and orbital vectors are bundled. [Independent study checks](../../../docs/REPRODUCE.md) operate on locked numerical inputs.
 
 ## If an annual file grows
 
