@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "38492a754821acfe4948f2926b55eb4a7a68937c9b37a28213f39ab6245f4d0d"
+REF = "60a8a27a16a1f1ebd819f1e6b1521b7418ab166e25a699fb6b138c63020c6a2d"
 TITLE = "SpaceWx-Bench: A Benchmark for Space Weather Forecasts and the Warnings They Support"
 KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/support/benchmark/issue_grid', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
 
@@ -90,7 +90,7 @@ def inspect(document, digest):
     need(all(t in body for t in ("resolution.html", "compare.py", "detectable gain", "13%", "exploratory")), "paired report")
     need(all(n in " ".join(pages[9:]) for n in ("25.032", "8.065", "126, 127 and 128","8,844","17,688","0.541","0.933","10.231","11.005","35.054","45,189,129","0.12486","0.12492","82,880","6,339","WSA","2.7893","20,792","2,287","2,904","653","5.1875","0.0036","0.0429","2,104","572","0.357","429","282","9,034","154 registered files","model/changes.csv","verified.json","0.000501","0.001256","0.000039","3,289","8,791","0.06838","0.06103","435","398","1,311","1,314","1,116","1,014","978","21,557","0.80")), "appendix precision")
     need(all(v in " ".join(pages[9:]) for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")
-    need(len(pages) == 20, "edition length")
+    need(len(pages) == 21, "edition length")
     need(any("kits/SpaceWx-Bench-Start.zip" in k.get("uri", "") for k in document[0].get_links()), "starter on the first page")
     level1 = [(t, p) for level, t, p in document.get_toc() if level == 1]
     main = [int(t.split()[0]) for t, p in level1 if p <= 8 and re.match(r"\d+ ", t)]
@@ -102,7 +102,7 @@ def inspect(document, digest):
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
     need(numbers == Counter(range(1, 49)), "numbered references 1 to 48")
     captions = {}
-    for label, total, inside in (("Figure", 5, 5), ("Table", 23, 7)):
+    for label, total, inside in (("Figure", 5, 5), ("Table", 25, 7)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)
@@ -203,6 +203,9 @@ def inspect(document, digest):
     need(all(t in pages[2] for t in ("Forecast scores.", "Service decisions.", "D5/R2", "D6/R3")), "results guide")
     need(all(t in " ".join(pages[1].split()) for t in ("three physical settings", "D4", "D7", "Solar Orbiter")), "physical coverage")
     need(all(t in " ".join(pages[7].split()) for t in ("Replay and metric", "R2 Flare days", "R3 Flux MAE", "0.091", "3.72%")), "replay and baselines")
+    need(all(v in pages[20] for v in ('Table 24:', 'Table 25:', '1,190', '0.421', '1,098', '0.044547', '0.045023')), 'additional baseline and training controls')
+    need(all(v in body for v in ('120', '0.159', '637', '29 versus 37')), 'main sensitivity results')
+    need(any(u.endswith('0880ae246048a429887784a9354c27d1a56a73b3/analysis/roster') for u in urls), 'expanded reproduction')
     top = pages[0].partition("Abstract")[0]
     has_contact = "@" in top
     placeholder = bool(re.search(
