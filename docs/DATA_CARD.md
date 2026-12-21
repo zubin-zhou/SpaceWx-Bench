@@ -19,11 +19,11 @@ The [warning guide](../analysis/warnings/README.md) distinguishes three paths. T
 | Task | Source and target | Access and credit | Evaluation unit |
 |---|---|---|---|
 | D1 | Wind MFI and plasma, field magnitude at 72 h | 219 pinned files, NASA SPDF and instrument teams | Scheduled issue, RMSE in nT |
-| D2 | OMNI2 and Kyoto Dst at 24 h | 16 pinned annual files, [D2 sources](../experiments/refresh/sources.md) | Scheduled issue, RMSE in nT |
+| D2 | OMNI2 and Kyoto Dst at 24 h | 16 pinned annual files, [D2 sources](../experiments/updates/refresh/sources.md) | Scheduled issue, RMSE in nT |
 | D3 | PSP and Solar Orbiter radial speed at 24 h, both directions | 14 annual files and 2 preserved [JPL vector tables](../experiments/support/companions/horizons-vectors/README.md). Credit both missions and JPL. | Average squared error within each verified orbit, weight orbits equally, then take the square root |
 | D4 | SWPC Kp updates, GFZ or DGD verification | Packaged, [update sources](UPDATE-SOURCES.md) | Brier per clock, cycle and label |
 | D5 | SWPC outlook, X1+ flare peak in UTC day | Packaged, [update sources](UPDATE-SOURCES.md) | Brier by update and label |
-| D6 | SWPC F10.7 reports, observed daily flux | Packaged, [radio sources](../experiments/radio/sources.md) | MAE in sfu by lead |
+| D6 | SWPC F10.7 reports, observed daily flux | Packaged, [radio sources](../experiments/generalization/radio/sources.md) | MAE in sfu by lead |
 | D7 | Native Kp probabilities and SWPC updates, GFZ Kp | Packaged, [input and label credits](../experiments/choice/CREDIT.md) | Brier at 24 and 48 h |
 
 D1–D3 require prepared calendars. The [edition guide](ACCESS.md) covers recovery and local preparation in the starter or checkout using 249 external files and two bundled trajectory tables. D4–D7 can run offline after setup. D7 is stored as KP. The [access inventory](access.json) records data terms and file requirements separately from the MIT software license. Source terms remain in force. For GFZ Kp, see the [source attribution and transformation notes](../SOURCES.md). Keep upstream files, receipts with local paths and individual predictions private. The published material is an evaluation resource with derived records and reconstructible calendars. It does not relicense all provider data.

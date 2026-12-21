@@ -4,7 +4,7 @@
 
 For complete rankings and warnings in the current paper, see [the choice study](../experiments/choice/README.md) and [calendar differences](DATASETS.md#which-kp-calendar-should-i-use). These development scores use a separate fitting contract.
 
-[Shared outage study](../experiments/stressnet/README.md) · [All paired ranges](../experiments/stressnet/results/ranges.csv) · [Joint counts](../experiments/stressnet/results/joint.csv)
+[Shared outage study](../experiments/warnings/stressnet/README.md) · [All paired ranges](../experiments/warnings/stressnet/results/ranges.csv) · [Joint counts](../experiments/warnings/stressnet/results/joint.csv)
 
 [Neural models, costs and paired comparisons](../experiments/neural/README.md) · [Scores](../experiments/neural/results/scores.csv) · [Validation and training costs](../experiments/neural/results/cost.csv)
 

@@ -1,0 +1,28 @@
+# How much extra delivery time can an update tolerate?
+
+[Run this study in the prepared workspace](../../README.md#run-a-supporting-study)
+
+This is a follow-up to the [same-deadline bulletin](../vintages/increment.md), [sub-minute timing](../vintages/precision.md) and [F10.7 observation](../../generalization/radio/information.md) analyses. We know their scores, concentrated nominal release times, archive differences, date conflicts, and effects of common delays. We have inspected input schemas. We have not calculated the file-specific delay bounds or their breakpoints for the contrasts below. This is a stress test with visible outcomes. It changes none of those studies.
+
+## Freeze before evaluating
+
+Use only the existing checked-in numeric data with the earlier archive cutoff, 2026-12-13 15:09:54 UTC at the latest. No new data collection. A source timestamp is evidence, never a measured receipt. Start from the later timestamp on the same valid copy. Never move a proxy earlier to create a forecast. The stress test **adds** nonnegative delays in integer seconds, separately by file. A file has one delay for all fields. Each marginal bound concerns one score. Do not combine separately optimized endpoints as if they were simultaneously attainable.
+
+Keep every target day of 2023–25 and, separately, 1 January through 30 September 2026. Report both periods and the individual full years. Evaluate the following daily decisions. Mark missing reports or invalid values in the availability counts, retain every original key and use no outcome to choose a file. Generate a complete prediction menu before joining verification.
+
+* **D4 and D5.** At 12:35 UTC on the previous day, compare adding the nominal 12:30 bulletin with the same service withholding that slot. In both services use the newest eligible slot among the four scheduled in the preceding two days. With no eligible value use Kp 2 or probability 0.05. Keep the first valid IEM copy and retained NCEI copy in separate experiments. Use the later of print and secondary clock, counting the entire reported minute for print and WMO and retaining HTTP seconds. Repeat at the start of the reported minute for agreement with the earlier increment study. Evaluate all eight Kp bins by MAE against GFZ and each X1+ peak day by Brier loss. The X-ray threshold verifies a proxy for the R3+ category.
+* **D6.** At 23 UTC one, two and three days before the target date (21, 45 and 69 hours to nominal 20 UTC), compare the prediction in that day's RSGA with the reported observation **in that very same file**. Use the locked eligibility and date rules. Require a valid dated pair. If absent, both arms do the same thing. The loss difference on that key is zero, regardless of their common backup. This differs from choosing the most recent among several eligible forecast origins. Keep both a scheduled-day mean and the zero-delay mean on issued pairs. Verify the observed integer F10.7 against the frozen primary DSD value by MAE. Repeat with the halfway forecast between the reported prediction and that observation. This is a fixed shrinkage control. It is never fitted on this sample.
+
+The scalar numerator for each contrast is new minus comparator loss, negative favoring the update. Report exact signed sums, scale and denominators. No claim of conditional independence or value for an optimal forecaster.
+
+## Two kinds of time uncertainty
+
+Allow any delay from zero to a cap of 10,800 seconds. This is a sensitivity budget, with no assumed delay distribution. For each comparison compute the sharp interval over independent file delays and over one delay common to all files. Evaluate every distinct breakpoint (including the second just after eligibility ceases), with the full curve and a table at 0, 60, 180, 300, 900, 1800, 3600 and 10800 seconds. Give the smallest budget permitting a tie or opposite sign, and separately a strict reversal. Return no threshold if unattainable. For an initial tie report the first possible nonzero result. Record the minimum number of delayed files at the largest budget that can eliminate or reverse a strict ordering.
+
+A file is ambiguous on a date only if its proxy is in the half-open interval (deadline minus cap, deadline]. Each file here is considered at a single daily time of day within a comparison. Distinct daily deadlines are separated by 86,400 seconds. Thus a file can be ambiguous on at most one such date, even if present on two dates. Verify that property in the data. Within a date enumerate **joint** decisions, preserving a single time for all Kp bins. Sum date extrema only after establishing this separation. For the common delay use the same delay on every date. Also give the relaxed interval which lets each Kp cell select its own feasible outcome. It can be wider because those choices need not coexist. To count delayed files use the attainable date changes at their actual cost. Do not identify this cost with the record inspection task, which fixes hidden records and asks for a certificate.
+
+## Checks
+
+Give descriptive 95% paired 28-day within-year block intervals at zero extra delay (10,000 draws, seed 141461, short boundary blocks retained). Condition on the archived files. Require two blocks with a changed value. Also report single-day deletion extrema. These are pointwise, separate from exact timing ranges. Do not use a narrow timing range to claim significance or generalization.
+
+Recompute the routes, exposure counts and envelopes independently, recover the earlier D4 and D5 fixed-deadline contrasts at the matching clock, and check small cases exhaustively, including ties, multiple possible old routes, and files used on two days. Retain every comparison and any exceptions.

@@ -1,0 +1,2782 @@
+{
+  "groups": [
+    "coverage",
+    "updates",
+    "warnings",
+    "ranking",
+    "generalization"
+  ],
+  "skip": [
+    "experiments/support/studies.json",
+    "experiments/coverage/README.md",
+    "experiments/updates/README.md",
+    "experiments/warnings/README.md",
+    "experiments/ranking/README.md",
+    "experiments/generalization/README.md"
+  ],
+  "renames": {
+    "docs/requirements/proxy.txt": "requirements-proxy.txt",
+    "docs/requirements/scalar.txt": "requirements-scalar.txt"
+  },
+  "manifest": "146a0a145125e611ae799132a023638697773255ad9fd9a4f029d1dc6fc99b04",
+  "edits": {
+    "README.md": [
+      [
+        4451,
+        4575,
+        "| [experiments/](experiments/README.md) | Supporting studies with their scripts and result tables |\n"
+      ],
+      [
+        3498,
+        3663,
+        "| Refit the historical proxy | [Verify provider editions](analysis/history/REBUILD.md) | 154 external inputs and [proxy dependencies](requirements-proxy.txt) |\n"
+      ]
+    ],
+    "SOURCES.md": [
+      [
+        12943,
+        13608,
+        "We acknowledge the [New York Independent System Operator](https://mis.nyiso.com/public/) for its load forecasts and integrated actual load and the [NOAA National Hurricane Center](https://ftp.nhc.noaa.gov/atcf/archive/) for eastern Pacific ATCF official forecast and best-track records. See the [load manifest](experiments/reliability/external/sources/ny.json) and [cyclone manifest](experiments/reliability/external/sources/nhc.json). These are historical comparisons using nominal publication schedules. Consult each provider's terms before obtaining or redistributing their materials. The software license grants no rights over third-party data.\n"
+      ],
+      [
+        12494,
+        12942,
+        "[Reproduction instructions](experiments/reliability/README.md) cover the option forecasts and aggregate comparison tables. The Kp sources and attribution above apply to the extended services, including the NOAA SWPC three-day forecast rationale and NASA SPDF OMNI hourly histories. The project provides derived model probabilities, checksums and source keys. The original bulletin text and hourly files must be obtained from the providers.\n"
+      ],
+      [
+        11763,
+        12463,
+        "* **Instrument files.** Credit NASA SPDF, the Parker Solar Probe SWEAP Solar Probe Cup team and the Solar Orbiter Solar Wind Analyser Proton-Alpha Sensor team. The [SPC check](experiments/time-transfer/parent-archive/README.md) uses 79 daily level-3 files. The [PAS checks](experiments/review-intervals/support/README.md) use 49 daily level-2 files. See the [SPC release notes](https://sweap.cfa.harvard.edu/spc_data_release_notes.pdf) and [PAS data guide](https://swa-pas-data-user-guide.readthedocs.io/en/latest/products.html). Keep the original CDF files in the local cache. A record in an instrument file need not meet the selection criteria of a published hourly product.\n"
+      ],
+      [
+        9244,
+        10029,
+        "The [D3 temporal study](experiments/time-transfer/README.md) adds one Solar Orbiter annual file and one Horizons table. It uses five [Pioneer Venus Orbiter hourly merged plasma and field files](https://data.nasa.gov/dataset/pioneer-venus-orbiter-pvo-hourly-merged-magnetic-field-and-plasma-data) and their provider checksum listing. Credit NASA SPDF, the PVO plasma team (A. Barnes and P. Gazis) and the archive compilers. The [archive description](https://spdf.gsfc.nasa.gov/pub/data/pioneer/pioneer_venus/merged/coho1hr_magplasma_ascii/pvomgd.txt) describes the sampling near Venus, direction angles and quality indicators. The derived radial speed is an hourly proxy. The [SILSO cycle table](https://www.sidc.be/SILSO/cyclesmm) supplies the chronological convention.\n"
+      ],
+      [
+        8251,
+        9243,
+        "For these simulations the [OMNI status table](https://omniweb.gsfc.nasa.gov/html/ow_data.html) and the [Kyoto index portal](https://wdc.kugi.kyoto-u.ac.jp/dstdir/) distinguish final Dst through 2020 from provisional values from 2021 through October 2026 in the [edition used here](experiments/continuity/version.json). Our two earlier D2 panels use final-era data. Recent training may span both categories, and the 2023–25 and January–September 2026 OMNI2 targets use provisional Dst. We exclude later quicklook data. The separate comparison of historical competition labels with the final series is described in [paired feeds](docs/UPDATE-SOURCES.md#paired-historical-solar-wind). The Dst DOI is [10.17593/14515-74000](https://doi.org/10.17593/14515-74000). If extending the clock, check the official status, [publication and use conditions](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html) and archive version again. The provider asks for contact before publishing quicklook Dst.\n"
+      ],
+      [
+        7544,
+        8250,
+        "The [quarterly Dst study](experiments/dst-history/decision/lock.json) adds 22 annual OMNI2 files for 1963–84. The historical Dst test adds 1985–2009 [hourly OMNI2](https://omniweb.gsfc.nasa.gov/html/ow_data.html) files. Distinguish the index status in earlier and more recent intervals. Our locked versions establish which values the replay uses. They cannot establish contemporaneous receipt. Credit NASA SPDF, the OMNI team, contributing observatories and WDC for Geomagnetism, Kyoto. Respect [Kyoto usage conditions](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html). Raw files, target series and persistence remain local. [Version list](experiments/dst-history/lock.json)\n"
+      ],
+      [
+        7149,
+        7543,
+        "The historical Wind test adds 2005–09 [MFI](https://spdf.gsfc.nasa.gov/pub/data/wind/mfi/ascii/1hour_ascii/) and [COHO](https://spdf.gsfc.nasa.gov/pub/data/wind/coho1hr_magplasma/ascii/) files. Credit both instrument teams and the compilation. See the [Wind identities](experiments/wind-history/lock.json) and [clock checks](experiments/wind-history/README.md).\n"
+      ],
+      [
+        6662,
+        7111,
+        "Credit NASA SPDF, the Helios missions and R. Schwenn and the plasma instrument team for the archived mission measurements. The [Helios source lock](experiments/coverage-robustness/external/archive-lock.json) lists provider URLs and hashes. See the [design and credits](experiments/coverage-robustness/external/README.md) for the speed reconstruction, geometry and the historical scope. Original inputs remain with their providers.\n"
+      ],
+      [
+        6119,
+        6635,
+        "See [D6 sources and terms](experiments/radio/sources.md) for the derived NOAA NWS SWPC, NCEI and USAF records, Canadian solar radio flux program, Iowa State University IEM broadcasts, GOES peak records and the earlier Camporeale archive. See the [inspection task](experiments/inspection/README.md) and [source notices](docs/UPDATE-SOURCES.md) for the NOAA, IEM and GFZ numerical inputs to the ranking exercise. These releases retain the data credits. The software license covers project code.\n"
+      ],
+      [
+        5823,
+        6082,
+        "See [D2 provider credits and simulation limits](experiments/refresh/sources.md). The delivery study reuses only [D4 and D5 numerical records](docs/UPDATE-SOURCES.md) and [D6 dated values and verification](experiments/radio/sources.md).\n"
+      ],
+      [
+        4874,
+        5273,
+        "| MagNet historical Dst replay | Download the original registered MagNet V1 packages for the independent task. Credit the MagNet authors, NOAA operational RTSW, ACE and WDC for Geomagnetism, Kyoto. | [MagNet article](https://doi.org/10.1029/2023SW003514) · [MagNet V1 data record](https://zenodo.org/records/8197443) · [Historical version checks](experiments/magnet/RTSW-provenance.md) |\n"
+      ]
+    ],
+    "START-HERE.md": [
+      [
+        5237,
+        5687,
+        "Install [proxy requirements](requirements-proxy.txt) or [D1–D3 requirements](requirements-scalar.txt) in a separate environment for the selected route. With verified proxy inputs, run `python wxbench.py trial --source ../inputs --out ../proxy`. The example gets 36 storms at 1,818 false hours. **The paper's proxy comparison, the example predictor and the bundled OMNI trial use different models or inputs.** Their scores need not match.\n"
+      ]
+    ],
+    "analysis/warnings/README.md": [
+      [
+        1009,
+        1396,
+        "For the proxy run, first install **python -m pip install -r requirements-proxy.txt**. A missing or revised input stops the run. For a new model, reuse the prepared inputs with **python wxbench.py trial --study ../proxy/study --model my_model.py --out ../mine**. Use only trusted model files.\n"
+      ]
+    ],
+    "docs/ACCESS.md": [
+      [
+        434,
+        488,
+        "python -m pip install -r requirements-scalar.txt\n"
+      ]
+    ],
+    "docs/DATA_CARD.md": [
+      [
+        2714,
+        2860,
+        "| D6 | SWPC F10.7 reports, observed daily flux | Packaged, [radio sources](../experiments/radio/sources.md) | MAE in sfu by lead |\n"
+      ],
+      [
+        1990,
+        2139,
+        "| D2 | OMNI2 and Kyoto Dst at 24 h | 16 pinned annual files, [D2 sources](../experiments/refresh/sources.md) | Scheduled issue, RMSE in nT |\n"
+      ]
+    ],
+    "docs/EXPERIMENTS.md": [
+      [
+        23321,
+        23446,
+        "- [Detection curves and warning costs](../experiments/cost/README.md) show what changes as the outage budget grows.\n"
+      ],
+      [
+        18663,
+        18819,
+        "[Inspect the archive comparison](../experiments/atlas/archive/common.csv) · [Comparison with prior resources](../experiments/value/COMPARISON.md)\n"
+      ],
+      [
+        16595,
+        16829,
+        "[Paper guide](../paper/README.md) · [Seven-task results](../experiments/resource/README.md) · [Added baselines and earlier windows](../experiments/atlas/README.md) · [Data card](DATA_CARD.md) · [Metadata](dataset.jsonld)\n"
+      ],
+      [
+        10853,
+        11300,
+        "**Hold the warning rule fixed.** A bulletin-only rule calibrated in 2023 detects 9 of 36 storms in 2024 using NOAA records and 15 with Iowa Environmental Mesonet records. On eligible issue slots shared by both archives, each detects nine storms with 498 false alarm hours. In 2025 some shared values differ. [Yearly contrasts](../experiments/atlas/archive/common.csv) · [Archive methods](../experiments/atlas/archive/README.md)\n"
+      ],
+      [
+        19,
+        225,
+        ""
+      ]
+    ],
+    "docs/LEADERBOARD.md": [
+      [
+        592,
+        807,
+        "[Shared outage study](../experiments/stressnet/README.md) · [All paired ranges](../experiments/stressnet/results/ranges.csv) · [Joint counts](../experiments/stressnet/results/joint.csv)\n"
+      ]
+    ],
+    "docs/REPRODUCE.md": [
+      [
+        17284,
+        17481,
+        "| [Access](../kits/studies/SpaceWx-Bench-Access.zip) | Run python -IBS experiments/access/start.py for a real-data example. [Training and model adapter](../experiments/access/README.md). |\n"
+      ],
+      [
+        16858,
+        17056,
+        "| [Alerts](../kits/studies/SpaceWx-Bench-Alerts.zip) | Follow [METHODS](../experiments/alerts/METHODS.md) to install the locked dependencies and run the matched warning and orbit checks. |\n"
+      ],
+      [
+        15612,
+        16118,
+        "The first two commands use the standard library. The full run uses NumPy 2.2.6. The [platform checks](../paper/platforms.json) record results from fresh Windows and Linux environments. Verify [30 numerical files](../experiments/linked/RESULT-CHECKSUMS) and the [onset intervals](../experiments/onsets/summary/bands.csv). The D2 replay starts at aggregate statistics. [Hourly prediction and refit instructions](../experiments/linked/TRAIN.md) identify the separate provider inputs needed for each.\n"
+      ],
+      [
+        11986,
+        12449,
+        "| Three shared reversals | `python experiments/stressnet/replay.py --period 2026 --out joint-demo` | [Seed contrasts](../experiments/stressnet/results/summary.csv) |\n| Paired bounds | `python experiments/stressnet/check.py` | [Endpoint lists](../experiments/stressnet/README.md) |\n| Candidate order | `python experiments/stressnet/orders/run_orders.py --out order-check` | [Menu comparison](../experiments/stressnet/orders/README.md) |\n"
+      ],
+      [
+        11273,
+        11725,
+        "| Protocol manual, Figure 1 and Table 5 | `python -m spacewx paper --out study` then `python -m spacewx replay study` | [Shared reports](../experiments/pairs/README.md) |\n| Appendix O, full checkout | `python -B experiments/checks/verify.py` | [Inputs and checks](../experiments/checks/README.md) |\n| Appendix P, full checkout | `python -B experiments/pairs/verify.py` | [All pairs](../experiments/pairs/results/ranges.csv) |\n"
+      ],
+      [
+        5159,
+        5291,
+        "[Explore detection curves, false coverage and outage-aware training](../experiments/cost/README.md) on the same calendars.\n"
+      ],
+      [
+        3491,
+        3956,
+        "[Ranking reliability, additional services, event definitions and external tasks](../experiments/reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. Use the full repository for the protocol sweep and annual decision tests.\n"
+      ],
+      [
+        1911,
+        2145,
+        "[Run the starter](../START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Versions and credit](RELEASE.md) · [Paper and reproduction map](../paper/README.md) · [Historical checks](../experiments/atlas/README.md)\n"
+      ],
+      [
+        46,
+        252,
+        ""
+      ]
+    ],
+    "docs/START.md": [
+      [
+        25227,
+        25442,
+        "[Shared outage study](../experiments/stressnet/README.md) · [All paired ranges](../experiments/stressnet/results/ranges.csv) · [Joint counts](../experiments/stressnet/results/joint.csv)\n"
+      ],
+      [
+        5749,
+        5980,
+        "| Test common outages | [Paired scorer](#compare-models-on-the-same-missing-reports) · [Neural study](../experiments/stressnet/README.md) · [Candidate order](../experiments/stressnet/orders/README.md) | NumPy |\n"
+      ],
+      [
+        4793,
+        4925,
+        "[Explore detection curves, false coverage and outage-aware training](../experiments/cost/README.md) on the same calendars.\n"
+      ],
+      [
+        4005,
+        4470,
+        "[Ranking reliability, additional services, event definitions and external tasks](../experiments/reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. Use the full repository for the protocol sweep and annual decision tests.\n"
+      ],
+      [
+        1799,
+        2033,
+        "[Run the starter](../START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Versions and credit](RELEASE.md) · [Paper and reproduction map](../paper/README.md) · [Historical checks](../experiments/atlas/README.md)\n"
+      ],
+      [
+        45,
+        251,
+        ""
+      ]
+    ],
+    "docs/TASKS.md": [
+      [
+        3135,
+        3387,
+        "See [external annual tests](../experiments/reliability/README.md) and [storm coverage](../experiments/unified/transfer/out/ep_coverage.csv). These checks have their own lead structures and entry rules. They do not contribute to R1–R3 counts.\n"
+      ]
+    ],
+    "docs/UPDATE-SOURCES.md": [
+      [
+        10732,
+        11596,
+        "The archived competition labels include real-time Dst in 2019–20. We use the Zenodo copy for this comparison and check the separate [final Kyoto series](https://wdc.kugi.kyoto-u.ac.jp/dst_final/index.html), retaining the [station-data caution](https://wdc.kugi.kyoto-u.ac.jp/dst_final/caution_fin_dst_20240724.pdf). The 17 monthly final files are pinned in [final.json](../experiments/streams/final.json). No raw solar wind, individual Dst values or Kyoto quicklook downloads are included. Use the [WDC Kyoto terms](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html) for geomagnetic indices. They require acknowledgements and index DOI citations, exclude commercial applications and request prior contact for use of real-time quicklook values in publications or presentations. Check the applicable conditions for any reuse, including derived products.\n"
+      ],
+      [
+        9025,
+        9839,
+        "The later D2 experiment uses the [25 November 2026 OMNI2 edition](../experiments/continuity/version.json) as a historical replay. It stops on 30 September UTC. [NASA's index status](https://omniweb.gsfc.nasa.gov/html/ow_data.html) identifies provisional Dst from 2021 through October 2026 in this archive. Dst through 2020 is final. The simulated delay does not reconstruct a contemporaneous version. The 2,184 three-hour Kp bins in the prefix match the GFZ panel, which is an encoding check on a common index. We publish model forecasts and block summaries. Users obtain the actual OMNI2 values from the provider. If the prefix is unavailable, retain the forecasts, disclose the raw-data omission and use `--through-2025` as documented in the [replay guide](../experiments/support/reproduce/UPDATES.md).\n"
+      ],
+      [
+        3061,
+        3625,
+        "* The [SWPC 27-day outlook](https://www.spaceweather.gov/products/27-day-outlook-107-cm-radio-flux-and-geomagnetic-indices) provides the explicit forecast of largest daily Kp. We extract dates, transmission metadata and numerical Kp from 205 WEKOUT messages (FXXX05 KWNP) in the same IEM text archive. We preserve original nominal dates on corrections and exclude targets outside the fixed range. The [weekly protocol](../experiments/outlook/protocol.md) pairs each forecast with shorter-range messages. It does not infer a three-hour time of peak.\n"
+      ]
+    ],
+    "docs/UPDATES.md": [
+      [
+        32573,
+        33030,
+        "The primary service uses a current Australian dispatch, then the matching US report and finally 10 Ap if necessary. The alternative tries an older Australian dispatch for the same day before falling back. Keep the US clock and the [delay model](../experiments/dispatch/timing.md) explicit. The portable example lets a participant replace the Australian service. Full reconstruction requires the source mailing archives under their published terms.\n"
+      ],
+      [
+        31995,
+        32572,
+        "Use the [two-center protocol](../experiments/dispatch/protocol.md) for 4,746 days from 3 January 2010 through 2022, 1,096 days in 2023–25 and 273 days in 2026. Three successive reports address each target day. At midnight they are 72, 48 and 24 hours before the exclusive end of that day and 48, 24 and 0 hours before its start. At the earlier decision add 15 minutes. The rule admits a timestamp exactly at 23:45 and excludes one exactly at the following midnight. The earlier historical study used a strict 23:45 cutoff. The two conventions differ on 25 May 2019.\n"
+      ],
+      [
+        30144,
+        30600,
+        "At 00 UTC **72, 48 and 24 h before the start** of a day, predict the maximum of eight observed Kp bins. A full 72 h is possible for this target through the weekly outlook. Keep the shorter leads for the original subdaily task. See the [protocol](../experiments/outlook/protocol.md), [forecast columns and loss functions](../experiments/outlook/README.md) and [version test](../experiments/outlook/editions.md).\n"
+      ],
+      [
+        28658,
+        29479,
+        "The [Class X comparison](../experiments/evening/design.md) uses IEM for all slots, with products DAYPRE and DAYDSF examined separately. The [field check](../experiments/evening/curation.md) found numerical tables in just two DAYDSF records. In `editions.csv` keep the printed and WMO times, digest and occurrence, the selection state and the three future forecasts for each field. `E3,M2,P2,E2,M1,P1,E1` correspond to the seven slots above. `triple` requires P2, E2 and M1 on the same target days. The `first` rule is primary. The `filtered` rule removes selected evening copies before 21 UTC or with a clock discrepancy over one hour. `latest` uses the last eligible copy by 22:30 if available. No later selection may depend on the test outcome. `skip=3` removes the first three target days of a period.\n"
+      ],
+      [
+        27391,
+        28657,
+        "Under the [aggregate constraint](../experiments/seven/inverse.md), convert each of the eight forecast Kp thirds to three-hour ap. Round their mean half up. All 3,261 observed paths agree with the same file's daily forecast in this sample. For a proposed aggregate A the allowable sum of ap values ranges from 8A−4 to 8A+3 inclusive. This constraint can tighten the error range even when no unique reconstruction is possible. Column `base` is the alternative's total absolute error in Kp thirds. `observed` uses the revealed forecast. `lo` and `hi` use all jointly admissible paths, and `box_lo` and `box_hi` relax dependence between bins. Divide each sum by 24 to get Kp MAE. Brackets are extrema, with no assertion about the probability of any completion. The witnesses use verifying outcomes and must never enter forecast histories. The alternative product and version can violate the relation. [First versus last by 22:30](../experiments/evening/revisions.md) is a post hoc sensitivity test. In `recovery.csv`, `linked` holds unsupported gaps fixed while `all` also admits every unsupported gap without any aggregate constraint. `allow_nonarrival` permits a lost bulletin to remain unavailable. A violation budget applies to whole files.\n"
+      ],
+      [
+        26665,
+        27390,
+        "The [evening Kp comparison](../experiments/seven/protocol.md) uses NCEI for both products. Number slots from zero. For target date T, slot 0 is 22 UTC on T−3, followed on T−2 by 00:30, 12:30 and 22:00 and on T−1 by the same three. The primary decision uses both printed and archive times by 00:35, 12:35 and 22:30. Contrast the selected service with the one that withholds the current slot at the same decision. Keep all eight bins together. The oldest 22 UTC slot leads the last bin by 71 h. There is still **no** matching 72 h bulletin on the D2 grid. The [link counts](../experiments/seven/links.md) compare equal forecasts even if late. They never make a later copy available earlier.\n"
+      ],
+      [
+        26042,
+        26664,
+        "The [earlier reconstruction](../experiments/decade/design.md) retains whole Kp values in integer thirds. The older [message selection](../experiments/decade/curation.md) stops in January 2019. The next selected DAYTDF in the studied archive dates from November 2023. The constant fallback therefore applies throughout 2020–22. Keep the independent [flux-scale and verification checks](../experiments/decade/verification.md) separate from the reporting-resolution check. Simulated rounding of a fine Kp forecast cannot reproduce a forecaster's original whole-number judgment.\n"
+      ],
+      [
+        22463,
+        22927,
+        "The [learning protocol](../experiments/learning/protocol.md) freezes fits at 1 February 2025 00:00. Each decision row has `task, period, clock, cycle, scheduled_utc, decision_utc, target_utc` and up to four pairs of values and availability times. Training rows also have `event` and `label_copy_utc`. For each row read only its dated features. Later versions for the same target are in different rows. Preserve chronological splits and the release cutoff.\n"
+      ],
+      [
+        21695,
+        22139,
+        "* `bounds.csv` gives the numerator, denominator, optimistic and delayed scores, extrema and minimal number of delays for a strict sign. An empty minimum means impossible. Integer sums use Kp thirds or squared probability percentages. `grouping.csv` adds the [target-day relaxation](../experiments/vintages/grouping.md). Signs are +1 for strictly positive throughout, −1 for strictly negative and 0 for unresolved, including equality.\n"
+      ],
+      [
+        20609,
+        21136,
+        "The [minute precision study](../experiments/vintages/precision.md) keeps all first-copy assignments. We consider a hypothetical proxy time at any integer second of the recorded minute. For IEM use a decision 90 seconds after nominal. For NCEI use 30 seconds. Only the current slot can have this uncertainty at a particular decision in these data. A shift can affect both days using a single file. There are six pairs of slots, two contrasts (chronological and fixed deadline), two periods, two products and two clocks.\n"
+      ],
+      [
+        19353,
+        19524,
+        "[Hold the deadline fixed](../experiments/vintages/increment.md). For an earlier decision i and a later decision j, evaluate four choices using the usual fallback.\n"
+      ],
+      [
+        18632,
+        19316,
+        "The [SQLite release](../experiments/vintages/README.md) relates schedules, target intervals, archives, versions and values without observation joins. It includes the 17 later valid transmissions that the first-copy comparison skips and the metadata of five unassigned transmissions. The [replay](../experiments/vintages/protocol.md) requires both timestamps and compares two single archives, earliest versus latest eligible IEM transmission and the earliest eligible copy across sources. On `outputs/vintages` examine coverage, complete and direct scores, and the range of shared backups. A stamp need not equal receipt. The combined service is a historical scenario.\n"
+      ],
+      [
+        17330,
+        17770,
+        "Use MAE for D4 and Brier score for D5. The flare label is a GOES long-channel peak of at least 0.0001 W/m² during the UTC day. A qualifying peak alone does not measure radio disruption. The [Kp study](../experiments/kp/protocol.md) focuses on the direct final-versus-penultimate contrast. The [flare study](../experiments/flare/protocol.md) focuses on complete 2026 decisions using a five-minute allowance on the IEM clock.\n"
+      ],
+      [
+        10742,
+        10992,
+        "[Paired protocol](../experiments/streams/protocol.md) · [Matched fits and label versions](../experiments/streams/support.md) · [Missing runs and final label check](../experiments/streams/diagnostics.md)\n"
+      ],
+      [
+        8848,
+        9249,
+        "The [warning task](../experiments/entry/protocol.md) reuses earlier forecasts. An entry is the first hour at or below −50 nT after 24 hours strictly above that level. Each probability covers a 24-hour interval with its left edge included. The 24, 48 and 72 h end leads allow 0–23, 24–47 and 48–71 h of warning respectively. Unavailable inputs and ongoing storms never remove an issue.\n"
+      ],
+      [
+        7615,
+        8339,
+        "At each three-hour issue predict whether GFZ Kp in the bin starting 24, 48 or 72 hours later reaches 5. The [base comparison](../experiments/epochs/exceedance.md) learns one combination on 2023–24 predictions and freezes it on 1 February 2025. It withholds the verifying label during test inference. The [later comparison](../experiments/replication/protocol.md) retains calibration and compares annual retraining with a fixed 2025 base model. The [participant task](../experiments/replication/README.md) separates lead and clock directories, with 52,488 training rows and 43,416 test keys. Repeated clocks and targets are dependent. This is separate from learning on the two scheduled daily reports below.\n"
+      ],
+      [
+        6278,
+        7566,
+        "* From 1980, learn nonnegative weights on the older prediction and its training mean. The weight left over stays on the current fallback. Use test forecasts made on the five preceding years, dropping outcomes not yet released before the 5 December cutoff. Fit each task and fallback separately. Compare both predictors against each alone and against fixed rules. Show paired intervals for years as well as 28-day blocks. The full replacement, half mixture and two-input policy are distinct candidates. The six released [sums per block](../experiments/continuity/audit.md) support arbitrary **annual constant** weights without disclosing the full hourly observations.\n* Score the previously fixed rules separately on 19,515 January–September 2026 keys using the [versioned prefix](../experiments/continuity/version.json). The joint audit covers 1,353,540 keys and 468 annual fits. There are 611 learned weight sets for 1980–2026. Among the 2,160 aligned Dst targets in 2026, 294 lack a complete input and 140 have an eligible older forecast. Replacing the current native model raises RMSE by 0.230 nT (28-day interval +0.049 to +0.561). The precomputed Dst weight for the older prediction is zero with this fallback. Dst is provisional and availability is simulated.\n"
+      ],
+      [
+        4995,
+        5460,
+        "[Fixed mixtures](../experiments/epochs/blend.md) and [annual learned rules](../experiments/continuity/protocol.md) are different experiments. Both change a value only on a failed strict update with an earlier strict prediction available. Score the entire aligned service. On other rows keep the strict forecast or the current fallback. The controls distinguish alignment with the verifying target from shrinkage to an earlier training mean.\n"
+      ],
+      [
+        4441,
+        4952,
+        "At a given issue, the three leads predict different intervals. For the same target, align different issues. For example, the 24-hour decision can try the 48-hour and then the 72-hour forecast. Wind has no matching 48-hour intermediate issue. The full schedule includes boundary decisions. The aligned schedule requires the relevant earlier **slots** even if no forecast was produced. See the registered and [rolling](../experiments/epochs/protocol.md) definitions for training and quality gates.\n"
+      ]
+    ],
+    "docs/technical/README.md": [
+      [
+        2109,
+        2410,
+        "| E | How do these rules transfer to radio flux, power demand and cyclone intensity? | §8, p. 12 and Table S4 | [Forecast links](../../experiments/findings/README.md) · [External evaluations](../../experiments/unified/README.md) · [Source records](../../experiments/reliability/external/) |\n"
+      ],
+      [
+        768,
+        944,
+        "| B | Which models use the same history? | §2, p. 2 | [Model matrix](../../experiments/findings/matrix.csv) · [Settings](../../experiments/atlas/models/README.md) |\n"
+      ]
+    ],
+    "experiments/README.md": [
+      [
+        10314,
+        11382,
+        "| [radio](radio/README.md) | D6 · Observed 10.7 cm radio flux |\n| [flare](flare/curation.md) | Catalog conventions for D5 |\n| [outlook](outlook/README.md) | Three full days before the UTC day begins |\n| [fractions](fractions/README.md) | How much of a forecast update should count? |\n| [learning](learning/protocol.md) | Does the revision history add information beyond the latest forecast? |\n| [inspection](inspection/README.md) | What would you check first? |\n| [decade](decade/curation.md) | Historical DAYTDF selection |\n| [dispatch](dispatch/curation.md) | Resolving calendar and archive questions |\n| [evening](evening/curation.md) | Two WMO headings and one unexpected omission |\n| [seven](seven/curation.md) | Matching a later issue and its targets |\n| [continuity](continuity/audit.md) | Offline statistics for checking coverage |\n| [epochs](epochs/blend.md) | Does the old prediction help in a mixture? |\n"
+      ],
+      [
+        9337,
+        10237,
+        "| [wind-history](wind-history/README.md) | Wind at +72 hours across two periods |\n| [c5-input-gaps](c5-input-gaps/README.md) | D3 input gaps |\n| [c5-missing-truth](c5-missing-truth/README.md) | D3 missing verification |\n| [calendar-selection](calendar-selection/README.md) | What changes when input requirements exclude forecast dates? |\n| [training-coverage](training-coverage/README.md) | Can training on incomplete inputs help on those dates? |\n| [coverage-masks](coverage-masks/README.md) | Historical forecast gaps in SpaceWx-Bench |\n| [coverage-robustness](coverage-robustness/README.md) | How sensitive is a forecast ranking to the fallback? |\n| [streams](streams/diagnostics.md) | Diagnosing the matched solar wind comparison |\n| [direction](direction/README.md) | What did continued updating buy? |\n"
+      ],
+      [
+        9182,
+        9266,
+        "| [increment](increment/README.md) | Measuring conditional forecast value |\n"
+      ],
+      [
+        8369,
+        9084,
+        "| [refresh](refresh/README.md) | D2 · Which observation should a forecaster update? |\n| [models](models/README.md) | D2 · Is the more accurate forecast worth more as an update? |\n| [onsets](onsets/README.md) | Are more onsets detected early at the same false alert burden? |\n| [alerts](alerts/README.md) | Day-level warning costs and spacecraft coverage |\n| [entry](entry/protocol.md) | Distinct events behind repeated positive windows |\n| [dst-history](dst-history/README.md) | Dst at +24 hours across two periods |\n| [magnet](magnet/README.md) | Independent MagNet coverage replay |\n| [ap](ap/README.md) | Next-day Ap forecasts |\n"
+      ],
+      [
+        8083,
+        8297,
+        "| [review-intervals](review-intervals/README.md) | Which single measurement could decide first place? |\n| [scalar-fallback](scalar-fallback/README.md) | Scoring all issues with a scalar fallback |\n"
+      ],
+      [
+        7601,
+        7996,
+        "| [vintages](vintages/README.md) | Which copy was eligible? |\n| [time-transfer](time-transfer/README.md) | Can a ranking survive a change of service? |\n| [transfer](transfer/README.md) | Does a forecast update survive a change of archive? |\n| [archive-transfer](archive-transfer/README.md) | Transferring archived forecasts to the calendar |\n"
+      ],
+      [
+        7250,
+        7535,
+        "| [arrival](arrival/README.md) | What remains of an update when different files can arrive late? |\n| [action](action/README.md) | Does the service still improve if a bulletin is late? |\n| [audit](audit/README.md) | Can one late report change all the scores? |\n"
+      ],
+      [
+        7080,
+        7171,
+        "| [joint](joint/README.md) | Can one delivery history overturn several results? |\n"
+      ],
+      [
+        6728,
+        6821,
+        "| [access](access/README.md) | From one missed update to a scored PyTorch forecast |\n"
+      ],
+      [
+        6394,
+        6640,
+        "| [stressnet](stressnet/README.md) | Shared outages and model selection |\n| [pairs](pairs/README.md) | Comparing models on one shared list of missing reports |\n| [checks](checks/README.md) | Task protocols, Appendix O |\n"
+      ],
+      [
+        5022,
+        5617,
+        "For the paper, start with [boundary](boundary/README.md) for shared losses across services and policies, [choice](choice/README.md#add-one-service-with-a-csv) for entering a service or **development/ridge** for the five rosters. The **pairs** study supports the separate [task protocols](../paper/Protocols.pdf). For comparisons on explicit train, validation and test partitions start with **development**, then **neural**. **stressnet** evaluates selected models on the same missing files. Its [order study](stressnet/orders/README.md) changes which candidates enter validation first.\n"
+      ],
+      [
+        4569,
+        4686,
+        "[Explore detection curves, false coverage and outage-aware training](cost/README.md) on the same calendars.\n"
+      ],
+      [
+        3604,
+        4054,
+        "[Ranking reliability, additional services, event definitions and external tasks](reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. Use the full repository for the protocol sweep and annual decision tests.\n"
+      ],
+      [
+        2160,
+        2212,
+        ""
+      ],
+      [
+        2048,
+        2136,
+        ""
+      ],
+      [
+        29,
+        1669,
+        "For the paper, start with the [offline walkthrough](../START-HERE.md) or [evidence by table and figure](../paper/README.md#locate-the-evidence). The studies below can use different calendars, model names and thresholds.\n"
+      ]
+    ],
+    "experiments/access/DESIGN.md": [
+      [
+        45,
+        129,
+        ""
+      ]
+    ],
+    "experiments/access/README.md": [
+      [
+        7176,
+        7738,
+        "The second path parses hours afresh, walks stored trees, reconstructs both events and checks the blocks of all three seeds plus their mean. Compare `rebuilt/days.csv` and `rebuilt/patch.csv` numerically to their published counterparts. The archived [audit](data/raw-audit.json) used the same original tabular parameters and seals directly. Reissued tree probabilities may differ at floating-point precision. Scores, not byte identity across PyTorch releases, are the comparison target. [Original task](../refresh/README.md) · [MIT](../../LICENSE)\n"
+      ],
+      [
+        6744,
+        6962,
+        "With the 1974–2025 pinned files, all seven [tree packs](../refresh/raw.md) in `models`, the four fit folders above under `runs`, and the [prediction environment](../refresh/prediction.txt), run\n"
+      ],
+      [
+        6101,
+        6710,
+        "**Earlier scalar D1, D2 and D3 tasks.** Generate folds using the [scalar guide](../support/examples/fit). In Python 3.11 use `scalar.sessions(directory, task)` in [scalar.py](scalar.py) to obtain a fold key, two loaders and an unlabelled issue iterator. It reserves the last fifth of ordered training examples and removes training labels reaching the first validation input. Batches contain features with availability bits, targets and normalized within-split weights. Respect the transfer direction and the weights. Use `benchmark.folds.predict` for the official CSV. These are separate scalar calendars.\n"
+      ],
+      [
+        5594,
+        6100,
+        "Inputs at each hour are normalized Dst, speed, density, GSM Bz and field magnitude, then five observed bits. Only the old half has Dst. Unavailable values contribute zero after centering. The network returns two standardized predictions and two logits. At inference `predict` hands it one offered history at a time. `grade` validates the complete file before joining outcomes. See the [key and clock contract](../refresh/entry.md). Do not infer receipt from the retrospective availability mask.\n"
+      ],
+      [
+        3064,
+        3606,
+        "For an actual 2024 fit use `omni2_2012.dat` through `omni2_2024.dat` from the pinned [OMNI2 edition](../refresh/years.json). The first file supplies the December history. Keep all provider data and prediction folders private. Follow [provider terms](../refresh/sources.md). The [NASA directory](https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/) can change. The preflight lists **every** missing or changed file and its required digest. A newer vintage does not qualify. Use section 1 if the files are unavailable.\n"
+      ],
+      [
+        1283,
+        1510,
+        "[Design](DESIGN.md) · [Interpretation, uncertainty and units](RESULTS.md) · [Daily differences](data/days.csv) · [Every year and control](results/mechanisms.csv) · [Sources and conditions](../refresh/sources.md)\n"
+      ],
+      [
+        54,
+        138,
+        ""
+      ]
+    ],
+    "experiments/access/RESULTS.md": [
+      [
+        4915,
+        5460,
+        "Entry implies presence. After seeing the violations, we applied the existing [order diagnostic](../refresh/diagnostics.md) to the new output and checked the three existing references on these years. Average the two probabilities only where out of order. For the patch mean this changes entry by +0.147 and presence by −0.219. The sum cannot increase under Euclidean projection, yet one component worsens. The projected presence scores for tree and patch are 78.790 and 75.424. [Original scores remain primary](results/nesting.csv).\n"
+      ],
+      [
+        41,
+        125,
+        ""
+      ]
+    ],
+    "experiments/action/CLOCKS.md": [
+      [
+        23,
+        107,
+        ""
+      ]
+    ],
+    "experiments/action/CONTROLS.md": [
+      [
+        31,
+        115,
+        ""
+      ]
+    ],
+    "experiments/action/DESIGN.md": [
+      [
+        50,
+        134,
+        ""
+      ]
+    ],
+    "experiments/action/ERRATUM.md": [
+      [
+        22,
+        106,
+        ""
+      ]
+    ],
+    "experiments/action/LINKS.md": [
+      [
+        39,
+        123,
+        ""
+      ]
+    ],
+    "experiments/action/METHODS.md": [
+      [
+        28,
+        112,
+        ""
+      ]
+    ],
+    "experiments/action/PARTICIPANT.md": [
+      [
+        41,
+        125,
+        ""
+      ]
+    ],
+    "experiments/action/README.md": [
+      [
+        1411,
+        1832,
+        "Use this tool on your own loss differences with any number of leads. Put one file per row. `exposed=1` allows that file to miss. An empty lead is unscheduled. A zero gain is a scheduled tie and counts in the denominator. The gain must drop to zero on a miss. Multiple files per decision, multiple fallback steps or shared verification values need a richer action ledger. See the [multi-file scorer](../audit).\n"
+      ],
+      [
+        487,
+        746,
+        "[Download the standalone study](../../kits/studies/SpaceWx-Bench-Action.zip) and extract once. The commands below start in the folder containing `action` and `data`. Use a new output directory for each run. All computations after installation are offline.\n"
+      ],
+      [
+        56,
+        140,
+        ""
+      ]
+    ],
+    "experiments/action/RESULTS.md": [
+      [
+        27,
+        111,
+        ""
+      ]
+    ],
+    "experiments/action/SOURCES.md": [
+      [
+        4816,
+        5193,
+        "| inputs.zip | Unmodified audit input bundle. See its [column guide](../audit/SOURCES.md). Stored forecasts anchor the recent comparison. Older summary files are not read. |\n| losses.npz, axes.json, clocks.json | Annual disjoint patterns, time blocks, learner and view names, annual counts and fold dates. See [array definitions](../refresh/format.md). |\n"
+      ],
+      [
+        1698,
+        2633,
+        "* Credit NOAA NWS Space Weather Prediction Center (SWPC), NCEI, GOES instrument teams and [Iowa State University IEM](https://mesonet.agron.iastate.edu/nws/text.php). Numerical bulletin fields, issue clocks, verification and derived event indicators follow the [source guide](../../docs/UPDATE-SOURCES.md). X1+ daily peaks are a proxy for the stated forecast event.\n* Credit the Canadian Solar Radio Monitoring Program, NRC Canada, Natural Resources Canada, DRAO and the Penticton program. For reports and verifying daily observations see [RSGA](https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/reports_solar_geophysical_activity/), [Daily Solar Data](https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/annual_reports/daily_solar_indices_summaries/daily_solar_data/) and the [version notes](../radio/sources.md). The same-day report observation and the later verification can differ.\n"
+      ],
+      [
+        639,
+        1395,
+        "* D2 uses loss sums and counts from the [coverage study](../refresh/sources.md). Credit NASA GSFC SPDF and the [OMNI compilation](https://doi.org/10.48322/1shr-ht18), its instrument teams and contributing observatories, [WDC for Geomagnetism, Kyoto, Geomagnetic Dst index](https://doi.org/10.17593/14515-74000) and INTERMAGNET. Follow the [WDC rules](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html). Do not redistribute the indices or use them commercially. No raw Dst observations are supplied. The aggregate file retains the parent study's other diagnostic arrays. Its cross-archive subset also credits [MagNet V1](https://doi.org/10.5281/zenodo.8197443), NOAA and the ACE and DSCOVR teams. This analysis uses only annual and time-block totals.\n"
+      ],
+      [
+        30,
+        114,
+        ""
+      ]
+    ],
+    "experiments/action/THIRD.md": [
+      [
+        29,
+        113,
+        ""
+      ]
+    ],
+    "experiments/alerts/DESIGN.md": [
+      [
+        30,
+        114,
+        ""
+      ]
+    ],
+    "experiments/alerts/METHODS.md": [
+      [
+        6594,
+        7186,
+        "Retain the embedded Fractions archive, its SOURCES.md and [data attribution](../../docs/UPDATE-SOURCES.md). Code is MIT. Observations remain subject to provider terms. Credit NOAA SWPC, NCEI, Iowa State IEM, GOES and mission teams, NASA SPDF, GFZ Helmholtz Centre for Geosciences, Matzka et al. [Kp, CC BY 4.0](https://doi.org/10.5880/Kp.0001), and Giorgini and the NASA/JPL Solar System Dynamics Group [Horizons extracts](../support/companions/horizons-vectors). The transformations are daily aggregation, target matching, grouping by radius and evaluation. No endorsement is implied.\n"
+      ],
+      [
+        691,
+        1027,
+        "In a source checkout run the same files from experiments/alerts, passing the original [Fractions ZIP](../../kits/studies/SpaceWx-Bench-Fractions.zip) as the second argument to check.py after a new output folder. The archive digest is checked before extraction. For a different model, try the separate [Kp tutorial](../decisions).\n"
+      ],
+      [
+        58,
+        142,
+        ""
+      ]
+    ],
+    "experiments/alerts/RADIUS.md": [
+      [
+        19,
+        103,
+        ""
+      ]
+    ],
+    "experiments/alerts/README.md": [
+      [
+        2423,
+        3171,
+        "1. Run [Decisions](../decisions/README.md#recompute-the-entire-supplement) on the untouched kit for D2, D6 and the example in Section 8. This also checks all input keys, negative cases, two paired block implementations and forward versus reverse outage optimization.\n2. Extract [Alerts](../../kits/studies/SpaceWx-Bench-Alerts.zip) separately. Follow [METHODS.md](METHODS.md) to reproduce daily forecasts, ROC diagnostics, historical decision rules and orbit summaries for Appendix L. Rebuilding the D3 join requires the restricted historical files.\n3. See the [study index](../../docs/REPRODUCE.md) for the other numerical comparisons. The [layout checker](check_review_pdf.py) uses PyMuPDF 1.26.5. Exit code 2 indicates pending bylines.\n"
+      ],
+      [
+        2006,
+        2402,
+        "[Change one function](../decisions/README.md) to predict Kp at 24, 48 and 72 hours. Compare your result with the model alone and the two calibrated forecasts. A submitted file must cover every key, including targets beyond the bulletin's reach. Check the 36 rows in demo/comparison.csv and keep the prediction hashes. Test labels are public. These exercises cannot guarantee blind evaluation.\n"
+      ],
+      [
+        1807,
+        1930,
+        "Extract the [Decisions kit](../../kits/SpaceWx-Bench-Decisions.zip) into a new directory. At its root use CPython 3.11.\n"
+      ],
+      [
+        732,
+        1286,
+        "| Which observation adds more? | D2 storm presence benefits more than entry in all 28 contrasts. Both block analyses support 24, or 19 after scaling by old-forecast error. | [Paired evidence](../decisions/RESULTS.md#two-definitions-of-a-storm) |\n| Can the user rely on that gain under a loss budget? | In D6, separate lead minima miss 27 of 240 shared passes. The other 933 of 960 decisions agree. The misses occur in two of five periods. | [Full grid](../decisions/results/choices.csv) · [Exact weight viewer](../support/scoring/SCORING.md) |\n"
+      ],
+      [
+        51,
+        338,
+        "[Paper, 8 pages plus references and appendices](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Six tasks and source requirements](../decisions/START.md) · [Checks and hashes](platforms.json)\n"
+      ]
+    ],
+    "experiments/ap/README.md": [
+      [
+        406,
+        701,
+        "After the [CPU replay](../support/reproduce/VERIFY.md), run the [scores section](../support/reproduce/STUDIES.md) to verify both analyses. To run the scripts separately, use the two directories from the same [materials revision](../support/companions) and Python 3.11 with NumPy 2.2.6.\n"
+      ],
+      [
+        24,
+        108,
+        ""
+      ]
+    ],
+    "experiments/archive-transfer/README.md": [
+      [
+        646,
+        1028,
+        "`--kit` also accepts the extracted `.replay/calendar/kit` directory. The code verifies the input files, matches both UTC timestamps, and passes partial CSVs to [the calendar scorer](../support/benchmark/compare.py). An independent calculation with Python's standard library checks the denominators and point estimates. `transfer.csv` and `transfer.json` contain aggregates only.\n"
+      ],
+      [
+        50,
+        134,
+        ""
+      ]
+    ],
+    "experiments/archive-transfer/protocol.md": [
+      [
+        49,
+        133,
+        ""
+      ]
+    ],
+    "experiments/arrival/README.md": [
+      [
+        67,
+        375,
+        "[Study design](protocol.md) · [Additional controls](controls.md) · [Tables](../support/companions/arrival) · [Archive sources](../../docs/UPDATE-SOURCES.md) · [Radio sources](../radio/sources.md)\n"
+      ]
+    ],
+    "experiments/arrival/controls.md": [
+      [
+        54,
+        138,
+        ""
+      ]
+    ],
+    "experiments/arrival/protocol.md": [
+      [
+        56,
+        679,
+        "This is a follow-up to the [same-deadline bulletin](../vintages/increment.md), [sub-minute timing](../vintages/precision.md) and [F10.7 observation](../radio/information.md) analyses. We know their scores, concentrated nominal release times, archive differences, date conflicts, and effects of common delays. We have inspected input schemas. We have not calculated the file-specific delay bounds or their breakpoints for the contrasts below. This is a stress test with visible outcomes. It changes none of those studies.\n"
+      ]
+    ],
+    "experiments/atlas/README.md": [
+      [
+        552,
+        775,
+        "The [negative control](../value/results/coverage.csv) ignores the decision time and looks up an edition by target alone. In R1 it uses future information on 7,841 of 9,648 calls. This is a diagnostic of an invalid join.\n"
+      ],
+      [
+        29,
+        314,
+        "[Get the starter](../../kits/SpaceWx-Bench-Start.zip) · [Run your model](../../START-HERE.md) · [Development calendars](../resource/README.md) · [Evaluation rules](../unified/README.md)\n"
+      ]
+    ],
+    "experiments/audit/DESIGN.md": [
+      [
+        37,
+        121,
+        ""
+      ]
+    ],
+    "experiments/audit/EVIDENCE.md": [
+      [
+        33,
+        117,
+        ""
+      ]
+    ],
+    "experiments/audit/FOLLOWUP.md": [
+      [
+        55,
+        139,
+        ""
+      ]
+    ],
+    "experiments/audit/OMISSIONS.md": [
+      [
+        40,
+        124,
+        ""
+      ]
+    ],
+    "experiments/audit/PARTICIPANT.md": [
+      [
+        4272,
+        4629,
+        "The included identity and rounded controls are checked against separate optimization proofs. [exercise.py](exercise.py) also checks 18 rejection cases and 327 exhaustive small-instance comparisons. These tests are author-run. For the six-task interfaces see the D6 rolling tutorial and the [shared-label calculator](../fractions/CERTIFICATE.md).\n"
+      ],
+      [
+        3388,
+        3794,
+        "This adapter assumes that a prediction uses only its candidate file and fixed state. If the model reads several files jointly, compute the complete predictions for every feasible subset and use the [general interface](../joint/METHOD.md) instead. An online model affected by delayed feedback needs a sequential replay. File clocks do not become independent by assigning them extra identifiers.\n"
+      ],
+      [
+        39,
+        123,
+        ""
+      ]
+    ],
+    "experiments/audit/README.md": [
+      [
+        45,
+        129,
+        ""
+      ]
+    ],
+    "experiments/audit/REPLAY.md": [
+      [
+        6750,
+        7361,
+        "To regenerate the block file after a full [original observation replay](../fractions/README.md), run `python -IB audit/export.py MAIN MATERIALS REGISTERED PREVIOUS NEW` with the original branches from [lock.json](lock.json). PREVIOUS must include the registered historical ledgers and full raw replay receipt. The export observes the case stream and repeats the original calculation. It checks the resulting files before acceptance. Never publish the internal ledgers. The compact replay cannot reconstruct raw forecasts, different backups or arbitrary new block definitions for the physical panels.\n"
+      ],
+      [
+        4382,
+        5121,
+        "`blocks.csv` has 10,428 rows. A position is keyed by task, period, comparison, part, first family and metric. See the [table definitions](../fractions/TABLES.md). Each row supplies the block width, year and zero-based block number, scheduled count, verified count n and signed sum. For spacecraft use width 0, stratum orbit and an orbit identifier. Divide each orbital loss sum by n before averaging or sampling orbits. Each orbit has the same weight. For other panels sample whole blocks within years and divide the resampled sum by the resampled count. Blocks start on 1 January. Partial and empty scheduled units remain in the roster. The two widths agree after merging adjacent 28-day blocks up to floating-point summation.\n"
+      ],
+      [
+        25,
+        109,
+        ""
+      ]
+    ],
+    "experiments/audit/SENSITIVITY.md": [
+      [
+        77,
+        161,
+        ""
+      ]
+    ],
+    "experiments/audit/SOURCES.md": [
+      [
+        3471,
+        3899,
+        "The source editions are the same as the [timing study](../joint/design.md) and [four-task follow-up](../fractions/README.md). Keep their earlier ceilings, in every case at or before 13 December 2026 15:09:54 UTC. The dates specify the retained archive. A later download can differ from the original. The [main source guide](../../SOURCES.md) identifies the providers for the complete six-task release.\n"
+      ],
+      [
+        2856,
+        3470,
+        "The 15 numeric members of `inputs.zip` have per-file identities and parent paths in [inputs.json](../joint/inputs.json). The original timing menu is rebuilt before the verification step. `documents`, `report` and `values` establish date, issue, eligibility and fields. `predictions`, `translated`, `older`, `estimates` and `offsets` give predictions and regression state. `daily` supplies DSD verification. `messages` supplies D4/D5 versions, with labels in `kp`, `kp26` and `flare`. Two older summary files support comparison with the original release. The small reader uses none of the older scores.\n"
+      ],
+      [
+        1623,
+        2223,
+        "* **Bulletins and flare events.** Credit NOAA NWS SWPC, NCEI, the GOES instrument teams and Iowa State University IEM. We extracted numerical forecasts and dates, selected editions under two clock rules and scored daily X1+ peaks as a proxy. The two archives can contain copies of the same issue. See the [full product notices and modifications](../../docs/UPDATE-SOURCES.md). For the earlier RSGA archive credit Enrico Camporeale (2025), [Verification of the NOAA Space Weather Prediction Center solar flare forecast (1998–2024)](https://doi.org/10.5281/zenodo.16620803), version 1, CC BY 4.0.\n"
+      ],
+      [
+        553,
+        1240,
+        "* **Radio flux.** Credit the Canadian Solar Radio Monitoring Program, NRC Canada, Natural Resources Canada, DRAO and the Penticton program. NOAA NWS Space Weather Prediction Center (SWPC) forecasts and observations are accessed via [NCEI](https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/reports_solar_geophysical_activity/) and [Iowa State University IEM](https://mesonet.agron.iastate.edu/nws/text.php). The DSD verification stream comes from [daily solar data](https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/annual_reports/daily_solar_indices_summaries/daily_solar_data/). See [RSGA timing and source details](../radio/sources.md).\n"
+      ],
+      [
+        40,
+        124,
+        ""
+      ]
+    ],
+    "experiments/c5-input-gaps/README.md": [
+      [
+        16,
+        100,
+        ""
+      ]
+    ],
+    "experiments/c5-input-gaps/protocol.md": [
+      [
+        54,
+        138,
+        ""
+      ]
+    ],
+    "experiments/c5-missing-truth/README.md": [
+      [
+        26,
+        110,
+        ""
+      ]
+    ],
+    "experiments/c5-missing-truth/protocol.md": [
+      [
+        50,
+        134,
+        ""
+      ]
+    ],
+    "experiments/calendar-selection/README.md": [
+      [
+        538,
+        700,
+        "[Study protocol](protocol.md) · [D1 and D3 calendars](../support/benchmark/issue_grid/README.md) · [D2 calendar](../support/benchmark/dst_grid/README.md)\n"
+      ],
+      [
+        63,
+        147,
+        ""
+      ]
+    ],
+    "experiments/calendar-selection/protocol.md": [
+      [
+        72,
+        156,
+        ""
+      ]
+    ],
+    "experiments/certify/RESULTS.md": [
+      [
+        2581,
+        2932,
+        "* **D5.** MLP leads Latest by one day in 2025. One missing file can erase that lead and three can reverse it. In 2026 the intact comparison ties. [First crossings and dates](tables/daily.csv) distinguish a lost detection from a net loss. [Per-service losses](../cost/tables/first.csv) separate zero intact hits from losing all original hits.\n"
+      ]
+    ],
+    "experiments/checks/DESIGN.md": [
+      [
+        53,
+        137,
+        ""
+      ]
+    ],
+    "experiments/checks/README.md": [
+      [
+        5756,
+        6219,
+        "The 24 M weight files omit individual predictions. With pinned local OMNI2 annual files and PyTorch, run **python -B mask/replay_mask.py CACHE** to check all annual M Brier scores on CPU. See [original refit instructions](../linked/TRAIN.md) to generate ORIGINAL (S and H) and LAST (L) checkpoint folders with 1993–96 and 2022–25, seeds 11, 37 and 71. Use absolute paths for CACHE, ORIGINAL, LAST, NEW and AGG below and keep all local derivatives private.\n"
+      ],
+      [
+        4906,
+        5135,
+        "[Primary bands](mask/results/primary.csv) · [Descriptive strata](mask/results/strata.csv) · [Warnings](mask/results/warnings.csv) · [Receipts](mask/data/receipts.json) · [Training inputs and rights](../episodes/STORMS.md)\n"
+      ],
+      [
+        3574,
+        4033,
+        "* [Chronological comparison](results/transfer.csv) recalculates 135 policy settings with a fixed reference. Choose on 2025, grade the chosen rule on the 2026 period with the shared objective. Look at negative outcomes as well as threshold passes. Both shared and separate selectors pass the same 29 settings, with 12 and 7 negative gains respectively. Overlapping settings do not provide independent trials. See [the choice design](../episodes/CHOICE.md).\n"
+      ],
+      [
+        1960,
+        2411,
+        "* [Budget grid](results/greedy.csv) uses 270 Kp and 30 F10.7 profiles, eligible order, caps of 1%, 5% and 10% rounded down and five run limits. The gate is strictly positive improvement. Read indices as zero-based positions in the matching task, period and clock [roster](results/rosters.json). Use the key to join [original curves](../episodes/results/grid/curves.csv). Kp units are Brier reduction × 1,000. Solar flux uses MAE reduction in sfu.\n"
+      ],
+      [
+        1349,
+        1927,
+        "Run **python -B rebuild_inputs.py** here. The script regenerates D4 and D5 from the [learning snapshots](../learning/snapshots.py). It rebuilds the D6 and combined KP calendars from the [decision study](../../kits/SpaceWx-Bench-Decisions.zip) and [public assembly code](../linked/feeds.py), including every eligible Kp fallback. It checks each uncompressed CSV against the released package, and verifies the protocol, model and OMNI2 pins. A matching CSV is sufficient across different compression libraries. Restricted scalar observations stay with each user.\n"
+      ],
+      [
+        896,
+        1308,
+        "The first command unpacks [the input study](../../kits/SpaceWx-Bench-Decisions.zip), builds decisions, checks published and greedy witnesses, recomputes exact optima and replays delay scenarios. Omitting **--profile** skips fresh exact optimization for the 300 budget profiles and checks against the stored solutions. The last command starts from additive block statistics. No command above trains a network.\n"
+      ],
+      [
+        109,
+        464,
+        "[Start with a model](../../docs/START.md) · [Design](DESIGN.md) · [Release clocks](../episodes/OUTAGES.md) · [Original experiments](../linked/README.md) · [Sources and credit](../episodes/CREDIT.md)\n"
+      ],
+      [
+        25,
+        108,
+        "Appendix O is in the [task protocols](../../paper/Protocols.pdf). The [current paper](../../paper/README.md) has separate numbering.\n"
+      ]
+    ],
+    "experiments/comparisons/README.md": [
+      [
+        3130,
+        3969,
+        "Use the [model workspace](../atlas/models/README.md) for checked D1–D3 ledgers, private arrays and splits, and the [modern model instructions](../findings/code/README.md) for the sibling code/runs directory. Provider files and trained weights are separate. From the models workspace run CODE/factorial.py with LightGBM installed, then CODE/fit_windows.py and CODE/windows.py. The first script stores restricted and full ridge and tree predictions. Run CODE/protocol.py again to include the D4 severity breakdown. New intervals use 2,000 paired draws of 28-day blocks within target years. D3 takes a square root after averaging within-orbit mean squared errors across orbits, then averages the two seed scores. External transfer and earlier replay summaries are supplied as aggregate checks. They are outside the offline refits.\n"
+      ]
+    ],
+    "experiments/comparisons/external/README.md": [
+      [
+        5969,
+        6451,
+        "For Dst, work in a [prepared model workspace](../../atlas/models/README.md) with the verified D2 grid and folds under local/D2 and LightGBM 4.6.0. Use the current checkout for the following scripts. Fetch in this workspace too. The refit checks all four aggregate RMSEs against the original [matrix](../matrix.csv) before filtering. Set OPENBLAS_NUM_THREADS=1. Substitution refits the full tree deterministically and checks the original outputs before changing any values.\n"
+      ]
+    ],
+    "experiments/continuity/audit.md": [
+      [
+        32,
+        116,
+        ""
+      ]
+    ],
+    "experiments/continuity/protocol.md": [
+      [
+        84,
+        168,
+        ""
+      ]
+    ],
+    "experiments/cost/EXTENSION.md": [
+      [
+        26,
+        110,
+        ""
+      ]
+    ],
+    "experiments/cost/PLAN.md": [
+      [
+        24,
+        108,
+        ""
+      ]
+    ],
+    "experiments/cost/README.md": [
+      [
+        6251,
+        6548,
+        "In the paired and severity tables the endpoints can use different lists. Use each row's own witness. Reported times are UTC. Historical availability and validation cutoffs do not determine delivery to a user or the false-positive rate on a later panel. See [source terms](../choice/CREDIT.md).\n"
+      ],
+      [
+        1474,
+        1889,
+        "Follow [prepare and example](../fair/README.md#submit-one-or-two-models) for the selected task. Attach one or two matching id,p probability files to profiles.py. The second is optional. The built-in comparator is Linear for KP and latest for D5. Use training data only for fitting. Predict every backup option. Never reuse D5 or rolling IDs on a different calendar. New entries leave reference scores unchanged.\n"
+      ],
+      [
+        119,
+        645,
+        "A single upstream file can affect several models, forecasts and backups. Compare them on the same calendar. The cap is a **maximum**, including zero. Each run has a strict 12-hour step (24 hours for D6). At most two runs may be missing. The public comparison allows ranks and false alarms to change. Use the [conditional audit](../boundary/README.md) to hold them fixed.\n"
+      ],
+      [
+        35,
+        118,
+        "[Compare your forecasts across KP, D5 and D6](../certify/README.md) · [Simple bounds, joint scores and candidate lists](../certify/RESULTS.md).\n"
+      ]
+    ],
+    "experiments/coverage-masks/README.md": [
+      [
+        44,
+        128,
+        ""
+      ]
+    ],
+    "experiments/coverage-masks/protocol.md": [
+      [
+        58,
+        142,
+        ""
+      ]
+    ],
+    "experiments/coverage-robustness/README.md": [
+      [
+        2468,
+        2934,
+        "Use the three-column `issue_utc,target_utc,prediction` [submission format](../support/reproduce/CALENDAR.md#submit-a-forecast). Give only issued rows. Both CSVs may be partial. To add a custom rule, provide a third CSV via `--alternate` with exactly one finite forecast at **every scheduled time**. Use only information available by issue time for all three files. The scorer checks keys and scores. It cannot authenticate how a submitted forecast was generated.\n"
+      ],
+      [
+        665,
+        941,
+        "Use the [calendar guide](../support/reproduce/CALENDAR.md) first. Run these commands from the repository root with its Python 3.11 environment, a completed `.replay/calendar` and unused output paths. The core ZIP, extracted kit and exact OMNI2 inputs stay inside that run.\n"
+      ],
+      [
+        415,
+        630,
+        "[Study design](protocol.md) · [Dst-only fit](d2/README.md) · [Helios transfer](external/README.md) · [Independent-input example](../support/examples/calendar-external/README.md) · Paper and aggregate results\n"
+      ],
+      [
+        55,
+        139,
+        ""
+      ]
+    ],
+    "experiments/coverage-robustness/protocol.md": [
+      [
+        67,
+        151,
+        ""
+      ]
+    ],
+    "experiments/decade/curation.md": [
+      [
+        30,
+        114,
+        ""
+      ]
+    ],
+    "experiments/decade/design.md": [
+      [
+        46,
+        130,
+        ""
+      ]
+    ],
+    "experiments/decade/verification.md": [
+      [
+        32,
+        116,
+        ""
+      ]
+    ],
+    "experiments/decisions/START.md": [
+      [
+        2775,
+        3047,
+        "Retain the project name, licences, source notices, versions and credit files. MIT covers original code. Provider data retain their own terms. See [D2 providers](../refresh/sources.md), [Kp and products](../../docs/UPDATE-SOURCES.md) and record archive conditions.\n"
+      ],
+      [
+        2084,
+        2328,
+        "| D5 · X1+ proxy probabilities | [Flare protocol](../flare/protocol.md) | [D5 submission](../support/reproduce/bulletins.py) | [Curation](../flare/curation.md). Retain ambiguous event labels. No provider refit. |\n"
+      ],
+      [
+        984,
+        1826,
+        "| D1 · magnetic field magnitude, nT | [Wind history](../wind-history/README.md) | [Scalar CSV](../support/reproduce/CALENDAR.md#submit-a-forecast) | [Fold training](../support/examples/fit/README.md) on the corresponding Wind dates. Images require separate provenance. |\n| D2 · storm probabilities, Dst and Kp | [Paired event losses](RESULTS.md#two-definitions-of-a-storm) | [Annual input views](../refresh/README.md) or [Kp with D4](README.md) | Version constraints and [seven services](../models/README.md). Original hourly OMNI2 required. |\n| D3 · spacecraft wind speed, km/s | [Mission transfer](../time-transfer/README.md) | [Both directions](../access/README.md) | [Scalar folds](../support/examples/fit/README.md). Retain coverage masks and destination-specific verification. |\n"
+      ]
+    ],
+    "experiments/direction/DESIGN.md": [
+      [
+        64,
+        148,
+        ""
+      ]
+    ],
+    "experiments/direction/README.md": [
+      [
+        5774,
+        6122,
+        "* In [the complete table](results/bands.csv) use `family=93` for the final interpretation. Families 81 and 90 are retained for verification. Rows with zero variation have blank bounds. The names and earlier diagnostics are in the [parent study](../joint). The rolling fits are outside the scope of fixed-submission timing certificates.\n"
+      ],
+      [
+        35,
+        119,
+        ""
+      ]
+    ],
+    "experiments/direction/SOURCES.md": [
+      [
+        10569,
+        11257,
+        "* **Instrument files.** Credit NASA SPDF, the Parker Solar Probe SWEAP Solar Probe Cup team and the Solar Orbiter Solar Wind Analyser Proton-Alpha Sensor team. The [SPC check](../time-transfer/parent-archive/README.md) uses 79 daily level-3 files. The [PAS checks](../review-intervals/support/README.md) use 49 daily level-2 files. See the [SPC release notes](https://sweap.cfa.harvard.edu/spc_data_release_notes.pdf) and [PAS data guide](https://swa-pas-data-user-guide.readthedocs.io/en/latest/products.html). Keep the original CDF files in the local cache. A record in an instrument file need not meet the selection criteria of a published hourly product.\n"
+      ],
+      [
+        9726,
+        9910,
+        "The [companion replay](../support/reproduce/STUDIES.md) checks metadata and derived error tables against registered digests. Cite the original products in addition to the software.\n"
+      ],
+      [
+        9392,
+        9673,
+        "The 2026 Wind and Solar Orbiter COHO annual records cover part of a year. See the [snapshot rules and test](../support/reproduce/VERIFY.md#if-an-annual-file-grows). A later append can leave the locked bytes intact. We cannot reconstruct a revised measurement from its checksum.\n"
+      ],
+      [
+        8854,
+        9391,
+        "Three preserved [JPL Horizons vector tables](../support/companions/horizons-vectors) make the historical geometry reproducible when live service metadata or responses change. These are the exact data lines, with minimal wrappers for parsing. Credit NASA/JPL Solar System Dynamics and the Horizons service. See [JPL use policy](https://ssd.jpl.nasa.gov/faq.html) and the [Horizons manual](https://ssd.jpl.nasa.gov/horizons/manual.html). Use does not imply endorsement. The government data terms are distinct from the software license.\n"
+      ],
+      [
+        8074,
+        8853,
+        "The [D3 temporal study](../time-transfer/README.md) adds one Solar Orbiter annual file and one Horizons table. It uses five [Pioneer Venus Orbiter hourly merged plasma and field files](https://data.nasa.gov/dataset/pioneer-venus-orbiter-pvo-hourly-merged-magnetic-field-and-plasma-data) and their provider checksum listing. Credit NASA SPDF, the PVO plasma team (A. Barnes and P. Gazis) and the archive compilers. The [archive description](https://spdf.gsfc.nasa.gov/pub/data/pioneer/pioneer_venus/merged/coho1hr_magplasma_ascii/pvomgd.txt) describes the sampling near Venus, direction angles and quality indicators. The derived radial speed is an hourly proxy. The [SILSO cycle table](https://www.sidc.be/SILSO/cyclesmm) supplies the chronological convention.\n"
+      ],
+      [
+        7087,
+        8073,
+        "For these simulations the [OMNI status table](https://omniweb.gsfc.nasa.gov/html/ow_data.html) and the [Kyoto index portal](https://wdc.kugi.kyoto-u.ac.jp/dstdir/) distinguish final Dst through 2020 from provisional values from 2021 through October 2026 in the [edition used here](../continuity/version.json). Our two earlier D2 panels use final-era data. Recent training may span both categories, and the 2023–25 and January–September 2026 OMNI2 targets use provisional Dst. We exclude later quicklook data. The separate comparison of historical competition labels with the final series is described in [paired feeds](docs/UPDATE-SOURCES.md#paired-historical-solar-wind). The Dst DOI is [10.17593/14515-74000](https://doi.org/10.17593/14515-74000). If extending the clock, check the official status, [publication and use conditions](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html) and archive version again. The provider asks for contact before publishing quicklook Dst.\n"
+      ],
+      [
+        6392,
+        7086,
+        "The [quarterly Dst study](../dst-history/decision/lock.json) adds 22 annual OMNI2 files for 1963–84. The historical Dst test adds 1985–2009 [hourly OMNI2](https://omniweb.gsfc.nasa.gov/html/ow_data.html) files. Distinguish the index status in earlier and more recent intervals. Our locked versions establish which values the replay uses. They cannot establish contemporaneous receipt. Credit NASA SPDF, the OMNI team, contributing observatories and WDC for Geomagnetism, Kyoto. Respect [Kyoto usage conditions](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html). Raw files, target series and persistence remain local. [Version list](../dst-history/lock.json)\n"
+      ],
+      [
+        6009,
+        6391,
+        "The historical Wind test adds 2005–09 [MFI](https://spdf.gsfc.nasa.gov/pub/data/wind/mfi/ascii/1hour_ascii/) and [COHO](https://spdf.gsfc.nasa.gov/pub/data/wind/coho1hr_magplasma/ascii/) files. Credit both instrument teams and the compilation. See the [Wind identities](../wind-history/lock.json) and [clock checks](../wind-history/README.md).\n"
+      ],
+      [
+        5534,
+        5971,
+        "Credit NASA SPDF, the Helios missions and R. Schwenn and the plasma instrument team for the archived mission measurements. The [Helios source lock](../coverage-robustness/external/archive-lock.json) lists provider URLs and hashes. See the [design and credits](../coverage-robustness/external/README.md) for the speed reconstruction, geometry and the historical scope. Original inputs remain with their providers.\n"
+      ],
+      [
+        5003,
+        5507,
+        "See [D6 sources and terms](../radio/sources.md) for the derived NOAA NWS SWPC, NCEI and USAF records, Canadian solar radio flux program, Iowa State University IEM broadcasts, GOES peak records and the earlier Camporeale archive. See the [inspection task](../inspection/README.md) and [source notices](docs/UPDATE-SOURCES.md) for the NOAA, IEM and GFZ numerical inputs to the ranking exercise. These releases retain the data credits. The software license covers project code.\n"
+      ],
+      [
+        4730,
+        4966,
+        "See [D2 provider credits and simulation limits](../refresh/sources.md). The delivery study reuses only [D4 and D5 numerical records](docs/UPDATE-SOURCES.md) and [D6 dated values and verification](../radio/sources.md).\n"
+      ],
+      [
+        4172,
+        4685,
+        "Dependency requirements are shipped as version lists. Install Python libraries from their distributors and retain their license and copyright notices if redistributing a software environment. Check the applicable publisher card when downloading a model or data revision. The core benchmark covers D1, D2 and D3. The SEP and CME extensions have separate packages with NASA CLEAR, NOAA RSGA and NASA DONKI source records. See the [registered release IDs](../../README.md#datasets) for the historical task names.\n"
+      ],
+      [
+        3778,
+        4171,
+        "| MagNet historical Dst replay | Download the original registered MagNet V1 packages for the independent task. Credit the MagNet authors, NOAA operational RTSW, ACE and WDC for Geomagnetism, Kyoto. | [MagNet article](https://doi.org/10.1029/2023SW003514) · [MagNet V1 data record](https://zenodo.org/records/8197443) · [Historical version checks](../magnet/RTSW-provenance.md) |\n"
+      ],
+      [
+        388,
+        1048,
+        "The project distributes its evaluation, preprocessing, fitting and acquisition code under the [MIT License](LICENSE). This includes the project's historical AlphaSolar scalar implementations under r2/toolkit in the core archive. Cite the software using [CITATION.cff](../../CITATION.cff). The project-generated forecasts accompany the scorer as numerical test fixtures. Keep source identifiers, author credits and provider notices when reproducing or reporting results. The software license applies to project software and its documentation. Downloaded observations, geomagnetic indices, third-party dependencies and model checkpoints have their own terms.\n"
+      ],
+      [
+        38,
+        122,
+        ""
+      ]
+    ],
+    "experiments/direction/docs/UPDATE-SOURCES.md": [
+      [
+        10723,
+        11581,
+        "The archived competition labels include real-time Dst in 2019–20. We use the Zenodo copy for this comparison and check the separate [final Kyoto series](https://wdc.kugi.kyoto-u.ac.jp/dst_final/index.html), retaining the [station-data caution](https://wdc.kugi.kyoto-u.ac.jp/dst_final/caution_fin_dst_20240724.pdf). The 17 monthly final files are pinned in [final.json](../../streams/final.json). No raw solar wind, individual Dst values or Kyoto quicklook downloads are included. Use the [WDC Kyoto terms](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html) for geomagnetic indices. They require acknowledgements and index DOI citations, exclude commercial applications and request prior contact for use of real-time quicklook values in publications or presentations. Check the applicable conditions for any reuse, including derived products.\n"
+      ],
+      [
+        9028,
+        9830,
+        "The later D2 experiment uses the [25 November 2026 OMNI2 edition](../../continuity/version.json) as a historical replay. It stops on 30 September UTC. [NASA's index status](https://omniweb.gsfc.nasa.gov/html/ow_data.html) identifies provisional Dst from 2021 through October 2026 in this archive. Dst through 2020 is final. The simulated delay does not reconstruct a contemporaneous version. The 2,184 three-hour Kp bins in the prefix match the GFZ panel, which is an encoding check on a common index. We publish model forecasts and block summaries. Users obtain the actual OMNI2 values from the provider. If the prefix is unavailable, retain the forecasts, disclose the raw-data omission and use `--through-2025` as documented in the [replay guide](../../support/reproduce/UPDATES.md).\n"
+      ],
+      [
+        8420,
+        9027,
+        "The portable bundle includes schedules and aggregate results for D1–D3. Observations stay with their providers. Credit the Wind instrument teams and NASA SPDF, [OMNI](https://doi.org/10.48322/1shr-ht18), the WDC for Geomagnetism [Kyoto Dst](https://doi.org/10.17593/14515-74000), the PSP SWEAP/SPC and Solar Orbiter SWA/PAS teams, [COHOWeb](https://omniweb.gsfc.nasa.gov/coho/cw.html) and [JPL Horizons](https://ssd-api.jpl.nasa.gov/doc/horizons.html). The [full source guide](../../../SOURCES.md) gives data policies, model cards, instrument credits and the additional providers for earlier releases.\n"
+      ],
+      [
+        3061,
+        3619,
+        "* The [SWPC 27-day outlook](https://www.spaceweather.gov/products/27-day-outlook-107-cm-radio-flux-and-geomagnetic-indices) provides the explicit forecast of largest daily Kp. We extract dates, transmission metadata and numerical Kp from 205 WEKOUT messages (FXXX05 KWNP) in the same IEM text archive. We preserve original nominal dates on corrections and exclude targets outside the fixed range. The [weekly protocol](../../outlook/protocol.md) pairs each forecast with shorter-range messages. It does not infer a three-hour time of peak.\n"
+      ]
+    ],
+    "experiments/dispatch/curation.md": [
+      [
+        43,
+        127,
+        ""
+      ]
+    ],
+    "experiments/dispatch/overlap.md": [
+      [
+        44,
+        128,
+        ""
+      ]
+    ],
+    "experiments/dispatch/protocol.md": [
+      [
+        63,
+        147,
+        ""
+      ]
+    ],
+    "experiments/dispatch/timing.md": [
+      [
+        48,
+        132,
+        ""
+      ]
+    ],
+    "experiments/dst-history/README.md": [
+      [
+        3413,
+        3681,
+        "* `historical-calendar.csv` and `recent-calendar.csv` give UTC issue and target pairs. `-models.csv` adds missing-cell counts and direct forecasts. Download OMNI2 to reconstruct Dst observations and persistence locally under [the provider terms](../../SOURCES.md).\n"
+      ],
+      [
+        39,
+        312,
+        "[Fixed design](protocol.md) · [Source versions and fit settings](lock.json) · [Storm timing diagnostic](timing-design.md) · [Rebuild](../support/reproduce/VERIFY.md) · Public tables\n"
+      ]
+    ],
+    "experiments/dst-history/decision/README.md": [
+      [
+        5334,
+        5765,
+        "Run `python -B experiments/dst-history/decision/diagnostic.py .replay/audit/decision` to reproduce the post hoc calculation. To rebuild the figure in a separate NumPy and Matplotlib environment, run `python -B experiments/dst-history/decision/plot.py --results .replay/audit/decision --out .replay/figures/decisions`. Raw measurements and persistence values stay local. Please credit [OMNI2 and WDC Kyoto](../../../SOURCES.md).\n"
+      ],
+      [
+        4560,
+        4778,
+        "Follow the [extended CPU replay](../../support/reproduce/VERIFY.md). The following files are in `.replay/audit/decision`. The public outputs also allow checking the pooled contrast without downloading observations.\n"
+      ]
+    ],
+    "experiments/dst-history/decision/backup/README.md": [
+      [
+        3950,
+        4145,
+        "In the [locked CPU environment](../../../support/reproduce/VERIFY.md), after the main replay, run from the repository root. The table checker with `--follow-ups` runs these same two commands.\n"
+      ]
+    ],
+    "experiments/dst-history/decision/delivery/README.md": [
+      [
+        6530,
+        7111,
+        "`pct` is the added failure percentage. `phase` is the day offset relative to 1970-01-01 UTC. `delivered` is an expected count for the analytic comparison. `change` compares each gap to the original p=0 gap. `vs_unchanged` compares Service to unchanged choices under the **same** test intervention. The separate verifier represents probabilities using four equal copies of each issue. It independently reconstructs availability from fixed-width OMNI data and checks every reported field. Do not redistribute the raw archive. See [data terms and credits](../../../../SOURCES.md).\n"
+      ],
+      [
+        5608,
+        6141,
+        "The [single CPU command](../../../support/reproduce/VERIFY.md) includes this study. To add the test to an earlier extended run, from the root use `python -B experiments/dst-history/decision/delivery/run.py --run .replay/audit`. Supply `--cache CACHE --expected REFERENCES` for external caches. Do not reuse an existing analysis output directory. For the figure, use Matplotlib and NumPy separately with `python -B experiments/dst-history/decision/delivery/plot.py --results .replay/audit/delivery --out .replay/figures/delivery`.\n"
+      ]
+    ],
+    "experiments/dst-history/protocol.md": [
+      [
+        2232,
+        2981,
+        "* Both schedules end just before the last day of the final year to keep verification inside the archive. Each issue t predicts Dst at t+24 h. Use the recorded scalar inputs at t−2 through t−25 h inclusive, 24 in reverse chronological order per channel. Preserve the [D2 field order, fill codes and availability convention](../support/benchmark/dst_grid/data-card.md). Form the calendars without consulting measurements. Preprocess each era in isolation. No interpolation or imputation. The sole Dst-only baseline must cover every scheduled issue. Stop an affected era on an unavailable Dst input or verification, a changed product, clock discontinuity or unusable fit. Report failures. Never obtain a complete schedule by deleting test rows.\n"
+      ],
+      [
+        148,
+        923,
+        "This protocol follows the original [D2 schedule](../support/benchmark/dst_grid/protocol.md) and [fallback study](../coverage-robustness/d2/protocol.md). The 2023–25 results and the importance of the May 2024 storm are known. The data source, years, hourly clock integrity, file versions and the presence of famous storms in the historical record are known. At design time we have not fitted or scored the following historical folds or inspected their gap rates for this study. The historical exercise is a public design for retrospective data. It cannot establish an as-issued forecast, contemporaneous receipt or a blind test. Inputs are [locked by digest](lock.json). No rule, threshold, predictor or calendar may be selected according to the new results.\n"
+      ],
+      [
+        40,
+        124,
+        ""
+      ]
+    ],
+    "experiments/dst-history/timing-design.md": [
+      [
+        52,
+        136,
+        ""
+      ]
+    ],
+    "experiments/entry/protocol.md": [
+      [
+        71,
+        155,
+        ""
+      ]
+    ],
+    "experiments/epochs/blend.md": [
+      [
+        45,
+        129,
+        ""
+      ]
+    ],
+    "experiments/epochs/deadlines.md": [
+      [
+        46,
+        130,
+        ""
+      ]
+    ],
+    "experiments/epochs/exceedance.md": [
+      [
+        70,
+        154,
+        ""
+      ]
+    ],
+    "experiments/epochs/neural.md": [
+      [
+        69,
+        153,
+        ""
+      ]
+    ],
+    "experiments/epochs/protocol.md": [
+      [
+        62,
+        146,
+        ""
+      ]
+    ],
+    "experiments/evening/curation.md": [
+      [
+        47,
+        131,
+        ""
+      ]
+    ],
+    "experiments/evening/design.md": [
+      [
+        66,
+        150,
+        ""
+      ]
+    ],
+    "experiments/evening/revisions.md": [
+      [
+        50,
+        134,
+        ""
+      ]
+    ],
+    "experiments/fair/README.md": [
+      [
+        5298,
+        5871,
+        "The first command checks small exhaustive cases, duplicate and constant submissions, swapped inputs, D5 round trips and single-file deletion results. The second also needs C++17 for the joint count. It checks the published tables and 144 earlier model rows. Timings are measured afresh. To verify the compact D5 inputs, run **python experiments/fair/make_days.py** from the full checkout. It uses the [frozen forecasts](../stressnet/README.md) and the full development inputs. In the kit, days.json.gz contains the reproducible option bank. No training is needed.\n"
+      ],
+      [
+        189,
+        309,
+        "[Explore detection curves, false coverage and outage-aware training](../cost/README.md) on the same calendars.\n"
+      ]
+    ],
+    "experiments/findings/code/README.md": [
+      [
+        265,
+        991,
+        "Use a writable workspace containing three sibling directories named code, archive and models. Copy this folder to code and use the [archive](../../atlas/archive/README.md) and [model](../../atlas/models/README.md) instructions to prepare the other two. Keep archive/PLAN.md and compile its engine.cpp to engine.dll. For model refits prepare models/local, models/private, models/splits.csv and the original tree fits. The loader requires checked D1–D3 inputs. Use absolute environment variables REP for the checkout, EXPERIMENTS for REP/experiments and SWCACHE for a separate package and checkpoint directory. Work in code, CPU only, one OpenBLAS thread, two OpenMP threads. Keep Python assertions enabled.\n"
+      ]
+    ],
+    "experiments/flare/curation.md": [
+      [
+        29,
+        113,
+        ""
+      ]
+    ],
+    "experiments/flare/protocol.md": [
+      [
+        61,
+        145,
+        ""
+      ]
+    ],
+    "experiments/fractions/CERTIFICATE.md": [
+      [
+        28,
+        112,
+        ""
+      ]
+    ],
+    "experiments/fractions/DESIGN.md": [
+      [
+        39,
+        123,
+        ""
+      ]
+    ],
+    "experiments/fractions/FOLLOWUP.md": [
+      [
+        43,
+        127,
+        ""
+      ]
+    ],
+    "experiments/fractions/README.md": [
+      [
+        5956,
+        6194,
+        "- [Data and licenses](../../SOURCES.md) and [bulletin attribution](../../docs/UPDATE-SOURCES.md) cover NASA and mission data, JPL, GFZ, NOAA and the IEM archive. All inputs use the original cutoffs. Do not substitute today's files.\n"
+      ],
+      [
+        5090,
+        5644,
+        "For an exact reproduction of all 49 tables, add `--registered DIRECTORY` to this command, with a new output path. This directory contains `predictions.csv` and `evaluation.csv` from the [original registered study](../support/reproduce/UPDATES.md), including the unused Dst rows stored by that workflow. Only that final mode requires the historical four-task ledger. It is an additional check of byte identity, beyond the smaller raw-input reconstruction. A failure to recover a historical NASA version should be reported separately from score replay.\n"
+      ],
+      [
+        46,
+        130,
+        ""
+      ]
+    ],
+    "experiments/fractions/REPLAY.md": [
+      [
+        33,
+        117,
+        ""
+      ]
+    ],
+    "experiments/fractions/RESULTS.md": [
+      [
+        49,
+        133,
+        ""
+      ]
+    ],
+    "experiments/fractions/STRESS.md": [
+      [
+        53,
+        137,
+        ""
+      ]
+    ],
+    "experiments/fractions/TABLES.md": [
+      [
+        33,
+        117,
+        ""
+      ]
+    ],
+    "experiments/increment/README.md": [
+      [
+        12416,
+        12803,
+        "* D6 uses NOAA SWPC and USAF forecasts, NCEI retained reports, the Iowa Environmental Mesonet archive, and the Canadian solar radio observations. See the [D6 provenance and source terms](../radio/sources.md). The original [screen](../radio/curation.md) is a sensitivity check. Both observation and prediction errors can be correlated across archives.\n"
+      ],
+      [
+        11817,
+        12152,
+        "The source cutoff remains 13 December 2026, 15:09:54 UTC. Prior study cutoffs still apply. The archive contains numerical tables and derived statistics. The [software license](../../LICENSE) does not supersede provider terms. Cite the data providers and the benchmark. This historical experiment is unsuited to autonomous warnings.\n"
+      ],
+      [
+        40,
+        314,
+        "[Study design](protocol.md) · [Level and channel checks](stability.md) · [Coverage and timing checks](support.md) · [Result tables](../support/companions/increment) · Offline archive\n"
+      ]
+    ],
+    "experiments/increment/protocol.md": [
+      [
+        74,
+        158,
+        ""
+      ]
+    ],
+    "experiments/increment/stability.md": [
+      [
+        55,
+        139,
+        ""
+      ]
+    ],
+    "experiments/increment/support.md": [
+      [
+        40,
+        124,
+        ""
+      ]
+    ],
+    "experiments/inspection/README.md": [
+      [
+        10492,
+        10853,
+        "For the archive, clock conventions and attribution see [the source record](../../docs/UPDATE-SOURCES.md). Credit NOAA SWPC, NCEI, Iowa Environmental Mesonet and GFZ Helmholtz Centre for Geosciences, [GFZ Kp data](https://doi.org/10.5880/Kp.0001) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code uses the [MIT license](../../LICENSE).\n"
+      ],
+      [
+        8637,
+        9465,
+        "[reconstruct.py](reconstruct.py) rebuilds decisions from separate numerical Kp and flare tables. It enumerates the 28 possible Kp outcomes and checks both clocks at each slot. [audit.py](audit.py) cross-checks all 2,880 NCEI values from the [earlier sweep](../vintages/precision.md). [bound.py](bound.py) asks if one fewer inspection could work. It bounds the gains from any set of that size by the largest weighted sums, then branches over counts of equal first gain when a convex bound is inconclusive. The same check verifies feasibility at the reported minimum. [check_budget.py](check_budget.py) checks the weighted inequalities by direct enumeration of either time setting and replays every adaptive choice. The tests include exhaustive small populations, adversarial requests and changes to the masked values.\n"
+      ],
+      [
+        30,
+        114,
+        ""
+      ]
+    ],
+    "experiments/inspection/budgets.md": [
+      [
+        51,
+        135,
+        ""
+      ]
+    ],
+    "experiments/inspection/protocol.md": [
+      [
+        168,
+        748,
+        "A retrospective follow-up to the [minute-resolution experiment](../vintages/precision.md), using only the frozen inputs and outcomes at their original 13 December 2026 15:09:54 UTC cutoff. We have examined the published forecast scores, file effects and recovery as a function of second, including counts of active files. We do not claim a blind archive or a new forecast. This protocol precedes computation of the retrieval orders, budgets or minimum certificates in this study. Hold every forecast fixed. Do not fit a forecasting or retrieval model on these periods.\n"
+      ],
+      [
+        52,
+        136,
+        ""
+      ]
+    ],
+    "experiments/joint/METHOD.md": [
+      [
+        29,
+        113,
+        ""
+      ]
+    ],
+    "experiments/joint/README.md": [
+      [
+        5164,
+        5776,
+        "The software uses the [project MIT license](../../LICENSE). Input observations, bulletins, predictions and data terms remain with their providers. See [project attribution](../../SOURCES.md), [radio sources](../radio/sources.md) and [space weather products](../../docs/UPDATE-SOURCES.md). Credit NOAA/NWS SWPC, NOAA NCEI, Iowa Environmental Mesonet, GFZ, GOES and the Canadian solar radio flux program at Penticton (National Research Council, Dominion Radio Astrophysical Observatory and Natural Resources Canada). Use research scenarios only. No operational recommendations are made.\n"
+      ],
+      [
+        3644,
+        4053,
+        "For the full input and timing definitions see the original [paired study](../increment/protocol.md), delivery rules, [bulletin analysis](../arrival/protocol.md) and [DAYIND follow-up](../radio/curation.md). We reissue published fixed models and replay the new sequential rules. A full raw-data reconstruction depends on the versions identified in the original studies.\n"
+      ],
+      [
+        1320,
+        1757,
+        "To work from the source checkout instead, obtain the [matching numerical archives](../support/companions) and run `python -IBS archive.py MAIN MATERIALS inputs.zip` in this directory first. Replace MAIN and MATERIALS with the two checkout roots. The exact paths, revisions and hashes are in [inputs.json](inputs.json) and [design.md](design.md). Repackaging checks all 15 input members. The one-download route needs neither checkout.\n"
+      ],
+      [
+        53,
+        137,
+        ""
+      ]
+    ],
+    "experiments/joint/design.md": [
+      [
+        63,
+        147,
+        ""
+      ]
+    ],
+    "experiments/joint/sensitivity.md": [
+      [
+        46,
+        130,
+        ""
+      ]
+    ],
+    "experiments/learning/protocol.md": [
+      [
+        72,
+        156,
+        ""
+      ]
+    ],
+    "experiments/magnet/README.md": [
+      [
+        639,
+        889,
+        "For the current Python 3.11 environment see [complementary experiments](../support/reproduce/STUDIES.md). Use `--only magnet` for the two public downloads, local refit, primary and sensitivity score checks. No calendar run is needed in this mode.\n"
+      ],
+      [
+        37,
+        121,
+        ""
+      ]
+    ],
+    "experiments/magnet/RTSW-provenance.md": [
+      [
+        52,
+        136,
+        ""
+      ]
+    ],
+    "experiments/magnet/overlap_addendum.md": [
+      [
+        49,
+        133,
+        ""
+      ]
+    ],
+    "experiments/magnet/protocol.md": [
+      [
+        49,
+        133,
+        ""
+      ]
+    ],
+    "experiments/magnet/window_binding.md": [
+      [
+        32,
+        116,
+        ""
+      ]
+    ],
+    "experiments/models/PLAN.md": [
+      [
+        58,
+        142,
+        ""
+      ]
+    ],
+    "experiments/models/README.md": [
+      [
+        8927,
+        9320,
+        "Use for scientific research with [provider credits and limits](../refresh/sources.md). We thank NASA GSFC SPDF and OMNIWeb, the instrument teams, WDC for Geomagnetism, Kyoto and contributing observatories for Dst and GFZ and contributing observatories for Kp. Respect the original noncommercial restrictions and do not redistribute provider observations. [Software license](../../LICENSE).\n"
+      ],
+      [
+        2136,
+        2760,
+        "Use a separate PyTorch environment with NumPy and threadpoolctl. Download one annual weight ZIP for [1993](../support/weights/1993.zip), [1994](../support/weights/1994.zip), [1995](../support/weights/1995.zip), [1996](../support/weights/1996.zip), [2022](../support/weights/2022.zip), [2023](../support/weights/2023.zip), [2024](../support/weights/2024.zip) or [2025](../support/weights/2025.zip). Each contains just 12 numeric parameter sets. The reader checks the archive and each member against [training scales and hashes](data/weights.json) and [fit records](data/fits.json). No pickle loading.\n"
+      ],
+      [
+        1154,
+        1534,
+        "The [offline kit](../../kits/studies/SpaceWx-Bench-Models.zip) contains the analytic data, sources and fixed refresh dependency. All commands start in its root or the repository root. With CPython 3.11 on Windows or Linux x86-64, use a fresh environment. For offline installation add `--no-index --find-links WHEELS` to the first command after downloading the matching wheels.\n"
+      ],
+      [
+        63,
+        147,
+        ""
+      ]
+    ],
+    "experiments/models/RESULTS.md": [
+      [
+        42,
+        126,
+        ""
+      ]
+    ],
+    "experiments/onsets/DESIGN.md": [
+      [
+        66,
+        671,
+        "This follow-up was specified after seeing the prior [rolling and daily tables](../linked/RESULTS.md), while checking the manuscript. Those tables use either a fixed threshold with different false alert counts, or a daily schedule with a common rate. They cannot jointly establish earlier warning at the same false alert burden. This is an additional diagnostic on the already examined dates and locked fits. It does not change either original analysis. No new data, threshold tuning, prospective claims or retraining.\n"
+      ]
+    ],
+    "experiments/onsets/README.md": [
+      [
+        4621,
+        4997,
+        "Use the [training steps](../linked/TRAIN.md) first. Supply the original annual files in `raw`, sealed forecast files in `fits` and `extra`, and their associated `aggregate` and `extra-blocks` directories. The released sealed-file receipts can only be used with matching private files. A refit must use its own receipts. These paths are arguments, not additional downloads.\n"
+      ],
+      [
+        769,
+        1126,
+        "The first program checks all count identities and reconstructs [the intervals](summary/bands.csv). The second uses an independent calculation of the spread, maximum and critical value and checks the printed values. The release has no hourly data, individual forecasts or event identifiers. Follow the [attribution and access rules](../linked/CREDIT.md).\n"
+      ],
+      [
+        574,
+        718,
+        "Use the Python 3.11 and NumPy 2.2.6 environment in [the linked study](../linked/README.md). Run from this directory with assertions enabled.\n"
+      ],
+      [
+        66,
+        535,
+        "The [design](DESIGN.md) fixes the contrasts and explains why the rolling comparisons complement the [D2 scores](../linked/RESULTS.md). These are retrospective operating points, chosen by a rule that reads the full test outcomes. Year-ahead thresholds cannot be inferred from them. All forecasts were sealed before this diagnostic. The 6–30 h target is open at its upper boundary.\n"
+      ]
+    ],
+    "experiments/outlook/README.md": [
+      [
+        129,
+        1385,
+        "The [NOAA SWPC outlook](https://www.spaceweather.gov/products/27-day-outlook-107-cm-radio-flux-and-geomagnetic-indices) gives a largest daily Kp in whole numbers. We link 205 transmissions of the WEKOUT product from [IEM](https://mesonet.agron.iastate.edu/), including reprints and corrections, to the 1,369 target days in 2023 through September 2026. The combined service prefers the maximum of the latest eligible [shorter-range trajectory](../seven/protocol.md). That maximum is a proxy defined here. We do not claim that the forecast center optimized it for this loss. The weekly value is used when no such trajectory is eligible. Both printed time and a release proxy must pass. For details see the [protocol](protocol.md), [calendar notes](curation.md), [reprints](editions.md) and [credits and terms](../../docs/UPDATE-SOURCES.md). We retain only numerical forecasts. The archive cannot establish individual receipt.\n"
+      ],
+      [
+        45,
+        128,
+        "Forecast the **largest numerical Kp** in the eight 3 h bins of a UTC day at 72, 48 and 24 h before midnight. For example, the three origins for 10 May 2024 are 7, 8 and 9 May at 00 UTC. This is a separate target from a specific bin in [D4](../kp/protocol.md). No forecast of the day’s maximum supplies a subdaily forecast.\n"
+      ]
+    ],
+    "experiments/outlook/curation.md": [
+      [
+        38,
+        122,
+        ""
+      ]
+    ],
+    "experiments/outlook/editions.md": [
+      [
+        36,
+        120,
+        ""
+      ]
+    ],
+    "experiments/outlook/protocol.md": [
+      [
+        56,
+        140,
+        ""
+      ]
+    ],
+    "experiments/pairs/DESIGN.md": [
+      [
+        57,
+        141,
+        ""
+      ]
+    ],
+    "experiments/pairs/README.md": [
+      [
+        7387,
+        7642,
+        "The analysis is retrospective. Neither the block intervals nor exact bounds estimate field availability. No independent user trial was conducted. Keep the [source credits](../episodes/CREDIT.md) and [radio attribution](../records/solar/SOURCES.md).\n"
+      ],
+      [
+        6440,
+        7386,
+        "The Dst reconstruction uses [calendar totals](agg/blocks.csv), [paired hits](agg/paired.csv) and [calibration checks](agg/cuts.csv). M supplies the training mean with position flags, L restores the last visible reading and H supplies the day. P is the smoothed empirical rate. Quiet origins require 24 visible values above −50 nT. Thresholds are recomputed for that population from the prior calendar year. Rebuilding the aggregates themselves requires authorized original data, the exact earlier prediction bundles and [the Dst procedure](../checks/README.md). Use the original numerical environment, place storm.py and lock.py from ../checks/mask on the import path, and run quiet.py CACHE M_FITS L_FITS H_FITS RECEIPTS_JSON NEW_FOLDER. The bundle and prediction hashes must match [the recorded fits](../checks/mask/data/receipts.json). Never redistribute original restricted measurements or local per-origin forecasts.\n"
+      ],
+      [
+        5844,
+        6439,
+        "The Kp starter is a derived view of [the decision inputs](../../kits/SpaceWx-Bench-Decisions.zip) and the [eligible report rules](../linked/feeds.py). D6 uses the starter's versioned radio data. The six compressed prediction files are little-endian float64 in issued row order, then sorted model key, then option order including the terminal output. Each begins with a 32-byte SHA-256 of roster, slots and features. Training targets for these Kp fits precede January 2025. The January embargo and each original issue cutoff still apply. No observation collection after the project cutoff.\n"
+      ],
+      [
+        4461,
+        4840,
+        "| [search results](results/comparison.csv), [profile](results/profile.csv) | Joint versus matched under the earlier 270 settings. Link key to the [earlier screens](../checks/results/greedy.csv). Speed considers all 15 settings per panel, three timed repeats, separate allocation traces. Warm cached inputs and fits. Exclude independent final replay and disk output. |\n"
+      ],
+      [
+        1793,
+        2623,
+        "The first command checks 3,120 small settings by enumeration, checks raw option predictions to 1e−12 and the uncompressed calendar digests, solves both endpoint problems, compares all model submissions on the resulting primary lists at 5%, recalculates bands and rebuilds all warning counts. The optional second command repeats the search comparison. Timings are machine-specific. The third extracts the pinned decision archive, reconstructs the three Kp views, matches the training and test data hashes in [pins.json](../../spacewx/paired/data/pins.json), and checks the separate verification view. Local forecast hashes can vary across math libraries. All mask payloads and endpoint integers must agree. Windows and Linux internally agreed on the lists, with maximum difference 1.11e−16 across 652,960 Kp option outputs.\n"
+      ],
+      [
+        402,
+        555,
+        "Numbering follows the [technical guide](../../paper/Protocols.pdf). For the current full-roster paper see the [choice study](../choice/README.md).\n"
+      ],
+      [
+        58,
+        366,
+        "[Quick start](../../docs/START.md) · [Paired notebook](../support/examples/notebooks/Paired.ipynb) · [Task protocols](../../paper/Protocols.pdf) · [Study design](DESIGN.md) · [Source terms](../../SOURCES.md)\n"
+      ]
+    ],
+    "experiments/radio/README.md": [
+      [
+        36,
+        120,
+        ""
+      ]
+    ],
+    "experiments/radio/accounting.md": [
+      [
+        22,
+        106,
+        ""
+      ]
+    ],
+    "experiments/radio/curation.md": [
+      [
+        61,
+        145,
+        ""
+      ]
+    ],
+    "experiments/radio/evidence.md": [
+      [
+        43,
+        127,
+        ""
+      ]
+    ],
+    "experiments/radio/identity.md": [
+      [
+        46,
+        130,
+        ""
+      ]
+    ],
+    "experiments/radio/information.md": [
+      [
+        47,
+        131,
+        ""
+      ]
+    ],
+    "experiments/radio/protocol.md": [
+      [
+        63,
+        147,
+        ""
+      ]
+    ],
+    "experiments/radio/rsga.md": [
+      [
+        35,
+        119,
+        ""
+      ]
+    ],
+    "experiments/radio/sources.md": [
+      [
+        42,
+        126,
+        ""
+      ]
+    ],
+    "experiments/radio/timing.md": [
+      [
+        1511,
+        2109,
+        "2. Separately match the DAYPRE **printed issue instant** to RSGA, grouping tied transmissions but retaining every distinct forecast vector. Include earlier NOAA RSGA material through 28 December 2022 in this metadata audit only, using the [earlier archive fingerprint](../dispatch/history.json) and the [Camporeale and Berger data](https://doi.org/10.5281/zenodo.16620803). From 29 December 2022 use the pinned NCEI copies. These matches can be found after the forecast deadline. Never use the other report's existence, dates or content to produce model inputs or to select an edition.\n"
+      ],
+      [
+        47,
+        131,
+        ""
+      ]
+    ],
+    "experiments/radio/window.md": [
+      [
+        64,
+        148,
+        ""
+      ]
+    ],
+    "experiments/records/RIGHTS.md": [
+      [
+        3196,
+        3494,
+        "The five issued panels and the verification member are byte-for-byte members of the earlier SpaceWx-Bench study. [Frozen software](../transfer) and data and source documents. The new numerical kit can run without those downloads. The larger parent kit covers the six original tasks.\n"
+      ]
+    ],
+    "experiments/records/TOOL.md": [
+      [
+        4873,
+        5082,
+        "For a different solar model, use the [earlier prediction-only interface](../transfer/ADAPTER.md). It enforces the original solar task clock and roster. These adapters serve different questions.\n"
+      ]
+    ],
+    "experiments/refresh/README.md": [
+      [
+        54,
+        138,
+        ""
+      ]
+    ],
+    "experiments/refresh/choice.md": [
+      [
+        47,
+        131,
+        ""
+      ]
+    ],
+    "experiments/refresh/diagnostics.md": [
+      [
+        58,
+        142,
+        ""
+      ]
+    ],
+    "experiments/refresh/entry.md": [
+      [
+        30,
+        114,
+        ""
+      ]
+    ],
+    "experiments/refresh/evidence.md": [
+      [
+        45,
+        129,
+        ""
+      ]
+    ],
+    "experiments/refresh/format.md": [
+      [
+        24,
+        108,
+        ""
+      ]
+    ],
+    "experiments/refresh/frontier.md": [
+      [
+        58,
+        142,
+        ""
+      ]
+    ],
+    "experiments/refresh/learners.md": [
+      [
+        74,
+        158,
+        ""
+      ]
+    ],
+    "experiments/refresh/protocol.md": [
+      [
+        1788,
+        2147,
+        "- Predict the probability of a new Dst entry in `[v−24,v)`, as in [the earlier task](../entry/protocol.md). Entry means Dst ≤ −50 nT after 24 hours strictly above −50. The 24 h end lead permits zero warning. The grid uses the same `v` as the point tasks and drops one final boundary window per year relative to the separate entry calendar.\n"
+      ],
+      [
+        669,
+        1157,
+        "Use the 64 annual OMNI2 files and prefix in [the continuity protocol](../continuity/protocol.md), with the same digest, earlier source restrictions and 13 December 2026 15:09:54 UTC upper limit. Test each year 1975–2025, then January–September 2026 separately. Dst in the latter prefix is provisional. Dst and hourly solar wind are historical data under a simulated delay of one hour after the hour ends. OMNI2 incorporates retrospective processing. Kp is never an input.\n"
+      ],
+      [
+        52,
+        136,
+        ""
+      ]
+    ],
+    "experiments/refresh/raw.md": [
+      [
+        4750,
+        5179,
+        "With `--fetch` the verifier also attempts to obtain missing historical objects over HTTPS. It requires the locked hashes and stamps. The prefix comes only from the exact [25 November 2026 edition](../continuity/version.json) of the NASA annual object. Servers may replace old editions or change their delivery mechanism. An unavailable source or mismatch is a hard stop. Keep the reference offline kit for that case.\n"
+      ],
+      [
+        3299,
+        3711,
+        "The seven [parameter packs](../support/companions/refresh/models) contain only numerical arrays and JSON receipts (175,927,032 bytes). [weights.json](weights.json) fixes their identities. The downloader never replaces an existing file. Omit `--year` for all years, and omit `--fetch` for verification only. The reader verifies the archive hash and loads arrays without pickle. After obtaining every pack, run\n"
+      ],
+      [
+        37,
+        121,
+        ""
+      ]
+    ],
+    "experiments/refresh/resilience.md": [
+      [
+        68,
+        152,
+        ""
+      ]
+    ],
+    "experiments/refresh/sources.md": [
+      [
+        4428,
+        4775,
+        "The index entry and occupancy tasks use the 24 keys preceding the point target, including the hour starting at the 24 h issue. Index labels are timestamped aggregates. See the [entry definition and boundary convention](../entry/protocol.md). Neither a threshold crossing nor its reported clock identifies the physical onset of a storm.\n"
+      ],
+      [
+        2356,
+        3062,
+        "1. **Archive edition.** [years.json](years.json) and [streams-inputs.json](streams-inputs.json) bind the provider bytes. Historical source restrictions in the [continuity](../continuity/protocol.md) and [paired feed](../streams/protocol.md) studies still apply. The latest permissible archive cutoff is 2026-12-13 15:09:54 UTC. Use the [November edition](../continuity/version.json) for the final prefix, stopping before 1 October 2026. The [OMNI status table](https://omniweb.gsfc.nasa.gov/html/ow_data.html) assigns final Dst through 2020 and provisional values from 2021 through October 2026 for this edition. We take no quicklook extension or later revisions.\n"
+      ],
+      [
+        1891,
+        2338,
+        "- For a transfer check only, we use the solar wind member of the public file `private.zip` in [MagNet V1](https://doi.org/10.5281/zenodo.8197443). Credit the [competition authors](https://doi.org/10.1029/2023SW003514), NOAA real-time solar wind, ACE and DSCOVR teams. See [earlier stream design](../streams/protocol.md). The observational update study uses its own OMNI outcomes throughout and never reads the MagNet Dst member.\n"
+      ],
+      [
+        38,
+        574,
+        "The kit contains new loss statistics, decision histories, forecast specifications and checksums. Numeric parameters are in the [companion archive](../support/companions/refresh). Project code uses the [MIT license](../../LICENSE). The original data stay with the providers. Their terms and acknowledgements continue to apply. Retain these notices and cite the project revision, the data products and the relevant research when reporting results.\n"
+      ]
+    ],
+    "experiments/refresh/transfer.md": [
+      [
+        65,
+        586,
+        "This is an additional retrospective check, fixed after the [controlled removals](resilience.md) and [two-stream recovery tests](../streams/protocol.md). We have seen those results and the underlying weather. We use the same source cutoffs, 13 December 2026 15:09:54 UTC at the latest. We have not yet evaluated these annual models with the other archive. No refit, tuning, imported gap calendar, or new outcome labels.\n"
+      ]
+    ],
+    "experiments/reliability/README.md": [
+      [
+        4283,
+        4694,
+        "Use a clean working directory. Paths below assume the repository root. Prepare RAW/kp_raw and RAW/late_raw following the [Kp manifests](../kp/). Set OMNI_DIR to the directory with omni2_2022.dat through omni2_2025.dat and omni2_2026_Jan-Sep.dat matching [the annual hashes](../refresh/years.json). Follow the provider guidance in SOURCES.md. Access to the specific historical vintages is required.\n"
+      ],
+      [
+        3824,
+        4227,
+        "This checks sources, extracts the matched rows, verifies coverage, refits eleven folds, checks prediction hashes and reverses the scan. Fold 2019 for eastern Pacific storms lacks eligible training vintages. The common all-missing prediction is the training mean for that lead. Source releases use nominal times. See [terms and attribution](../../SOURCES.md). Original provider archives are excluded.\n"
+      ],
+      [
+        1366,
+        1795,
+        "| Which version changes the April alert? | [Trace](../certify/replay/tables/trace.csv), [backup comparison](../certify/options/tables/kp/backup_pairs.csv) | The controlled entry pair agrees on intact and terminal inputs. |\n| Does sharing files matter? | [Roster counts](tables/model1/rosters.csv), [bounds](../certify/options/tables) | Filter continuous-any-5 and H. Sum the two periods separately for each pool size. |\n"
+      ],
+      [
+        49,
+        133,
+        ""
+      ]
+    ],
+    "experiments/replication/README.md": [
+      [
+        5214,
+        5851,
+        "With the pinned scientific Python packages, run `python experiments/replication/replay.py --reference reference --out transfer`. This verifies recomputed probabilities, scores the sealed ledger and audits every table. Add `--decimal-check` to recompute the logistic maps with 36-digit intermediates and score those probabilities instead. On a source checkout with provider inputs add `--refit --recent OMNI_DIRECTORY --prefix FILE` to retrain both sets of base models. The file must be the exact 2026 January–September OMNI2 prefix in [the version record](../continuity/version.json). A newer revision is not interchangeable.\n"
+      ],
+      [
+        4704,
+        5213,
+        "The [original comparison](../epochs/exceedance.md) and [transfer protocol](protocol.md) specify calibration, support, calendar controls, the eleven rules, decision costs and 28-day paired intervals. The six tables in `reference/outputs/replication` include the full and first-three-days-removed analyses, annual updates and a fixed-2025 control. The primary contrast is joint minus matched classifier Brier score over all 24 h issues under the printed-time scenario with updated base learners.\n"
+      ]
+    ],
+    "experiments/replication/protocol.md": [
+      [
+        1278,
+        1956,
+        "* Primary policy updates the **base models** for 2026 by the existing eleven-year training rule. Require the complete label interval and the simulated one-hour latency strictly before 5 December 2025 UTC. Use the same native and inclusive histogram classifiers, logistic regression, training event fraction and native Kp mean regression as before. Check the input and training hashes against the [annual forecasts](../continuity/protocol.md). Kp cannot enter their inputs. Reconstruct Dst and the solar wind using the earlier lag assumption, from t−25 to t−2. The OMNI2 versions, including provisional Dst, do not establish actual delivery by the simulated issues.\n"
+      ],
+      [
+        81,
+        881,
+        "This is a dated transfer test of the [Kp probability comparison](../epochs/exceedance.md). Keep the original classifier, calibration code, observations and results. The first comparison used February–December 2025 issues. We now have the [locked OMNI2 prefix](../continuity/version.json) for January–September 2026. The edition predates the unchanged 13 December 2026 15:09:54 UTC cutoff. We have seen the 2025 probability results and the 2026 bulletin analyses. We checked the new input lattice, fill counts, all 2,184 three-hour Kp values against GFZ, and the nine test counts from the separate annual experiment before specifying this check. There have been no 2026 exceedance fits or forecasts in this study. A target used in another study cannot become a blind test.\n"
+      ]
+    ],
+    "experiments/review-intervals/README.md": [
+      [
+        5508,
+        5675,
+        "After the [CPU workflow](../support/reproduce/VERIFY.md) run this command with the same Python 3.11 environment. The study itself requires no additional downloads.\n"
+      ],
+      [
+        2045,
+        2374,
+        "* **Width** selects by the [total reduction of marginal gap widths](../time-transfer/review/README.md). The first two rules have access to observed errors outside the outage. Width uses no verification values. The reference fractions are diagnostics, with no claim to approximate actual recovery probabilities.\n"
+      ],
+      [
+        1205,
+        1704,
+        "For the two nominated winners require all their advantages to exceed 10⁻⁹ in squared units for every completion. Each condition cuts an interval of z. Intersect them at the **same reading**, then take the union over pairs of winners. If the union is empty at every target, no choice or value can settle both rankings with one verification under those assumptions. This is a stronger requirement than a winner being [possible under some completion](../time-transfer/README.md).\n"
+      ],
+      [
+        54,
+        420,
+        "[Plan before computing the new decisions](design.md) · [Worked example](../support/examples/shared-verification/README.md#which-one-could-settle-both-rankings) · Published counts · [Try your own forecasts](../support/reproduce/CALENDAR.md#prioritize-missing-verifications)\n"
+      ]
+    ],
+    "experiments/review-intervals/design.md": [
+      [
+        1979,
+        2165,
+        "| D3 each of Solar Orbiter, PSP, later Solar Orbiter arc and PVO | R, S, M as in the [previous plan](../time-transfer/review-design.md) | 400, last | [125,1000] km/s |\n"
+      ],
+      [
+        1703,
+        1892,
+        "No new fits. Use the [75-table CPU replay](../support/reproduce/VERIFY.md) and its published model outputs. Keep three competitors in the stated order and use two backups for each task.\n"
+      ],
+      [
+        164,
+        897,
+        "This secondary study follows the [fixed-width study](../time-transfer/review/README.md). The D3 midnight results are known. Of 3,308 simulated verification outages, 443 lack two guaranteed winners. The largest width reduction settles 179, using just the 400 km/s policy settles 196, and the best possible single reveal in hindsight settles 262. On genuine gaps [a separate archive audit](../time-transfer/parent-archive/README.md) found no admissible observation on the 52 missing R versus S dates at midnight. The D1 and D2 forecast results and the measured outcomes are also public. We have not computed the following interval sets, choices or cross-task reveal counts. Record the design first.\n"
+      ],
+      [
+        58,
+        142,
+        ""
+      ]
+    ],
+    "experiments/review-intervals/support/README.md": [
+      [
+        2611,
+        3100,
+        "The expected report SHA-256 values are `5bb8b3ce07c281c9c303a1aab2918c8208d98f394e4be790590428caa8d301ee` for the stop and `6aa9b98c76f8d4b2189f1f1ff2ac940630e05f580bd2044fd6cb8e2892c51b5a` for the time index. Windows and Linux each retrieved the inputs and reproduced both reports. The computations use NASA SPDF, Solar Orbiter SWA-PAS and COHOWeb. Consult the [team guide](https://swa-pas-data-user-guide.readthedocs.io/en/latest/products.html) and [data terms](../../../SOURCES.md).\n"
+      ],
+      [
+        930,
+        1163,
+        "Use the [CPU environment](../../support/reproduce/VERIFY.md) with `cdflib==1.3.6`. Obtain the small study directory from the numerical study kits. The following command assumes that checkout is beside the code, named `materials`.\n"
+      ]
+    ],
+    "experiments/review-intervals/support/design.md": [
+      [
+        62,
+        502,
+        "This follow-up uses the [one-reveal decision design](../design.md). We have seen the decision results, the versioned NASA SPDF directory, the HTTP metadata and a CDF dictionary. We have not inspected the selected daily Solar Orbiter samples. Fix this screen first. The separate [midnight AR check](../../time-transfer/parent-archive/design.md) is closed. Its two-competitor contrast and 52 missing times remain unchanged.\n"
+      ]
+    ],
+    "experiments/scalar-fallback/README.md": [
+      [
+        44,
+        128,
+        ""
+      ]
+    ],
+    "experiments/scalar-fallback/protocol.md": [
+      [
+        35,
+        119,
+        ""
+      ]
+    ],
+    "experiments/seven/curation.md": [
+      [
+        41,
+        125,
+        ""
+      ]
+    ],
+    "experiments/seven/inverse.md": [
+      [
+        45,
+        129,
+        ""
+      ]
+    ],
+    "experiments/seven/links.md": [
+      [
+        49,
+        133,
+        ""
+      ]
+    ],
+    "experiments/seven/protocol.md": [
+      [
+        37,
+        121,
+        ""
+      ]
+    ],
+    "experiments/streams/diagnostics.md": [
+      [
+        47,
+        131,
+        ""
+      ]
+    ],
+    "experiments/streams/protocol.md": [
+      [
+        961,
+        2573,
+        "- Use only existing MagNet v1 archives from [Zenodo](https://doi.org/10.5281/zenodo.8197443) under the 31 December 2025 source restriction of the [earlier replay](../magnet/README.md) and the existing [OMNI2 input lock](../dst-history/lock.json) fixed by 12 December 2026 15:28:13 UTC. This study inherits both limits and the 13 December 2026 15:09:54 UTC upper bound. See [the MagNet paper, Table 4 and sections 4.1 and 4.4](https://doi.org/10.1029/2023SW003514) and [OMNI2](https://omniweb.gsfc.nasa.gov/html/ow_data.html). Both are historical records. MagNet archives real-time solar wind (RTSW) at L1, using ACE and in later years also DSCOVR. OMNI2 combines and processes sources, including shifting L1 data toward Earth before hourly aggregation. Match **archive time keys**, never choose the temporal offset by correlation. The same key need not represent the same plasma or the same underlying measurement. We have no per-observation record of receipt.\n- Bind the relative keys to UTC. Fit once at 1 June 2001 00:00, using train_a from 16 February 1998 through 31 December 1999. Match its 16,416 Dst hours to the earlier verified [historical Final values](../magnet/training-label-provenance.json). All training targets must finish by 1 January 2000 00:00. A label keyed at h summarizes about h+30 s through h+1 h+30 s. The last allowed key is 31 December 1999 22:00. Fit each lead separately. Keep the same models across three tests. Test labels are the MagNet Dst series in the archived test products. No Dst, ephemeris, year or availability counts enter the model as features.\n"
+      ],
+      [
+        56,
+        140,
+        ""
+      ]
+    ],
+    "experiments/streams/support.md": [
+      [
+        60,
+        144,
+        ""
+      ]
+    ],
+    "experiments/stressnet/DESIGN.md": [
+      [
+        44,
+        128,
+        ""
+      ]
+    ],
+    "experiments/stressnet/README.md": [
+      [
+        12502,
+        13023,
+        "The bundled numeric bank is the reference for exact replication. Fitting used single-thread CPU PyTorch 2.4.1, scikit-learn 1.7.2 and NumPy 1.26.4. A changed batch layout can slightly affect network outputs. The previous full-matrix predictions were recovered exactly for the corresponding fitted checkpoints. The analysis uses historical files bounded by the original cutoff, with no measured delivery logs. Retain [provider credits](../../docs/UPDATE-SOURCES.md) and [radio credits](../records/solar/SOURCES.md).\n"
+      ],
+      [
+        11973,
+        12344,
+        "To rebuild the small identity archive use **python experiments/stressnet/build.py rebuilt.zip** in the full repository. It joins actual IDs, including a nonstandard filename, to published snapshots and the original validation chains. The starter includes the verified product. To refit, install the [training dependencies](../neural/README.md) then run the following.\n"
+      ],
+      [
+        5450,
+        6021,
+        "Training uses the [development partitions](../../docs/DATASETS.md) and original [model code](../neural/models.py). For D4/D5 the fitting pool retains both clocks. The selection and evaluation below use header only, GFZ and edited labels respectively. KP pools the 24/48 h losses with equal lead weights. D6 uses complete triples at 21/45/69 h, including 684 validation days and 981 test days. Neither D1–D3 nor their hourly observation streams have a comparable file chain here. The 2025 and 2026 periods are separate experiments, not a single continuous outage.\n"
+      ],
+      [
+        47,
+        402,
+        "[Design](DESIGN.md) · [Paired ranges](results/ranges.csv) · [Simultaneous changes](results/joint.csv) · [Timing gaps](results/bridges.csv) · [Original baselines](results/original.csv) · [Network definitions](../neural/README.md) · [Sources](../../SOURCES.md)\n"
+      ]
+    ],
+    "experiments/support/benchmark/README.md": [
+      [
+        1143,
+        1400,
+        "Use [both transfer directions](../../time-transfer/README.md). Check that each target and its input history lie on the same orbit. The [distance audit](../../alerts/METHODS.md) holds the fitted mapping fixed when comparing readings.\n"
+      ]
+    ],
+    "experiments/support/companions/horizons-vectors/README.md": [
+      [
+        1052,
+        1169,
+        "[Exact API requests and two sets of hashes](inventory.json) · [Locked study](../../../time-transfer)\n"
+      ]
+    ],
+    "experiments/support/examples/shared-verification/README.md": [
+      [
+        7098,
+        7439,
+        "Checking x removes more total uncertainty about the two numerical gaps, yet it cannot establish the winner with fallback 1. Only checking y can do that. Omit the observed row z and neither single reveal can decide both comparisons. The [derivation and tests](../../../review-intervals/README.md) cover three real services per panel.\n"
+      ],
+      [
+        5908,
+        6387,
+        "Inspect `near_first` within each entry in `joint`. The `minimum_mse_excess` interval brackets the exact optimum to numerical precision. The `minimum_rmse_excess_bounds` interval gives a lower and an attainable upper bound on the required RMSE tolerance. Here the latter interval is approximately [0.4495,1]. This is the closest the candidates could get under favorable assignments. [How to interpret the bounds on real data](../../../time-transfer/near-first.md).\n"
+      ],
+      [
+        5028,
+        5458,
+        "The [calendar interface](../../reproduce/CALENDAR.md#compare-two-fallbacks-or-several-entries) reads normal three-column submissions directly. The [real-data study](../../../time-transfer/README.md) includes cases where even checking every two inequalities misses an incompatible combination. For k entries the generic routine checks 2k individual candidates and at most k² pairs. Use it for a declared shortlist.\n"
+      ]
+    ],
+    "experiments/support/examples/tests/README.md": [
+      [
+        893,
+        1155,
+        "Use a fresh directory for the last command and compare its three tables with [the published results](../../../stressnet/orders/README.md). For changes involving original observations follow the [contribution guide](../../../../.github/CONTRIBUTING.md).\n"
+      ]
+    ],
+    "experiments/support/reproduce/CALENDAR.md": [
+      [
+        18033,
+        18602,
+        "`suggested` gives rule-specific target times. `could_settle` marks whether any in-range value at the selected target would suffice. A width or control rule can choose a target with no deciding value even if a different target has one. Length and empirical mass optimize the joint decision. The [comparison controls](../../review-intervals/controls/README.md) report `unresolved_width`, `median_margin` and `separate_length`. Without visible readings, empirical and median suggestions are omitted. An estimated median is never substituted for a missing outcome.\n"
+      ],
+      [
+        17246,
+        18032,
+        "Add `--review-decision` to the same command to ask whether **one** reading could make both policy winners certain under squared loss. The `one_verification` object reports the status and existing guarantees. For each potentially decisive target it gives the strict winner intervals in physical units, including endpoint flags. Their lengths and counts of visible readings are reference measures. They do not imply an archive can supply the reading. The PSP example has 469 unknowns and returns `impossible_with_one`. See the [offline example](../examples/shared-verification/README.md#which-one-could-settle-both-rankings) and [all three tasks](../../review-intervals/README.md). Use one row per physical target, two policies, and an interval that contains the observed values.\n"
+      ],
+      [
+        16765,
+        17245,
+        "For this example 469 targets have no accepted verification. Only 103 can change a gap. The first five account for 21.34% of summed widths. If a requested budget exceeds the number of informative targets, additional zero-width entries have no value. A complete calendar such as D2 returns an empty list. A zero initial width returns a null fraction. The [study](../../time-transfer/review/README.md) tests this rule with known values hidden from the selection step.\n"
+      ],
+      [
+        13980,
+        14297,
+        "* Use `--near-first` for [simultaneous tolerances](../../time-transfer/near-first.md) across two rules. Inspect `ranking.joint` and the `near_first` fields. The MSE bracket has squared units. The RMSE lower and upper bounds are in the forecast unit. D2 needs an explicit `--alternate` for this option.\n"
+      ],
+      [
+        11478,
+        11867,
+        "Use the [robustness guide](../../coverage-robustness/README.md) after replay to reproduce the full policy and model tables. The extended scorer accepts an additional complete fallback CSV and decomposes the measured loss across four issuance groups. Try the [input-only example](../examples/calendar-external/README.md) for four new submissions, cutoff checks and public scoring.\n"
+      ]
+    ],
+    "experiments/support/reproduce/PORTABLE.md": [
+      [
+        17051,
+        17492,
+        "The [entry protocol](../../entry/protocol.md) asks for complete probability streams. A 24 h end lead predicts the interval starting now. Use the issue time on each row and keep validation and test rows in order. The second command checks boundary cases, false-alarm calibration, cooldown and 24 rejection cases without observations. See `reference/outputs/entry/services.csv` for window Brier scores, distinct hits and false alarms.\n"
+      ],
+      [
+        16286,
+        16839,
+        "For your own model, read [the paired protocol](../../streams/protocol.md). Fill every `M45` and `O` cell with a Dst forecast in nT, including fallback values for incomplete histories. Preserve all 58,959 keys in order. Validate the completed file with `python -IBS experiments/streams/submit.py --submission two-feeds.csv`. Add `--submission two-feeds.csv` to the first command with a **new** directory to trace your decisions. Full scoring requires the provider archives and study dependencies in the [reconstruction guide](UPDATES.md).\n"
+      ],
+      [
+        12874,
+        13220,
+        "Read `resolution/bounds.csv` for the possible range and `resolution/seconds.csv` for what happens when NCEI seconds are restored. The IEM experiment is hypothetical. Neither archive timestamp proves receipt by an end user. See the [precision protocol](../../vintages/precision.md) and [nested checks](../../vintages/grouping.md).\n"
+      ],
+      [
+        12031,
+        12538,
+        "In `step/effects.csv` read the rows with `old=2,new=3`. The chronological MAE gap is +0.0380 Kp, but the `scheduled` contribution is zero. In `minute` the chronological gap is −0.0067 and the `late` contribution is zero. Repeat with `--submission kp.csv` for a custom D4 service. To reproduce every reference comparison, run `python -IBS reproduce/increment.py --out effects --reference reference`. Read [the four choices](../../vintages/increment.md) before interpreting the two possible orders.\n"
+      ],
+      [
+        11165,
+        11603,
+        "In `annual/services.csv` compare `user` with `half`. The example agrees throughout their common support. The [annual summaries](../../continuity/audit.md) permit only this class of combinations on recoverable issues. They cannot evaluate arbitrary new forecasts. Do not select weights on these test outcomes. The partial 2026 period ends on 30 September. Its learned policy uses eligible forecasts and labels from earlier years.\n"
+      ],
+      [
+        9668,
+        10225,
+        "The truth arguments are **Kp thirds**. Relative to a comparator with MAE 33/24 Kp, an Ap forecast of 24 gives no strict ranking, with feasible MAE between 20/24 and 107/24. Ap 5 would force a loss, with feasible MAE between 75/24 and 103/24. The restored forecast's MAE is 23/24. The daily products are not interchangeable. These are [conditional bounds](../../seven/inverse.md) on possible losses. A minimizing path computed from truth is never a forecast. See also [transmissions with the same heading](../../evening/revisions.md).\n"
+      ],
+      [
+        8366,
+        9130,
+        "A prediction posted exactly at its origin misses that deadline. Look in `daily/decisions.csv`. The example's 48 h forecast is too late at 48 h. The 72 h forecast is used then. At 24 h, the same late report becomes eligible, and the 24 h row is absent. Verify all 15,063 choices and 36 reference scores with the last command. In `daily/scores.csv`, `complete` includes reuse and a final 0.05 fallback. Rows with no paired current forecasts have blank scores. `low_label` and `high_label` bound the effects of unresolved labels. See the scientific tables for sampling intervals. See [what the wire contains](../../evening/curation.md) and [the archived comparison](../../evening/design.md). The twice-daily product has no 72 h forecast on this grid.\n"
+      ],
+      [
+        6462,
+        6979,
+        "Use the [submission guide](../../outlook/README.md) to forecast the maximum of eight Kp values for one UTC day. Keep the first three columns unchanged for all submitted forecasts. Omit an entire row to abstain. The 4,107 keys are dated 72, 48 and 24 h before the **start** of each of 1,369 days. A forecast at the cutoff is on time in this task. The demo submits 4 at 72 h, posts 5 a second late at 48 h and misses 24 h. The sequence used is 4, 4, 5. A late forecast cannot change an earlier decision.\n"
+      ],
+      [
+        3811,
+        4177,
+        "The 2 June midnight Kp forecast in `trace.csv` is 3⅓. A correction to 7⅔ bears a 15:35 timestamp. It cannot enter this decision. The [version guide](../../vintages/README.md) explains the forecast-only SQLite database of 4,243 objects and the replay of four policies. Check how a change in source or backup affects scores while keeping the target fixed.\n"
+      ]
+    ],
+    "experiments/support/reproduce/README.md": [
+      [
+        618,
+        766,
+        "| How are the paper examples checked? | [Appendix O](../../checks/README.md) · [Figure 1 and Appendix P](../../pairs/README.md) |\n"
+      ]
+    ],
+    "experiments/support/reproduce/UPDATES.md": [
+      [
+        10556,
+        11022,
+        "The [network protocol](../../epochs/neural.md) covers nine outputs and three seeds for each of eight configurations in 26 years. The public release contains predictions and fit records. The default replay checks those outputs and model inputs. A separate [checkpoint audit](../companions/updates/checks/checkpoints.json) reran inference for 624 local training runs with a second CPU implementation. Model weights are unnecessary for public rescoring.\n"
+      ],
+      [
+        6554,
+        6927,
+        "* The paired-feed run uses both [MagNet V1](../../magnet/README.md) archives, locked OMNI2 files and WDC Kyoto final Dst records. It checks training versions, feed-specific missingness, model outputs and the submitted-service interface. Keep the two `--omni` options in the standalone command. For the joint command the core paths are inferred, unless overridden.\n"
+      ],
+      [
+        4991,
+        5669,
+        "* The core run must contain `calendar`. Use `--cache` to specify the core `inputs` folder when stored elsewhere. That folder contains `decision` (1963–84), `early` (1985–2009), `wind`, `spacecraft` and `expected`. Use `--expected` for a separate earlier reference tree. `--kit` accepts a different path to the byte-locked fixed ZIP. Use the 2011–25 annual files from `calendar/dst-grid/source/omni`. The third command retrieves the 2010 file and only the locked [2026 January–September prefix](../../continuity/version.json), both needed in `--continuity-extra`. It rejects a changed release. For an existing 2010 file and prefix, use their directory directly.\n"
+      ]
+    ],
+    "experiments/support/scoring/RECORD-RIGHTS.md": [
+      [
+        3196,
+        3497,
+        "The five issued panels and the verification member are byte-for-byte members of the earlier SpaceWx-Bench study. [Frozen software](../../transfer) and data and source documents. The new numerical kit can run without those downloads. The larger parent kit covers the six original tasks.\n"
+      ]
+    ],
+    "experiments/support/scoring/RIGHTS.md": [
+      [
+        3075,
+        4007,
+        "Credit NOAA NWS Space Weather Prediction Center, NOAA NCEI, the Canadian Solar Radio Monitoring Program, NRC Canada, Natural Resources Canada, DRAO and the Penticton program. See [RSGA](https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/reports_solar_geophysical_activity/), [Daily Solar Data](https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/annual_reports/daily_solar_indices_summaries/daily_solar_data/), and [the US study source guide](../../action/SOURCES.md). The 1996–2012 and 2012–22 historical report records also credit Enrico Camporeale (2025), [Verification of the NOAA Space Weather Prediction Center solar flare forecast (1998–2024)](https://doi.org/10.5281/zenodo.16620803), version 1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The derived records extract flux, clocks and identifiers. The earlier archived text includes dates preceding the source title.\n"
+      ]
+    ],
+    "experiments/time-transfer/README.md": [
+      [
+        7608,
+        7964,
+        "Use `python -B reproduce/check_winners_cli.py` for 48 analytic comparisons without downloading any observations. See [the three-entry interface](../support/examples/shared-verification/README.md) to submit other methods. In a completed run the [phase and geometry figure](plot.py) can be regenerated in a separate environment with NumPy and Matplotlib.\n"
+      ],
+      [
+        2870,
+        3304,
+        "The PVO data cover 1987–91, with a frozen Helios 2 fit from cycle 21 and targets from cycle 22. They use hourly speed and RTN angles to reconstruct a radial proxy. Coverage depends on when the spacecraft sampled the solar wind near Venus. Mission, instrument, time and solar activity vary together. Neither this panel nor the [Helios-only check](../coverage-robustness/external/README.md) isolates a solar-cycle effect.\n"
+      ],
+      [
+        46,
+        407,
+        "Use the [CPU replay](../support/reproduce/VERIFY.md) to generate these files under `RUN/transfer`. The original four main forecast directions stay fixed. These are sensitivity tests of D3, which forecasts the radial solar-wind speed at the target spacecraft 24 hours ahead.\n"
+      ]
+    ],
+    "experiments/time-transfer/leaderboard-design.md": [
+      [
+        51,
+        135,
+        ""
+      ]
+    ],
+    "experiments/time-transfer/near-first-design.md": [
+      [
+        54,
+        138,
+        ""
+      ]
+    ],
+    "experiments/time-transfer/near-first.md": [
+      [
+        4885,
+        5214,
+        "The full replay now includes this check. To repeat it separately, start from a completed 73- or 75-table replay with the [CPU environment](../support/reproduce/VERIFY.md). Supply `--cache CACHE` if your input cache is separate. Use a fresh directory. The output includes both result tables and an independent numerical check.\n"
+      ],
+      [
+        50,
+        413,
+        "[Analysis plan on known outcomes](near-first-design.md) · [Small example](../support/examples/shared-verification/README.md#how-close-can-a-pair-get) · [Scoring interface](../support/reproduce/CALENDAR.md#compare-two-fallbacks-or-several-entries) · Full pairs · Counts\n"
+      ]
+    ],
+    "experiments/time-transfer/orbit-mix/README.md": [
+      [
+        3582,
+        3954,
+        "Use the [locked CPU environment](../../support/reproduce/VERIFY.md) and the `transfer` directory from that replay. Alternatively download just groups.csv and scores.csv as raw files to the input directory. This follow-up requires no new observations. Its checksum gate accepts the two verified platform outputs. Use the published inputs if another environment differs.\n"
+      ]
+    ],
+    "experiments/time-transfer/parent-archive/README.md": [
+      [
+        1995,
+        2205,
+        "Start in the [Python 3.11 replay environment](../../support/reproduce/VERIFY.md). Add the optional CDF reader. If you ran the paper command, skip the D3 line and substitute `.replay/audit` for `.replay/d3`.\n"
+      ]
+    ],
+    "experiments/time-transfer/parent-archive/design.md": [
+      [
+        82,
+        690,
+        "This is a retrospective provenance audit of a [published comparison](../../coverage-robustness). The hourly product, missingness, all forecast errors on measured dates, and the original interval results are known. We have read directory listings, HTTP headers and a variable dictionary. We have not read the daily instrument samples for this audit. We fix the selection and rules first. The question is whether the **unmeasured hours that matter for a specific ranking** can be checked upstream. This is neither independent verification by another sensor nor an extension to future observations.\n"
+      ]
+    ],
+    "experiments/time-transfer/protocol.md": [
+      [
+        3399,
+        3980,
+        "* **Development panels.** Apply [D3 eligibility](../support/benchmark/issue_grid/d3/protocol.md) to each hour t inside the original six Solar Orbiter or eleven PSP test orbits. The whole input and target window [t−25 h,t+25 h) must lie within the same orbit. Use JPL six-hour vectors and the interpolated heliocentric radius at t−1.5 h in [0.32,0.80) AU. No expansion beyond the original complete orbits. Check every original midnight issue and both baseline results before interpreting other phases. Apply the original source AR fits without refitting for different hours.\n"
+      ],
+      [
+        165,
+        662,
+        "This plan extends [the published study](../coverage-robustness) with separate historical checks. The 00 UTC results for 2023–25 Solar Orbiter and Parker Solar Probe (PSP) and both earlier Helios panels are known. The Solar Orbiter ordering reverses between two fallback rules on 15 additional measured dates. Removing 5 November 2023 keeps the measured contrast in opposite directions but makes one missing-outcome ranking inconclusive. All analyses on those orbits are exploratory.\n"
+      ],
+      [
+        44,
+        128,
+        ""
+      ]
+    ],
+    "experiments/time-transfer/recovery-design.md": [
+      [
+        63,
+        147,
+        ""
+      ]
+    ],
+    "experiments/time-transfer/review-design.md": [
+      [
+        60,
+        144,
+        ""
+      ]
+    ],
+    "experiments/time-transfer/review/README.md": [
+      [
+        6157,
+        6371,
+        "The [paper workflow](../../support/reproduce/VERIFY.md) includes this analysis. To add it to an earlier, completed CPU replay with a fresh review directory, run from the repository root in the same environment.\n"
+      ],
+      [
+        1810,
+        2093,
+        "* [The implementation](../../support/benchmark/review_priority.py) uses completed forecasts, fixed weights, target IDs, bounds for MSE and a missingness mask. It needs no observed errors. This simplifies planning. It gives **no guarantee** that any review will change the winner.\n"
+      ],
+      [
+        422,
+        682,
+        "A [follow-up study](../../review-intervals/README.md) uses observed errors outside each window to target winner decisions directly. It tests the same D3 outages, transfers the method to D1 and D2 and checks structural impossibility on genuine gaps.\n"
+      ],
+      [
+        241,
+        421,
+        "[Design recorded before selecting hours](../review-design.md) · Aggregate results · [Use your forecasts](../../support/reproduce/CALENDAR.md#prioritize-missing-verifications)\n"
+      ]
+    ],
+    "experiments/training-coverage/README.md": [
+      [
+        461,
+        817,
+        "Use the [Python 3.11 environment and CPU replay](../support/reproduce/VERIFY.md). To add this study to an earlier 67-table run, start with an unused `RUN/training` directory. The first command below requires no new observations. The second fetches any missing score references. Use `--cache` with the first command if the observation cache is separate.\n"
+      ],
+      [
+        57,
+        141,
+        ""
+      ]
+    ],
+    "experiments/training-coverage/protocol.md": [
+      [
+        2800,
+        2993,
+        "Membership can be inspected without a new fit by running `python -B experiments/training-coverage/membership.py --run .replay/audit` after the [full replay](../support/reproduce/VERIFY.md).\n"
+      ],
+      [
+        881,
+        1087,
+        "Start from the [registered folds](../support/reproduce/prepare_folds.py) and keep every training case. Earlier training sample counts below refer to overlapping fits. No test outcome enters its own fit.\n"
+      ],
+      [
+        75,
+        613,
+        "This is a secondary study of the [existing test calendars](../support/reproduce/CALENDAR.md). We know their outcomes, the published service scores and the counts below. We have not fitted or scored the additional training policies at the time of this design. The experiment adds no evaluation year or external test. All underlying product identities and the archival cutoff of 2026-12-12 15:28:13 UTC remain unchanged. These are retrospective clocks.\n"
+      ]
+    ],
+    "experiments/transfer/ADAPTER.md": [
+      [
+        53,
+        137,
+        ""
+      ]
+    ],
+    "experiments/transfer/DESIGN.md": [
+      [
+        51,
+        135,
+        ""
+      ]
+    ],
+    "experiments/transfer/METHODS.md": [
+      [
+        36,
+        120,
+        ""
+      ]
+    ],
+    "experiments/transfer/README.md": [
+      [
+        54,
+        138,
+        ""
+      ]
+    ],
+    "experiments/transfer/RESOLUTION.md": [
+      [
+        73,
+        157,
+        ""
+      ]
+    ],
+    "experiments/transfer/RESULTS.md": [
+      [
+        22,
+        106,
+        ""
+      ]
+    ],
+    "experiments/transfer/ROBUSTNESS.md": [
+      [
+        55,
+        139,
+        ""
+      ]
+    ],
+    "experiments/transfer/SCREENS.md": [
+      [
+        67,
+        151,
+        ""
+      ]
+    ],
+    "experiments/transfer/SOURCES.md": [
+      [
+        33,
+        117,
+        ""
+      ]
+    ],
+    "experiments/transfer/TABLE.md": [
+      [
+        34,
+        118,
+        ""
+      ]
+    ],
+    "experiments/unified/README.md": [
+      [
+        5934,
+        6347,
+        "The matrix compares numerical results except timing and memory. The transfer check compares all 26 tables byte for byte. PLAN.md and P1.md are the locked research protocols in Chinese. The [model and external controls](../reliability/README.md) have their own refit commands. All tests are retrospective. The file budget describes hypothetical missing versions. It gives no estimate of delivery failures.\n"
+      ],
+      [
+        5286,
+        5809,
+        "- Full table builds use Windows x64, MSVC 14.44 in the native tools shell, Python 3.11.14 and NumPy 2.2.6. RAW holds the 362 original NHC files at paths in the [manifest](../reliability/external/sources/nhc.json). Obtain them under the [provider terms](../../SOURCES.md). The first command needs no RAW files. The second checks their hashes and the five prediction hashes. Each output directory must be new. The C++ code accelerates the full sweep. Neither the core matrix nor new model entry requires compilation.\n"
+      ]
+    ],
+    "experiments/unified/decision/README.md": [
+      [
+        6614,
+        7055,
+        "The kit check verifies hashes, recomputes 48 pairs, replays 96 endpoints and submits a deterministic example forecast using only the exported KP features. It is an automated integration check. The full rebuild uses archived option probabilities, with no model refit, network or new labels. See [source limitations](../../../SOURCES.md) and [training prerequisites](../../reliability/README.md). No receipt-time records are inferred.\n"
+      ]
+    ],
+    "experiments/unified/scope/README.md": [
+      [
+        7805,
+        8300,
+        "[Source register](../../../SOURCES.md) · [Kp attribution](../../choice/CREDIT.md) · [Radio archive](../../radio/sources.md). Peak levels in [peak.csv](peak.csv) derive from NOAA SWPC three-day forecasts archived by NCEI. The [extractor](peak.py) takes the parent of kp_raw and late_raw, the experiments directory and a fresh CSV path. It checks source digests against the Kp manifests. Recovering original text requires matching historical files. No raw report text is bundled.\n"
+      ]
+    ],
+    "experiments/unified/stability/README.md": [
+      [
+        6897,
+        7780,
+        "Delay scenarios withhold the specified files until 6, 12, 24 or 48 h after their scheduled slot, then allow reuse within the original candidate chain. In 2025 a six-hour delay changes the selected rank on 153 calls relative to permanent deletion. The modified-clock, matched-copy and WMO checks only cover six archived services. The matched-copy control retains the deletion schedule and substitutes IEM probabilities where the same call and slot exist, falling back to the original copy for two unmatched 2026 calls. It changes alert flags on five 2025 calls. WMO uses the entire alternate archive. Neither archive records first receipt. Permanent-deletion guarantees cannot be transferred to delayed recovery. No new independent window was scored. See [the existing historical shortlist comparison](../../reliability/tables/audit1/delta.csv) for limits on model selection.\n"
+      ]
+    ],
+    "experiments/value/COMPARISON.md": [
+      [
+        1415,
+        1715,
+        "The [common-file stress test](../atlas/archive/summary.csv) asks a different question. It keeps a single archive and removes all uses of a file together. Compare this to the [controlled backup intervention](../atlas/archive/control.csv) before attributing a gain to recovery logic.\n"
+      ],
+      [
+        907,
+        1414,
+        "[Match eligible bulletin slots](../atlas/README.md) within each scheduled call. Keep all verification events, including those with no available input. In the 2024 R1 comparison, 8,177 shared links agree in value. The two archives give the same hit count and false hours once restricted to those slots. They differ in coverage on the original calendars. The [common-slot file](../atlas/archive/common.csv) also includes 2025 and 2026. Equal issue times alone do not guarantee equal values.\n"
+      ]
+    ],
+    "experiments/vintages/README.md": [
+      [
+        6754,
+        6931,
+        "[Sources and terms](../../docs/UPDATE-SOURCES.md) · [Benchmark definitions](../../docs/UPDATES.md) · [Forecast supply and scoring](../support/reproduce/bulletins.py)\n"
+      ],
+      [
+        2297,
+        2787,
+        "NCEI supplies 2,178 retained objects. We count 2,043 earliest valid IEM DAYTDF transmissions and 17 later ones. Four IEM messages conflict with matrix dates and one has an unresolved slot clock. All five keep their identifiers and status but can never supply a cell. Read the [slot rules](../kp/wire_notes.md) for the assignment convention. The normalized signature comparisons in [lineage.md](lineage.md) and [sections.md](sections.md) are retrospective. They never affect eligibility.\n"
+      ],
+      [
+        27,
+        111,
+        ""
+      ]
+    ],
+    "experiments/vintages/grouping.md": [
+      [
+        39,
+        123,
+        ""
+      ]
+    ],
+    "experiments/vintages/increment.md": [
+      [
+        48,
+        132,
+        ""
+      ]
+    ],
+    "experiments/vintages/lineage.md": [
+      [
+        67,
+        151,
+        ""
+      ]
+    ],
+    "experiments/vintages/precision.md": [
+      [
+        44,
+        128,
+        ""
+      ]
+    ],
+    "experiments/vintages/protocol.md": [
+      [
+        47,
+        131,
+        ""
+      ]
+    ],
+    "experiments/vintages/ranges.md": [
+      [
+        44,
+        128,
+        ""
+      ]
+    ],
+    "experiments/vintages/sections.md": [
+      [
+        55,
+        139,
+        ""
+      ]
+    ],
+    "experiments/wind-history/README.md": [
+      [
+        40,
+        250,
+        "[Fixed design](protocol.md) · [Input identities](lock.json) · [Rebuild](../support/reproduce/VERIFY.md) · Public tables\n"
+      ]
+    ],
+    "experiments/wind-history/protocol.md": [
+      [
+        144,
+        748,
+        "The original [D1 results](../support/benchmark/issue_grid/protocol.md) and [policy comparisons](../coverage-robustness/protocol.md) are known, along with the recently computed D2 and D3 results. This extension concerns the fixed Wind scalar task. We know the file clocks, schemas and versions and have compared two magnetic series to check leap-year alignment. The 2007–09 fits, gap counts and scores under this design have not been examined. This is an analysis plan for retrospective data. It has public outcomes and cannot certify real-time receipt. Keep the original work unchanged.\n"
+      ],
+      [
+        32,
+        116,
+        ""
+      ]
+    ],
+    "wxbench.py": [
+      [
+        16405,
+        16505,
+        "        req = \"requirements-proxy.txt\" if route == \"proxy\" else \"requirements-scalar.txt\"\n"
+      ],
+      [
+        9309,
+        9431,
+        "            raise ValueError(\"Install the scalar dependencies with python -m pip install -r requirements-scalar.txt\"\n"
+      ]
+    ],
+    "replay.py": [
+      [
+        4916,
+        5264,
+        "    if args.task == \"export\":\n        export(args.destination)\n"
+      ],
+      [
+        4758,
+        4903,
+        "    if (args.task == \"export\") != bool(args.destination):\n        parser.error(\"Only export requires a new destination\")\n"
+      ],
+      [
+        4585,
+        4677,
+        "    parser.add_argument(\"task\", nargs=\"?\", choices=(\"demo\", \"linked\", \"export\"))\n"
+      ],
+      [
+        318,
+        1850,
+        ""
+      ]
+    ],
+    "experiments/decisions/audit_events.py": [
+      [
+        612,
+        754,
+        "s = json.loads((p / \"refresh/data/panel/seals.json\").read_bytes())\nc = json.loads((p / \"models/data/fits.json\").read_bytes())\n"
+      ],
+      [
+        464,
+        556,
+        "    assert digest(f) == json.loads((p / \"refresh/years.json\").read_bytes())[str(y)]\n"
+      ]
+    ],
+    "experiments/decisions/audit_pairs.py": [
+      [
+        738,
+        805,
+        "    for r in read(here.parent / \"models/data/scores.csv\"):\n"
+      ],
+      [
+        572,
+        644,
+        "        for r in read(here.parent / \"models/results/bands.csv\")\n"
+      ]
+    ],
+    "experiments/decisions/reduce_events.py": [
+      [
+        683,
+        743,
+        "with (base / \"models/data/scores.csv\").open() as f:\n"
+      ],
+      [
+        542,
+        615,
+        "cert = json.loads((base / \"models/data/fits.json\").read_bytes())\n"
+      ],
+      [
+        199,
+        249,
+        "sys.path.insert(0, str(base / \"refresh\"))\n"
+      ]
+    ],
+    "experiments/unified/scope/panels3.py": [
+      [
+        11611,
+        11677,
+        "        for r in read(ex / \"radio/data/daily.csv\")\n"
+      ],
+      [
+        11272,
+        11336,
+        "    for r in read(ex / \"radio/data/values.csv\"):\n"
+      ],
+      [
+        10801,
+        10888,
+        "    docs = {r[\"doc\"]: r for r in read(ex / \"radio/data/documents.csv\")}\n"
+      ]
+    ]
+  }
+}

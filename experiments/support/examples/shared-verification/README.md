@@ -50,7 +50,7 @@ To use your own data, start with [the example header](three-services.csv). Keep 
 * `joint` tests pairs of first places across the two rules after checking each rule on its own. `feasible` is `yes`, `no` or `ambiguous`. Each positive margin must exceed 10⁻⁹ in squared units. The upper bound comes from a convex combination of rival-minus-candidate MSE gaps. The lower bound uses a single completion.
 * `worst_regret` is the largest excess MSE over the best service on the same completion. `min_regret` lists minimizers. These decisions concern a fixed calendar, assumptions and comparison roster. Missing verification need not be random.
 
-The [calendar interface](../../reproduce/CALENDAR.md#compare-two-fallbacks-or-several-entries) reads normal three-column submissions directly. The [real-data study](../../../time-transfer/README.md) includes cases where even checking every two inequalities misses an incompatible combination. For k entries the generic routine checks 2k individual candidates and at most k² pairs. Use it for a declared shortlist.
+The [calendar interface](../../reproduce/CALENDAR.md#compare-two-fallbacks-or-several-entries) reads normal three-column submissions directly. The [real-data study](../../../generalization/time-transfer/README.md) includes cases where even checking every two inequalities misses an incompatible combination. For k entries the generic routine checks 2k individual candidates and at most k² pairs. Use it for a declared shortlist.
 
 ## How close can a pair get?
 
@@ -60,7 +60,7 @@ python -B benchmark/possible_winners.py examples/shared-verification/near-first.
 
 In [this one-row example](near-first.csv), B predicts 1. A abstains, so its predictions become 0 and 3. To win twice, A needs the same missing verification to be below 0.5 and above 2. The smallest possible larger MSE deficit for A/A is 2. At verification 1.5 the RMSE deficit is 1 for each rule.
 
-Inspect `near_first` within each entry in `joint`. The `minimum_mse_excess` interval brackets the exact optimum to numerical precision. The `minimum_rmse_excess_bounds` interval gives a lower and an attainable upper bound on the required RMSE tolerance. Here the latter interval is approximately [0.4495,1]. This is the closest the candidates could get under favorable assignments. [How to interpret the bounds on real data](../../../time-transfer/near-first.md).
+Inspect `near_first` within each entry in `joint`. The `minimum_mse_excess` interval brackets the exact optimum to numerical precision. The `minimum_rmse_excess_bounds` interval gives a lower and an attainable upper bound on the required RMSE tolerance. Here the latter interval is approximately [0.4495,1]. This is the closest the candidates could get under favorable assignments. [How to interpret the bounds on real data](../../../generalization/time-transfer/near-first.md).
 
 ## Which one could settle both rankings?
 
@@ -74,4 +74,4 @@ Run `python -B examples/shared-verification/one_reading.py` with NumPy. These th
 
 With fallback 2, A already wins. On z the squared error of B exceeds A's by 600,000. Even in the worst case for A the two unknowns together can offset at most 440,000. With fallback 1 only y separates the two. Below 400 A wins and above 400 B wins, subject to the numerical tie tolerance.
 
-Checking x removes more total uncertainty about the two numerical gaps, yet it cannot establish the winner with fallback 1. Only checking y can do that. Omit the observed row z and neither single reveal can decide both comparisons. The [derivation and tests](../../../review-intervals/README.md) cover three real services per panel.
+Checking x removes more total uncertainty about the two numerical gaps, yet it cannot establish the winner with fallback 1. Only checking y can do that. Omit the observed row z and neither single reveal can decide both comparisons. The [derivation and tests](../../../ranking/review-intervals/README.md) cover three real services per panel.

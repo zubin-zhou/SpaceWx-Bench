@@ -20,11 +20,11 @@ def check(folder):
     tab = read(folder / "contrast.csv")
     scores = {
         (r["period"], r["first"], r["contrast"][0], r["outcome"]): float(r["point"])
-        for r in read(here.parent / "models/results/bands.csv")
+        for r in read(here.parent / "updates/models/results/bands.csv")
         if r["family"] == "updates" and r["contrast"] in ("D-B", "W-B")
     }
     pooled = {}
-    for r in read(here.parent / "models/data/scores.csv"):
+    for r in read(here.parent / "updates/models/data/scores.csv"):
         if r["member"] != "service" or r["view"] not in ("O", "D", "W", "B"):
             continue
         k = int(r["year"]), int(r["block"]), r["service"], r["view"]

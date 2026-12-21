@@ -217,7 +217,7 @@ def run(a):
         try:
             versions[pkg] = metadata.version(pkg)
         except metadata.PackageNotFoundError:
-            raise ValueError("Install the scalar dependencies with python -m pip install -r requirements-scalar.txt"
+            raise ValueError("Install the scalar dependencies with python -m pip install -r docs/requirements/scalar.txt"
                              if ext else "Install NumPy with python -m pip install numpy==2.2.6")
     root = a.out.resolve()
     root.mkdir(mode=0o700, parents=True)
@@ -358,7 +358,7 @@ def doctor(args):
     if route in ("solve", "omni"):
         pins = ["numpy==2.2.6"]
     if route in EXTERNAL or route == "proxy":
-        req = "requirements-proxy.txt" if route == "proxy" else "requirements-scalar.txt"
+        req = "docs/requirements/proxy.txt" if route == "proxy" else "docs/requirements/scalar.txt"
         pins = [v.strip() for v in (ROOT / req).read_text().splitlines()
                 if v.strip() and not v.startswith("#")]
     for pin in pins:

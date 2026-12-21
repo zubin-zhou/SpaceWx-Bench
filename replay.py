@@ -17,6 +17,43 @@ import shutil
 SUPPORT = ROOT / "experiments/support"
 
 
+def prepare(destination):
+    """Restore the exact study checkout, including its signed-off file list."""
+    meta = json.loads((SUPPORT / "studies.json").read_bytes())
+    dest = Path(destination).resolve()
+    dest.mkdir(parents=True, exist_ok=False)
+    rows = {}
+    for line in (SUPPORT / "SHA256SUMS").read_text(encoding="utf8").splitlines():
+        digest, key = line.split("  ", 1)
+        if key in meta["skip"]:
+            continue
+        name = meta["renames"].get(key, key)
+        parts = name.split("/")
+        if len(parts) > 2 and parts[0] == "experiments" and parts[1] in meta["groups"]:
+            name = "/".join([parts[0], *parts[2:]])
+        target = (dest / name).resolve()
+        if not target.is_relative_to(dest) or target.exists():
+            raise ValueError(name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if name in meta["edits"]:
+            data = (ROOT / key).read_bytes()
+            for start, end, text in meta["edits"][name]:
+                data = data[:start] + text.encode() + data[end:]
+            target.write_bytes(data)
+            digest = hashlib.sha256(data).hexdigest()
+        else:
+            shutil.copyfile(ROOT / key, target)
+        rows[name] = digest
+    listing = "".join(f"{rows[k]}  {k}\n" for k in sorted(rows)).encode()
+    if hashlib.sha256(listing).hexdigest() != meta["manifest"]:
+        raise ValueError("Study manifest mismatch")
+    (dest / "experiments/support/SHA256SUMS").write_bytes(listing)
+    execute(dest, "replay.py")
+
+
+
+
+
 def export(destination):
     dest = Path(destination).resolve()
     dest.mkdir(parents=True, exist_ok=False)
@@ -83,14 +120,20 @@ def execute(folder, file, *args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", nargs="?", choices=("demo", "linked", "export"))
+    parser.add_argument("task", nargs="?", choices=("demo", "linked", "prepare", "export"))
     parser.add_argument("destination", nargs="?")
     args = parser.parse_args()
-    if (args.task == "export") != bool(args.destination):
-        parser.error("Only export requires a new destination")
+    if (args.task in ("export", "prepare")) != bool(args.destination):
+        parser.error("Both export and prepare require a new destination")
     verify()
-    if args.task == "export":
-        export(args.destination)
+    if args.task == "prepare":
+        prepare(args.destination)
+        print("Prepared", args.destination)
+    elif args.task == "export":
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "studies"
+            prepare(folder)
+            execute(folder, "replay.py", "export", Path(args.destination).resolve())
         print("Exported", args.destination)
     elif args.task == "demo":
         with tempfile.TemporaryDirectory() as tmp:

@@ -19,4 +19,4 @@ Choose a deeper check by what changed. The following run in the starter and full
 | Outage endpoints and joint counts | `python experiments/stressnet/check.py` |
 | Candidate orders | `python experiments/stressnet/orders/run_orders.py --out order-check` |
 
-Use a fresh directory for the last command and compare its three tables with [the published results](../../../stressnet/orders/README.md). For changes involving original observations follow the [contribution guide](../../../../.github/CONTRIBUTING.md).
+Use a fresh directory for the last command and compare its three tables with [the published results](../../../warnings/stressnet/orders/README.md). For changes involving original observations follow the [contribution guide](../../../../.github/CONTRIBUTING.md).

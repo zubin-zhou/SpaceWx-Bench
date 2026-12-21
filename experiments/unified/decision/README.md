@@ -46,4 +46,4 @@ python experiments/unified/decision/clean.py . compare-run
 python experiments/unified/stability/check_lists.py .
 ~~~
 
-The kit check verifies hashes, recomputes 48 pairs, replays 96 endpoints and submits a deterministic example forecast using only the exported KP features. It is an automated integration check. The full rebuild uses archived option probabilities, with no model refit, network or new labels. See [source limitations](../../../SOURCES.md) and [training prerequisites](../../reliability/README.md). No receipt-time records are inferred.
+The kit check verifies hashes, recomputes 48 pairs, replays 96 endpoints and submits a deterministic example forecast using only the exported KP features. It is an automated integration check. The full rebuild uses archived option probabilities, with no model refit, network or new labels. See [source limitations](../../../SOURCES.md) and [training prerequisites](../../ranking/reliability/README.md). No receipt-time records are inferred.

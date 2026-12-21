@@ -1,0 +1,12 @@
+# Historical DAYTDF selection
+
+[Run this study in the prepared workspace](../../README.md#run-a-supporting-study)
+
+Inspection of the source packages found 4,371 messages through 2019-01-17 and no further messages in the queried packages for the remaining earlier issue dates. The first message of the existing 2022-12-30 onward package is in November 2023. Leave the gap visible. Forecast times sometimes precede or follow the nominal cycle by over an hour, or disagree in order by a minute. Daily radio and Kp tables can also disagree. These decisions precede verification.
+
+- Check WMO name and heading, printed date and minutes, three Kp table dates, the ending year and all eight UTC bins including the 21–00 wrap. The earlier messages use whole numbers. Convert to integer thirds. Drop parenthesized G scale annotations.
+- Use the D4 matching rule on the printed clock and Kp matrix (same date, nearest schedule, strictly less than six hours). Keep the full transmission roster. A time or Kp matrix conflict leaves the message ineligible. Earlier copies with distinct WMO times take precedence. In an earliest simultaneous group require identical forecast fields, issue stamp and probability status. Use SHA order for identical fields. A subsequent issue cannot resolve an earliest simultaneous conflict.
+- One explicitly marked correction on 2017-09-05 has the standard message header at 18:00 and a line in the body referring to the 12:30 issue. Use the 18:00 header and ignore the quoted time. The original 12:30 issuance is separately present. Retain the correction in the ledger, with no backward substitution.
+- Keep the D4 selection for D5 as in the later panel. A conflicting or malformed radio section leaves that probability empty. Do not replace it with a later radio forecast. Check the year, daily headings, R1–R2 row and exact R3 or greater percentages.
+- Leave separately identifiable stamps intact. A WMO time one minute before the printed header occurs in 32 transmissions. Use the later stamp for the primary analysis, regardless of order. As an additional five-minute sensitivity, remove selected messages with inverted stamps or over 60 minutes between printed and nominal issue. Do not replace them with other versions.
+- No evidence about the dates of initial IEM ingestion is inferred from the packages. A printed or WMO clock is used conditionally. Operational service and receipt times cannot be reconstructed.

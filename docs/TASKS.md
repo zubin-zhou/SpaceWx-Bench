@@ -44,4 +44,4 @@ Use D7 in the starter, start.py and analysis/primary/bench.py. The lower-level d
 | E1 | Daily peak load | NYISO |
 | E2 | Cyclone intensity and first threshold crossing | NHC, eastern Pacific |
 
-See [external annual tests](../experiments/reliability/README.md) and [storm coverage](../experiments/unified/transfer/out/ep_coverage.csv). These checks have their own lead structures and entry rules. They do not contribute to R1–R3 counts.
+See [external annual tests](../experiments/ranking/reliability/README.md) and [storm coverage](../experiments/unified/transfer/out/ep_coverage.csv). These checks have their own lead structures and entry rules. They do not contribute to R1–R3 counts.

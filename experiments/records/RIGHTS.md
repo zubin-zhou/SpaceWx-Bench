@@ -14,7 +14,7 @@ The glossary describes production on working days. The queried series returns on
 
 SpaceWx-Bench, scientific use. **SIDC, RWC Belgium, Royal Observatory of Belgium**, [printed products](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/) and [ROB Virtual Observatory Data Center](https://vo-tap.oma.be/tableinfo/sidc_f107_forecast.epn_core). Belgian data are provided for private, educational and scientific purposes subject to ROB conditions. Commercial use requires prior express permission. Preserve the project name, source URL and attribution on copies or publications. [Source-specific conditions](solar/SOURCES.md) apply, including those for US archives, underlying measurements and the Camporeale [Zenodo data](https://doi.org/10.5281/zenodo.16620803) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The transformations are screening, alignment, forecast construction, fixed-choice comparisons and sensitivity analysis.
 
-The five issued panels and the verification member are byte-for-byte members of the earlier SpaceWx-Bench study. [Frozen software](../transfer) and data and source documents. The new numerical kit can run without those downloads. The larger parent kit covers the six original tasks.
+The five issued panels and the verification member are byte-for-byte members of the earlier SpaceWx-Bench study. [Frozen software](../generalization/transfer) and data and source documents. The new numerical kit can run without those downloads. The larger parent kit covers the six original tasks.
 
 ## Re-reading historical sources
 

@@ -18,12 +18,12 @@ def digest(f):
 
 def read(y):
     f = cache / f"omni2_{y}.dat"
-    assert digest(f) == json.loads((p / "refresh/years.json").read_bytes())[str(y)]
+    assert digest(f) == json.loads((p / "updates/refresh/years.json").read_bytes())[str(y)]
     return np.loadtxt(f, usecols=(40, 24, 23, 16, 8))
 
 
-s = json.loads((p / "refresh/data/panel/seals.json").read_bytes())
-c = json.loads((p / "models/data/fits.json").read_bytes())
+s = json.loads((p / "updates/refresh/data/panel/seals.json").read_bytes())
+c = json.loads((p / "updates/models/data/fits.json").read_bytes())
 years = [1993, 1994, 1995, 1996, 2022, 2023, 2024, 2025]
 for y in years:
 

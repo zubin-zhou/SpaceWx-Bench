@@ -1,0 +1,9 @@
+# Calendar notes fixed before linking
+
+[Run this study in the prepared workspace](../../README.md#run-a-supporting-study)
+
+WEKOUT tables identify their own Monday. Use the 27 records in their printed order, including out-of-window targets to check the format, and retain only rows dated before 2026-10-01 for release. Keep the printed issue, WMO, member and table keys separate. The copy received by the archive under a 25 August 2025 WMO time carries a table for 18 August. The 3 September 2026 correction retains the 31 August table week. Preserve both. Filter to actual eligibility before breaking ties. The dataset stores rows for format checking that can never become an eligible forecast. They are never used to backfill a preceding release.
+
+Time eligibility is important even in a stress test. For the printed-only check described in the protocol, count how many chosen identities would change and how many had no qualifying WMO or modification stamp at the decision. Keep those hypothetical identities out of **all** scores, even when evaluating sensitivity. Compute forecasts only for the dual-stamp latest and first-edition services. This limits the clock diagnostic to a trace of invalid joins. Never use a subsequent message to choose between valid copies.
+
+A direct pair needs two observed forecasts even if a fallback equals one of them. Constant 3 is itself a valid direct predictor. Report full-calendar comparisons as well. Day blocks start at January 1 even in the no-shared-file subset. Use strict numerical Kp at least 5. Use DGD only after freezing decisions. Use a deterministic seed and paired counts across policies. The regions include ties on the closed square and may have zero area. A menu winner at any point is a retrospective summary conditional on the chosen loss and forecasts.

@@ -1,0 +1,24 @@
+# Data sources, access and reuse
+
+[Run this study in the prepared workspace](../../README.md#run-a-supporting-study)
+
+This is a scientific comparison by SpaceWx-Bench. The [MIT license](LICENSE) applies to original software only. Credit source projects and retain this notice, the URL list, and the included credit files with copies. The package contains derived numerical records and sparse audit evidence. It omits the raw report collections, author contact details, HTTP cookies and personal data about service users.
+
+## Belgium
+
+**SIDC, RWC Belgium, Royal Observatory of Belgium**. [RWC product archive](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/) (daily bulletin, `meu`). [SIDC F10.7 solar radio flux forecasts](https://vo-tap.oma.be/tableinfo/sidc_f107_forecast.epn_core), Royal Observatory of Belgium, ROB Virtual Observatory Data Center (2026). We selected dates, parsed flux, headers and forecasts, retained eligibility and provenance fields, and computed the reported diagnostics. The table supplies an agreement check only. [Table witness](TABLE.md).
+
+The [ROB notices](https://sidc.be/SILSO/legal) and [data policy](https://www.astro.oma.be/common/internet/en/data-policy-en.pdf) apply. ROB retains rights. Use the Belgian data for private, educational or scientific purposes, with the project or researcher name and source URL on each copy or publication. Commercial use requires prior express written consent of the Director General of ROB. Preserve the credit when exporting a subset. Do not apply the software license to these data.
+
+## United States and underlying flux measurements
+
+* National Oceanic and Atmospheric Administration (NOAA), Space Weather Prediction Center (SWPC). Reports of Solar-Geophysical Activity (RSGA), daily predictions and condition messages. NOAA National Centers for Environmental Information (NCEI) archives [RSGA](https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/reports_solar_geophysical_activity/), [DAYPRE](https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/daypre/) and [Daily Solar Data](https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/annual_reports/daily_solar_indices_summaries/daily_solar_data/). The verification series is reported observed 10.7 cm flux from Penticton, Canada. We keep each source's reported integers. No recalibration or substitution from a later observation. [NOAA terms](https://www.noaa.gov/disclaimer).
+* Enrico Camporeale, [Verification of the NOAA Space Weather Prediction Center solar flare forecast (1998–2024)](https://doi.org/10.5281/zenodo.16620803), Zenodo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We extracted and checked 1996–2012 RSGA text members of `data.zip`, including dates earlier than the study title. We converted the records to dated numerical fields for a different target and added our own screens. `extra_checks.json` identifies the full object (54,538,100 bytes), whose five required byte ranges matched a whole-object download. This study does not evaluate the source paper's flare forecasts.
+* Iowa Environmental Mesonet, Iowa State University. [NWS text archive](https://mesonet.agron.iastate.edu/info/datasets/afos.html), [data use](https://mesonet.agron.iastate.edu/disclaimer.php). We extract same-day flux and forecast numbers, WMO times and printed issue times for KWNP 3HRCON and DAYPRE. Check the exact [archive requests](archives.json). Their presence in the archive cannot establish which messages a service received.
+* The original US controls and post-2012 verification values are from the earlier SpaceWx-Bench action study. Its input identities and source-specific conditions continue to apply. The extension leaves every original result and version in place.
+
+## Which records can be verified?
+
+`archives.json` indexes 134 source objects or byte ranges. `canonical.json` records logical identity. For six IEM ZIP responses we compare the multiset of member names and SHA-256 values even if ZIP metadata differ. For TAP, arbitrary row order and line terminators are immaterial. Every other source must match its raw SHA-256. Single-day probes and selected direct NCEI inspections are additional diagnostics, not a random audit or evidence of receipt. The optional network path depends on the providers' service and version availability.
+
+Historical use is conditioned on explicit clocks. The global upper bound is 13 December 2026, 15:09:54 UTC, with earlier locks retained. The last eligible target day in this extension is 30 September 2026. The collection and repeat checks took place later. No live data feed, personally identifying recipient record or externally verified receipt is assumed. Archive coverage, geography, seasons and solar activity can all affect comparisons. Do not deploy an alert threshold from these results or treat the two institutions as independent forecasts verified on independent outcomes.

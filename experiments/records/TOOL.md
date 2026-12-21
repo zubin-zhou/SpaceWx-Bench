@@ -46,4 +46,4 @@ One evaluation covers a single comparable scale. Use signed integer values throu
 
 The full run exports a 17,532-use example to `checks/adapter` and compares every budget against the electricity calculation. It uses the same provider records through this generic interface, not another evaluation dataset. The primary solar rule instead changes its calculation when history disappears, a case that needs the separate lag-pair computation in `solar_history.py`. For fixed alternatives with arbitrary precomputed integer losses and signed weights call `outages.compile_choices` and `outages.query` directly. See [the mathematical contract](METHOD.md).
 
-For a different solar model, use the [earlier prediction-only interface](../transfer/ADAPTER.md). It enforces the original solar task clock and roster. These adapters serve different questions.
+For a different solar model, use the [earlier prediction-only interface](../generalization/transfer/ADAPTER.md). It enforces the original solar task clock and roster. These adapters serve different questions.

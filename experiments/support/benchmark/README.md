@@ -19,4 +19,4 @@ Use the [paired comparison](../examples/compare-d3/README.md) and report how man
 
 ### D3 multi-horizon comparison
 
-Use [both transfer directions](../../time-transfer/README.md). Check that each target and its input history lie on the same orbit. The [distance audit](../../alerts/METHODS.md) holds the fitted mapping fixed when comparing readings.
+Use [both transfer directions](../../generalization/time-transfer/README.md). Check that each target and its input history lie on the same orbit. The [distance audit](../../warnings/alerts/METHODS.md) holds the fitted mapping fixed when comparing readings.

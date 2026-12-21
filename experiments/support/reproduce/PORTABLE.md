@@ -37,7 +37,7 @@ python -IBS experiments/vintages/archive.py --build messages.sqlite
 python -IBS experiments/vintages/archive.py --db messages.sqlite --slot 2025-05-31T12:30:00Z --minutes 5 --policy dual --out trace.csv
 ```
 
-The 2 June midnight Kp forecast in `trace.csv` is 3⅓. A correction to 7⅔ bears a 15:35 timestamp. It cannot enter this decision. The [version guide](../../vintages/README.md) explains the forecast-only SQLite database of 4,243 objects and the replay of four policies. Check how a change in source or backup affects scores while keeping the target fixed.
+The 2 June midnight Kp forecast in `trace.csv` is 3⅓. A correction to 7⅔ bears a 15:35 timestamp. It cannot enter this decision. The [version guide](../../updates/vintages/README.md) explains the forecast-only SQLite database of 4,243 objects and the replay of four policies. Check how a change in source or backup affects scores while keeping the target fixed.
 
 ## Score your own reports
 
@@ -68,7 +68,7 @@ python -IBS experiments/outlook/submit.py --submission week-demo.csv --out week-
 python -IBS experiments/outlook/test_submit.py --out week-tests --tables reference/outputs/outlook
 ```
 
-Use the [submission guide](../../outlook/README.md) to forecast the maximum of eight Kp values for one UTC day. Keep the first three columns unchanged for all submitted forecasts. Omit an entire row to abstain. The 4,107 keys are dated 72, 48 and 24 h before the **start** of each of 1,369 days. A forecast at the cutoff is on time in this task. The demo submits 4 at 72 h, posts 5 a second late at 48 h and misses 24 h. The sequence used is 4, 4, 5. A late forecast cannot change an earlier decision.
+Use the [submission guide](../../generalization/outlook/README.md) to forecast the maximum of eight Kp values for one UTC day. Keep the first three columns unchanged for all submitted forecasts. Omit an entire row to abstain. The 4,107 keys are dated 72, 48 and 24 h before the **start** of each of 1,369 days. A forecast at the cutoff is on time in this task. The demo submits 4 at 72 h, posts 5 a second late at 48 h and misses 24 h. The sequence used is 4, 4, 5. A late forecast cannot change an earlier decision.
 
 `week-test/decisions.csv` traces the service. `week-test/scores.csv` compares it with the archive on both direct and complete support. `week-test/actions.csv` counts alerts and the consequences of waiting. The service falls back to its own eligible older forecast for the same day, then to Kp 3. The historical comparison combines weekly outlooks with eligible shorter-range trajectories. Report both periods and the sensitivity to Kp product and overlapping files.
 
@@ -83,7 +83,7 @@ python -IBS experiments/evening/test_submit.py --out daily-tests --tables refere
 
 There are 15,063 keys. For a target day beginning at T, the origins at 24, 48 and 72 hours before its **end** are T, T − 24 h and T − 48 h. Leave the first three fields as supplied. For each forecast enter the latest release time of any information used, its posting time and a probability in [0,1]. Use UTC timestamps with seconds and a final Z. Use `fixed` for an input-independent rule. Omit unsubmitted rows. Training and inference inputs must precede the origin and be available by posting. Post strictly before target start.
 
-A prediction posted exactly at its origin misses that deadline. Look in `daily/decisions.csv`. The example's 48 h forecast is too late at 48 h. The 72 h forecast is used then. At 24 h, the same late report becomes eligible, and the 24 h row is absent. Verify all 15,063 choices and 36 reference scores with the last command. In `daily/scores.csv`, `complete` includes reuse and a final 0.05 fallback. Rows with no paired current forecasts have blank scores. `low_label` and `high_label` bound the effects of unresolved labels. See the scientific tables for sampling intervals. See [what the wire contains](../../evening/curation.md) and [the archived comparison](../../evening/design.md). The twice-daily product has no 72 h forecast on this grid.
+A prediction posted exactly at its origin misses that deadline. Look in `daily/decisions.csv`. The example's 48 h forecast is too late at 48 h. The 72 h forecast is used then. At 24 h, the same late report becomes eligible, and the 24 h row is absent. Verify all 15,063 choices and 36 reference scores with the last command. In `daily/scores.csv`, `complete` includes reuse and a final 0.05 fallback. Rows with no paired current forecasts have blank scores. `low_label` and `high_label` bound the effects of unresolved labels. See the scientific tables for sampling intervals. See [what the wire contains](../../updates/evening/curation.md) and [the archived comparison](../../updates/evening/design.md). The twice-daily product has no 72 h forecast on this grid.
 
 ## Can one daily number determine a ranking?
 
@@ -98,7 +98,7 @@ python -B experiments/seven/coherence.py --ap 24 --truth 17 15 13 14 12 11 16 13
 python -B experiments/seven/coherence.py --ap 5 --truth 17 15 13 14 12 11 16 13
 ```
 
-The truth arguments are **Kp thirds**. Relative to a comparator with MAE 33/24 Kp, an Ap forecast of 24 gives no strict ranking, with feasible MAE between 20/24 and 107/24. Ap 5 would force a loss, with feasible MAE between 75/24 and 103/24. The restored forecast's MAE is 23/24. The daily products are not interchangeable. These are [conditional bounds](../../seven/inverse.md) on possible losses. A minimizing path computed from truth is never a forecast. See also [transmissions with the same heading](../../evening/revisions.md).
+The truth arguments are **Kp thirds**. Relative to a comparator with MAE 33/24 Kp, an Ap forecast of 24 gives no strict ranking, with feasible MAE between 20/24 and 107/24. Ap 5 would force a loss, with feasible MAE between 75/24 and 103/24. The restored forecast's MAE is 23/24. The daily products are not interchangeable. These are [conditional bounds](../../generalization/seven/inverse.md) on possible losses. A minimizing path computed from truth is never a forecast. See also [transmissions with the same heading](../../updates/evening/revisions.md).
 
 ## Choose how much of the old forecast to keep
 
@@ -110,7 +110,7 @@ python -B experiments/continuity/report.py reference/forecasts/aggregate annual 
 
 The first two commands use the standard library. The third needs the CPU packages. To enter a policy, set the weights `old` and `mean` on the earlier forecast and its training mean for each year, task and current fallback. Use nonnegative decimals whose sum is at most one. The remainder stays on the current fallback. Replace `fixed` for a learned rule with the most recent validation release, strictly before 5 December 00 UTC of the preceding year. Omitted rules keep the current fallback. The 611 possible entries cover 1980–2026. Neither undeclared training nor the use of future scores can be detected from a timestamp alone.
 
-In `annual/services.csv` compare `user` with `half`. The example agrees throughout their common support. The [annual summaries](../../continuity/audit.md) permit only this class of combinations on recoverable issues. They cannot evaluate arbitrary new forecasts. Do not select weights on these test outcomes. The partial 2026 period ends on 30 September. Its learned policy uses eligible forecasts and labels from earlier years.
+In `annual/services.csv` compare `user` with `half`. The example agrees throughout their common support. The [annual summaries](../../warnings/continuity/audit.md) permit only this class of combinations on recoverable issues. They cannot evaluate arbitrary new forecasts. Do not select weights on these test outcomes. The partial 2026 period ends on 30 September. Its learned policy uses eligible forecasts and labels from earlier years.
 
 ## Was it the latest issue?
 
@@ -122,7 +122,7 @@ python -IBS reproduce/increment.py --task D4 --period 2026 --clock wmo_1 --ledge
 python -IBS reproduce/check_increment_inputs.py clock-tests.json
 ```
 
-In `step/effects.csv` read the rows with `old=2,new=3`. The chronological MAE gap is +0.0380 Kp, but the `scheduled` contribution is zero. In `minute` the chronological gap is −0.0067 and the `late` contribution is zero. Repeat with `--submission kp.csv` for a custom D4 service. To reproduce every reference comparison, run `python -IBS reproduce/increment.py --out effects --reference reference`. Read [the four choices](../../vintages/increment.md) before interpreting the two possible orders.
+In `step/effects.csv` read the rows with `old=2,new=3`. The chronological MAE gap is +0.0380 Kp, but the `scheduled` contribution is zero. In `minute` the chronological gap is −0.0067 and the `late` contribution is zero. Repeat with `--submission kp.csv` for a custom D4 service. To reproduce every reference comparison, run `python -IBS reproduce/increment.py --out effects --reference reference`. Read [the four choices](../../updates/vintages/increment.md) before interpreting the two possible orders.
 
 An assignment of times has to be consistent across a file's two days and eight bins per day. Try concealing seconds on the existing records, then recover them.
 
@@ -131,7 +131,7 @@ python -IBS experiments/vintages/precision.py --out resolution --reference refer
 python -IBS experiments/vintages/grouping.py resolution --reference reference
 ```
 
-Read `resolution/bounds.csv` for the possible range and `resolution/seconds.csv` for what happens when NCEI seconds are restored. The IEM experiment is hypothetical. Neither archive timestamp proves receipt by an end user. See the [precision protocol](../../vintages/precision.md) and [nested checks](../../vintages/grouping.md).
+Read `resolution/bounds.csv` for the possible range and `resolution/seconds.csv` for what happens when NCEI seconds are restored. The IEM experiment is hypothetical. Neither archive timestamp proves receipt by an end user. See the [precision protocol](../../updates/vintages/precision.md) and [nested checks](../../updates/vintages/grouping.md).
 
 ## Try a chronological prediction problem
 
@@ -165,7 +165,7 @@ python -IBS experiments/streams/submit.py --template --out two-feeds.csv
 
 Inspect `recovery/counts.csv`. In `test_a`, a missing +24 h update can use a strict older prediction on 2,545 MagNet decisions or 970 OMNI2 decisions. Only 294 are in both sets. `recovery/shifts.csv` compares the intersection with all 8,487 circular shifts on this segment. Their mean is 290.87. Shifts apply to decision indicators, never to observations. The descriptive quantiles use nearest ranks. The script checks 72 set comparisons and writes a source for each feed and aligned decision. A source of 0 means immediate fallback. At +72 h no earlier update exists.
 
-For your own model, read [the paired protocol](../../streams/protocol.md). Fill every `M45` and `O` cell with a Dst forecast in nT, including fallback values for incomplete histories. Preserve all 58,959 keys in order. Validate the completed file with `python -IBS experiments/streams/submit.py --submission two-feeds.csv`. Add `--submission two-feeds.csv` to the first command with a **new** directory to trace your decisions. Full scoring requires the provider archives and study dependencies in the [reconstruction guide](UPDATES.md).
+For your own model, read [the paired protocol](../../generalization/streams/protocol.md). Fill every `M45` and `O` cell with a Dst forecast in nT, including fallback values for incomplete histories. Preserve all 58,959 keys in order. Validate the completed file with `python -IBS experiments/streams/submit.py --submission two-feeds.csv`. Add `--submission two-feeds.csv` to the first command with a **new** directory to trace your decisions. Full scoring requires the provider archives and study dependencies in the [reconstruction guide](UPDATES.md).
 
 ## Distinguish entry warnings from positive windows
 
@@ -174,7 +174,7 @@ python -IBS experiments/entry/alerts.py --era recent --template --out warnings.c
 python -IBS experiments/entry/test_input.py --out warning-tests
 ```
 
-The [entry protocol](../../entry/protocol.md) asks for complete probability streams. A 24 h end lead predicts the interval starting now. Use the issue time on each row and keep validation and test rows in order. The second command checks boundary cases, false-alarm calibration, cooldown and 24 rejection cases without observations. See `reference/outputs/entry/services.csv` for window Brier scores, distinct hits and false alarms.
+The [entry protocol](../../ranking/entry/protocol.md) asks for complete probability streams. A 24 h end lead predicts the interval starting now. Use the issue time on each row and keep validation and test rows in order. The second command checks boundary cases, false-alarm calibration, cooldown and 24 rejection cases without observations. See `reference/outputs/entry/services.csv` for window Brier scores, distinct hits and false alarms.
 
 With the verified OMNI2 cache from the [reconstruction guide](UPDATES.md), run `python -IBS experiments/entry/alerts.py --era recent --cache CACHE --submission warnings.csv --out warned`. This scorer opens the validation year, writes dated test decisions and a receipt, then verifies using the remaining years. The supplied file and its history remain the participant's responsibility. Choose among `early`, `historical` and `recent`.
 

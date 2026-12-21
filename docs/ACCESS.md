@@ -7,7 +7,7 @@ Use a separate Python 3.11 environment. Run from the root of the extracted start
 ## Start with one task
 
 ~~~sh
-python -m pip install -r requirements-scalar.txt
+python -m pip install -r docs/requirements/scalar.txt
 python wxbench.py data --tasks D2 --audit ../required.json
 python wxbench.py run --tasks D2 --cache ../observations --fetch --out ../dst
 ~~~

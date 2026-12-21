@@ -1,5 +1,7 @@
 # Command reference and supporting workflows
 
+For grouped studies, [prepare the original study paths](../experiments/README.md#run-a-supporting-study) before running historical commands. The [main CLI](../START-HERE.md) runs directly in the checkout.
+
 For the paper, start with the [offline walkthrough](../START-HERE.md) or [evidence by table and figure](../paper/README.md#locate-the-evidence). The studies below can use different calendars, model names and thresholds.
 
 [Use one predictor for D7 and R1](REPLAY.md) · [Verify the observation-history study](../analysis/history/README.md) · [Primary scores, paired intervals and warning policies](../analysis/README.md)
@@ -10,7 +12,7 @@ To check the coverage and archive examples, open [Evidence.html](reports/Evidenc
 
 [External coverage and latency checks](../experiments/comparisons/external/README.md) · [Audit model and input gains](../experiments/comparisons/README.md) · [Compare warning services](reports/Explore.html) · [Rebuild the paper results](../experiments/findings/README.md) · [Use your own model](../START-HERE.md)
 
-[Run the starter](../START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Versions and credit](RELEASE.md) · [Paper and reproduction map](../paper/README.md) · [Historical checks](../experiments/atlas/README.md)
+[Run the starter](../START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Versions and credit](RELEASE.md) · [Paper and reproduction map](../paper/README.md) · [Historical checks](../experiments/coverage/atlas/README.md)
 
 [Paper and figure sources](../paper/README.md) · [Data card](DATA_CARD.md) · [Event cases and validation](../experiments/validation/README.md) · Use `python benchmark.py validate --out checks` with Python 3.11 and NumPy 2.2.6.
 
@@ -37,11 +39,11 @@ python experiments/unified/time/run_all.py time-out
 
 ## Additional studies and tools
 
-[Ranking reliability, additional services, event definitions and external tasks](../experiments/reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. Use the full repository for the protocol sweep and annual decision tests.
+[Ranking reliability, additional services, event definitions and external tasks](../experiments/ranking/reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. Use the full repository for the protocol sweep and annual decision tests.
 
 **Compare two models on KP, D5 or D6.** [Prepare, submit and replay](../experiments/certify/README.md) from the repository or [comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip). Use `python experiments/certify/run.py demo D5 --out trial-days` with NumPy 2.2.6.
 
-[Explore detection curves, false coverage and outage-aware training](../experiments/cost/README.md) on the same calendars.
+[Explore detection curves, false coverage and outage-aware training](../experiments/warnings/cost/README.md) on the same calendars.
 
 Use the folder containing **spacewx/**. Start with D5 for a complete offline example, including verification. Each command that creates results expects an unused output path.
 
@@ -52,7 +54,7 @@ Use the folder containing **spacewx/**. Start with D5 for a complete offline exa
 | Train and select a model | [Splits and exports](DATASETS.md) · [Reference scores](LEADERBOARD.md) | NumPy for D4, D5, D6 and KP |
 | Bring predictions | [CSV or Python](#try-your-own-model) · [D1–D3 setup](#local-scalar-training) | Additional local files for D1–D3 |
 | Run a saved network | [Predict without training](../experiments/neural/README.md) | NumPy |
-| Test common outages | [Paired scorer](#compare-models-on-the-same-missing-reports) · [Neural study](../experiments/stressnet/README.md) · [Candidate order](../experiments/stressnet/orders/README.md) | NumPy |
+| Test common outages | [Paired scorer](#compare-models-on-the-same-missing-reports) · [Neural study](../experiments/warnings/stressnet/README.md) · [Candidate order](../experiments/warnings/stressnet/orders/README.md) | NumPy |
 
 For numerical checks use NumPy 2.2.6. The wheel installs the Python package. Use the extracted starter or a checkout for notebooks, experiment scripts and [checks](../experiments/support/examples/tests/README.md).
 
@@ -248,7 +250,7 @@ The following teaching example **stress KP** uses the raw classifier as its refe
 
 ## When can the same missing reports change three rankings?
 
-[Shared outage study](../experiments/stressnet/README.md) · [All paired ranges](../experiments/stressnet/results/ranges.csv) · [Joint counts](../experiments/stressnet/results/joint.csv)
+[Shared outage study](../experiments/warnings/stressnet/README.md) · [All paired ranges](../experiments/warnings/stressnet/results/ranges.csv) · [Joint counts](../experiments/warnings/stressnet/results/joint.csv)
 
 From the starter root with Python 3.11 and NumPy 2.2.6 replay a list of 21 missing NOAA reports. Inspect **joint-demo/summary.csv** for the three seed-specific contrasts and their mean. The ranking switches under the mean losses on all three tasks. This example takes two runs in eligible file order but three if gaps break a run. The result depends on candidate selection and fallback.
 

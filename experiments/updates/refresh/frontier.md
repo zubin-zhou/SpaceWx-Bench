@@ -1,0 +1,17 @@
+# Can a dated rule do better than every constant lottery?
+
+[Run this study in the prepared workspace](../../README.md#run-a-supporting-study)
+
+This diagnostic follows the [shared choice experiment](choice.md), after inspecting all scores including the pooled 48→24 h tree results. We saw that the status rule sometimes scores better than either single feed for one task. The diagnostic adds no decisions, data, training or choice among rules. It evaluates the full set of fixed submissions and both dated shared rules. The main question is about the largest relative excess across the four tasks, not about uniformly improving individual scores.
+
+## A metric for a submission
+
+For each task j let `C` denote a candidate's expected squared loss and let `D,W,L` denote the two constant choices and the no-update loss on the **same observations**. Use the mean over all eligible dates first. Write `u=(C−D)/L` and `v=(C−W)/L`, omitting the task index. Define `R(C)=max_j max(u,v)`. The sign is meaningful. Negative values would indicate improvement over both fixed choices on every task. Do not truncate them. Treat zero denominators as an error in this panel.
+
+Take `d=(D−W)/L`, `a=max(0,max d)` and `b=max(0,max −d)`. Under a single draw for all tasks with constant D probability p the worst excess is `max(pa,(1−p)b)`. Thus the best constant value is `r=ab/(a+b)`, defined as zero if both vanish. A submitted rule's margin is `r−R(C)`. A positive margin beats **all constant probabilities in this restricted criterion**, including the most favorable one chosen after scoring. It need not beat a fixed action for each task. The minimizer and value on the evaluation set are used only as a score. They are never made available at decision time. Report the component vector, maximizing tasks and probabilities too. Keep the native units for every baseline comparison in the other tables.
+
+## Uncertainty
+
+For each announced period, pair, family and rule, form one simultaneous rectangle around all twelve signed components `d,u,v`. Use 10,000 paired 28-day within-year resamples, plus 56-day blocks for the pooled full years. Use the 95th percentile of the largest absolute standardized deviation from the original vector. Constants with zero variability retain their observed value. Include the same analysis with a whole-year resample when there is more than one year, as well as the range across year deletions. A sensitivity interval for r follows by applying the increasing function `ab/(a+b)` to the two lower bounds on a,b and then to the upper ones. Use the respective maxima of the lower and upper endpoints for `R(C)`. Subtract the latter endpoints in reverse order for the margin. This projection avoids selecting a single task as worst or a single feed as better under ties. It can be conservative even for identical rules. It is a sensitivity analysis conditional on dated choices and fitted forecasts. It does not give joint coverage across unrelated periods, submissions, pairs or model families.
+
+Report 1980–2025 (the 48→24 h tree as the motivating example), all five historical subperiods, every year and the separate 2026 prefix, three model families and three horizon pairs. Include the fixed D, W, equal, pooled and status rules explicitly. No oracle inputs or independently chosen tasks are accepted. A changing environment and only a few annual clusters can make aggregate comparisons unrepresentative of a new deployment.

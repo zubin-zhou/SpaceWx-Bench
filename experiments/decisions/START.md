@@ -8,18 +8,18 @@ Pick a question before downloading observations. A new submission needs the corr
 
 | Task and quantity | Replay an existing comparison | Supply a forecast | Rebuild or refit |
 |---|---|---|---|
-| D1 · magnetic field magnitude, nT | [Wind history](../wind-history/README.md) | [Scalar CSV](../support/reproduce/CALENDAR.md#submit-a-forecast) | [Fold training](../support/examples/fit/README.md) on the corresponding Wind dates. Images require separate provenance. |
-| D2 · storm probabilities, Dst and Kp | [Paired event losses](RESULTS.md#two-definitions-of-a-storm) | [Annual input views](../refresh/README.md) or [Kp with D4](README.md) | Version constraints and [seven services](../models/README.md). Original hourly OMNI2 required. |
-| D3 · spacecraft wind speed, km/s | [Mission transfer](../time-transfer/README.md) | [Both directions](../access/README.md) | [Scalar folds](../support/examples/fit/README.md). Retain coverage masks and destination-specific verification. |
+| D1 · magnetic field magnitude, nT | [Wind history](../generalization/wind-history/README.md) | [Scalar CSV](../support/reproduce/CALENDAR.md#submit-a-forecast) | [Fold training](../support/examples/fit/README.md) on the corresponding Wind dates. Images require separate provenance. |
+| D2 · storm probabilities, Dst and Kp | [Paired event losses](RESULTS.md#two-definitions-of-a-storm) | [Annual input views](../updates/refresh/README.md) or [Kp with D4](README.md) | Version constraints and [seven services](../updates/models/README.md). Original hourly OMNI2 required. |
+| D3 · spacecraft wind speed, km/s | [Mission transfer](../generalization/time-transfer/README.md) | [Both directions](../ranking/access/README.md) | [Scalar folds](../support/examples/fit/README.md). Retain coverage masks and destination-specific verification. |
 | D4 · three-hour Kp and daily maxima | [Bulletin clocks](../kp/protocol.md) | [D4 submission](../support/reproduce/bulletins.py) or [D2+D4](README.md) | [Report versions](../kp/availability.md). Issued products require reconstruction, not model fitting. |
-| D5 · X1+ proxy probabilities | [Flare protocol](../flare/protocol.md) | [D5 submission](../support/reproduce/bulletins.py) | [Curation](../flare/curation.md). Retain ambiguous event labels. No provider refit. |
+| D5 · X1+ proxy probabilities | [Flare protocol](../generalization/flare/protocol.md) | [D5 submission](../support/reproduce/bulletins.py) | [Curation](../generalization/flare/curation.md). Retain ambiguous event labels. No provider refit. |
 | D6 · F10.7 solar flux, sfu | [Decision grid](RESULTS.md#shared-bulletins) | [New forecast ledger](../records/TOOL.md) | [Archives and rights](../records/RIGHTS.md). This supplement uses a fixed direction rule, no fitted parameters. |
 
 For D4 and D5 start with [deadline commands](../support/reproduce/UPDATES.md) and use the appropriate task and product. Never convert different physical units to one pooled league table.
 
 ## Credit and scope
 
-Retain the project name, licences, source notices, versions and credit files. MIT covers original code. Provider data retain their own terms. See [D2 providers](../refresh/sources.md), [Kp and products](../../docs/UPDATE-SOURCES.md) and record archive conditions.
+Retain the project name, licences, source notices, versions and credit files. MIT covers original code. Provider data retain their own terms. See [D2 providers](../updates/refresh/sources.md), [Kp and products](../../docs/UPDATE-SOURCES.md) and record archive conditions.
 
 Credit NASA/GSFC SPDF OMNI and contributors, WDC for Geomagnetism Kyoto and contributing observatories. Do not redistribute raw Dst. The classifier uses an assumed lag on retrospective data. Credit NOAA SWPC, NCEI and IEM for forecast records and timing evidence. GFZ Helmholtz Centre for Geosciences, GFZ Data Services, Matzka et al., [Kp and derived indices](https://doi.org/10.5880/Kp.0001), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We convert Kp to thirds and derive the threshold event.
 

@@ -1,0 +1,11 @@
+# Controls on the delay budget
+
+[Run this study in the prepared workspace](../../README.md#run-a-supporting-study)
+
+The issued forecasts were sealed before this addition. Previously reported pooled comparisons and the previous ten-contrast stress results are known. No new action scores have been used. These controls address whether an apparent change in the service decision is explained just by counting more files.
+
+In addition to the two locked rules include a relaxation with at most **the same k distinct files** across all leads. It can remove each beneficial use of the affected files while retaining harmful uses, even within one file. Maximize the dropped positive uses summed over k files. This isolates within-file inconsistency from the extra benefit of selecting a different roster of dates per lead. All three sets allow "at most", not "exactly". As a size control, repeat the pooled main contrast on days with all three keys exposed. At any k, either of the two per-use relaxations can drop at most 3k uses, the same cap as the shared model on this panel. Include the extreme case with no cross-lead sign differences and the case of aligned rankings. No relaxation is presumed to be the actual practice of any existing toolkit.
+
+For a sampling check of the *decision* distinguish the following sufficient linear certificate from the exact top-k calculation. At fraction f of exposed files, an upper bound on worst shared removal is k times a fixed threshold plus the sum of positive exceedances, for any nonnegative threshold. Use f times the file count in this conservative certificate, and f with integer floor in the exact calculation. Examine the five nonzero fractions of the policy grid for the primary H comparison only, with fixed thresholds 0, 1, 2, 5, 10, 20, 40 sfu per file. Include these signed sufficient margins across all clocks and thresholds in one separate simultaneous family. Include all failed thresholds. This is not an interval for the best threshold. The two earlier families and the historical deletion diagnostics remain unchanged.
+
+All policies and gain curves are retrospective. A deletion is a consequence analysis with fixed model fits. None of the stress scenarios may be used to construct forecasts.

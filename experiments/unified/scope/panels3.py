@@ -317,7 +317,7 @@ def flare_days():
 def radio():
     t = next(tasks.radio())
     pan = tasks.Panel("D6", tasks.issue("D6"))
-    docs = {r["doc"]: r for r in read(ex / "radio/data/documents.csv")}
+    docs = {r["doc"]: r for r in read(ex / "generalization/radio/data/documents.csv")}
     available = {
         r["sha256"]: stamp(r["eligible_utc"]).timestamp()
         for r in docs.values()
@@ -327,7 +327,7 @@ def radio():
     clock = np.array([stamp(x).timestamp() for x, k in t.rules["files"]])
     obs = tuple(map(int, np.flatnonzero(times > clock)))
     day = defaultdict(list)
-    for r in read(ex / "radio/data/values.csv"):
+    for r in read(ex / "generalization/radio/data/values.csv"):
         d = docs[r["doc"]]
         if (
             d["kind"] == "DAYIND"
@@ -337,7 +337,7 @@ def radio():
             day[r["date"]].append((d["eligible_utc"], float(r["flux"])))
     tr = [
         float(r["flux"])
-        for r in read(ex / "radio/data/daily.csv")
+        for r in read(ex / "generalization/radio/data/daily.csv")
         if r["primary"] == "1"
         and "2015" <= r["date"] < "2021"
         and r["eligible_utc"] < "2021-02"

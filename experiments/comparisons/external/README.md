@@ -53,7 +53,7 @@ python "$CODE/fetch.py"
 python "$CODE/replay.py"
 ~~~
 
-For Dst, work in a [prepared model workspace](../../atlas/models/README.md) with the verified D2 grid and folds under local/D2 and LightGBM 4.6.0. Use the current checkout for the following scripts. Fetch in this workspace too. The refit checks all four aggregate RMSEs against the original [matrix](../matrix.csv) before filtering. Set OPENBLAS_NUM_THREADS=1. Substitution refits the full tree deterministically and checks the original outputs before changing any values.
+For Dst, work in a [prepared model workspace](../../coverage/atlas/models/README.md) with the verified D2 grid and folds under local/D2 and LightGBM 4.6.0. Use the current checkout for the following scripts. Fetch in this workspace too. The refit checks all four aggregate RMSEs against the original [matrix](../matrix.csv) before filtering. Set OPENBLAS_NUM_THREADS=1. Substitution refits the full tree deterministically and checks the original outputs before changing any values.
 
 ~~~sh
 python "$CODE/fetch.py" --speed-only

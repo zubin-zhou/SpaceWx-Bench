@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 base = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(base / "refresh"))
+sys.path.insert(0, str(base / "updates/refresh"))
 import entrant as e
 from aggregate import average
 from windows import NAMES, SEEDS, grid, hour, labels, sha
@@ -15,10 +15,10 @@ from windows import NAMES, SEEDS, grid, hour, labels, sha
 cache, ref, fits, out = map(Path, sys.argv[1:])
 models = "tree linear attention grud carry tcn itrans".split()
 ids = [NAMES.index(s) for s in ("h48", "h48_24D", "h48_24W", "h48_24B")]
-cert = json.loads((base / "models/data/fits.json").read_bytes())
+cert = json.loads((base / "updates/models/data/fits.json").read_bytes())
 seals = json.loads((e.PANEL / "seals.json").read_bytes())
 gold = {}
-with (base / "models/data/scores.csv").open() as f:
+with (base / "updates/models/data/scores.csv").open() as f:
     for y, b, m, k, v, n, _, _, _, le, lp in list(csv.reader(f))[1:]:
         if k == "service" and v in "ODWB":
             gold[int(y), int(b), m, v] = [int(n), float(le), float(lp)]

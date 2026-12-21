@@ -11,7 +11,7 @@ Choose **one** input source. Use Python 3.11 from the extracted starter or repos
 | Retrospective OMNI, included with NumPy 2.2.6 installed | python wxbench.py trial --omni --out ../demo | Bulletin 22 / 846 → 23 / 894 |
 | Historical proxy, [154 registered files](../history/REBUILD.md) in ../inputs | python wxbench.py trial --source ../inputs --out ../proxy | History 38 / 1077 → 36 / 1818 |
 
-For the proxy run, first install **python -m pip install -r requirements-proxy.txt**. A missing or revised input stops the run. For a new model, reuse the prepared inputs with **python wxbench.py trial --study ../proxy/study --model my_model.py --out ../mine**. Use only trusted model files.
+For the proxy run, install **python -m pip install -r docs/requirements/proxy.txt** in the checkout or **python -m pip install -r requirements-proxy.txt** in the extracted starter. A missing or revised input stops the run. For a new model, reuse the prepared inputs with **python wxbench.py trial --study ../proxy/study --model my_model.py --out ../mine**. Use only trusted model files.
 
 Open **verified.json**. The command scores a Python model, reverses 29,868 predictions and scores them again by CSV ID. Five result files must match. The proxy run also checks that losing the same files in at most four runs per year changes Bulletin versus History from 29 versus 38 to 28 versus 26. Find those file lists in four_run_minima and trace each affected storm in model/changes.csv. Keep the output private. For a single run or an external CSV, use [matched](#try-your-model-offline).
 
