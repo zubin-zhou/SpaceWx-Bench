@@ -1,6 +1,6 @@
 # What do we need to replay a missing bulletin?
 
-[Table 1](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf) compares the records available for a specific experiment. Suppose the 00:30 bulletin disappears. Keep the verification calendar unchanged. Which calls lose a primary forecast or an older observation? Which backup does each service use? Does the same disturbance still receive a timely warning?
+[Section 2.3](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf#page=3) discusses related benchmarks. The table below compares the records available for a specific experiment. Suppose the 00:30 bulletin disappears. Keep the verification calendar unchanged. Which calls lose a primary forecast or an older observation? Which backup does each service use? Does the same disturbance still receive a timely warning?
 
 Three complementary capabilities matter.
 
@@ -23,7 +23,7 @@ The same primary forecast and the same terminal fallback can conceal different r
 
 The [controlled replay](../certify/options/README.md) isolates the backup response. Use [the adapter](README.md#use-your-own-model) to score a new predictor under the standard rules, then inspect the score margins and the files that produced them.
 
-## Table 1 and source notes
+## Resource comparison and source notes
 
 The links below identify the paper, release or interface examined. The last column describes the extra records required for this replay given the documented example. A custom implementation could add them. This table makes no claim about every use of a platform.
 

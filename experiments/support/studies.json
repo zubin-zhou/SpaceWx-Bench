@@ -21,7 +21,7 @@
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
     "docs/requirements/scalar.txt": "requirements-scalar.txt"
   },
-  "manifest": "2585e5f056fb2916e6ddaeaf67acefa45ae02380bdc2e10a59b19cd6119d04c0",
+  "manifest": "0710ae1e5c1e715e9d3f759bfc3dac3a38240529406ff2a426a84375dc41ff86",
   "edits": {
     "README.md": [
       [
@@ -2639,14 +2639,24 @@
     ],
     "experiments/value/COMPARISON.md": [
       [
-        1415,
-        1715,
+        2654,
+        2694,
+        "## Table 1 and source notes\n"
+      ],
+      [
+        1472,
+        1772,
         "The [common-file stress test](../atlas/archive/summary.csv) asks a different question. It keeps a single archive and removes all uses of a file together. Compare this to the [controlled backup intervention](../atlas/archive/control.csv) before attributing a gain to recovery logic.\n"
       ],
       [
-        907,
-        1414,
+        964,
+        1471,
         "[Match eligible bulletin slots](../atlas/README.md) within each scheduled call. Keep all verification events, including those with no available input. In the 2024 R1 comparison, 8,177 shared links agree in value. The two archives give the same hit count and false hours once restricted to those slots. They differ in coverage on the original calendars. The [common-slot file](../atlas/archive/common.csv) also includes 2025 and 2026. Equal issue times alone do not guarantee equal values.\n"
+      ],
+      [
+        49,
+        458,
+        "[Table 1](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf) compares the records available for a specific experiment. Suppose the 00:30 bulletin disappears. Keep the verification calendar unchanged. Which calls lose a primary forecast or an older observation? Which backup does each service use? Does the same disturbance still receive a timely warning?\n"
       ]
     ],
     "experiments/vintages/README.md": [
