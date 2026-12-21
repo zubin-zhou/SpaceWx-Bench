@@ -87,6 +87,9 @@ def main():
                   paired_targets=len(common), unpaired=len(raw), matched=len(paired)-len(fallback),
                   fallbacks=len(fallback), hits=int(service["H"]), false_hours=int(service["F"]))
     (out/"summary.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf8")
+    print("Brier | D7 24 h %.6f | paired 24 h %.6f | both %.6f | R1 %.6f" %
+          (result["d7_primary_24h"], result["d7_paired_24h"],
+           result["d7_paired_both"], result["r1_paired_both"]))
     print("One fit | OMNI | 4,840 at 24 h -> 4,824 paired targets | 9,018 matches + 630 fallbacks")
     print("User:", service["H"], "storms,", service["F"], "false hours. See", out/"summary.json")
 

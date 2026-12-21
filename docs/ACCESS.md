@@ -51,6 +51,17 @@ The first cache needs 249 external files and two bundled vector tables. Of 154 p
 
 ## If verification stops
 
+**Keep the audit file.** For an exact refit, recover the registered bytes from your own verified cache or an authorized provider archive. Run the same offline check on that copy. A matching filename or date alone is insufficient. Do not share restricted observations. When permitted, retain the original bytes, acquisition date, provider URL and hash with your private experiment records.
+
+| Unavailable input | What still works offline | What needs the exact edition |
+|---|---|---|
+| Historical solar wind or spacecraft file | **python wxbench.py paper --resample** reproduces D1–D3 comparisons from block or orbit losses. | Refitting or scoring a new forecast on the affected raw calendar |
+| One of the 154 proxy files | **python wxbench.py coverage --solve** reproduces the two-run comparison from event and file records. | Refitting the historical proxy and preparing alternative predictions on that feed |
+| No provider access | **python wxbench.py link --out ../trace** fits a model on the bundled retrospective OMNI inputs. | Direct comparison to the proxy services requires the proxy inputs. |
+
+If the exact version cannot be recovered, document the mismatch. Use a separate calendar and identifier for revised data. Report [the original benchmark](RELEASE.md) and the revised experiment separately.
+
+
 - **Interrupted or missing file**. Retry with the same cache and a new audit filename or output directory. Completed files that pass verification are skipped. A missing D3 receipt can be reconstructed from matching bytes.
 - **Different edition or conflicting receipt**. Check the per-file report. Existing files stay untouched. Use a clean cache or recover the exact edition from an authorized archive. Preserve any original and its receipt together. A digest identifies an edition but cannot ensure future access. [Provider checks](../experiments/value/availability.md) describe an earlier retrieval.
 - **Wind prefix only**. Local verification requires the registered bytes. When downloading an extended 2026 merged file the fetcher retains the pinned prefix only after its hash matches. It records the full response hash and the retained hash. For a local extended copy, request the pinned version in a fresh cache.

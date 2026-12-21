@@ -18,6 +18,10 @@ All commands after the first need NumPy 2.2.6. Use [the first-run guide](../../S
 | Tables 5, 6, 19–22 and Figures 1, 2, 5 | **coverage --solve** rebuilds the two-run extrema on fixed services. [Policy records](../decisions/policies.csv), [change points](../warnings/README.md), [LSTM storm notices](data/kevents.csv), [endpoint replay](data/kendpoints.csv). **tradeoff --out ../curve** draws the rule sweep. | 29 vs 38 storms. The attention LSTM covers 29 vs 29 with 24 in common. Q denotes the historical proxy and A retrospective OMNI. |
 | Table 23 and Appendix G | [Flux by date](data/solar_daily.csv), [selected fits](data/fits.csv), [training coverage](data/training.csv), [adapter scores](data/tsummary.csv), [physical controls](data/dsummary.csv), [historical replay](data/r1stats.csv) | 12.310, 1.784, 1.821 and 0.109 sfu. The earlier replay uses different inputs and no alert when the bulletin is absent. |
 
+## Group nearby storms (Table 5C)
+
+**python wxbench.py paper --resample** merges storms separated by less than 24 quiet hours. It computes notice relative to the first onset in each group, verifies both services against [the group records](../decisions/coverage/episodes.csv), then assigns each hit to that first day. The 59 groups give 22 versus 27 hits. The difference is +5 with a pointwise 95% interval of [−1, 11] from 3,000 paired circular 27-day block draws within years. The same draws give +9 [1, 17] on the original 104 storms. The two scoring rules describe different events.
+
 ## When a search misses a reversal
 
 Run **python analysis/paper/outage.py** from either root (NumPy 2.2.6). This uses the strict joint ceiling and the eleven-service comparison in Table 7B. The four-run experiment changes the number of runs from two to four while retaining the 33-file annual limit. It does not use the matched proxy rule of Table 7A.

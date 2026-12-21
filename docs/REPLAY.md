@@ -4,13 +4,23 @@
 
 D7 asks how close your probabilities are to the outcomes. R1 asks how many storms your service catches when it can fall back to an older bulletin. The linked runner applies one fitted predictor to the ordinary forecasts and to every eligible replacement. The evaluator controls the file losses, terminal fallback and alert calibration.
 
+## First run
+
+Use Python 3.11 and NumPy 2.2.6 from the folder containing wxbench.py. Each output path must be new.
+
+~~~sh
+python wxbench.py link --out ../trace
+~~~
+
+The same ridge fit scores 0.044440 at 24 hours and reaches 21 storms at 744 false hours on retrospective OMNI. Open **../trace/summary.json** for both scores and **../trace/calls_by_path.csv** for the 16 excluded targets and 630 fallbacks. Add **--model analysis/warnings/example.py** with a new output path to test an adapter. The example reaches 23 storms at 894 false hours. For the pair in Table 5 on the historical proxy, run **python wxbench.py coverage**.
+
 ## Choose a comparison
 
 [Compare your model under the Table 5 rule](../analysis/warnings/README.md). Use **python wxbench.py matched --omni --out ../trial_omni** with the packaged retrospective probabilities. Add --model or --csv for your model. Use --study with locally prepared measurements for the historical proxy. In each run, changes.csv traces which events lose or gain a warning under one shared file list.
 
 For Table 5 use **python wxbench.py coverage**. It uses the archived proxy observations, a common fallback and exactly 127 negative validation targets per model. **storm** below is a tutorial for user predictions on the retrospective inputs. Its first 23 hits use the example’s own fallback. Switching to the common fallback spends 155 negative validation targets. Recalibration brings its hit count to 22. These settings answer different questions.
 
-## Run the bulletin example
+## Optional tutorial with a different fallback
 
 Work from the extracted starter or checkout root with Python 3.11 and NumPy 2.2.6. Each output directory must be new.
 

@@ -4,7 +4,7 @@ Use Python 3.11 in the extracted starter or repository root. All examples work l
 
 ## Verify the tables
 
-Run **python wxbench.py paper** for the seven leaders, event counts and flux windows. Add **--resample** with NumPy 2.2.6 to recompute 444 paired comparisons on D1–D3 and the D6 intervals. [Table guide and training code](analysis/paper/README.md). This is a score check using bundled summaries. To fit a model, follow section 3.
+Run **python wxbench.py paper** with Python 3.11 to verify saved results. Check D3 DLinear (97.739 km/s) and 264 of 585 open comparisons. Add **--resample** with NumPy 2.2.6 to recompute 444 D1–D3 contrasts, the D6 intervals and the 59 storm groups in Table 5C. [Table guide and training code](analysis/paper/README.md).
 
 ## 1. Verify the paper offline
 
@@ -43,7 +43,14 @@ Use **NumPy 2.2.6** for these four paths. Install it once with `python -m pip in
 
 ### Trace one fit through D7 and R1
 
-Run **python wxbench.py link --out ../trace** with NumPy 2.2.6. For your own trusted D7 adapter add **--model path/to/model.py**. This command uses **retrospective OMNI**. For the historical proxy comparison of 29 vs 38, use **coverage** above.
+Use **retrospective OMNI** for this offline example. For the historical proxy comparison of 29 versus 38 storms use **coverage** in section 1. Run in the directory containing wxbench.py.
+
+~~~sh
+python -m pip install numpy==2.2.6
+python wxbench.py link --out ../trace
+~~~
+
+Open **../trace/summary.json**. The first two rows below isolate the change of targets. The third adds the second lead. The fourth applies the shared fallback.
 
 | Results in summary.json | Calls | Default ridge Brier |
 |---|---:|---:|
@@ -52,7 +59,17 @@ Run **python wxbench.py link --out ../trace** with NumPy 2.2.6. For your own tru
 | d7_paired_both | 9,648 | 0.044700 |
 | r1_paired_both | 9,648 | 0.044675 |
 
-Inspect **calls_by_path.csv**. Sixteen 24-hour targets lack a paired lead. Of the remaining calls, 9,018 must agree across the two scorers. The other 630 use the R1 fallback at 48 hours. The default is **Probability on OMNI** in Table 5, with 21 storms and 744 false hours. See **warning/events.csv** for notices and **warning/endpoints.csv** for exact outages. The adapter must give the same probability for an input whether scored alone or with other bulletin editions. The commands below also test CSV round trips.
+Inspect **calls_by_path.csv**. Sixteen 24-hour targets lack a paired lead. Of the remaining calls, 9,018 must agree across the two scorers. The other 630 use the R1 fallback at 48 hours. The default is **Probability on OMNI** in Table 5, with 21 storms and 744 false hours. See **warning/events.csv** for notices and **warning/endpoints.csv** for exact outages. The adapter must give the same probability for an input whether scored alone or with other bulletin editions. The separate CSV test below checks row order.
+
+### Try your own model
+
+First run the bundled adapter. Expect 23 storms and 894 false hours. Then copy [example.py](analysis/warnings/example.py) outside this directory, edit its fitting or prediction function and supply your copy with **--model** and a fresh **--out** path. Only load code you trust.
+
+~~~sh
+python wxbench.py link --model analysis/warnings/example.py --out ../example-trace
+~~~
+
+### Inspect the training data
 
 **Inspect a fold first.** From the package root, run this in Python with NumPy installed. D4–D7 use bundled inputs. For D1–D3, pass a second argument such as `wxbench.splits("D2", "../scalar/calendars")` after [rebuilding the calendars](docs/ACCESS.md). Iterate over all folds for a reported score.
 
@@ -77,7 +94,9 @@ assert sum(len(b["index"]) for b in test) == 9664
 
 The loader zero-fills missing features and returns the mask separately. Keep the index to preserve row order. For external tools, use `wxbench.py export` to get keyed CSV or NPZ files. Use `wxbench.splits` for the screened training rows used by the primary scorer.
 
-**Start with one predictor on bundled OMNI.** These commands use the same [example](analysis/warnings/example.py). Run them unchanged first. Then copy the example outside the package, edit its **predict** function or replace its fitting code, and pass your copy to both commands with new output paths.
+### Check separate scoring and CSV round trips
+
+These optional commands run the forecast and warning evaluations separately with the same [example](analysis/warnings/example.py). Use **link** above when you want both scores from one fit.
 
 ~~~sh
 python wxbench.py run --tasks D7 --model analysis/warnings/example.py --out ../forecast
@@ -115,7 +134,7 @@ Copy the adapter outside the package before editing. Use only trusted Python fil
 
 ## 4. Rebuild from provider files
 
-Skip this step to verify the paper from saved alerts or try a model on OMNI. The historical proxy requires the original provider editions. The following helper ships with the current starter. The paper's fixed edition 7ae99bb8 supports the manual [rebuild guide](analysis/history/REBUILD.md).
+Skip this step for saved alerts or the OMNI example. To fit on the historical proxy, check the 154 provider files before starting. See the [rebuild guide](analysis/history/REBUILD.md) for source versions and the [recovery options](docs/ACCESS.md#if-verification-stops) if the archive changed.
 
 ~~~sh
 python wxbench.py proxy --source ../inputs --audit ../inventory-proxy.json

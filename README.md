@@ -2,7 +2,9 @@
 
 Compare models and inputs on fixed dates across seven space weather tasks. Replay three decisions, trace a storm warning to its first alert and test both services under the same missing files.
 
-[Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Add a model](START-HERE.md#3-bring-a-predictor) · [Reference scores](docs/LEADERBOARD.md) · [Data access](docs/ACCESS.md)
+[Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](kits/SpaceWx-Bench-Start.zip?raw=true) · [Add a model](START-HERE.md#3-bring-a-predictor) · [Reference scores](docs/LEADERBOARD.md) · [Data access](docs/ACCESS.md)
+
+**Edition 2026.12.21.1** · [Verify your copy](docs/RELEASE.md) · [Recompute the paper tables](analysis/paper/README.md)
 
 **First run** · From the extracted starter or checkout, run `python wxbench.py coverage` with Python 3.11. Expect 63 timely intervals for each service, covering 29 versus 38 storms. [Use one model for D7 and R1](START-HERE.md#3-bring-a-predictor) or [check the 154 historical inputs](START-HERE.md#4-rebuild-from-provider-files).
 
@@ -26,7 +28,7 @@ Three tasks also support **decision replay**. [D7 → R1](analysis/decisions/REA
 
 ## Reproduce the main result offline
 
-Extract the [starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) or use a checkout. Run these commands in its root with **Python 3.11**. Both use only the standard library and bundled records.
+Extract the [starter ZIP](kits/SpaceWx-Bench-Start.zip?raw=true) or use a checkout. Run these commands in its root with **Python 3.11**. Both use only the standard library and bundled records.
 
 ```sh
 python wxbench.py doctor

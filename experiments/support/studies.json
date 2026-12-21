@@ -18,23 +18,28 @@
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
     "docs/requirements/scalar.txt": "requirements-scalar.txt"
   },
-  "manifest": "c589ec3cbcde308c04660b5982b177f71001f2e3f8d2f3f7a36018957cfa639c",
+  "manifest": "f3f2a73a02883a6f9e5140c55c3e07ec504ea82d0ad1879d6f2f0c36d1c1dc5d",
   "edits": {
     "README.md": [
       [
-        5070,
-        5194,
+        5083,
+        5207,
         "| [experiments/](experiments/README.md) | Supporting studies with their scripts and result tables |\n"
       ],
       [
-        4117,
-        4282,
+        4130,
+        4295,
         "| Refit the historical proxy | [Verify provider editions](analysis/history/REBUILD.md) | 154 external inputs and [proxy dependencies](requirements-proxy.txt) |\n"
       ],
       [
-        518,
-        1177,
-        ""
+        2944,
+        3137,
+        "Extract the [starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) or use a checkout. Run these commands in its root with **Python 3.11**. Both use only the standard library and bundled records.\n"
+      ],
+      [
+        211,
+        1245,
+        "[Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Add a model](START-HERE.md#3-bring-a-predictor) · [Reference scores](docs/LEADERBOARD.md) · [Data access](docs/ACCESS.md)\n"
       ],
       [
         17,
@@ -101,14 +106,9 @@
     ],
     "START-HERE.md": [
       [
-        11793,
-        12243,
+        12336,
+        12786,
         "Install [proxy requirements](requirements-proxy.txt) or [D1–D3 requirements](requirements-scalar.txt) in a separate environment for the selected route. With verified proxy inputs, run `python wxbench.py trial --source ../inputs --out ../proxy`. The example gets 36 storms at 1,818 false hours. **The paper's proxy comparison, the example predictor and the bundled OMNI trial use different models or inputs.** Their scores need not match.\n"
-      ],
-      [
-        3447,
-        4475,
-        ""
       ]
     ],
     "analysis/warnings/README.md": [
@@ -171,9 +171,19 @@
     ],
     "docs/LEADERBOARD.md": [
       [
-        592,
-        807,
+        1644,
+        1859,
         "[Shared outage study](../experiments/stressnet/README.md) · [All paired ranges](../experiments/stressnet/results/ranges.csv) · [Joint counts](../experiments/stressnet/results/joint.csv)\n"
+      ],
+      [
+        1432,
+        1643,
+        "For complete rankings and warnings in the current paper, see [the choice study](../experiments/choice/README.md) and [calendar differences](DATASETS.md#which-kp-calendar-should-i-use). These development scores use a separate fitting contract.\n"
+      ],
+      [
+        0,
+        1125,
+        "# Reference scores for model development\n"
       ]
     ],
     "docs/REPRODUCE.md": [
@@ -2713,13 +2723,13 @@
     ],
     "wxbench.py": [
       [
-        21799,
-        21899,
+        21811,
+        21911,
         "        req = \"requirements-proxy.txt\" if route == \"proxy\" else \"requirements-scalar.txt\"\n"
       ],
       [
-        9323,
-        9445,
+        9335,
+        9457,
         "            raise ValueError(\"Install the scalar dependencies with python -m pip install -r requirements-scalar.txt\"\n"
       ]
     ],

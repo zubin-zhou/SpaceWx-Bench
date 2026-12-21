@@ -212,7 +212,7 @@ def run(a):
     need(not a.fetch or a.cache, "--fetch requires --cache.")
     need(not a.model or a.model.is_file(), "Missing --model adapter.")
     model = a.model.resolve() if a.model else ROOT / "experiments/value/entry.py"
-    deps = ["numpy"] + (["pandas", "scipy", "scikit-learn", "xarray"] if ext else [])
+    deps = ["numpy"] + (["pandas", "scipy", "scikit-learn", "xarray", "requests"] if ext else [])
     versions = {}
     for pkg in deps:
         try:

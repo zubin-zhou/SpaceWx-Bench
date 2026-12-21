@@ -96,6 +96,54 @@ def verify():
     print("Appendix G | seed means, endpoints and historical hits verified")
 
 
+def grouped_intervals():
+    """Table 5C. Use the same daily draws as the unmerged storm analysis."""
+    from datetime import datetime, timedelta
+    import numpy as np
+
+    directory = HERE.parent / "decisions"
+    episodes = read("coverage/episodes", directory)
+    models = ("bulletin", "history")
+    storms = {(x["onset"], x["model"]): x for x in read("storms", directory)}
+    counts = {}
+    previous_end = None
+    for episode in episodes:
+        t = episode["onset"]
+        onset = datetime.fromisoformat(t)
+        if previous_end is None or onset - previous_end >= timedelta(hours=24):
+            first = t
+            counts[first] = np.zeros(2, dtype=int)
+        require(episode["group_start"] == first, "Incorrect group boundary")
+        offset = (onset - datetime.fromisoformat(first)).total_seconds() / 3600
+        for j, model in enumerate(models):
+            notice = int(storms[t, model]["notice_h"]) - offset
+            counts[first][j] = max(counts[first][j], notice)
+        previous_end = onset + timedelta(hours=3 * int(storms[t, models[0]]["length_bins"]))
+
+    for row in episodes:
+        expected = [int(row["group_b"]), int(row["group_h"])]
+        observed = counts[row["group_start"]]
+        np.testing.assert_array_equal(np.where(observed >= 12, observed, 0), expected)
+    hits = np.array(list(counts.values())) >= 12
+    require(len(counts) == 59 and hits.sum(0).tolist() == [22, 27], "Group totals")
+    by_day = {}
+    for first, (b, h) in counts.items():
+        date = first[:10]
+        by_day[date] = by_day.get(date, 0) + int(h >= 12) - int(b >= 12)
+    samples = np.zeros(3000, dtype=int)
+    for year in (2025, 2026):
+        days = [r["date"] for r in read("daily", directory, model="bulletin")
+                if r["date"].startswith(str(year))]
+        delta = np.array([by_day.get(d, 0) for d in days])
+        n = len(days)
+        starts = np.random.default_rng(20261219 + year).integers(n, size=(3000, (n+26)//27))
+        indices = ((starts[:, :, None] + np.arange(27)) % n).reshape(3000, -1)[:, :n]
+        samples += delta[indices].sum(1)
+    interval = np.quantile(samples, [.025, .975]).tolist()
+    require(interval == [-1.0, 11.0], "Group interval")
+    print("Table 5C | 24 h quiet gap | 59 groups | 22 -> 27 | paired 95% interval", interval)
+
+
 def resample():
     """Aggregate per-seed squared errors before means over seeds and directions."""
     import numpy as np
@@ -168,3 +216,4 @@ if __name__ == "__main__":
     verify()
     if "--resample" in sys.argv:
         resample()
+        grouped_intervals()

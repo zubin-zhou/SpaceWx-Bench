@@ -1,8 +1,24 @@
-# Reference scores for model development
+# Forecast scores on the paper calendars
+
+Run **python wxbench.py paper** for Table 2 or open the [scores for all models](../analysis/primary/results/primary.csv). Lower loss is better. Each row shows the smallest observed loss on its task. The open comparison allows different inputs. See the [paired tests](../analysis/paper/README.md) before interpreting a lead.
+
+| Task | Verified | Metric | Ridge | Open leader | Loss |
+|---|---:|---|---:|---|---:|
+| D1 | 671 | RMSE nT | 4.370 | channel_attention | 4.222 |
+| D2 | 8,760 | RMSE nT | 22.431 | CatBoost | 21.936 |
+| D3 | 768 | RMSE km/s | 101.140 | DLinear | 97.739 |
+| D4 | 4,840 | Brier | 0.044346 | ridge | 0.044346 |
+| D5 | 598 | Brier | 0.034895 | mlp | 0.034748 |
+| D6 | 3,012 | MAE sfu | 11.316 | Direct27 | 10.140 |
+| D7 | 4,840 | Brier | 0.044440 | mlp | 0.043882 |
+
+D3 weights orbits equally within each transfer direction, then averages directional RMSE. D7 scores only 24-hour forecasts in this table. [Follow one model into the warning replay](../START-HERE.md#3-bring-a-predictor) for the change in targets and fallback.
+
+## Separate development comparisons
 
 **For new comparisons**, use the [screened, constant-clock splits](../experiments/controls/README.md) and [68 scores](../experiments/controls/scores.csv). The printed-time reference below retains two bulletins whose archive dates postdate the training freeze. The main Kp study applies a separate filter.
 
-For complete rankings and warnings in the current paper, see [the choice study](../experiments/choice/README.md) and [calendar differences](DATASETS.md#which-kp-calendar-should-i-use). These development scores use a separate fitting contract.
+For further comparisons, see [the choice study](../experiments/choice/README.md) and [calendar differences](DATASETS.md#which-kp-calendar-should-i-use). These development scores use a separate fitting contract.
 
 [Shared outage study](../experiments/warnings/stressnet/README.md) · [All paired ranges](../experiments/warnings/stressnet/results/ranges.csv) · [Joint counts](../experiments/warnings/stressnet/results/joint.csv)
 

@@ -14,9 +14,9 @@ import re
 
 import pymupdf as pdf
 
-REF = "4ce5dd5b4c784a6d5027d941581624e301ab379e38fc9a01ba05d78fd717f401"
+REF = "2b66cfe0255d0801061e5fc68516c2c07ef58fd38ef95a9ff87e53882607b46b"
 TITLE = "SpaceWx-Bench: A Benchmark for Space Weather Forecasts and the Warnings They Support"
-KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/0ed8b9a5730d5a70069a0c3c445227236e3772f2', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/0ed8b9a5730d5a70069a0c3c445227236e3772f2/experiments/support/benchmark/issue_grid', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/0ed8b9a5730d5a70069a0c3c445227236e3772f2/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/0ed8b9a5730d5a70069a0c3c445227236e3772f2/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/0ed8b9a5730d5a70069a0c3c445227236e3772f2/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/0ed8b9a5730d5a70069a0c3c445227236e3772f2/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/0ed8b9a5730d5a70069a0c3c445227236e3772f2/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/0ed8b9a5730d5a70069a0c3c445227236e3772f2/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
+KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/main', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/support/benchmark/issue_grid', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
 
 
 def inspect(document, digest):
@@ -119,6 +119,12 @@ def inspect(document, digest):
     need(all(x in pages[19] for x in ("Table 23:", "12.502", "12.310", "1.784", "1.821", "0.109",
               "589,824", "Earlier bulletin coverage", "32,269", "Chronos-2")), "Appendix G")
     need(all(x in pages[17] for x in ("121–123", "143–154", "480–481", "551–553")), "outage list")
+    compact = re.sub(r"\s+", "", body)
+    need("24quiethours" in compact and "[−1,11]" in compact,
+         "grouped warning interval")
+    need("earliertesttargetsfrom2025" in compact, "rolling classifier")
+    need("5%validationfalsealarmallowance" in compact and "real-timedataproxy" in compact,
+         "proxy and allowance")
     names = document.resolve_names()
     links = [link for page in document for link in page.get_links()]
     internal = [k for k in links if k["kind"] in (pdf.LINK_GOTO, pdf.LINK_NAMED)]
@@ -146,7 +152,7 @@ def inspect(document, digest):
                 "python analysis/paper/outage.py", "python wxbench.py check", "python wxbench.py coverage", "python wxbench.py coverage --solve",
                 "python wxbench.py trial --omni --out ../demo", "python wxbench.py trial --source ../inputs --out ../proxy",
                 "python wxbench.py tradeoff --out ../curve", "python test_bench.py", "python tests/test_bench.py",
-                "1,818", "29,868", "--study", "894", "0ed8b9a5", "requirements-proxy.txt"):
+                "1,818", "29,868", "--study", "894", "2026.12.21.1", "requirements-proxy.txt"):
         need(cmd in guide, "Appendix F " + cmd)
     need("checks/" not in full and "python checks/" not in guide, "private reproduction path")
     need("Table 8:" in pages[9] and "Ridge scores rebuilt" in pages[9], "Appendix A rebuild")
@@ -181,7 +187,7 @@ def inspect(document, digest):
         need(word in body, "ML reporting " + word)
     need(all("Figure " + str(i) + ":" in pages[p-1] for i,p in enumerate([1,2,3,4,6],1)), "main figure placement")
     need(all("Table " + str(i) + ":" in pages[p-1] for i,p in enumerate([2,3,4,5,6,7,7],1)), "main table placement")
-    need(any("0ed8b9a5" in u and u.endswith("START-HERE.md") for u in urls), "model example link")
+    need(any("/main/" in u and u.endswith("START-HERE.md") for u in urls), "model example link")
     top = pages[0].partition("Abstract")[0]
     has_contact = "@" in top
     placeholder = bool(re.search(

@@ -12,7 +12,9 @@
 
 Use Python 3.11. Add `--json` to a doctor command for the full list of unmet prerequisites. If an input differs, preserve the registered digest. Recover the exact edition from an authorized source, or label the evaluation as using another version.
 
-The [paper's fixed version](https://github.com/zubin-zhou/SpaceWx-Bench/tree/7ae99bb8a8984050c5f099c7af83fc81c2ff7ece) supports the commands in Appendix F. The current package adds `doctor` and `analysis/decisions/notice.py` for convenience. The starter's own SHA256SUMS covers its extracted files. Compare the ZIP digest with the entry for **kits/SpaceWx-Bench-Start.zip** in **experiments/support/SHA256SUMS** at the same Git revision.
+**Edition 2026.12.21.1.** Match the edition printed in Appendix F to the version in [CITATION.cff](../CITATION.cff). Use the starter linked in that PDF. For an exact copy, compare the ZIP SHA-256 with the entry for **kits/SpaceWx-Bench-Start.zip** in **experiments/support/SHA256SUMS** in the linked checkout. An extracted starter also has its own SHA256SUMS. Keep the ZIP alongside your receipts.
+
+Run **python wxbench.py paper** from the root. Look for D3 DLinear 97.739 km/s (rounded), 264 of 585 open comparisons and 24 shared LSTM events. With NumPy 2.2.6, **python wxbench.py paper --resample** also reconstructs the 24-hour storm grouping in Table 5C. For the one-fit example, see [D7 to R1](../START-HERE.md#3-bring-a-predictor).
 
 ## Report a comparison
 
