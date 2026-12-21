@@ -34,9 +34,35 @@ with np.load(base / "train.npz", allow_pickle=False) as a:
 
 train, val and test have 5816, 5312 and 9664 rows. True mask entries are observed. Columns are a native probability, bulletin Kp in thirds and lead hours. Keep issue, target and group for alignment. Test omits labels. Each row of versions.npz matches versions.csv by id and order. These 29868 validation/test choices are alternative inputs for replay, not independent training samples. Keep file identity to represent shared loss. Use the adapter to score them automatically.
 
-## Other tasks
+## Prepare all seven tasks
 
-* `python prepare.py` exports D4 through D7 to data/arrays. Try `python train.py --task D4`. D4 and D5 use probabilities. D6 uses regression.
-* For scalar observations install `python -m pip install -r requirements-scalar.txt`. Read RIGHTS.md first. Run `python prepare.py --tasks D2 --fetch --out local` then `python train.py --task D2 --calendars local/scalar/calendars`. Substitute D1 or D3 as needed. Each fold gets its own fit.
-* `python prepare.py --all --fetch --out full` requests missing inputs, verifies versions, builds scalar calendars, exports all seven tasks and runs the separate proxy trial. Allow time for external archives. Omit --fetch for cached observations. Reuse --cache observations with a fresh --out after interruptions. Do not substitute revised files for missing versions. The first starter download is independent of --fetch.
+Use this path for local arrays and the separate proxy trial. To try a network on D7 you can skip it. Read [RIGHTS.md](RIGHTS.md) before fetching. Files stay on your machine and each provider's terms still apply. Do not redistribute the cache or assume the code license covers derived arrays.
+
+In the extracted folder with Python 3.11, run
+
+```sh
+python -m pip install -r requirements-scalar.txt
+python prepare.py --all --fetch --out full
+```
+
+Allow time for hundreds of archive requests. The script checks the starter and provider versions before building. It reuses shared files, builds scalar calendars and reference scores, writes split NPZ files to **full/arrays** and runs the proxy in **full/trial**. Check **full/scalar-inputs.json** and **full/proxy.json** for input details.
+
+To train on D2, install requirements.txt as above, then run
+
+```sh
+python train.py --task D2 --calendars full/scalar/calendars
+```
+
+Each fold gets its own fit. Substitute D1 or D3 as needed. For D4 through D7 use e.g. `python train.py --task D4`. D4 and D5 use probabilities. D6 uses regression.
+
+### Smaller runs and recovery
+
+* With just NumPy and the starter, `python prepare.py` exports D4 through D7 to data/arrays. The first starter download is independent of --fetch.
+* For D2 alone run `python prepare.py --tasks D2 --fetch --out local` and use local/scalar/calendars. To skip the proxy use `--tasks D1 D2 D3 D4 D5 D6 D7` in place of --all.
+* To check inputs without rebuilding run `python prepare.py --all --check-only`. Add --fetch to retrieve missing files. Reports go to a new audit folder in observations. Set --cache PATH consistently to use another location.
+* Interrupted during download? Rerun the same command. Completed files are checked again. If building already started, choose a fresh --out. With complete inputs and the starter on disk, omit --fetch for offline use.
+* A different edition fails verification. Keep your copy, inspect the report and use a separate cache for the required edition. If the provider no longer offers it, run the unaffected tasks.
+
+## Packaging
+
 * To rebuild this ZIP from a checkout use `python -B pack.py` in ml with NumPy installed and a new ZIP destination name available. SHA256SUMS covers the extracted files. The original [benchmark guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/START-HERE.md) covers CSV submissions and the full protocol.

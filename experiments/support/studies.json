@@ -18,32 +18,32 @@
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
     "docs/requirements/scalar.txt": "requirements-scalar.txt"
   },
-  "manifest": "1da8769aafb74802ea60f611581a25293d495da765a6f81ceee71530ffc74a93",
+  "manifest": "efcf886e157d3658d92d120092d49883e6f6bc8cb42822b89a086e409b3052bf",
   "edits": {
     "README.md": [
       [
-        5535,
-        5659,
+        5625,
+        5749,
         "| [experiments/](experiments/README.md) | Supporting studies with their scripts and result tables |\n"
       ],
       [
-        4582,
-        4747,
+        4672,
+        4837,
         "| Refit the historical proxy | [Verify provider editions](analysis/history/REBUILD.md) | 154 external inputs and [proxy dependencies](requirements-proxy.txt) |\n"
       ],
       [
-        3305,
-        3589,
+        3395,
+        3679,
         "Extract the [starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) or use a checkout. Run these commands in its root with **Python 3.11**. Both use only the standard library and bundled records.\n"
       ],
       [
-        287,
-        1606,
+        377,
+        1696,
         "[Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Add a model](START-HERE.md#3-bring-a-predictor) · [Reference scores](docs/LEADERBOARD.md) · [Data access](docs/ACCESS.md)\n"
       ],
       [
         17,
-        286,
+        376,
         "**Which storms get a first warning?** SpaceWx-Bench compares space weather forecasts on fixed dates, follows each forecast to the input versions eligible at its deadline, and tests what happens when two services lose the same files.\n"
       ]
     ],
@@ -106,13 +106,13 @@
     ],
     "START-HERE.md": [
       [
-        12606,
-        13056,
+        12696,
+        13146,
         "Install [proxy requirements](requirements-proxy.txt) or [D1–D3 requirements](requirements-scalar.txt) in a separate environment for the selected route. With verified proxy inputs, run `python wxbench.py trial --source ../inputs --out ../proxy`. The example gets 36 storms at 1,818 false hours. **The paper's proxy comparison, the example predictor and the bundled OMNI trial use different models or inputs.** Their scores need not match.\n"
       ],
       [
         37,
-        307,
+        397,
         ""
       ]
     ],
