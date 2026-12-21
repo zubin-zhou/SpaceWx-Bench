@@ -14,9 +14,9 @@ import re
 
 import pymupdf as pdf
 
-REF = "2b66cfe0255d0801061e5fc68516c2c07ef58fd38ef95a9ff87e53882607b46b"
+REF = "aed8bdf1a65aef14f2c852bb5e1ddcf4fa4674f9626947457c6693e84e7c2b64"
 TITLE = "SpaceWx-Bench: A Benchmark for Space Weather Forecasts and the Warnings They Support"
-KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/main', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/support/benchmark/issue_grid', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
+KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/support/benchmark/issue_grid', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
 
 
 def inspect(document, digest):
@@ -187,7 +187,7 @@ def inspect(document, digest):
         need(word in body, "ML reporting " + word)
     need(all("Figure " + str(i) + ":" in pages[p-1] for i,p in enumerate([1,2,3,4,6],1)), "main figure placement")
     need(all("Table " + str(i) + ":" in pages[p-1] for i,p in enumerate([2,3,4,5,6,7,7],1)), "main table placement")
-    need(any("/main/" in u and u.endswith("START-HERE.md") for u in urls), "model example link")
+    need(any("/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/" in u and u.endswith("START-HERE.md") for u in urls), "model example link")
     top = pages[0].partition("Abstract")[0]
     has_contact = "@" in top
     placeholder = bool(re.search(

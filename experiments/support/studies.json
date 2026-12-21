@@ -18,27 +18,27 @@
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
     "docs/requirements/scalar.txt": "requirements-scalar.txt"
   },
-  "manifest": "f3f2a73a02883a6f9e5140c55c3e07ec504ea82d0ad1879d6f2f0c36d1c1dc5d",
+  "manifest": "cc7265efbc5a5380098a833a9d69e2ef49cc8cd78368e9de96a4eb0d6daf1ae7",
   "edits": {
     "README.md": [
       [
-        5083,
-        5207,
+        5265,
+        5389,
         "| [experiments/](experiments/README.md) | Supporting studies with their scripts and result tables |\n"
       ],
       [
-        4130,
-        4295,
+        4312,
+        4477,
         "| Refit the historical proxy | [Verify provider editions](analysis/history/REBUILD.md) | 154 external inputs and [proxy dependencies](requirements-proxy.txt) |\n"
       ],
       [
-        2944,
-        3137,
+        3035,
+        3319,
         "Extract the [starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) or use a checkout. Run these commands in its root with **Python 3.11**. Both use only the standard library and bundled records.\n"
       ],
       [
         211,
-        1245,
+        1336,
         "[Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Add a model](START-HERE.md#3-bring-a-predictor) · [Reference scores](docs/LEADERBOARD.md) · [Data access](docs/ACCESS.md)\n"
       ],
       [

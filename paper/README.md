@@ -1,6 +1,6 @@
 # SpaceWx-Bench: A Benchmark for Space Weather Forecasts and the Warnings They Support
 
-[Read the paper (PDF)](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Run a model](../START-HERE.md#3-bring-a-predictor) · [Verify the edition](../docs/RELEASE.md)
+[Read the paper (PDF)](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/kits/SpaceWx-Bench-Start.zip) · [Run a model](../START-HERE.md#3-bring-a-predictor) · [Verify the edition](../docs/RELEASE.md)
 
 ## Verify the main comparison
 
@@ -54,6 +54,8 @@ The first command repeats the D1–D3 paired tests and computes the Table 5C int
 With NumPy 2.2.6, `python wxbench.py coverage --solve` recomputes the paired two-run range. On the observed dates, History leads by **1 to 12 storms** when both services lose the same bulletins in at most two runs per year, up to 5% of files. With four runs, a feasible outage leaves Bulletin with 28 storms and History with 26. The positive two-run lower bound persists in 199 of 999 date resamples. This fraction measures sensitivity to the mix of storms.
 
 ## Version and data scope
+
+[Fixed checkout cited in the PDF](https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738)
 
 The starter includes the [paper checks](../analysis/paper/README.md), offline warning records and example predictors. The [download page](../kits/README.md) gives the full ZIP digest. If an upstream archive changes, see [what can still be reproduced](../docs/ACCESS.md#if-verification-stops).
 

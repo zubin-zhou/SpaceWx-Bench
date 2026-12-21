@@ -1,6 +1,6 @@
 # Downloads
 
-**[Download the offline starter ZIP](SpaceWx-Bench-Start.zip?raw=true)** for the paper's main event comparison, custom models and input checks. This single download includes the records for D4–D7, the CLI, examples and the scoring code.
+**[Download the offline starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/kits/SpaceWx-Bench-Start.zip)** for the paper's main event comparison, custom models and input checks. This single download includes the records for D4–D7, the CLI, examples and the scoring code.
 
 Extract the whole ZIP to a short path. In the folder containing `wxbench.py`, use Python 3.11.
 
