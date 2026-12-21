@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "a1d11be432eb4a122d4c880c29759595078f24f17279298229dafa60ed223d2c"
+REF = "978865ef3568154f96dba9d3bab3da14a25970f4c1b03519ae57fd55ba0b22a0"
 TITLE = "SpaceWx-Bench: A Benchmark for Space Weather Forecasts and the Warnings They Support"
 KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/support/benchmark/issue_grid', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
 
@@ -85,7 +85,9 @@ def inspect(document, digest):
         '87 through 239', '150 of these 153', '231 nested', '141 false hours', '1,077',
         '4,840', '29 versus 38', 'about 18 false hours', 'Benchmark access and reproducibility',
     ):
-        need(text in body, 'main content ' + text)
+        moved = ('0.000501', '210', '192', '0.001256', '87 through 239', '150 of these 153', '231 nested')
+        need(text in (" ".join(" ".join(pages[9:]).split()) if text in moved else body), 'result ' + text)
+    need(all(t in body for t in ("resolution.html", "compare.py", "detectable gain", "13%", "exploratory")), "paired report")
     need(all(n in " ".join(pages[9:]) for n in ("25.032", "8.065", "126, 127 and 128","8,844","17,688","0.541","0.933","10.231","11.005","35.054","45,189,129","0.12486","0.12492","82,880","6,339","WSA","2.7893","20,792","2,287","2,904","653","5.1875","0.0036","0.0429","2,104","572","0.357","429","282","9,034","154 registered files","model/changes.csv","verified.json","0.000501","0.001256","0.000039","3,289","8,791","0.06838","0.06103","435","398","1,311","1,314","1,116","1,014","978","21,557","0.80")), "appendix precision")
     need(all(v in " ".join(pages[9:]) for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")
     need(len(pages) == 20, "edition length")
@@ -188,7 +190,7 @@ def inspect(document, digest):
     need(all("Figure " + str(i) + ":" in pages[p-1] for i,p in enumerate([1,2,3,4,6],1)), "main figure placement")
     need(all("Table " + str(i) + ":" in pages[p-1] for i,p in enumerate([2,3,4,5,6,7,7],1)), "main table placement")
     need(any("/3cc51099ccefe31bf649ae075a8ec2254de6dcf3/" in u and u.endswith("START-HERE.md") for u in urls), "model example link")
-    need(any(u.endswith("/22ad17c26ddb9463bb265a59380fcb74af8b9f19/kits/SpaceWx-Bench-ML.zip") for u in urls)
+    need(any(u.endswith("/8fb6acfcb9c8099f468a46d21c7972868b6bd062/kits/SpaceWx-Bench-ML.zip") for u in urls)
          and "train.py" in guide and "mlp.py" in guide, "ML example")
     need(all(t in body for t in ('0.052%', '66 annual', '16 strict orders', '399 fewer','0.152 nT', '4,594')),
          'external comparisons and rule sensitivity')

@@ -154,7 +154,9 @@ The [join table](../experiments/resource/bridge.csv) maps each development decis
 
 ## Which cases entered the score?
 
-On Solar Orbiter, PatchTST beats ridge by 5.53 km/s on all 419 verified targets. Among the 304 with complete histories, ridge wins by 3.61 km/s. [Inspect both directions](../experiments/comparisons/modern.csv).
+For the paper's D3 comparison on Solar Orbiter, average the orbit-weighted RMSE over three seeds. PatchTST leads ridge by 4.75 km/s on all 419 verified targets and trails by 3.54 km/s on the 304 with complete histories. Inspect [both directions and subsets](../analysis/paper/data/seedorbits.csv) or [the per-orbit squared errors for the full calendar](../analysis/paper/data/D3.csv).
+
+The separate [model comparison](../experiments/comparisons/modern.csv) reports a lead of 5.53 km/s and a deficit of 3.61 km/s for the same two subsets. Use the three-seed results above to reproduce Section 4.1.
 
 The [transfer comparison](../experiments/comparisons/transfer.csv) retains every scheduled request. Unverified outcomes stay out of the loss. Missing inputs remain in the primary evaluation. The reversal on Solar Orbiter persists under equal weight per row. None of the three time-series models switches sides in the reverse transfer.
 

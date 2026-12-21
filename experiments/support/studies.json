@@ -21,7 +21,7 @@
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
     "docs/requirements/scalar.txt": "requirements-scalar.txt"
   },
-  "manifest": "86d3aa1810d6d25a278e4f4fc5ef31150dd1e773db3852ccc32524bacfd574bf",
+  "manifest": "2585e5f056fb2916e6ddaeaf67acefa45ae02380bdc2e10a59b19cd6119d04c0",
   "edits": {
     "README.md": [
       [
@@ -152,19 +152,24 @@
     ],
     "docs/EXPERIMENTS.md": [
       [
-        23321,
-        23446,
+        23707,
+        23832,
         "- [Detection curves and warning costs](../experiments/cost/README.md) show what changes as the outage budget grows.\n"
       ],
       [
-        18663,
-        18819,
+        19049,
+        19205,
         "[Inspect the archive comparison](../experiments/atlas/archive/common.csv) · [Comparison with prior resources](../experiments/value/COMPARISON.md)\n"
       ],
       [
-        16595,
-        16829,
+        16981,
+        17215,
         "[Paper guide](../paper/README.md) · [Seven-task results](../experiments/resource/README.md) · [Added baselines and earlier windows](../experiments/atlas/README.md) · [Data card](DATA_CARD.md) · [Metadata](dataset.jsonld)\n"
+      ],
+      [
+        12493,
+        13090,
+        "On Solar Orbiter, PatchTST beats ridge by 5.53 km/s on all 419 verified targets. Among the 304 with complete histories, ridge wins by 3.61 km/s. [Inspect both directions](../experiments/comparisons/modern.csv).\n"
       ],
       [
         10853,
