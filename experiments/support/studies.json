@@ -15,7 +15,21 @@
     "experiments/generalization/README.md",
     "analysis/freeze.py",
     "docs/PROTOCOL.md",
-    "ml/compare.py"
+    "ml/compare.py",
+    "analysis/roster/D1.csv",
+    "analysis/roster/D2.csv",
+    "analysis/roster/D3.csv",
+    "analysis/roster/D4.csv",
+    "analysis/roster/D5.csv",
+    "analysis/roster/D6.csv",
+    "analysis/roster/D7.csv",
+    "analysis/roster/README.md",
+    "analysis/roster/compare.py",
+    "analysis/roster/contrasts.csv",
+    "analysis/roster/scores.csv",
+    "analysis/roster/services.csv",
+    "analysis/roster/summary.csv",
+    "analysis/roster/training.py"
   ],
   "renames": {
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
@@ -25,23 +39,23 @@
   "edits": {
     "README.md": [
       [
-        5906,
-        6030,
+        5979,
+        6103,
         "| [experiments/](experiments/README.md) | Supporting studies with their scripts and result tables |\n"
       ],
       [
-        4953,
-        5118,
+        5026,
+        5191,
         "| Refit the historical proxy | [Verify provider editions](analysis/history/REBUILD.md) | 154 external inputs and [proxy dependencies](requirements-proxy.txt) |\n"
       ],
       [
-        3676,
-        3960,
+        3749,
+        4033,
         "Extract the [starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) or use a checkout. Run these commands in its root with **Python 3.11**. Both use only the standard library and bundled records.\n"
       ],
       [
         377,
-        1977,
+        2050,
         "[Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Add a model](START-HERE.md#3-bring-a-predictor) · [Reference scores](docs/LEADERBOARD.md) · [Data access](docs/ACCESS.md)\n"
       ],
       [

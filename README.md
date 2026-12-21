@@ -10,7 +10,7 @@ Compare models and inputs on fixed dates across seven space weather tasks. Repla
 
 [Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/kits/SpaceWx-Bench-Start.zip) · [Add a model](START-HERE.md#3-bring-a-predictor) · [Reference scores](docs/LEADERBOARD.md) · [Data access](docs/ACCESS.md)
 
-**Edition 2026.12.21.1** · [Verify your copy](docs/RELEASE.md) · [Recompute the paper tables](analysis/paper/README.md)
+**Edition 2026.12.21.1** · [Verify your copy](docs/RELEASE.md) · [Recompute the paper tables](analysis/paper/README.md) · [Expanded baselines and training coverage](analysis/roster/README.md)
 
 **First run** · From the extracted starter or checkout, run `python wxbench.py coverage` with Python 3.11. Expect 63 timely intervals for each service, covering 29 versus 38 storms. [Use one model for D7 and R1](START-HERE.md#3-bring-a-predictor) or [check the 154 historical inputs](START-HERE.md#4-rebuild-from-provider-files).
 
