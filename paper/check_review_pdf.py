@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "aed8bdf1a65aef14f2c852bb5e1ddcf4fa4674f9626947457c6693e84e7c2b64"
+REF = "e363f03121b6795dcdf6b5e2ef0189f0cbbe99af584e1fcaf84b048019249766"
 TITLE = "SpaceWx-Bench: A Benchmark for Space Weather Forecasts and the Warnings They Support"
 KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/support/benchmark/issue_grid', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
 
@@ -115,7 +115,7 @@ def inspect(document, digest):
             total=len(entries), in_main=sum(i < headings["References"][0] for x, i in entries)
         )
     need(all(x in body for x in ("59 groups", "104 storms", "24 h quiet gap", "Onset only", "7 / 2", "8 / 3", "981 complete issues", "12.31", "2.64%", "7.11%", "Following an event.")), "group definitions, flux and gaps")
-    need(all(x in body for x in ("From a prediction to a service", "Seven tasks and three replays", "3,289", "127", "24 had identical notice", "Follow one fit.")), "protocol and scope")
+    need(all(x in body for x in ("From a prediction to a service", "Seven tasks and three replays", "3,289", "127", "24 had identical notice", "The same ridge fit")), "protocol and scope")
     need(all(x in pages[19] for x in ("Table 23:", "12.502", "12.310", "1.784", "1.821", "0.109",
               "589,824", "Earlier bulletin coverage", "32,269", "Chronos-2")), "Appendix G")
     need(all(x in pages[17] for x in ("121–123", "143–154", "480–481", "551–553")), "outage list")
@@ -182,12 +182,14 @@ def inspect(document, digest):
     for task, replay in (("D7", "R1"), ("D5", "R2"), ("D6", "R3")):
         need(task in words and replay in words and words[task][0] < words[replay][0]
              and abs(words[task][1] - words[replay][1]) < 2, "Figure 2 " + task + " to " + replay)
-    for word in ("Compare like with like.", "Keep event identities.", "Price the tradeoff.",
-                 "Track shared inputs.", "Count missing forecasts."):
+    for word in ("Holding inputs and dates fixed", "disagree on ten storms", "18 false hours per hit",
+                 "accounting for report reuse", "148 targets without either forecast"):
         need(word in body, "ML reporting " + word)
     need(all("Figure " + str(i) + ":" in pages[p-1] for i,p in enumerate([1,2,3,4,6],1)), "main figure placement")
     need(all("Table " + str(i) + ":" in pages[p-1] for i,p in enumerate([2,3,4,5,6,7,7],1)), "main table placement")
     need(any("/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/" in u and u.endswith("START-HERE.md") for u in urls), "model example link")
+    need(any(u.endswith("/d4e749a808669da2d87c51ca328e85b5c9c448c2/kits/SpaceWx-Bench-ML.zip") for u in urls)
+         and "train.py" in guide and "mlp.py" in guide, "ML example")
     top = pages[0].partition("Abstract")[0]
     has_contact = "@" in top
     placeholder = bool(re.search(
