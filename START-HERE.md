@@ -2,6 +2,10 @@
 
 Use Python 3.11 in the extracted starter or repository root. All examples work locally except the optional provider request with **--fetch**. Installing packages may require a connection. Use a new output folder for each run and keep your models and private inputs outside the package.
 
+## Verify the tables
+
+Run **python wxbench.py paper** for the seven leaders, event counts and flux windows. Add **--resample** with NumPy 2.2.6 to recompute 444 paired comparisons on D1–D3 and the D6 intervals. [Table guide and training code](analysis/paper/README.md). This is a score check using bundled summaries. To fit a model, follow section 3.
+
 ## 1. Verify the paper offline
 
 ~~~sh
@@ -36,6 +40,19 @@ Use **NumPy 2.2.6** for these four paths. Install it once with `python -m pip in
 **Keep three quantities separate.** The matched alert rule allows 127 of 2,559 quiet validation targets per service (5% rounded down). False hours count flagged quiet targets in the test window, three hours each. A separate 5% cap limits how many bulletin files may be removed each year. Paired replay removes the same files from both services and applies their respective fallbacks.
 
 ## 3. Bring a predictor
+
+### Trace one fit through D7 and R1
+
+Run **python wxbench.py link --out ../trace** with NumPy 2.2.6. For your own trusted D7 adapter add **--model path/to/model.py**. This command uses **retrospective OMNI**. For the historical proxy comparison of 29 vs 38, use **coverage** above.
+
+| Results in summary.json | Calls | Default ridge Brier |
+|---|---:|---:|
+| d7_primary_24h | 4,840 | 0.044440 |
+| d7_paired_24h | 4,824 | 0.044385 |
+| d7_paired_both | 9,648 | 0.044700 |
+| r1_paired_both | 9,648 | 0.044675 |
+
+Inspect **calls_by_path.csv**. Sixteen 24-hour targets lack a paired lead. Of the remaining calls, 9,018 must agree across the two scorers. The other 630 use the R1 fallback at 48 hours. The default is **Probability on OMNI** in Table 5, with 21 storms and 744 false hours. See **warning/events.csv** for notices and **warning/endpoints.csv** for exact outages. The adapter must give the same probability for an input whether scored alone or with other bulletin editions. The commands below also test CSV round trips.
 
 **Inspect a fold first.** From the package root, run this in Python with NumPy installed. D4–D7 use bundled inputs. For D1–D3, pass a second argument such as `wxbench.splits("D2", "../scalar/calendars")` after [rebuilding the calendars](docs/ACCESS.md). Iterate over all folds for a reported score.
 

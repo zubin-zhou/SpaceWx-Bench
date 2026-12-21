@@ -2,7 +2,7 @@
 
 [Read the technical reference](SpaceWx-Bench-Technical-Reference.pdf) · [Check the primary results](../../analysis/README.md) · [Input access](../ACCESS.md) · [Terms](../../SOURCES.md)
 
-The paper gives the main comparisons and their supporting evidence in Appendices A–F. This companion collects model configurations, alternative protocols, the search algorithms and additional evaluations. Choose a question to go directly to the relevant files.
+The paper gives the main comparisons and their supporting evidence in Appendices A–G. For current task scores and independent checks use the [paper tables](../../analysis/paper/README.md). This companion collects model configurations, alternative protocols, the search algorithms and additional evaluations. Choose a question to go directly to the relevant files.
 
 | Paper | Question | Technical reference | Code and evidence |
 | --- | --- | --- | --- |

@@ -91,6 +91,7 @@ def check():
         print("No starter manifest. Checking the research tables only.", flush=True)
     for file in ("analysis/audit.py", "analysis/history/check.py", "analysis/decisions/coverage.py"):
         call(ROOT / file)
+    paper([])
     from importlib.util import find_spec
     if find_spec("numpy") is None:
         print("Standard checks complete. To also recompute the matched resampling tests, "
@@ -547,7 +548,19 @@ def doctor(args):
         raise SystemExit(1)
 
 
+def paper(argv):
+    # Scoring and the optional paired tests need no training files.
+    parser = argparse.ArgumentParser(description="Verify paper results from the bundled statistics")
+    parser.add_argument("--resample", action="store_true", help="Recompute paired tests with NumPy 2.2.6")
+    parser.parse_args(argv)
+    call(ROOT / "analysis/paper/check.py", *argv)
+
+
 def main(argv):
+    if argv and argv[0] == "link":
+        return call(ROOT / "analysis/paper/link.py", *argv[1:])
+    if argv and argv[0] == "paper":
+        return paper(argv[1:])
     if argv and argv[0] == "trial":
         return call(ROOT / "analysis/warnings/trial.py", *argv[1:])
     if argv and argv[0] in {"score", "template", "validation-template", "replay"}:
@@ -580,6 +593,8 @@ def main(argv):
     source.add_argument("--source", type=Path, help="Flat folder with 154 proxy inputs")
     source.add_argument("--cache", type=Path, help="Parent of the D1, D2 or D3 input folder")
     q.add_argument("--json", action="store_true", help="List all issues in JSON for automation")
+    sub.add_parser("link", help="Follow one fitted D7 predictor into R1 on OMNI")
+    sub.add_parser("paper", help="Recount paper tables and paired tests offline")
     sub.add_parser("trial", help="Verify a model, shuffled CSV and outage replay on OMNI or proxy data")
     sub.add_parser("matched", help="Score your model under Table 5 on packaged OMNI or prepared proxy inputs")
     sub.add_parser("tradeoff", help="Reproduce the budget and measurement-delay comparisons")

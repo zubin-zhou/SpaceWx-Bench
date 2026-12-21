@@ -18,22 +18,22 @@
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
     "docs/requirements/scalar.txt": "requirements-scalar.txt"
   },
-  "manifest": "cd823fc9b4f87b86c01f582a98821bb9394b0866676a6dfd78074b7d75bbc572",
+  "manifest": "1d89f51982a40d88d5a424d5c1be2b11daea80442f98be3cddbf3f6fe483ee4b",
   "edits": {
     "README.md": [
       [
-        4743,
-        4867,
+        5070,
+        5194,
         "| [experiments/](experiments/README.md) | Supporting studies with their scripts and result tables |\n"
       ],
       [
-        3790,
-        3955,
+        4117,
+        4282,
         "| Refit the historical proxy | [Verify provider editions](analysis/history/REBUILD.md) | 154 external inputs and [proxy dependencies](requirements-proxy.txt) |\n"
       ],
       [
         518,
-        850,
+        1177,
         ""
       ],
       [
@@ -101,9 +101,14 @@
     ],
     "START-HERE.md": [
       [
-        10411,
-        10861,
+        11793,
+        12243,
         "Install [proxy requirements](requirements-proxy.txt) or [D1–D3 requirements](requirements-scalar.txt) in a separate environment for the selected route. With verified proxy inputs, run `python wxbench.py trial --source ../inputs --out ../proxy`. The example gets 36 storms at 1,818 false hours. **The paper's proxy comparison, the example predictor and the bundled OMNI trial use different models or inputs.** Their scores need not match.\n"
+      ],
+      [
+        3447,
+        4475,
+        ""
       ]
     ],
     "analysis/warnings/README.md": [
@@ -373,14 +378,19 @@
     ],
     "docs/technical/README.md": [
       [
-        2109,
-        2410,
+        2212,
+        2513,
         "| E | How do these rules transfer to radio flux, power demand and cyclone intensity? | §8, p. 12 and Table S4 | [Forecast links](../../experiments/findings/README.md) · [External evaluations](../../experiments/unified/README.md) · [Source records](../../experiments/reliability/external/) |\n"
       ],
       [
-        768,
-        944,
+        871,
+        1047,
         "| B | Which models use the same history? | §2, p. 2 | [Model matrix](../../experiments/findings/matrix.csv) · [Settings](../../experiments/atlas/models/README.md) |\n"
+      ],
+      [
+        226,
+        592,
+        "The paper gives the main comparisons and their supporting evidence in Appendices A–F. This companion collects model configurations, alternative protocols, the search algorithms and additional evaluations. Choose a question to go directly to the relevant files.\n"
       ]
     ],
     "experiments/README.md": [
@@ -2703,13 +2713,13 @@
     ],
     "wxbench.py": [
       [
-        21785,
-        21885,
+        21799,
+        21899,
         "        req = \"requirements-proxy.txt\" if route == \"proxy\" else \"requirements-scalar.txt\"\n"
       ],
       [
-        9309,
-        9431,
+        9323,
+        9445,
         "            raise ValueError(\"Install the scalar dependencies with python -m pip install -r requirements-scalar.txt\"\n"
       ]
     ],

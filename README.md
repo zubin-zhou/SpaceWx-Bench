@@ -6,6 +6,8 @@ Compare models and inputs on fixed dates across seven space weather tasks. Repla
 
 **First run** · From the extracted starter or checkout, run `python wxbench.py coverage` with Python 3.11. Expect 63 timely intervals for each service, covering 29 versus 38 storms. [Use one model for D7 and R1](START-HERE.md#3-bring-a-predictor) or [check the 154 historical inputs](START-HERE.md#4-rebuild-from-provider-files).
 
+**Trace one model offline** · With NumPy 2.2.6, run **python wxbench.py link --out ../trace** in a fresh location. The default D7 ridge gives 21 storms and 744 false hours on retrospective OMNI. Inspect all 9,664 decisions in calls_by_path.csv. [Recompute the tables and replay a ranking reversal](analysis/paper/README.md).
+
 ## Seven forecast tasks
 
 The calendar contains **67,028 scheduled calls**. The primary evaluations have **23,489 verified calls**. A call is a forecast request at a specific issue time for a specific target. Several calls can share a target.

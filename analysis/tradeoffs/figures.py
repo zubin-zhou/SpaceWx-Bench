@@ -92,7 +92,7 @@ save('inputs')
 start(240,144)
 t(1,7,'Open comparison',8.4,True);t(239,7,'Gap / detectable gap',8.1,True,ink,'right')
 ln(0,16,240,16,ink,.9)
-for i,(nm,v) in enumerate(zip(['Field','Dst','Speed','Kp updates','Flares','Flux','Kp fusion'],[.88,.13,.90,.49,.28,1.06,.42])):
+for i,(nm,v) in enumerate(zip(['Field','Dst','Speed','Kp updates','Flares','Flux','Kp fusion'],[.88,.13,.91,.49,.28,1.06,.42])):
  y=27+15*i;col=teal if v>1 else slate
  if v>1:box(0,y-7,240,14,pale)
  t(1,y,'D'+str(i+1),8,True,col);t(21,y,nm,8.1,v>1,col)
