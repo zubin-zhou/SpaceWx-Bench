@@ -1,5 +1,7 @@
 # From a forecast to a storm warning
 
+**Train your own PyTorch model** with the [ML download](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip) and [three-step guide](ml/README.md). Start with prepared D7 arrays, then score the same model on forecasts and warnings.
+
 Use Python 3.11 in the extracted starter or repository root. All examples work locally except the optional provider request with **--fetch**. Installing packages may require a connection. Use a new output folder for each run and keep your models and private inputs outside the package.
 
 ## Verify the tables

@@ -1,5 +1,7 @@
 # SpaceWx-Bench
 
+**Train your own PyTorch model** with the [ML download](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip) and [three-step guide](ml/README.md). Start with prepared D7 arrays, then score the same model on forecasts and warnings.
+
 Compare models and inputs on fixed dates across seven space weather tasks. Replay three decisions, trace a storm warning to its first alert and test both services under the same missing files.
 
 [Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/kits/SpaceWx-Bench-Start.zip) · [Add a model](START-HERE.md#3-bring-a-predictor) · [Reference scores](docs/LEADERBOARD.md) · [Data access](docs/ACCESS.md)
