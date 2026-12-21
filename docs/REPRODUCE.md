@@ -8,7 +8,7 @@ Run **python analysis/history/check.py** from the checkout root for the history 
 
 [Rebuild the sample selection, imputation and fallback controls](../experiments/forecast-audit/README.md).
 
-To explore the coverage and bulletin examples, open [Evidence.html](reports/Evidence.html) locally or run python tools/evidence.py from the checkout or python evidence.py from the extracted starter. For training from provider data see the [Dst reproduction guide](../experiments/comparisons/external/README.md). These checks use different inputs.
+To explore the coverage and bulletin examples, open [Evidence.html](reports/Evidence.html) locally or run python experiments/comparisons/evidence.py from the checkout or python evidence.py from the extracted starter. For training from provider data see the [Dst reproduction guide](../experiments/comparisons/external/README.md). These checks use different inputs.
 
 [External coverage and latency checks](../experiments/comparisons/external/README.md) · [Audit model and input gains](../experiments/comparisons/README.md) · [Compare warning services](reports/Explore.html) · [Rebuild the paper results](../experiments/findings/README.md) · [Use your own model](../START-HERE.md)
 
@@ -169,7 +169,7 @@ For a smaller download, take the [standalone kit](../kits/studies/SpaceWx-Bench-
 
 ~~~sh
 cd experiments/linked
-python -IBS tools/quick.py --files
+python -IBS quick.py --files
 python -IBS claims.py
 python -m pip install --require-hashes -r requirements.txt
 python -B run.py output

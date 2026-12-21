@@ -6,7 +6,7 @@ For the paper, start with the [offline walkthrough](../START-HERE.md) or [eviden
 
 Run **python analysis/history/check.py** from the checkout root for the history and shared-outage results. Use **python analysis/audit.py** for the reference scores, **python analysis/audit.py intervals** for the paired comparisons and **python analysis/audit.py warnings --out ../warnings** for the original warning services. The [access guide](ACCESS.md) covers the 249 provider files and two preserved JPL tables needed to prepare D1–D3.
 
-To check the coverage and archive examples, open [Evidence.html](reports/Evidence.html) locally or run python tools/evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](../experiments/comparisons/external/README.md). These checks use different inputs.
+To check the coverage and archive examples, open [Evidence.html](reports/Evidence.html) locally or run python experiments/comparisons/evidence.py from the checkout or python evidence.py from the extracted starter. For training from provider data see the [Dst reproduction guide](../experiments/comparisons/external/README.md). These checks use different inputs.
 
 [External coverage and latency checks](../experiments/comparisons/external/README.md) · [Audit model and input gains](../experiments/comparisons/README.md) · [Compare warning services](reports/Explore.html) · [Rebuild the paper results](../experiments/findings/README.md) · [Use your own model](../START-HERE.md)
 

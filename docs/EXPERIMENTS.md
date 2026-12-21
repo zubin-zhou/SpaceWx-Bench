@@ -115,7 +115,7 @@ D4–D7 and R1–R3 run offline after setup. D1–D3 require [249 provider files
 |---|---|---|
 | See what changes a score | Open [Evidence.html](reports/Evidence.html) locally and switch years | Browser, no network |
 | Check the primary comparisons | Run python analysis/audit.py | Kit or checkout, standard Python 3.9+ |
-| Check coverage and archive effects | Run python tools/evidence.py | Python 3.9+, included tables |
+| Check coverage and archive effects | Run python experiments/comparisons/evidence.py | Python 3.9+, included tables |
 | Score a forecast | Run python start.py --out first | Python 3.11, NumPy 2.2.6 |
 | Compare two services | Open [Explore.html](reports/Explore.html) locally and change the credit per hit | Browser, no network |
 | Fit the Dst models | Follow the [D2 selection guide](../experiments/comparisons/external/README.md) | Full checkout, verified D2 data, wind series and LightGBM |

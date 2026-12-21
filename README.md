@@ -54,7 +54,7 @@ The offline OMNI trial and the historical proxy use different data feeds. Compar
 | [spacewx/](spacewx/README.md) · [examples/](examples/) · [tests/](tests/) | Python API, adapters and checks |
 | [docs/](docs/README.md) · [kits/](kits/README.md) | Guides, input requirements and downloads |
 | [paper/](paper/README.md) · [analysis/](analysis/README.md) | Current paper, evidence by figure and table, and replay scripts |
-| [experiments/](experiments/README.md) · [results/](results/) · [tools/](tools/) | Supporting studies, comparison tables and utilities |
+| [experiments/](experiments/README.md) | Supporting studies with their scripts and result tables |
 
 [Cite](CITATION.cff) · [Code license](LICENSE) · [Data credits and terms](SOURCES.md) · [Contribute](.github/CONTRIBUTING.md) · [Record a reproducible run](docs/RELEASE.md)
 

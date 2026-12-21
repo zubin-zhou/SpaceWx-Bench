@@ -1,9 +1,10 @@
 """Compare two precomputed R1 services. Requires only Python 3.9+."""
 import csv,hashlib,argparse,sys
 from pathlib import Path
-here=Path(__file__).resolve().parents[1]
+folder=Path(__file__).resolve().parent
+here=folder.parents[1]
 def load(key):
- with (here/'results'/key).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+ with (folder/key).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 def value(r,c,gap=False):
  pre='gap_' if gap else ''
  h,f=(int(r[pre+n]) for n in ('H','F'))

@@ -2,6 +2,17 @@
 
 For the paper, start with the [offline walkthrough](../START-HERE.md) or [evidence by table and figure](../paper/README.md#locate-the-evidence). The studies below can use different calendars, model names and thresholds.
 
+## Inspect saved results
+
+Run from the repository root with Python 3.11. Each script reads the tables in its own folder.
+
+| Question | Command |
+|---|---|
+| How do coverage filters and archive choice affect the scores? | `python experiments/comparisons/evidence.py` |
+| How do two R1 services compare under shared file loss? | `python experiments/findings/quick.py --verify` |
+
+## Supporting workflows
+
 [Task registry](../docs/TASKS.md) · [Scores, outages and physical references](../experiments/unified/scope/README.md)
 
 [Paper and figure guide](../paper/README.md) · [Protocol sensitivity](../experiments/unified/stability/README.md) · [Later decisions](../experiments/unified/decision/README.md)
