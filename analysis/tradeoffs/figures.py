@@ -72,7 +72,7 @@ t(436.5,80,'Dynamic program',8.25,True,teal,'center')
 t(436.5,91,'Min/max gap and lost files',7.95,False,ink,'center')
 # The same bulletin drives two issue times on each date.
 ln(0,103,504,103,rule,.8)
-for x,label in [(1,'NOAA file (UTC)'),(104,'D7 lead'),(166,'09:00 issue'),(238,'12:00 issue'),(335,'R1   Storm on 30 Oct 2025')]:
+for x,label in [(1,'NOAA file (UTC)'),(104,'D7 lead'),(166,'09:00 target'),(238,'12:00 target'),(335,'R1   Storm on 30 Oct 2025')]:
  t(x,112,label,8.15,True,teal if x==335 else ink)
 for i,(d,lead,flags) in enumerate([('28 Oct   00:30','48 h',('First alert','Repeat')),('29 Oct   00:30','24 h',('No alert','No alert'))]):
  y=129+i*18
@@ -89,18 +89,65 @@ t(335,129,'History warns 48 h ahead',8.55,True,teal)
 t(335,147,'Without the 28 Oct file, no warning.',8.1,False,ink)
 save('inputs')
 
-start(240,144)
-t(1,7,'Open comparison',8.4,True);t(239,7,'Gap / detectable gap',8.1,True,ink,'right')
-ln(0,16,240,16,ink,.9)
-for i,(nm,v) in enumerate(zip(['Field','Dst','Speed','Kp updates','Flares','Flux','Kp fusion'],[.88,.13,.91,.49,.28,1.06,.42])):
- y=27+15*i;col=teal if v>1 else slate
- if v>1:box(0,y-7,240,14,pale)
- t(1,y,'D'+str(i+1),8,True,col);t(21,y,nm,8.1,v>1,col)
- ln(78,y,204,y,ice,3);ln(78,y,78+v*111,y,col,3.2)
- ax.plot(78+v*111,y,'o',ms=5.6,color=col,mec='white',mew=.55)
- t(239,y,format(v,'.2f'),8.3,True,col,'right')
-ln(189,18,189,126,ink,.85,(0,(2,1.8)))
-for i in [0,.5,1]:t(78+111*i,135,str(i),8,i==1,ink,'center')
+# Figure 3. Use the observed gap and the nominal pairwise power calculation.
+# A change in the runner-up can change both quantities.
+from math import isclose
+
+summary = Path(__file__).resolve().parents[1] / 'roster' / 'summary.csv'
+pairs = {}
+with summary.open(encoding='utf8', newline='') as f:
+    for row in csv.DictReader(f):
+        task = row['task']
+        if row['days'] != ('0' if task == 'D3' else '28'):
+            continue
+        key = task, row['roster']
+        ratio = float(row['gap']) / float(row['mde'])
+        if key in pairs or not isclose(ratio, float(row['ratio'])):
+            raise ValueError(f'Check pair or ratio for {key}')
+        pairs[key] = ratio, int(row['entries'])
+
+start(240, 117)
+fixed, expanded = '#204769', '#00766b'
+t(1, 6, 'Task', 7.5, True)
+t(101, 6, 'Gap / detectable gain', 7.25, True, ink, 'center')
+t(101, 16, 'at 80% power', 7.1, False, slate, 'center')
+for name, count, x, color in [('fixed', 87, 174, fixed), ('expanded', 120, 218, expanded)]:
+    if sum(n for (task, ro), (_, n) in pairs.items() if ro == name) != count:
+        raise ValueError('Unexpected model count')
+    t(x, 6, name.capitalize(), 7.3, True, color, 'center')
+    t(x+1.6, 16, f'{count} entries', 6.55, False, slate, 'center')
+
+def position(ratio):
+    return 59 + 78 * ratio
+
+def point(x, y, is_fixed):
+    if is_fixed:
+        ax.plot(x, y, 's', ms=6, mfc='white', mec=fixed, mew=1.0, zorder=4)
+    else:
+        ax.plot(x, y, 'o', ms=3.4, mfc=expanded, mec=expanded, mew=0.35, zorder=5)
+
+point(154, 16, True)
+point(199, 16, False)
+ln(0, 22, 240, 22, ink, .75)
+for j, label in enumerate(('Field', 'Dst', 'Speed', 'Kp', 'Flares', 'Flux', 'Kp fusion')):
+    key, y = f'D{j+1}', 28.2 + 11.75*j
+    a, b = (pairs[key, ro][0] for ro in ('fixed', 'expanded'))
+    crosses = min(a,b) < 1 <= max(a,b)
+    if crosses:
+        box(0, y-5.8, 240, 11.6, '#e2f3ef')
+    t(1, y, key, 7.5, True)
+    t(14, y, label, 7.35, crosses)
+    ln(position(0), y, position(1.12), y, '#d6e2ea', .75)
+    ln(position(a), y, position(b), y, '#8499a8', 1.4)
+    point(position(a), y, True)
+    point(position(b), y, False)
+    for x, value, is_fixed in ((174, a, True), (218, b, False)):
+        t(x, y, f'{value:.2f}', 7.75, crosses,
+          fixed if is_fixed else expanded, 'center')
+for x in [0, .5, 1]:
+    ln(position(x), 22.6, position(x), 105, ink if x==1 else rule,
+       .85 if x==1 else .55, (0,(2,1.6)) if x==1 else '-')
+    t(position(x), 111, f'{x:g}', 7.2, x==1, ink, 'center')
 save('resolution')
 
 start(504,192)

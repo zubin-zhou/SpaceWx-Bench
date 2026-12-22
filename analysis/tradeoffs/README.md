@@ -1,6 +1,19 @@
-# Figures 1–5 and related checks
+# Reproduce the figures
 
-Run **python analysis/tradeoffs/check.py** from the repository root with Python 3.11. It uses only the standard library. Run **python analysis/tradeoffs/curves.py** with Matplotlib to draw events.pdf beside the script. Run **python analysis/tradeoffs/figures.py ../redrawn** to render Figures 1–4. Both scripts use Matplotlib. Compare the renderings with the [current paper](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf). Figures 1–3 draw the counts, the seven-task overview and warning example, and the ranking gaps. Figure 4 reads the 28-day and whole-orbit comparisons in analysis/history/data/interaction.csv. The intervals use separate symmetric scales by task, with half-ranges of 0.25, 1, 8, 14, 4, 3 and 2 in row units for D1 through D7. Compare effect sizes using the printed values.
+From the repository root, run the checks with Python 3.11. Drawing the figures also requires Matplotlib. Both drawing commands below write into the same output directory.
+
+~~~sh
+python analysis/tradeoffs/check.py
+python analysis/tradeoffs/figures.py ../redrawn
+python analysis/tradeoffs/curves.py ../redrawn
+~~~
+
+- **Figures 1 and 2** show how repeat hits affect the number of storms warned and how a single file can support two alerts. The schematic shows the time of the source bulletin and both target times in UTC. Its layout differs from the typeset overview.
+- **Figure 3** reads the fixed and expanded groups from [summary.csv](../roster/summary.csv). Each row uses the two leaders in that group. Divide the gap in their scores by the gain detectable at 80% power for that pair. The markers overlap where both groups give the same ratio. Use 28-day blocks except for D3, which uses whole orbits.
+- **Figure 4** uses the same resampling units in [interaction.csv](../history/data/interaction.csv). Each task has its own scale. The half-ranges for D1 through D7 are 0.25, 1, 8, 14, 4, 3 and 2 in row units. Use the numbers to compare effect sizes.
+- **Figure 5** pools the two test windows in [grid.csv](grid.csv) at each of 231 validation allowances. The markers use 127 quiet targets on validation. For the bottom row, retain all points with at most 1,089 false hours on test and take the largest storm count for each service. This comparison uses test outcomes and cannot set a deployment threshold.
+
+The drawing commands reproduce the data displays in the [paper](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf) offline. Without an output argument, curves.py saves events.pdf beside the script.
 
 The checks aggregate stored predictions and scores. They do not train models, download observations or recover provider files. See analysis/decisions for the underlying ridge replay. All comparisons use the same two historical windows.
 
@@ -9,7 +22,7 @@ The checks aggregate stored predictions and scores. They do not train models, do
 - frontier.csv compares the highest observed H for each service at every three-hour upper limit within the overlapping F range. Win, tie and defeat count limits where History covers more, the same or fewer storms. These correlated comparisons describe the observed curves. No threshold was chosen for deployment using test results.
 - leak.csv gives sums of squared errors, calls, H and F for the two fixed ridge services. Legal uses the deadline. Common takes the final edition only on calls with a legal outlook. Last also replaces 630 fallbacks. Both diagnostics retain original lead labels for counting nominal hits even when later data invalidate the forecast.
 - intervals.csv uses 3,000 paired resamples of circular 27-day blocks within years. Invalid denotes the last-edition diagnostic. Intervals are pointwise.
-- discrimination.csv records within-task Holm results for the original groups. Exclude D6 to recover Section 4. The final columns additionally show the sensitivity to removing only the D6 LightGBM and CatBoost entries, before and after recomputing Holm.
+- discrimination.csv records within-task Holm results for the original groups. Excluding D6 gives a sensitivity check on the six remaining tasks. The final columns additionally show the sensitivity to removing only the D6 LightGBM and CatBoost entries, before and after recomputing Holm.
 
 ## Trace individual warnings
 
