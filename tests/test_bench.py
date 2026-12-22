@@ -1,5 +1,8 @@
 """Run python tests/test_bench.py with Python 3.11 and NumPy. No network or provider cache needed."""
 import csv
+from collections import Counter
+from datetime import datetime, timedelta
+from math import comb
 import json
 import subprocess
 import sys
@@ -18,6 +21,24 @@ def read_rows(path):
         return list(csv.DictReader(f))
 
 
+def two_run_counts(blocks, cap):
+    """Count outage sets independently of the paired optimization code."""
+    counts = Counter({(0, 0): 1})
+    for length in blocks:
+        # Positive run lengths and separating gaps within one uninterrupted block.
+        choices = {(0, 0): 1}
+        for lost in range(1, min(length, cap) + 1):
+            for runs in range(1, min(2, lost, length - lost + 1) + 1):
+                choices[lost, runs] = comb(lost - 1, runs - 1) * comb(length - lost + 1, runs)
+        merged = Counter()
+        for (b, h), subtotal in counts.items():
+            for (lost, runs), ways in choices.items():
+                if b + lost <= cap and h + runs <= 2:
+                    merged[b + lost, h + runs] += subtotal * ways
+        counts = merged
+    return counts[cap, 2], sum(counts.values())
+
+
 class BenchTest(unittest.TestCase):
     def setUp(self):
         work = tempfile.TemporaryDirectory(prefix="wx bench ")
@@ -28,6 +49,42 @@ class BenchTest(unittest.TestCase):
         result = subprocess.run([sys.executable, "-B", str(bench.ROOT / "wxbench.py"), *args],
                                 capture_output=True, cwd=self.root, encoding="utf-8", errors="replace")
         self.assertEqual(result.returncode == 0, ok, result.stdout[-500:] + result.stderr[-500:])
+
+    def test_replay_preparation_from_checkout(self):
+        # Exercise the public subprocess from outside the repository.
+        cases = {"R1": (29868, 12, {"2025": 662, "2026": 542}),
+                 "R2": (8869, 12, {"2025": 661, "2026": 545}),
+                 "R3": (5886, 24, {"test": 981})}
+        expected = {"2025": ([21, 310, 186, 118, 27], 5182409, 94797086),
+                    "2026": ([212, 25, 305], 3128346, 45189129)}
+        for task, (queries, hours, windows) in cases.items():
+            with self.subTest(task=task):
+                out = self.root / ("paired inputs " + task)
+                subprocess.run(
+                    [sys.executable, "-B", str(bench.ROOT / "experiments/certify/run.py"),
+                     "prepare", task, "--out", str(out)],
+                    cwd=self.root, check=True,
+                )
+                self.assertEqual(len(read_rows(out / "queries.csv")), queries)
+                for year, n in windows.items():
+                    rows = read_rows(out / f"files-{year}.csv")
+                    self.assertEqual(len(rows), n)
+                    slots = [datetime.fromisoformat(row["slot"]) for row in rows]
+                    breaks = [i for i in range(1, n)
+                              if slots[i] - slots[i-1] != timedelta(hours=hours)]
+                    self.assertEqual(breaks, [i for i, row in enumerate(rows)
+                                              if int(row["break_before"])])
+                    if task == "R1":
+                        lengths, full, total = expected[year]
+                        blocks = [b-a for a, b in zip([0]+breaks, breaks+[n])]
+                        self.assertEqual(blocks, lengths)
+                        self.assertEqual(two_run_counts(blocks, n // 20), (full, total))
+
+    def test_run_counts_at_a_gap(self):
+        # Three files in a row allow one way to lose two in separate runs.
+        # A gap before the last file makes both pairs containing it separate.
+        self.assertEqual(two_run_counts([3], 2), (1, 7))
+        self.assertEqual(two_run_counts([2, 1], 2), (2, 7))
 
     def test_proxy_inventory_is_offline(self):
         self.cli("proxy", "--source", "empty", "--audit", "missing.json", ok=False)

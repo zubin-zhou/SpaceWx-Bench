@@ -162,7 +162,21 @@ The helper saves a file only after its digest matches. It never replaces a confl
 | Refit the R1 proxy | Put the 16 OMNI2 files and 138 compressed monthly responses in one folder. Run `python wxbench.py doctor proxy --source ../inputs`. | Match [these registered editions](analysis/history/data/input_manifest.csv) using the [rebuild guide](analysis/history/REBUILD.md). The monthly digest uses decompressed bytes. |
 | Rebuild D1, D2 or D3 | Use `python wxbench.py doctor D2 --cache ../observations` with a parent folder containing D2. Substitute D1 or D3 as needed. | The [access guide](docs/ACCESS.md) covers all 249 provider files and two bundled trajectory tables. Start with D2 for a 16-file example. |
 
-Install [proxy requirements](docs/requirements/proxy.txt) or [D1–D3 requirements](docs/requirements/scalar.txt) in a separate environment for the selected route. With verified proxy inputs, run `python wxbench.py trial --source ../inputs --out ../proxy`. The example gets 36 storms at 1,818 false hours. **The paper's proxy comparison, the example predictor and the bundled OMNI trial use different models or inputs.** Their scores need not match.
+Install [proxy requirements](docs/requirements/proxy.txt) or [D1–D3 requirements](docs/requirements/scalar.txt) in a separate environment for the selected route. With verified proxy inputs, run the following command from the full checkout or starter root.
+
+~~~sh
+python wxbench.py trial --source ../inputs --out ../proxy
+~~~
+
+Open **../proxy/verified.json**. Check that **feed** is **proxy**, then look under **coverage_and_false_hours**. The first two rows below reproduce the ridge comparison in Table 5. The third is the submitted example. The offline OMNI example uses a different measurement feed.
+
+| Service key | Storms warned | False hours |
+|---|---:|---:|
+| Bulletin | 29 | 1,089 |
+| History | 38 | 1,077 |
+| User | 36 | 1,818 |
+
+Use **coverage** for saved forecasts and **trial** to fit and replay the proxy services. See the [outage protocol](docs/PROTOCOL.md#what-makes-two-lost-files-consecutive) for the scheduled slots, archive gaps and independent count check.
 
 Add **--json** to any doctor command for the full list of problems. Exit code 0 means the checked prerequisites match. Code 1 indicates a problem. The command does not download data, run models or change input files. It checks the ZIP manifest after extraction. In a checkout it checks the requested prerequisites without verifying the whole Git tree. Use a matching historical edition for a changed file. If the original cannot be recovered, identify the new version and report that comparison separately.
 

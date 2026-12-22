@@ -10,6 +10,23 @@ For a first model use the [ML kit](../ml/README.md). For the scored forecast and
 4. For a 2026 update, 2,287 training target times per lead intersect the union of D7 test targets from 2025. Requiring the same lead gives 2,287 at 24 h and 2,279 at 48 h. The classifier receives none of the target outcomes it is currently predicting. A claim of fully independent test labels for the entire pipeline would be inappropriate.
 5. R1 pairs 4,824 targets across 24 and 48 hours. Submit a probability for every eligible version (8,311 validation + 21,557 test = 29,868). The runner chooses the newest survivor or applies the registered reserve. It removes each lost file wherever used. Neither model nor rule learns during an outage. [CSV details](REPLAY.md).
 
+## What makes two lost files consecutive?
+
+Use the scheduled time in each exported files CSV. R1 and R2 use 12-hour slots, R3 uses 24-hour slots. Each window starts afresh. Within a window, a lost file starts a run if the previous file survived or the two scheduled times are not exactly one slot apart. An existing archive gap consumes no loss budget. For example, if the 12:30 UTC bulletin is absent from the archive, losing both surrounding 00:30 UTC bulletins costs two files and two runs. The gap breaks run continuity but does not erase earlier file choices needed for scoring.
+
+The first file has no predecessor. For subsequent files the export marks a gap with `break_before=1`. To check the R1 counts in Appendix E, split the file list at those flags. Within an uninterrupted block of L files there are C(b−1,h−1) × C(L−b+1,h) ways to remove b files (b > 0) in h nonempty runs, plus one way to lose nothing. Multiply the counts across blocks and sum over allocations within the window limits.
+
+| R1 window | Block lengths | File cap | Exactly two runs at the cap | Up to two runs within the cap, including no loss |
+|---|---|---:|---:|---:|
+| 2025 | 21, 310, 186, 118, 27 | 33 | 5,182,409 | 94,797,086 |
+| 2026 | 212, 25, 305 | 27 | 3,128,346 | 45,189,129 |
+
+From a full checkout with Python 3.11 and NumPy 2.2.6, run the following offline check. It prepares R1, R2 and R3, derives gap positions from the exported times and independently recomputes all four R1 counts.
+
+~~~sh
+python tests/test_bench.py BenchTest.test_replay_preparation_from_checkout BenchTest.test_run_counts_at_a_gap
+~~~
+
 ## Reading the comparisons
 
 | Question | Feed | Validation at 5% | Evidence |

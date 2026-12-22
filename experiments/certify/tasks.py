@@ -6,7 +6,11 @@ from types import SimpleNamespace
 from collections import Counter
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "cost"))
+# The starter keeps cost next to fair. The full checkout groups it under warnings.
+cost = HERE.parent / "cost"
+if not (cost / "robust.py").is_file():
+    cost = HERE.parent / "warnings" / "cost"
+sys.path[:0] = [str(cost), str(HERE.parent / "fair")]
 import robust
 from comparison import Study, BANK, fit, outcomes, panel, append
 from response import Events, total, Problem, contrast, curve, bits
