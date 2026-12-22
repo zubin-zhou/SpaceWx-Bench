@@ -28,13 +28,14 @@
     "analysis/roster/contrasts.csv",
     "analysis/roster/scores.csv",
     "analysis/roster/services.csv",
+    "analysis/roster/summary.csv",
     "analysis/roster/training.py"
   ],
   "renames": {
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
     "docs/requirements/scalar.txt": "requirements-scalar.txt"
   },
-  "manifest": "8bafc9f85c1a19ca436ef84de63744472931e529e8f54cdb9d6fc3cac36764e5",
+  "manifest": "c7650903891fa653b8d9b93b318e3d908b66b2a29a1d4a5b0a07af229c015c7e",
   "edits": {
     "README.md": [
       [
