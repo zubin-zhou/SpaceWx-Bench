@@ -1,6 +1,6 @@
 {
-  "sha256": "60a8a27a16a1f1ebd819f1e6b1521b7418ab166e25a699fb6b138c63020c6a2d",
-  "reference_preview": true,
+  "sha256": "0f680e5c23e371f1d9708aea9c7615158da417734850807e3ba5a3fb5b12b34c",
+  "reference_preview": false,
   "pages": 21,
   "headings": {
     "Conclusion": [
@@ -29,7 +29,7 @@
   "references": 48,
   "font_objects": 27,
   "internal_destinations": 164,
-  "uri_annotations": 121,
+  "uri_annotations": 122,
   "issues": [],
   "possible_placeholder": false,
   "contact_listed": false,
