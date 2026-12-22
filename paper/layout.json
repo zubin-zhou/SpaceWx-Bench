@@ -1,12 +1,12 @@
 {
-  "pdf_sha256": "d98ffe1220aaf57ed75ac1353a7e37f8f4f9d88c545c54b09fe15720da8d2421",
+  "pdf_sha256": "9f2e17a9f08f518eea8b644bada19505b80097b327063c854d7057dc5ac6f04d",
   "pages": 20,
   "references_page": 9,
   "appendix_page": 10,
   "figures": 5,
-  "tables": 25,
-  "references": 48,
-  "embedded_font_check_count": 28,
+  "tables": 32,
+  "references": 51,
+  "embedded_font_check_count": 36,
   "command_pages": [
     8,
     8,
@@ -14,14 +14,14 @@
     18,
     18,
     18,
-    19,
-    19,
-    19,
-    19,
-    19,
-    19
+    18,
+    18,
+    18,
+    18,
+    18,
+    18
   ],
-  "checked_log": false,
+  "checked_log": true,
   "issues": [],
   "result": "pass"
 }

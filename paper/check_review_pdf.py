@@ -59,7 +59,7 @@ def inspect(path, log=None):
         need('??' not in whole and '\ufffd' not in whole, "unresolved or invalid text")
         need(not any(ch in whole for ch in ('\u2014','\u2015')), "prose dash")
         captions = {}
-        for name, count in [('Figure',5),('Table',25)]:
+        for name, count in [('Figure',5),('Table',32)]:
             found = [(int(k),i+1) for i,txt in enumerate(pages)
                      for k in re.findall(r'(?m)^' + name + r' (\d+):',txt)]
             captions[name] = found
@@ -67,9 +67,9 @@ def inspect(path, log=None):
             if name == 'Figure':
                 need(all(n<=8 for k,n in found), "figure outside main text")
             else:
-                need(all((k<=7)==(n<=8) for k,n in found), "table section")
+                need(all((k<=12)==(n<=8) for k,n in found), "table section")
         references = re.findall(r'(?m)^\[(\d+)\]', pages[8] if len(pages)>8 else '')
-        need(list(map(int,references)) == list(range(1,49)), "bibliography")
+        need(list(map(int,references)) == list(range(1,52)), "bibliography")
         for term in ('67,028','24,089','23,489','9,648','4,594','264 of 585','24 of 70',
                      '38 of 104','20.75','127','3.72%','0.000148','287,840','987 of 999',
                      '0.044440','0.044385','0.044700','0.044675','33 of 662','27 of 542'):
@@ -110,10 +110,10 @@ def inspect(path, log=None):
                      for n,u in links), 'link '+needle+' in '+section)
         for num,pg in captions['Figure']:
             txt=normalized(pages[pg-1])
-            labels={1:['First hit per storm','34 repeats','25 repeats'],
-                    2:['Seven forecast tasks','Three decision replays','Test each ranking','28 Oct bulletin'],
-                    3:['Gap / detectable gain','Expanded','1.06','0.22'],
-                    4:['Ridge gains more','Tree gains more','9.129','2.083'],
+            labels={1:['29 storms','38 storms','34 repeats','25 repeats'],
+                    2:['Schedule forecasts','Replay decisions','Remove shared files','28 Oct','First hit'],
+                    3:['Gap / threshold','87 entries','120 entries','1.06','0.22'],
+                    4:['13 input contrasts','5 pass Holm correction','Larger gain for LightGBM above zero, ridge below','9.129','2.083','Flux outlook','History length','Kp updates'],
                     5:['Patch Transformer','Temporal CNN','1,089','History']}
             for label in labels.get(num,[]):
                 need(label in txt,f'figure {num} text: {label}')
