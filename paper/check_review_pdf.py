@@ -26,6 +26,7 @@ COMMANDS = [
     "python snapshot.py --cache ../c --fetch --proxy",
     "python wxbench.py run --tasks D1 D2 D3 --cache ../c --out ../a",
     "python wxbench.py trial --source ../c/proxy --out ../r1",
+    "python analysis/roster/compare.py",
 ]
 
 
