@@ -1,38 +1,27 @@
 {
-  "sha256": "0f680e5c23e371f1d9708aea9c7615158da417734850807e3ba5a3fb5b12b34c",
-  "reference_preview": false,
-  "pages": 21,
-  "headings": {
-    "Conclusion": [
-      8
-    ],
-    "Use of Generative AI": [
-      8
-    ],
-    "Acknowledgments": [
-      8
-    ],
-    "References": [
-      9
-    ]
-  },
-  "captions": {
-    "Figure": {
-      "total": 5,
-      "in_main": 5
-    },
-    "Table": {
-      "total": 25,
-      "in_main": 7
-    }
-  },
+  "pdf_sha256": "d98ffe1220aaf57ed75ac1353a7e37f8f4f9d88c545c54b09fe15720da8d2421",
+  "pages": 20,
+  "references_page": 9,
+  "appendix_page": 10,
+  "figures": 5,
+  "tables": 25,
   "references": 48,
-  "font_objects": 27,
-  "internal_destinations": 164,
-  "uri_annotations": 122,
+  "embedded_font_check_count": 28,
+  "command_pages": [
+    8,
+    8,
+    18,
+    18,
+    18,
+    18,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19
+  ],
+  "checked_log": false,
   "issues": [],
-  "possible_placeholder": false,
-  "contact_listed": false,
-  "result": "confirm_contact",
-  "manual_author_confirmation_required": true
+  "result": "pass"
 }

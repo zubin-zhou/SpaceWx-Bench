@@ -1,6 +1,8 @@
 # SpaceWx-Bench: A Benchmark for Space Weather Forecasts and the Warnings They Support
 
-[Read the paper (PDF)](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/kits/SpaceWx-Bench-Start.zip) · [Run a model](../START-HERE.md#3-bring-a-predictor) · [Verify the edition](../docs/RELEASE.md)
+[Read the paper (PDF)](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/11c1f21ac19b9d677f84114789c81c14ae39291d/kits/SpaceWx-Bench-Start.zip) · [Run a model](../START-HERE.md#3-bring-a-predictor) · [Verify the edition](../docs/RELEASE.md)
+
+The paper has eight pages of main text, one page of references and eleven pages of appendices. The PDF links to the frozen code revision 11c1f21a.
 
 ## Verify the main comparison
 
@@ -45,7 +47,7 @@ The first command repeats the D1–D3 paired tests and computes the Table 5C int
 | Table 7 | [Coverage bounds](../analysis/decisions/coverage.py) · [All three outage designs](../analysis/warnings/stress.py) · [Solver comparison](../analysis/history/data/methods.csv) |
 | Appendix A | [Data availability and original inputs](../docs/ACCESS.md) |
 | Section 7.2 and Appendix E.2 | [Unmatched archive slots](../experiments/findings/archive.csv) and [hit counts after removing those files](../experiments/findings/gap_models.csv) for the eleven services in Table 7B. [Simulated gap patterns](../analysis/primary/results/gap_design.csv) use the pooled fit. |
-| Appendix E.4 | [Fixed missing-file lists](../analysis/decisions/joint_files.csv) · [Service interruption check](../analysis/decisions/notice.py) |
+| Appendix E.3 | [Fixed missing-file lists](../analysis/decisions/joint_files.csv) · [Service interruption check](../analysis/decisions/notice.py) |
 | Appendix G and Table 23 | [Flux training dates, adapted forecasts, recurrent controls and the earlier warning comparison](../analysis/paper/README.md) |
 | Appendix F | [Step-by-step guide](../START-HERE.md) · [Version and checksum checks](../docs/RELEASE.md) |
 
@@ -55,10 +57,10 @@ With NumPy 2.2.6, `python wxbench.py coverage --solve` recomputes the paired two
 
 ## Version and data scope
 
-[Fixed checkout cited in the PDF](https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738)
+[Fixed checkout cited in the PDF](https://github.com/zubin-zhou/SpaceWx-Bench/tree/11c1f21ac19b9d677f84114789c81c14ae39291d)
 
 The starter includes the [paper checks](../analysis/paper/README.md), offline warning records and example predictors. The [download page](../kits/README.md) gives the full ZIP digest. If an upstream archive changes, see [what can still be reproduced](../docs/ACCESS.md#if-verification-stops).
 
-You can solve the Table 7A bounds offline. Refitting the proxy or replaying the joint interruptions in Appendix E.4 requires [154 provider inputs](../analysis/history/REBUILD.md). The offline OMNI example uses another feed. Keep its comparisons separate.
+You can solve the Table 7A bounds offline. Refitting the proxy or replaying the joint interruptions in Appendix E.3 requires [154 provider inputs](../analysis/history/REBUILD.md). The offline OMNI example uses another feed. Keep its comparisons separate.
 
 [Figure scripts](../analysis/tradeoffs/README.md) · [PDF layout report](layout.json) · [Supporting technical protocols](Protocols.pdf) · [Credits](../SOURCES.md)

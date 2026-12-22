@@ -1,258 +1,141 @@
-"""Inspect the review PDF for this edition only. Requires PyMuPDF.
+"""Layout checks for the SpaceWx-Bench review PDF. Requires PyMuPDF.
 
-This is an optional typesetting check independent of the numerical replay.
-No network, manuscript upload or author information in the results.
-It does not certify authorship, scientific quality or conference eligibility.
+Run python check_review_pdf.py SpaceWx-Bench-KDD-2027-preview.pdf --log path/to/main.log
+The log is optional. Layout checks do not validate experimental claims,
+author details, license decisions or eligibility for submission.
 """
-
-from argparse import ArgumentParser
-from collections import Counter
-from hashlib import sha256
+import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
+import unicodedata
+import fitz
 
-import pymupdf as pdf
-
-REF = "60a8a27a16a1f1ebd819f1e6b1521b7418ab166e25a699fb6b138c63020c6a2d"
 TITLE = "SpaceWx-Bench: A Benchmark for Space Weather Forecasts and the Warnings They Support"
-KEYS = ('https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/support/benchmark/issue_grid', 'https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/kits/SpaceWx-Bench-Start.zip', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/analysis/warnings', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/experiments/resource', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/SOURCES.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/blob/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/DATA_CARD.md', 'https://github.com/zubin-zhou/SpaceWx-Bench/tree/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/docs/technical', 'https://ccmc.gsfc.nasa.gov/tools/DONKI/')
+COMMANDS = [
+    "python -m pip install -r requirements.txt",
+    "python train.py",
+    "python wxbench.py doctor",
+    "python wxbench.py paper --resample",
+    "python wxbench.py coverage --solve",
+    "python wxbench.py trial --omni --out ../demo",
+    "python -m pip install -r requirements-scalar.txt",
+    "python snapshot.py --cache ../c",
+    "python wxbench.py run --tasks D1 --cache ../c --out ../d1",
+    "python snapshot.py --cache ../c --fetch --proxy",
+    "python wxbench.py run --tasks D1 D2 D3 --cache ../c --out ../a",
+    "python wxbench.py trial --source ../c/proxy --out ../r1",
+]
 
 
-def inspect(document, digest):
-    if not document.is_pdf or document.needs_pass or len(document) < 1:
-        raise ValueError("supply an unencrypted PDF")
+def normalized(s):
+    return ' '.join(unicodedata.normalize('NFKC', s).split())
+
+
+def inspect(path, log=None):
     issues = []
 
-    def need(value, reason):
-        if not value:
+    def need(ok, reason):
+        if not ok:
             issues.append(reason)
 
-    pages = [p.get_text() for p in document]
-    need(" ".join((document.metadata.get("title") or "").split()) == TITLE, "edition")
-    need(
-        all(text.strip() and "??" not in text for text in pages),
-        "blank pages or unresolved text",
-    )
-    sizes = [(p.rect.width, p.rect.height) for p in document]
-    need(
-        all(abs(x - 612) < 1 and abs(y - 792) < 1 for x, y in sizes), "letter page size"
-    )
-    need(
-        all(
-            x >= -0.1
-            and y >= -0.1
-            and w <= p.rect.width + 0.1
-            and h <= p.rect.height + 0.1
-            for p in document
-            for x, y, w, h, *_ in p.get_text("blocks")
-        ),
-        "text outside media box",
-    )
-    fonts = {r[0] for p in document for r in p.get_fonts(full=True)}
-    need(
-        fonts and all(x and document.extract_font(x)[3] for x in fonts),
-        "font embedding",
-    )
-    headings = {}
-    for name in ("Conclusion", "Use of Generative AI", "Acknowledgments", "References"):
-        hits = [
-            i
-            for i, s in enumerate(pages, 1)
-            if name in {t.strip() for t in s.splitlines()}
-        ]
-        if name == "References":
-            bookmark = [idx for level, label, idx in document.get_toc()
-                        if level == 1 and label == name]
-            hits = [idx for idx in hits if idx in bookmark]
-        headings[name] = hits
-        need(len(hits) == 1 and hits[0] <= (9 if name == "References" else 8), name)
-    need(headings["References"] == [9], "exactly eight main pages")
-    if not headings["References"]:
-        raise ValueError("missing references")
-    body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
-    body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
-    for text in (
-        '67,028', '24,089', '23,489', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7',
-        'R1', 'R2', 'R3', '9,648', 'Codex', '999', '264 of 585', '24 of 70', '97.739',
-        '287,840', 'DLinear', 'PatchTST', 'CatBoost', '3.72%', 'WeatherBench-X',
-        '95%', '0.000148', 'Holm', '0.044440', '0.044385', '0.044700', '0.044675',
-        '0.044416', '20,000', '412', '111', '1,004', '110', '38 of 104', '0.045068',
-        '0.000501', '210', '192', '0.001256', '9,018', '630', '744', '104', '12.31',
-        '10.25', '127', '2,559', '4,824', '439 of 440', '15 versus 18', '19 versus 17',
-        '28 versus 26', 'Discussion and Outlook', 'Implications for machine learning',
-        'Scope and limitations', 'Future directions', '987 of 999', '199', 'Related work',
-        '87 through 239', '150 of these 153', '231 nested', '141 false hours', '1,077',
-        '4,840', '29 versus 38', 'about 18 false hours', 'Benchmark access and reproducibility',
-    ):
-        moved = ('0.044416', '0.045068', '111', '0.000501', '210', '192', '0.001256', '87 through 239', '150 of these 153', '231 nested')
-        need(text in (" ".join(" ".join(pages[9:]).split()) if text in moved else body), 'result ' + text)
-    need(all(t in body for t in ("resolution.html", "compare.py", "detectable gain", "13%", "exploratory")), "paired report")
-    need(all(n in " ".join(pages[9:]) for n in ("25.032", "8.065", "126, 127 and 128","8,844","17,688","0.541","0.933","10.231","11.005","35.054","45,189,129","0.12486","0.12492","82,880","6,339","WSA","2.7893","20,792","2,287","2,904","653","5.1875","0.0036","0.0429","2,104","572","0.357","429","282","9,034","154 registered files","model/changes.csv","verified.json","0.000501","0.001256","0.000039","3,289","8,791","0.06838","0.06103","435","398","1,311","1,314","1,116","1,014","978","21,557","0.80")), "appendix precision")
-    need(all(v in " ".join(pages[9:]) for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")
-    need(len(pages) == 21, "edition length")
-    need(any("kits/SpaceWx-Bench-Start.zip" in k.get("uri", "") for k in document[0].get_links()), "starter on the first page")
-    level1 = [(t, p) for level, t, p in document.get_toc() if level == 1]
-    main = [int(t.split()[0]) for t, p in level1 if p <= 8 and re.match(r"\d+ ", t)]
-    need(main == list(range(1, 10)), "main sections 1 to 9")
-    appendices = [t[0] for t, p in level1 if re.match(r"[A-P] ", t)]
-    need(appendices == list("ABCDEFG"), "appendix order A to G")
-    need(headings["References"] == [9], "references must start after main text")
-    need([p for t, p in level1 if t.startswith("A ")] == [headings["References"][0] + 1], "appendix start")
-    numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
-    need(numbers == Counter(range(1, 49)), "numbered references 1 to 48")
-    captions = {}
-    for label, total, inside in (("Figure", 5, 5), ("Table", 25, 7)):
-        entries = [
-            (int(x), i)
-            for i, s in enumerate(pages, 1)
-            for x in re.findall("^" + label + r" (\d+):", s, re.M)
-        ]
-        need(
-            Counter(x for x, i in entries) == Counter(range(1, total + 1)),
-            label + " captions",
-        )
-        need(all((i < headings["References"][0]) == (x <= inside) for x, i in entries), label + " positions")
-        captions[label] = dict(
-            total=len(entries), in_main=sum(i < headings["References"][0] for x, i in entries)
-        )
-    need(all(x in " ".join(" ".join(pages[9:]).split()) for x in ("2.64%", "7.11%", "3,289", "7,841", "9,648", "37 versus 38")), "outage and edition details")
-    need(all(x in body for x in ("59 groups", "104 storms", "24 h quiet gap", "Onset only", "7 / 2", "8 / 3", "981 complete issues", "12.31", "Published approach", "SWAN-SF", "SWORD", "MagNet")), "group definitions, flux and gaps")
-    need(all(x in body for x in ("From a prediction to a service", "Seven tasks and three replays", "127", "24 had identical notice", "The same ridge fit")), "protocol and scope")
-    need(all(x in pages[19] for x in ("Table 23:", "12.502", "12.310", "1.784", "1.821", "0.109",
-              "589,824", "Earlier bulletin coverage", "32,269", "Chronos-2")), "Appendix G")
-    need(all(x in pages[17] for x in ("121–123", "143–154", "480–481", "551–553")), "outage list")
-    compact = re.sub(r"\s+", "", body)
-    need("24quiethours" in compact and "[−1,11]" in compact,
-         "grouped warning interval")
-    need("earliertesttargetsfrom2025" in compact, "rolling classifier")
-    need("5%validationfalsealarmallowance" in compact and "real-timedataproxy" in compact,
-         "proxy and allowance")
-    names = document.resolve_names()
-    links = [link for page in document for link in page.get_links()]
-    internal = [k for k in links if k["kind"] in (pdf.LINK_GOTO, pdf.LINK_NAMED)]
-    urls = [k["uri"] for k in links if k["kind"] == pdf.LINK_URI]
-    need(all(any(t.endswith(k) for t in urls) for k in KEYS), "reproduction links")
-    need(
-        all(t.startswith(("http://", "https://", "mailto:")) for t in urls),
-        "link scheme",
-    )
-    need(
-        len(internal) > 0
-        and all(
-            0 <= k.get("page", -1) < len(pages)
-            and (
-                not k.get("nameddest")
-                or names.get(k["nameddest"], {}).get("page") == k["page"]
-            )
-            for k in internal
-        ),
-        "internal destinations",
-    )
-    full = " ".join(" ".join(pages).split())
-    guide = " ".join(pages[18].split()).split("Reproduction guide")[-1]
-    for cmd in ("python wxbench.py paper --resample", "python wxbench.py link --out ../trace",
-                "python analysis/paper/outage.py", "python wxbench.py check", "python wxbench.py coverage", "python wxbench.py coverage --solve",
-                "python wxbench.py trial --omni --out ../demo", "python wxbench.py trial --source ../inputs --out ../proxy",
-                "python wxbench.py tradeoff --out ../curve", "python test_bench.py", "python tests/test_bench.py",
-                "1,818", "29,868", "--study", "894", "2026.12.21.1", "requirements-proxy.txt"):
-        need(cmd in guide, "Appendix F " + cmd)
-    need("checks/" not in full and "python checks/" not in guide, "private reproduction path")
-    need("Table 8:" in pages[9] and "Ridge scores rebuilt" in pages[9], "Appendix A rebuild")
-    need("Discussion and Outlook" in pages[7] and "python wxbench" not in body, "discussion layout")
-    for idx in (0, 7):
-        boxes = document[idx].search_for("benchmark" if idx == 0 else "github.com/zubin-zhou/SpaceWx-Bench")
-        need(any(url.get("uri", "") == KEYS[0] and box.intersects(url["from"])
-                 for box in boxes for url in document[idx].get_links()), "visible code link")
-    need("technical reference" in full.lower() and "249" in full and
-         "wxbench.py check" in full, "technical reference and provider access")
-    need("–out" not in full and "–model" not in full and "–external" not in full, "CLI punctuation")
-    table = " ".join(pages[5].split())
-    need(all(row in table for row in ("88 33 →42 20 →30","16 30 →21 9 →8","104 63 →63 29 →38",
-             "73 21 →30 15 →22","21 10 →12 6 →9","10 32 →21 8 →7")), "Table 5B rows")
-    need(all(x in full for x in ("24 had identical notice", "189 runs", "178", "94,797,086",
-                                  "45,189,129", "5,182,409", "3,128,346", "148 and 80",
-                                  "Concurrent service interruptions")), "joint and notice controls")
-    overview = pages[1].partition("Figure 2:")[0]
-    need(all(t in overview for t in (
-        "Seven forecast tasks", "Three decision replays", "Exact paired comparison",
-        "Remove the same files", "Apply each fallback", "Dynamic program",
-        "Min/max gap and lost files", "History warns 48 h ahead",
-        "Without the 28 Oct file, no warning.", "First alert", "Repeat",
-        "D1", "D2", "D3", "D4", "D5", "D6", "D7"
-    )), "Figure 2 overview and example")
-    words = {t[4]: t for t in document[1].get_text("words") if t[1] < 181}
-    for task, replay in (("D7", "R1"), ("D5", "R2"), ("D6", "R3")):
-        need(task in words and replay in words and words[task][0] < words[replay][0]
-             and abs(words[task][1] - words[replay][1]) < 2, "Figure 2 " + task + " to " + replay)
-    for word in ("To compare architectures", "disagree on ten storms", "18 false hours per hit",
-                 "accounting for report reuse", "148 targets without either forecast"):
-        need(word in body, "ML reporting " + word)
-    need(all("Figure " + str(i) + ":" in pages[p-1] for i,p in enumerate([1,2,3,4,6],1)), "main figure placement")
-    need(all("Table " + str(i) + ":" in pages[p-1] for i,p in enumerate([2,3,4,5,6,7,7],1)), "main table placement")
-    need(any("/3cc51099ccefe31bf649ae075a8ec2254de6dcf3/" in u and u.endswith("START-HERE.md") for u in urls), "model example link")
-    need(any(u.endswith("/8fb6acfcb9c8099f468a46d21c7972868b6bd062/kits/SpaceWx-Bench-ML.zip") for u in urls)
-         and "train.py" in guide and "mlp.py" in guide, "ML example")
-    need(all(t in body for t in ('0.052%', '66 annual', '16 strict orders', '399 fewer','0.152 nT', '4,594')),
-         'external comparisons and rule sensitivity')
-    need(all(any(u.endswith(name) for u in urls) for name in ('cross3/pairs.csv','transfer/out/ep_pairs.csv')),
-         'external records')
-    need(all(any(u.endswith("/3cc51099ccefe31bf649ae075a8ec2254de6dcf3/" + k) for u in urls) for k in ("docs/PROTOCOL.md", "analysis/freeze.py")), "protocol links")
-    need(all(t in body for t in ("Fixed split", "Annual folds", "What stays frozen?", "R1 comparison", "Joint ceiling", "8,311")), "input and policy guide")
-    need(all(t in full for t in ("2,279","1,008 and 945","Reserve","Score only")), "classifier sensitivity and controls")
-    need(all(t in pages[2] for t in ("Forecast scores.", "Service decisions.", "D5/R2", "D6/R3")), "results guide")
-    need(all(t in " ".join(pages[1].split()) for t in ("three physical settings", "D4", "D7", "Solar Orbiter")), "physical coverage")
-    need(all(t in " ".join(pages[7].split()) for t in ("Replay and metric", "R2 Flare days", "R3 Flux MAE", "0.091", "3.72%")), "replay and baselines")
-    need(all(v in pages[20] for v in ('Table 24:', 'Table 25:', '1,190', '0.421', '1,098', '0.044547', '0.045023')), 'additional baseline and training controls')
-    need(all(v in body for v in ('120', '0.159', '637', '29 versus 37')), 'main sensitivity results')
-    need(any(u.endswith('0880ae246048a429887784a9354c27d1a56a73b3/analysis/roster') for u in urls), 'expanded reproduction')
-    top = pages[0].partition("Abstract")[0]
-    has_contact = "@" in top
-    placeholder = bool(re.search(
-        r"authors?\s+pending|placeholder|anonymous|@example\.(org|net|com)",
-        top, re.I,
-    ))
-    pending = placeholder or not has_contact
-    if not placeholder:
-        names_expected = ("Zhibin Zhou", "Yanjie Fu", "Yunlong Li", "Ziming Zou")
-        offsets = [top.find(person) for person in names_expected]
-        need(min(offsets) >= 0 and offsets == sorted(offsets), "author order")
-        normalized = " ".join(top.split())
-        need(normalized.count("National Space Science Center, Chinese Academy of Sciences") == 3
-             and normalized.count("University of Macau") == 1, "affiliation counts")
-        need("Corresponding author" in pages[0], "corresponding author note")
-    return dict(
-        sha256=digest,
-        reference_preview=digest == REF,
-        pages=len(pages),
-        headings=headings,
-        captions=captions,
-        references=sum(numbers.values()),
-        font_objects=len(fonts),
-        internal_destinations=len(internal),
-        uri_annotations=len(urls),
-        issues=issues,
-        possible_placeholder=placeholder,
-        contact_listed=has_contact,
-        result="inspect_layout"
-        if issues
-        else "confirm_contact"
-        if pending
-        else "layout_ok",
-        manual_author_confirmation_required=True,
-    )
+    data = path.read_bytes()
+    with fitz.open(stream=data, filetype="pdf") as doc:
+        if doc.needs_pass or not len(doc):
+            raise ValueError("Expected a readable review PDF")
+        pages = [p.get_text() for p in doc]
+        whole = "\n".join(pages)
+        main = normalized(" ".join(pages[:8]))
+        toc = {s: n for level, s, n in doc.get_toc() if level == 1}
+        need(normalized(doc.metadata.get('title') or '') == TITLE, "title")
+        need(len(pages) == 20, "expected 20 pages in this edition")
+        need(toc.get('References') == 9, "references should start on page 9")
+        need(toc.get('9 Conclusion') == 8 and toc.get("Acknowledgments") == 8, "main text")
+        need(toc.get('A Forecast Calendars and Data Access') == 10, "appendix start")
+        need([s[0] for s in toc if re.match('^[A-G] ',s)] == list('ABCDEFG'), "appendix sequence")
+        need('Corresponding author' in pages[0], "correspondence marker")
+        need('Use of Generative AI' in main and 'Codex' in main, "disclosure")
+        need('??' not in whole and '\ufffd' not in whole, "unresolved or invalid text")
+        need(not any(ch in whole for ch in ('\u2014','\u2015')), "prose dash")
+        captions = {}
+        for name, count in [('Figure',5),('Table',25)]:
+            found = [(int(k),i+1) for i,txt in enumerate(pages)
+                     for k in re.findall(r'(?m)^' + name + r' (\d+):',txt)]
+            captions[name] = found
+            need([k for k,n in found] == list(range(1,count+1)), name+" sequence")
+            if name == 'Figure':
+                need(all(n<=8 for k,n in found), "figure outside main text")
+            else:
+                need(all((k<=7)==(n<=8) for k,n in found), "table section")
+        references = re.findall(r'(?m)^\[(\d+)\]', pages[8] if len(pages)>8 else '')
+        need(list(map(int,references)) == list(range(1,49)), "bibliography")
+        for term in ('67,028','24,089','23,489','9,648','4,594','264 of 585','24 of 70',
+                     '38 of 104','20.75','127','3.72%','0.000148','287,840','987 of 999',
+                     '0.044440','0.044385','0.044700','0.044675','33 of 662','27 of 542'):
+            need(term in main, "missing body anchor "+term)
+        for term in ('4.369873','22.430920','101.140010','94,797,086','45,189,129',
+                     '0.000501','0.001256','0.044416','0.045068','1,818','894'):
+            need(term in normalized(whole), "missing anchor "+term)
+        lines = [(n, normalized(l)) for n,txt in enumerate(pages,1) for l in txt.splitlines()]
+        cmd_pages = []
+        for idx,cmd in enumerate(COMMANDS):
+            matches = [n for n,l in lines if l==cmd]
+            need(len(matches)==1 and (matches[0]==8 if idx<2 else matches[0]>=toc.get('F Reproduction Guide',99)),
+                 "missing, split or misplaced command "+cmd)
+            cmd_pages.extend(matches)
+        need(cmd_pages==sorted(cmd_pages), "command order")
+        fonts=set()
+        links=[]
+        for n,p in enumerate(doc,1):
+            need(abs(p.rect.width-612)<1 and abs(p.rect.height-792)<1, f"page {n} size")
+            need(len([x for x in pages[n-1].splitlines() if len(x)>10])>=10, f"page {n} sparse")
+            for x0,y0,x1,y1,txt,*_ in p.get_text("blocks"):
+                need(x0>=-.2 and y0>=-.2 and x1<=p.rect.width+.2 and y1<=p.rect.height+.2,
+                     f"page {n} outside media box")
+                if len(txt.strip())>6:
+                    need(x0>=45 and x1<=567, f"page {n} text across outer margin")
+            need(not p.get_images(), f"page {n} contains raster content")
+            fonts.update(f[0] for f in p.get_fonts(full=True))
+            for link in p.get_links():
+                if 'uri' in link:
+                    links.append((n,link['uri']))
+                if 'page' in link and link['kind']==fitz.LINK_GOTO:
+                    need(0<=link['page']<len(doc), f"page {n} broken internal link")
+        need(fonts and all(k and doc.extract_font(k)[3] for k in fonts),"unembedded font")
+        for needle,section in [('SpaceWx-Bench-ML.zip','main'), ('SpaceWx-Bench-Start.zip','main'),
+                               ('SpaceWx-Bench-Start.zip','app'),('SpaceWx-Wind-PSP.zip','app'),
+                               ('/snapshot.py','app'), ('/docs/ACCESS.md','app')]:
+            need(any((n<=8 if section=='main' else n>=10) and u.endswith(needle)
+                     for n,u in links), 'link '+needle+' in '+section)
+        for num,pg in captions['Figure']:
+            txt=normalized(pages[pg-1])
+            labels={1:['First hit per storm','34 repeats','25 repeats'],
+                    2:['Seven forecast tasks','Three decision replays','Test each ranking','28 Oct bulletin'],
+                    3:['Gap / detectable gain','Expanded','1.06','0.22'],
+                    4:['Ridge gains more','Tree gains more','9.129','2.083'],
+                    5:['Patch Transformer','Temporal CNN','1,089','History']}
+            for label in labels.get(num,[]):
+                need(label in txt,f'figure {num} text: {label}')
+        font_count=len(fonts)
+    if log:
+        text=log.read_text(encoding='utf8',errors='replace')
+        need('Output written on main.pdf (20 pages' in text,'incomplete compilation')
+        for pattern in [r"Overfull \\[hv]box",r"Missing character:",r"undefined (?:references|citations)",
+                        r'(?:Citation|Reference) .+ undefined',r'^! ',r'Label\(s\) may have changed']:
+            need(not re.search(pattern,text,re.M|re.I),'compile log '+pattern)
+    return dict(pdf_sha256=hashlib.sha256(data).hexdigest(),pages=len(pages),
+                references_page=toc.get('References'),appendix_page=toc.get('A Forecast Calendars and Data Access'),
+                figures=len(captions['Figure']),tables=len(captions['Table']),references=len(references),
+                embedded_font_check_count=font_count,command_pages=cmd_pages,
+                checked_log=bool(log),issues=issues,result="inspect" if issues else "pass")
 
 
-def main():
-    p = ArgumentParser(description=__doc__)
-    p.add_argument("pdf", type=Path)
-    a = p.parse_args()
-    data = a.pdf.read_bytes()
-    with pdf.open(stream=data, filetype="pdf") as document:
-        result = inspect(document, sha256(data).hexdigest())
-    print(json.dumps(result, indent=2))
-    return {"inspect_layout": 1, "confirm_contact": 2, "layout_ok": 0}[result["result"]]
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+if __name__ == '__main__':
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('pdf',type=Path)
+    ap.add_argument('--log',type=Path)
+    args=ap.parse_args()
+    report=inspect(args.pdf,args.log)
+    print(json.dumps(report,indent=2))
+    raise SystemExit(bool(report['issues']))

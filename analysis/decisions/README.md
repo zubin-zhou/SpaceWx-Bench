@@ -34,7 +34,7 @@ The NumPy solver uses a backward scan on the local tables to recompute both extr
 
 From the current package root run **python analysis/decisions/notice.py** with Python 3.11. This joins the storm and peak records by onset, separates first warnings from repeat hits, and compares notice only on shared hits.
 
-For the optional interruption scenarios in Appendix E.4, first [prepare a proxy study](../warnings/README.md) using the 154 registered inputs. From the root run **python analysis/decisions/notice.py --repo . --study ../proxy/study**. The [missing-file lists](joint_files.csv) describe fixed scenarios. This check requires the local proxy study and cannot estimate actual outage rates.
+For the optional interruption scenarios in Appendix E.3, first [prepare a proxy study](../warnings/README.md) using the 154 registered inputs. From the root run **python analysis/decisions/notice.py --repo . --study ../proxy/study**. The [missing-file lists](joint_files.csv) describe fixed scenarios. This check requires the local proxy study and cannot estimate actual outage rates.
 
 ## Follow one storm
 
