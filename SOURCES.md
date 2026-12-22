@@ -1,5 +1,8 @@
 # License, provenance and attribution
 
+[Frozen inputs and credits](docs/SNAPSHOT.md) apply to the separate Wind and Parker Solar Probe archive. The MIT code license does not cover the observations.
+
+
 For the current Kp selection study and warning explorer, retain the [specific attribution record](experiments/choice/CREDIT.md). Credit GFZ Helmholtz Centre for Geosciences, GFZ Data Services, J. Matzka and colleagues and the contributing observatories for [Kp](https://doi.org/10.5880/Kp.0001) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Scheduled bins, Kp ≥ 5 labels and events are transformed from those data. Credit NOAA SWPC and NCEI, Iowa State University's Iowa Environmental Mesonet, NASA SPDF and upstream OMNI and Kyoto Dst providers. These forecasts are historical replays. A second archive is evidence about retained versions of the same product. No receiver log is available.
 
 For shared bulletin outages, Kp probability forecasts, D2 state and onset experiments and the accompanying figures, retain the [linked study credits](experiments/linked/CREDIT.md), [paper notice](paper/CREDIT.txt) and [forecast and observation terms](experiments/support/scoring/RIGHTS.md). The numeric model weights support scientific checks. Original observations and individual D2 forecasts are not included in the linked study. Public timing scenarios are retrospective.

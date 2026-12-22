@@ -1,5 +1,8 @@
 # SpaceWx-Bench
 
+**Rebuild Wind offline.** The [frozen input guide](docs/SNAPSHOT.md) covers all 219 Wind files and eight Parker Solar Probe files. Run **python snapshot.py --cache ../observations** from this checkout.
+
+
 **Train your own PyTorch model** with the [ML download](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip) and [three-step guide](ml/README.md). Start with prepared D7 arrays, then score the same model on forecasts and warnings. For all seven tasks, follow the [local data setup](ml/README.md#prepare-all-seven-tasks).
 
 [Compare two models](ml/README.md#can-the-test-calendar-separate-your-models) on the same calls, with paired intervals and detectable gains.
@@ -55,7 +58,7 @@ Each storm counts once. At the same validation allowance, History reached 12 sto
 | Recompute outage bounds | [Solve the two-run case](START-HERE.md#2-choose-a-question) | Bundled records and NumPy 2.2.6 |
 | Evaluate a model or CSV | [Forecast adapter](examples/example.py) · [Warning adapter](analysis/warnings/example.py) · [Walkthrough](START-HERE.md#3-bring-a-predictor) | D4–D7 and the OMNI trial run offline with NumPy |
 | Refit the historical proxy | [Verify provider editions](analysis/history/REBUILD.md) | 154 external inputs and [proxy dependencies](docs/requirements/proxy.txt) |
-| Rebuild D1–D3 | [Start with D2](docs/ACCESS.md) | 16 provider files for D2 alone, 249 for all three tasks plus two bundled trajectory tables |
+| Rebuild D1–D3 | [Start with D2](docs/ACCESS.md) | 16 provider files for D2 alone, 22 remaining across D1–D3 with the optional snapshot |
 
 The offline OMNI trial and the historical proxy use different data feeds. Compare your model with a reference on the **same feed, dates and alert rule**. The [data card](docs/DATA_CARD.md) explains coverage and source restrictions.
 

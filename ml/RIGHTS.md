@@ -1,5 +1,8 @@
 # Source decisions for the ML download
 
+The separate [Wind and PSP snapshot](../docs/SNAPSHOT.md) covers Wind, MFI and SPC under their own terms. It is outside the ML download and does not authorize sharing other cached observations.
+
+
 MIT covers project code. Keep this notice with the arrays. No agency endorses the benchmark. All reconstructions are for historical research. Do not describe transformed numbers as official products. The download contains only D7 arrays and candidate inputs, software, metadata and checksums. The separately verified [starter](https://github.com/zubin-zhou/SpaceWx-Bench/blob/a0db4c3e9f5b9711be271503390149b9873192ee/SOURCES.md) retains its own notices and research fixtures. Local generation does not grant permission to republish.
 
 ## Included numerical fields
