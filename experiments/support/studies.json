@@ -29,15 +29,29 @@
     "analysis/roster/scores.csv",
     "analysis/roster/services.csv",
     "analysis/roster/summary.csv",
-    "analysis/roster/training.py"
+    "analysis/roster/training.py",
+    "snapshot.py",
+    "kits/SpaceWx-Wind-PSP.zip",
+    "docs/SNAPSHOT.md",
+    "docs/snapshot.csv"
   ],
   "renames": {
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
     "docs/requirements/scalar.txt": "requirements-scalar.txt"
   },
-  "manifest": "c7650903891fa653b8d9b93b318e3d908b66b2a29a1d4a5b0a07af229c015c7e",
+  "manifest": "c0ded3ebbd9b0d5289c1f240ee7f8ad45f9a668e7a5a4964e467958462747344",
   "edits": {
     "README.md": [
+      [
+        5395,
+        5538,
+        "| Rebuild D1–D3 | [Start with D2](docs/ACCESS.md) | 16 provider files for D2 alone, 249 for all three tasks plus two bundled trajectory tables |\n"
+      ],
+      [
+        16,
+        220,
+        ""
+      ],
       [
         5979,
         6103,
@@ -65,6 +79,11 @@
       ]
     ],
     "SOURCES.md": [
+      [
+        38,
+        199,
+        ""
+      ],
       [
         12943,
         13608,
@@ -141,6 +160,16 @@
       ]
     ],
     "docs/ACCESS.md": [
+      [
+        3818,
+        4693,
+        "**Provenance and use.** The proxy includes 46 monthly ISWA responses for each of quicklook Dst, solar wind plasma and magnetic field. These are historical research inputs. The OMNI2 Dst status in the source guide applies to a different series. Check [WDC Kyoto's rules](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html), including prior contact for publications or presentations using quicklook Dst, and [NASA CCMC's ISWA publication guidance](https://ccmc.gsfc.nasa.gov/tools/ISWA/). Credit the [OMNI and COHO products](https://omniweb.gsfc.nasa.gov/html/citing.html) and retain the access date. Archive the exact editions privately with the receipts and record the release used. For public results share code, source credits, checksums and aggregate scores. Do not include observations in a code release.\n"
+      ],
+      [
+        45,
+        209,
+        ""
+      ],
       [
         2605,
         2659,
@@ -2848,6 +2877,13 @@
         10801,
         10888,
         "    docs = {r[\"doc\"]: r for r in read(ex / \"radio/data/documents.csv\")}\n"
+      ]
+    ],
+    "ml/RIGHTS.md": [
+      [
+        39,
+        235,
+        ""
       ]
     ]
   }
