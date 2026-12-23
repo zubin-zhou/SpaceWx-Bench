@@ -1,6 +1,6 @@
 from common import *
 assert P('kin.npz').is_file(), 'Prepare the proxy study with kprep.py first'
-f=dict(np.load('kin.npz')); x=gpu(f['x']);opt=gpu(f['opt']);y=gpu(f['y']);idx=torch.as_tensor(f['index'],device='cuda',dtype=torch.long)
+f=dict(np.load('kin.npz')); x=gpu(f['x']);opt=gpu(f['opt']);y=gpu(f['y']);idx=torch.as_tensor(f['index'],device=device,dtype=torch.long)
 class Net(nn.Module):
  def __init__(self):
   super().__init__()
@@ -18,13 +18,13 @@ def predict(net,a,z):
 def run(src,seed):
  tag='K'+src+str(seed)
  if P(tag+'.json').exists():return
- rng=reset(seed);t=time.monotonic();net=Net().cuda();z=gpu(f['Q' if src=='B' else src])
- if src=='B':z.zero_()
+ rng=reset(seed);t=time.monotonic();net=Net().to(device);z=gpu(f['Q' if src=='B' else src])
+ if src=='B':z=torch.zeros_like(z)
  optimizer=torch.optim.AdamW(net.parameters(),lr=.002,weight_decay=.01)
  states={};vals=[];preds=[];options=[]
  for ep in range(1,17):
   net.train()
-  for j in torch.as_tensor(rng.permutation(len(y)),device='cuda').split(256):
+  for j in torch.as_tensor(rng.permutation(len(y)),device=device).split(256):
    optimizer.zero_grad(set_to_none=True);loss=nn.functional.binary_cross_entropy_with_logits(net(x[j],z[j]),y[j]);loss.backward()
    nn.utils.clip_grad_norm_(net.parameters(),1,error_if_nonfinite=True);optimizer.step()
   if ep in (4,8,16):
@@ -38,8 +38,8 @@ def run(src,seed):
      np.testing.assert_allclose(pr,pr[i][inv.ravel()],atol=1e-6);pr[:]=pr[i][inv.ravel()]
    vals.append(float(np.mean((pp[f['code']==1]-f['v'])**2)))
    preds.append(pp);options.append(oo)
- check=Net().cuda()
+ check=Net().to(device)
  for ii,(ep,state) in enumerate(states.items()):
   check.load_state_dict(state);np.testing.assert_allclose(predict(check,x,z),preds[ii],atol=1e-6)
  save(tag,dict(val=vals,seconds=time.monotonic()-t,seed=seed,params=sum(p.numel() for p in net.parameters())),states,pred=np.stack(preds),options=np.stack(options),ids=f['ids'])
-for k in sys.argv[1:]:run(k[0],int(k[1:]))
+for k in [arg for arg in sys.argv[1:] if arg!="--accelerator"]:run(k[0],int(k[1:]))

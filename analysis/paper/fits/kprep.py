@@ -17,7 +17,7 @@ tab=np.c_[c.b,c.h]; x=norm(tab)
 k=z['index'];opt=x[k].copy();opt[:,0]=(z['thirds']-np.nanmean(c.b[tr]))/np.nanstd(c.b[tr]);opt[:,2]=0
 assert np.allclose(opt[c.b[k]==z['thirds']],x[k][c.b[k]==z['thirds']])
 data=dict(x=x,opt=opt,index=k,ids=z['ids'],code=c.code,y=c.train,v=c.valid)
-for src,ref in [('Q',[29,38]),('A',[22,16])]:
+for src,ref in [('Q',[29,30]),('A',[22,16])]:
  raw=d[src][ix];_,v,n,bz,_=raw.transpose(2,0,1);bs=np.maximum(-bz,0)
  seq=np.dstack([raw,bs,v*bs/1000,n*(v/400)**2]);data[src]=norm(seq)
  with warnings.catch_warnings():

@@ -19,7 +19,7 @@ for j,(ax,k,name) in enumerate(zip(axes,['','LightGBM','TCN','Patch'],['Ridge','
  ax.set_xlim(0,2500);ax.set_ylim(0,54)
  ax.set_xticks([0,1200,2400]);ax.set_yticks([0,20,40])
  ax.tick_params(length=0,pad=2,colors='#415974',labelleft=not j)
- ax.axvline(1089,color='#8498a8',lw=.68,ls=(0,(2,2)),zorder=0)
+ ax.axvline(1077,color='#8498a8',lw=.68,ls=(0,(2,2)),zorder=0)
  ax.set_axisbelow(True);ax.grid(axis='y',color='#d4e1e7',lw=.55)
  for m,(col,ls,mk) in zip('BR',style):
   z=d[k+m]; assert sorted(z)==list(range(25,256))

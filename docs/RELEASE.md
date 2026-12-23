@@ -12,7 +12,7 @@
 
 Use Python 3.11. Add `--json` to a doctor command for the full list of unmet prerequisites. If an input differs, preserve the registered digest. Recover the exact edition from an authorized source, or label the evaluation as using another version.
 
-**Edition 2026.12.21.1.** Match the edition printed in Appendix F to the version in [CITATION.cff](../CITATION.cff). Use the starter linked in that PDF. For an exact copy, compare the ZIP SHA-256 with the entry for **kits/SpaceWx-Bench-Start.zip** in **experiments/support/SHA256SUMS** in the linked checkout. An extracted starter also has its own SHA256SUMS. Keep the ZIP alongside your receipts.
+**Edition 2026.12.23.1.** Match the edition printed in Appendix F to the version in [CITATION.cff](../CITATION.cff). Use the starter linked in that PDF. For an exact copy, compare the ZIP SHA-256 with the entry for **kits/SpaceWx-Bench-Start.zip** in **experiments/support/SHA256SUMS** in the linked checkout. An extracted starter also has its own SHA256SUMS. Keep the ZIP alongside your receipts.
 
 Run **python wxbench.py paper** from the root. Look for D3 DLinear 97.739 km/s (rounded), 264 of 585 open comparisons and 24 shared LSTM events. With NumPy 2.2.6, **python wxbench.py paper --resample** also reconstructs the 24-hour storm grouping in Table 5C. For the one-fit example, see [D7 to R1](../START-HERE.md#3-bring-a-predictor).
 
@@ -53,7 +53,7 @@ The MIT license covers software. Provider-specific terms apply to data and deriv
 | D5 and R2 | Packaged evaluation records | SWPC outlooks, edited and scientific flare catalogs. Specify the label source. |
 | D6 and R3 | Packaged evaluation records | SWPC radio reports and observation providers. Preserve measurement and forecast attribution. |
 
-The [edition and recovery guide](ACCESS.md) explains all 251 checks. The [observation-history analysis](../analysis/history/README.md) additionally uses NASA CCMC ISWA archives of SWPC solar wind products, quicklook Dst from Kyoto and historical OMNI2. Its summary check uses the released tables. Rebuilding those measurements requires the corresponding input editions and provider terms.
+The [edition and recovery guide](ACCESS.md) explains all 251 checks. The [observation-history analysis](../analysis/history/README.md) additionally uses NASA CCMC ISWA archives of SWPC solar wind products, and Kyoto provisional Dst from OMNI2. Its summary check uses the released tables. Rebuilding those measurements requires the corresponding input editions and provider terms.
 
 Follow [source notices](../SOURCES.md), [forecast and verification terms](UPDATE-SOURCES.md) and [task-specific records](access.json) before redistributing. Keep restricted files and local paths private.
 

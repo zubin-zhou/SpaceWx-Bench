@@ -71,12 +71,12 @@ def inspect(path, log=None):
                 need(all((k<=12)==(n<=8) for k,n in found), "table section")
         references = re.findall(r'(?m)^\[(\d+)\]', pages[8] if len(pages)>8 else '')
         need(list(map(int,references)) == list(range(1,55)), "bibliography")
-        for term in ('67,028','24,089','23,489','9,648','4,594','264 of 585','24 of 70',
-                     '38 of 104','20.75','127','3.72%','0.000148','287,840','987 of 999',
+        for term in ('67,028','24,089','23,489','9,648','13 storms','264 of 585','24 of 70',
+                     '104 storms','20.75','127','3.72%','0.000148','287,840','535 times',
                      '0.044440','0.044385','0.044700','0.044675','33 of 662','27 of 542'):
             need(term in main, "missing body anchor "+term)
         for term in ('4.369873','22.430920','101.140010','94,797,086','45,189,129',
-                     '0.000501','0.001256','0.044416','0.045068','1,818','894'):
+                     '0.000442','0.001139','0.044416','0.045003','1,359','894'):
             need(term in normalized(whole), "missing anchor "+term)
         lines = [(n, normalized(l)) for n,txt in enumerate(pages,1) for l in txt.splitlines()]
         cmd_pages = []
@@ -111,11 +111,11 @@ def inspect(path, log=None):
                      for n,u in links), 'link '+needle+' in '+section)
         for num,pg in captions['Figure']:
             txt=normalized(pages[pg-1])
-            labels={1:['29 storms','38 storms','34 repeats','25 repeats'],
+            labels={1:['29 storms','30 storms','35 repeats','26 repeats'],
                     2:['Schedule forecasts','Replay decisions','Remove shared files','28 Oct','First hit'],
                     3:['Gap / threshold','87 entries','120 entries','1.06','0.22'],
                     4:['13 input contrasts','5 pass Holm correction','Larger gain for LightGBM above zero, ridge below','9.129','2.083','Flux outlook','History length','Kp updates'],
-                    5:['Patch Transformer','Temporal CNN','1,089','History']}
+                    5:['Patch Transformer','Temporal CNN','1,077','History']}
             for label in labels.get(num,[]):
                 need(label in txt,f'figure {num} text: {label}')
         font_count=len(fonts)

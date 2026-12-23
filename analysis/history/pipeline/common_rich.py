@@ -33,6 +33,9 @@ def verify_clock(file):
 
 def clockload():
     verify_clock('clock.npz')
+    with np.load('hourly.npz') as data:
+        if 'product' not in data or str(data['product'])!='P' or not np.array_equal(data['Q'][:,0], data['A'][:,0]):
+            raise ValueError('Rebuild the historical study with registered provisional Dst.')
     return Obj(**dict(np.load('clock.npz')))
 
 

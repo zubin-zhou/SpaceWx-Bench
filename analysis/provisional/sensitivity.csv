@@ -1,0 +1,6 @@
+model,hits,false_h,remain7,old_lost
+R,30,894,7,0
+neutral,22,771,0,10
+removeDst,20,672,0,13
+removeWind,31,1023,4,3
+removeDrive,33,1020,7,2

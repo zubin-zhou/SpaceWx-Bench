@@ -81,9 +81,9 @@ The [control](../analysis/freeze.py) reproduces the 2025 and 2026 classifiers, t
 
 | Proxy ridge | Annual H / F | Frozen H / F | Changed alerts on intact calls |
 |---|---|---|---|
-| Bulletin | 29 / 1089 | 29 / 1089 | 0 |
-| History | 38 / 1077 | 38 / 1077 | 0 |
-| Probability | 24 / 984 | 23 / 1008 | 36 |
-| Both | 30 / 936 | 29 / 945 | 15 |
+| Bulletin | 29 / 1077 | 29 / 1080 | 1 |
+| History | 30 / 894 | 30 / 897 | 1 |
+| Probability | 25 / 1035 | 24 / 1095 | 37 |
+| Both | 30 / 894 | 30 / 897 | 1 |
 
-If the reserve were used on every paired test call, three Bulletin and four History flags would change, all on quiet targets. Their bulletin predictions never use the classifier. Thus file losses cannot change the comparison between the two classifier schedules for storm hits, although they may do so for false hours and utility. This retrospective sensitivity check does not test a new calendar.
+If the reserve were used on every paired test call, seven Bulletin and six History flags would change, all on quiet targets. Their bulletin predictions never use the classifier. Thus file losses cannot change the comparison between the two classifier schedules for storm hits, although they may do so for false hours and utility. This retrospective sensitivity check does not test a new calendar.

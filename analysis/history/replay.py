@@ -130,9 +130,9 @@ def decisions(policies, parts):
     return """<h2>Where did the extra hits come from?</h2>
 <p>One storm can cover several three-hour intervals. An interval can receive alerts at both leads.
 In each row, add the two leads and subtract the overlap to get the last column.</p>""" + leads + """
-<p>Across both leads, positive alerts fell from 84 to 80. Repeats fell from 23 to 14,
-so coverage rose from 61 to 66 distinct positive intervals. The two leads covered 15 of the same storms for Bulletin
-and 13 for History. A storm earns one hit if any alert for it arrives at least 12 hours before onset.</p>
+<p>Both leads reach 15 of the same storms for Bulletin and 12 for History.
+A storm earns one hit if any alert for it arrives at least 12 hours before onset.</p>
+
 <h2>Which inputs would you keep?</h2>
 <p>All four services use the outlook and lead time. Fusion adds a probability derived from measurements.
 History adds 24 hours of observations. The fourth service uses both additions.</p>
@@ -144,8 +144,8 @@ History adds 24 hours of observations. The fourth service uses both additions.</
 <div class="scroll"><table id="options"><thead><tr><th>Service</th><th>Hits</th><th>False h</th>
 <th>Brier</th><th>Gain vs Bulletin (h)</th></tr></thead><tbody>""" + "".join(body) + """</tbody></table></div>
 <p>Gain = credit × extra hits − extra false hours. The comparison uses fixed thresholds and the same
-104 storms. At 8.2 h History ties Bulletin. At 18 h History ties the service with both additions, which covers 31 storms
-with 951 false hours. The crossing is 15 h in 2025 and 25.5 h in 2026. These are descriptive comparisons
+104 storms. History covers six more storms than Bulletin and saves 45 false hours.
+These are descriptive comparisons
 of four services. A policy that never warns is outside this comparison.</p>
 <script>
 (function () {
@@ -221,8 +221,8 @@ a{color:#00685f}code{overflow-wrap:anywhere}p{max-width:80ch}@media print{detail
 <b>{agg['history']} of {agg['events']}</b> storms. The outlook and lead time alone (Bulletin) detected {agg['bulletin']}.
 Across the same 9,648 forecast calls, Brier loss rose from {agg['bulletin_brier']:.6f} to {agg['history_brier']:.6f}.</p>
 {dates}
-<p>At 48 hours of credit per hit, {delta} extra hits minus {agg['delta_false_h']} extra false hours give
-<b>{agg['delta_u48']} net hours</b>. Compared with Bulletin, History breaks even at {agg['delta_false_h']/delta:.1f} hours per extra hit.
+<p>At 48 hours of credit per hit, {delta} extra hits and {-agg['delta_false_h']} fewer false hours give
+<b>{agg['delta_u48']} net hours</b>.
 These are values assigned in the replay, distinct from hours of advance notice.</p>
 {decisions(options, parts)}
 <h2>Advance notice on the {len(added)} added storms</h2>
@@ -236,7 +236,7 @@ The two events on 21 April 2025 begin at 12:00 and 18:00. Select a group to show
 <footer><p><b>What was recomputed?</b> The paired hits, issue times and notice distribution use
 <code>notice.csv</code>. The overlap calculation uses <code>lead_decomposition.csv</code>. The false hours and Brier losses come from <code>services.csv</code>.
 All four services use the same fallback when an outlook is missing. The joint validation cap was 127 negative
-targets. Bulletin used 111 and History 126. The proxy uses archived operational streams, without receipt logs.</p>
+targets. Bulletin used 111 and History 127. The proxy pairs SWPC wind with retrospective provisional Dst.</p>
 <p>Run <code>python analysis/history/replay.py --out storms</code> from the package root to regenerate this report
 and export its tables. See <code>analysis/history/REBUILD.md</code> to fit models from the registered files.
 Credit NOAA SWPC, NASA SPDF and CCMC, WDC Kyoto and GFZ with the contributing observatories.

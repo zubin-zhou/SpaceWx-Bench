@@ -1,6 +1,6 @@
 # From 24-hour probabilities to timely storm warnings
 
-This study uses a joint ceiling with strict thresholds. For the matched validation allowance and event counts in the main comparison, start with the [decision analysis](../decisions/README.md).
+This study uses strict thresholds under a joint ceiling. For the matched validation comparison, see [the primary replay](../decisions/README.md).
 
 ## Reconstruct the 104 storm warnings
 
@@ -10,15 +10,15 @@ Open [the offline event report](index.html) in a browser after extracting the pa
 python analysis/history/replay.py --out storms
 ~~~
 
-Open **storms/index.html** and change the number of false alarm hours you would accept per extra detection. At 8.2 hours History and Bulletin tie. At 18 hours History and the model using both additions tie for first place among four fixed services. At 48 hours History leads. This changes the value assigned to a hit and keeps forecasts and thresholds fixed.
+Open **storms/index.html** to compare the four services at different values of a warning, holding forecasts and thresholds fixed.
 
-**allocation.csv** separates repeated alerts for one interval from repeated detections of one storm. **policies.csv** reports hits, false hours and differences from Bulletin in each window and overall. For a credit c the gain is c times delta_hits minus delta_false_h. **events.csv** and **summary.csv** retain the original Bulletin and History comparison.
+The lead overlap table counts each storm once even when both leads issue an alert.
 
- Start with 21 April 2025 at noon UTC. Of 17 storms gained over Bulletin, 12 received more than 24 hours of notice. The replay also lost two. Event identities, counts, issue times and notice come from the released storm records. The report uses stored false hours and Brier losses. [Rebuild from observations](REBUILD.md) to repeat model fitting. Open events.csv to see both warning times on every storm. A zero denotes no timely warning. The summary file separates windows before pooling.
+On 30 October 2025 at 09 UTC, examine which lead gives the first warning.
 
 ## Read the crossing under strict cutoffs
 
-Compare Q, Ridge, all, any in [services](data/services.csv). Relative to B, the gains in hours are **c − 33** for S (Fusion), **8c + 3** for SR (both additions) and **15c − 123** for R (History). R gains seven hits at 126 additional false hours over SR. The ratio is 18 in the pooled replay, 15 in 2025 and 25.5 in 2026. These are observed ratios. The 95% intervals in Table 5 compare each option with Bulletin at 48 hours of credit. They do not estimate uncertainty in the crossing.
+With proxy wind and the joint ceiling, ridge History covers 30 storms at 897 false hours and Bulletin covers 24 at 942. Matching the validation counts changes the comparison to 30 versus 29.
 
 ## Check all study tables
 
@@ -32,11 +32,11 @@ The check recomputes differences, Holm adjustments, event counts, file budgets a
 
 ## Follow one comparison
 
-In [the forecast table](data/brier.csv), filter to **Q, Ridge, all, 24**. Moving from B to R raises Brier loss from 0.044416 to 0.045068. [The warning table](data/services.csv) uses both leads, the shared fallback and validation cutoffs. With **rule = any**, the same change increases timely hits from 23 to 38 and false hours from 954 to 1,077. Crediting each hit with 48 hours gives a difference of 15 × 48 − 123 = **597 hours**. This is a scoring convention.
+In [the forecast table](data/brier.csv), select Q, Ridge, all, 24. Brier loss rises from 0.044416 to 0.045003. [The warning table](data/services.csv) combines both leads and applies the reserve.
 
-- [Each storm](data/notice.csv) has hours of notice by system. Zero means no timely hit. Compare **Q_Ridge_B** and **Q_Ridge_R** on **2025-04-21 at 12 UTC** (0 and 48 h) and **2026-06-05 at 12 UTC** (21 and 0 h). The [lead counts](data/lead_decomposition.csv) give 20 + 18 − 15 = 23 and 23 + 28 − 13 = 38 distinct storms. Two lead forecasts can cover the same storm.
-- [Validation cutoffs](data/thresholds.csv) permit 127 distinct negative intervals across both leads. B used 111 and R used 126. In the [scalar control](data/scalar_control.csv), S and R both used 126. R gained 14 hits at a cost of 90 false hours, a utility gain of 582 hours with a paired 95% interval of [261, 909].
-- [Time intervals](data/event_effects.csv) vary the composition of days. [Shared outage ranges](data/linked_bounds.csv) fix the observed storms and vary the missing files. Against B the smallest attainable hit gains for R were six in 2025 and one in 2026. The corresponding utility minima were 210 and 24 hours, optimized separately.
+- [Storm notices](data/notice.csv) give hours of notice. Zero means no timely alert.
+- [Validation cutoffs](data/thresholds.csv) permit 127 distinct quiet targets. B uses 111. R and S each use 127. In the [scalar control](data/scalar_control.csv), R gains five hits and saves 138 false hours relative to S.
+- [Time intervals](data/event_effects.csv) vary the composition of days. [Shared outage ranges](data/linked_bounds.csv) fix the observed storms and vary the missing files. Against B the smallest attainable hit gains for R were +1 in 2025 and −2 in 2026. The corresponding utility minima were 69 and −54 hours, optimized separately.
 
 The starter command **try_forecast.py --replay** demonstrates a different comparison. It runs a bulletin model against Fusion with the registered inputs. The history comparison above adds external observations and refits the downstream models.
 
@@ -45,7 +45,7 @@ The starter command **try_forecast.py --replay** demonstrates a different compar
 | Key | Meaning |
 |---|---|
 | A | Registered hourly OMNI2 records |
-| Q | Archived SWPC primary wind and field streams plus Kyoto quicklook Dst. The measurement classifier retains its original annual training. The downstream models, fallback and thresholds are recalibrated using the proxy history |
+| Q | Archived SWPC plasma and field plus provisional Kyoto Dst from OMNI2. Q is the proxy slot in the code. |
 | AQ | Keep the A fits and thresholds, switch only the test inputs to Q |
 | Q1 | Keep the Q fits and thresholds, add an hour of delay at test time |
 | B, S, R, SR | Bulletin and lead alone, with a measurement probability, with 24 hours of history, or with both |
@@ -61,7 +61,7 @@ Training uses 2023 and selection uses 2024. The test windows cover February–De
 | Does history lower loss? | [Twelve gains](data/gains.csv) compare B with R and S with SR within model families. Positive values mean lower loss with history. [Six source contrasts](data/source_change.csv) take Q minus A for the S and R gains against B. Each family uses its own Holm adjustment. The main span is 28 days. One source contrast passes only at 56 days |
 | Is the gain model-specific? | [Input changes](data/inputs.csv) and [interactions](data/interaction.csv) give LightGBM gain minus ridge gain in each task's units. The panels overlap. Five of 13 differences pass adjustment, including two of the five with opposite signs. Three come from the same D6 dates |
 | Does an alert improve? | [Event differences](data/event_effects.csv) compare with the within-product bulletin ridge. Positive saved_h means less false time. [Source differences](data/source_event_change.csv) compare these relative changes across products. Both use 3,000 paired circular 27-day resamples within windows |
-| How sensitive is that result? | [Post hoc utility tests](data/event_family.csv) use 20,000 draws and Holm across 12 comparisons. Here false_h is *added* false time. [Conditional controls](data/conditional.csv) use 5,000 draws each. The two permutations preserve observed alarm counts within bulletin strata. They are diagnostics, not deployable systems |
+| How sensitive is that result? | [Utility tests](data/event_family.csv) use 20,000 draws. None of the 12 contrasts passes Holm correction. [Conditional controls](data/conditional.csv) use 5,000 draws each. |
 | Can file loss reverse an advantage? | [Witnesses](data/linked_witnesses.csv) index [files](data/linked_files.csv) from zero within windows. Loss is capped at 5% in up to two runs, split at calendar gaps. Window budgets are separate. The 56 ranges were checked after seeing the intact results |
 | What does the solver add? | [Pair bounds](data/method_pairs.csv) and [method summary](data/methods.csv) use the original 11 services, 55 pairs per window. Ind, basic, span and segment are lower and upper bounds. Greedy records attainable examples. Minimum is exact. Times and peak memory are saved measurements. [Reverse checks](data/reverse_dp.csv) count independent interval verifications across R1–R3 |
 

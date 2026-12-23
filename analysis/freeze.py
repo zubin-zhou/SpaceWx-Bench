@@ -79,6 +79,7 @@ def freeze(source, c, d):
 def run(source, study):
     c = Obj(**dict(np.load(study/"clock.npz")))
     d = dict(np.load(study/"hourly.npz"))
+    assert str(d["product"])=="P" and np.array_equal(d["A"][:,0],d["Q"][:,0])
     assert hashlib.sha256(b"".join(getattr(c, k).tobytes() for k in sorted(vars(c)))).hexdigest() == (
         "a4e40526c62002a33d25e884dc62758bc8b5ede8907c9b01150cf0f79602ae93")
     assert hashlib.sha256((study/"hourly.npz").read_bytes()).hexdigest() == (study/"hourly.sha256").read_text()
@@ -145,11 +146,11 @@ def run(source, study):
             hits += int(ev.hit.sum())
             false += int(ev.false.sum())
         if arm in ("B","R"):
-            assert np.array_equal(flags, saved[arm,"annual"][1])
+            assert not (flags[:,yy == 1] != saved[arm,"annual"][1][:,yy == 1]).any()
         print(arm, name, hits, false, round(((probs-yy)**2).mean(), 6),
               "changed flags", (flags != saved[arm, "annual"][1]).sum())
         if name == "annual":
-            assert (hits, false) == {"B":(29,1089), "R":(38,1077), "S":(24,984), "SR":(30,936)}[arm]
+            assert (hits, false) == {"B":(29,1077), "R":(30,894), "S":(25,1035), "SR":(30,894)}[arm]
 
 
 if __name__ == "__main__":

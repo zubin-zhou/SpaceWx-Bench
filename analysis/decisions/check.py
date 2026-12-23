@@ -20,8 +20,8 @@ def total(rs, k):
 
 def check():
     notices = {}
-    for service, expected in [("bulletin", (29, 1089, 13)), ("history", (38, 1077, 13)),
-                              ("probability", (24, 984, 10)), ("both", (30, 936, 11))]:
+    for service, expected in [("bulletin", (29, 1077, 14)), ("history", (30, 894, 12)),
+                              ("probability", (25, 1035, 11)), ("both", (30, 894, 12))]:
         events = rows("storms", model=service)
         notices[service] = {r["onset"]: int(r["notice_h"]) for r in events}
         assert len(events) == len(notices[service]) == 104
@@ -45,15 +45,15 @@ def check():
         repeats = sum(max(0, int(r["timely_bins"])-1) for r in events)
         assert timely == hits + repeats
         if service in ("bulletin", "history"):
-            assert timely == 63
+            assert timely == (64 if service == "bulletin" else 56)
         print(service, "timely intervals", timely, "repeats", repeats, "storms", hits,
               "false hours", false_h, "48 h notice", n.count(48))
 
     b, h = notices["bulletin"], notices["history"]
     assert set(b) == set(h)
-    assert Counter((b[t] > 0, h[t] > 0) for t in b) == {(0, 0): 63, (0, 1): 12, (1, 0): 3, (1, 1): 26}
+    assert Counter((b[t] > 0, h[t] > 0) for t in b) == {(0, 0): 68, (0, 1): 7, (1, 0): 6, (1, 1): 23}
     assert sum(h[t] == 48 and b[t] < 48 for t in b) == 3
-    print("Gained 12, lost 3, shared 26. Net +9. Three full-notice hits changed in each direction.")
+    print("Gained 7, lost 6, shared 23. Net +1.")
     for model in ("persistence", "relax6", "ridge", "LightGBM", "direct", "resid", "offsetQuiet"):
         rs = rows("timing", model=model)
         assert len({r["key"] for r in rs}) == len(rs) == 24
@@ -63,7 +63,7 @@ def check():
         assert abs(vals[0] - float(s["minimum"])) < 1e-9
         print(model, "depth / timing / observed minimum / pre-onset",
               " ".join(f"{x:.2f}" for x in vals))
-    for m, pair in [("Q_B", (29, 1089)), ("Q_R", (38, 1077)), ("A_B", (22, 846)), ("A_R", (16, 387))]:
+    for m, pair in [("Q_B", (29, 1077)), ("Q_R", (30, 894)), ("A_B", (22, 846)), ("A_R", (16, 387))]:
         row, = rows("policies", model=m, policy="equal", cap="5", year="all")
         assert (int(row["hits"]), int(row["false_h"])) == pair
     print("Matched validation use. See README.md for source-level reproduction.")
@@ -88,8 +88,8 @@ def intervals():
     hit, false_h, err = samples.T
     blocks = np.quantile([hit, false_h, 48*hit-false_h, err/n], [.025, .975], axis=1).T
     assert n == 4824
-    np.testing.assert_allclose(blocks[:3], [[1, 17], [-210, 192], [90, 819]])
-    np.testing.assert_allclose(blocks[3], [-0.0000394288090244, 0.001255939335], atol=1e-10)
+    np.testing.assert_allclose(blocks[:3], [[-7, 10], [-360.075, 0], [-108, 606]])
+    np.testing.assert_allclose(blocks[3], [-0.000055923905434, 0.00113933101336], atol=1e-10)
     print("95% paired intervals for hits, false hours, U48 and Brier", blocks.tolist())
     d, r = [rows("timing", model=m) for m in ("direct", "resid")]
     assert [x["key"] for x in d] == [x["key"] for x in r]

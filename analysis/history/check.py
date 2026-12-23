@@ -41,8 +41,8 @@ def model(r):
 
 def editions():
     files = rows("input_manifest")
-    assert len(files) == len({r["file"] for r in files}) == 154
-    assert sorted(Counter(r["product"] for r in files).values()) == [16, 46, 46, 46]
+    assert len(files) == len({r["file"] for r in files}) == 108
+    assert sorted(Counter(r["product"] for r in files).values()) == [16, 46, 46]
     annual = rows("annual")
     assert len(annual) == 8 and sum(int(r["reissued"]) for r in annual) == 20792
     assert all(r["available"] < r["cutoff"] and float(r["max_error"]) == 0 for r in annual)
@@ -84,7 +84,7 @@ def probabilities():
                 assert float(r["lo"]) < 0 < float(r["hi"])
         passed = holm(changes, 6)
         assert [(r["family"], r["arm"]) for r in passed] == (
-            [("Ridge", "S")] if span == "56" else [])
+            [("TCN", "S")] if span == "56" else [])
         for r in changes:
             args = r["family"], "B", r["arm"]
             close(gain("Q", *args) - gain("A", *args), r["gain"])
@@ -152,7 +152,8 @@ def events():
         base = (r["product"], "Ridge", "B"), *k[1:]
         f = int(svc[base]["false_h"]) - int(svc[k]["false_h"])
         a, b = notices[k], notices[base]
-        pairs = list(zip(a, b, strict=True))
+        assert len(a) == len(b)
+        pairs = list(zip(a, b))
         added = sum(y == 0 < x for x, y in pairs)
         lost = sum(x == 0 < y for x, y in pairs)
         dh = added - lost
@@ -168,13 +169,13 @@ def events():
         f = int(svc[rich]["false_h"]) - int(svc[base]["false_h"])
         assert (h, -f, 48 * h - f) == ints(r, "net_hits saved_h u48_change")
         if (q, *rich[1:]) == ("Q", "any", "all"):
-            assert (h, f, 48 * h - f) == (14, 90, 582)
-            assert (float(r["u48_change_lo"]), float(r["u48_change_hi"])) == (261., 909.)
-            assert all(int(thresholds[k[0]]["used"]) == 126 for k in (base, rich))
+            assert (h, f, 48 * h - f) == (5, -138, 378)
+            assert all(abs(float(r[k])-v)<1e-8 for k,v in zip(("u48_change_lo","u48_change_hi"), (65.925,702.075)))
+            assert all(int(thresholds[k[0]]["used"]) == 127 for k in (base, rich))
     assert len(comparisons) == 36
     example = {r["onset"]: ints(r, "Q_Ridge_B Q_Ridge_S Q_Ridge_R")
                for r in rows("notice") if r["rule"] == "any"}
-    assert example["2025-04-21T12:00:00Z"] == (0, 0, 48)
+    assert example["2025-04-21T12:00:00Z"] == (0, 0, 0)
     assert example["2026-06-05T12:00:00Z"] == (21, 21, 0)
     for r in rows("source_event_change"):
         def observed(src):
@@ -186,21 +187,21 @@ def events():
     for r in family:
         h, f, u = ints(effects[model(r), "any", "all"], "net_hits saved_h u48_change")
         assert (h, -f, u) == ints(r, "hits false_h delta_u48")
-    assert {model(r) for r in holm(family, 12)} == {
-        ("Q", "Ridge", "R"), ("Q", "Ridge", "SR")}
+    assert not holm(family, 12)
+
     assert ints(effects[("Q", "Ridge", "R"), "any", "all"],
-                "added lost saved_h u48_change") == (17, 2, -123, 597)
-    assert ints(effects[("Q", "Ridge", "R"), "first", "all"], "net_hits") == (9,)
-    assert ints(effects[("Q", "Ridge", "R"), "quiet24", "all"], "net_hits") == (8,)
+                "added lost saved_h u48_change") == (9, 3, 45, 333)
+    assert ints(effects[("Q", "Ridge", "R"), "first", "all"], "net_hits") == (4,)
+    assert ints(effects[("Q", "Ridge", "R"), "quiet24", "all"], "net_hits") == (4,)
     by_lead = {(r["model"], r["leads"]): r for r in rows("lead_decomposition")}
-    for arm, expected in (("B", (20, 18, 15)), ("R", (23, 28, 13))):
+    for arm, expected in (("B", (20, 19, 15)), ("R", (18, 24, 12))):
         h24, h48, joint = [int(by_lead[arm, k]["hits"]) for k in ("24", "48", "joint")]
         assert (h24, h48, h24 + h48 - joint) == expected
         assert ints(by_lead[arm, "joint"], "hits false_h u48") == ints(
             svc[("Q", "Ridge", arm), "any", "all"], "hits false_h u48")
     assert all(int(r["draws"]) == 5000 for r in rows("conditional"))
-    print("R1 warnings  23 to 38 hits (+17, -2), +123 false hours, +597 utility hours")
-    print("Lead union   20 + 18 - 15 = 23 and 23 + 28 - 13 = 38")
+    print("R1 joint ceiling: 24 to 30 hits (+9, -3), -45 false hours, +333 utility hours")
+    print("Lead union   20 + 19 - 15 = 24 and 18 + 24 - 12 = 30")
     return svc
 
 
@@ -240,10 +241,10 @@ def outages(svc):
         a = svc[model(r), "any", yr]
         b = svc[(r["product"], "Ridge", "B"), "any", yr]
         assert ends[0] <= int(r["intact"]) == int(a[col]) - int(b[col]) <= ends[1]
-    for yr, limits in zip(YEARS, [(6, 11, 210, 489), (1, 6, 24, 264)], strict=True):
+    for yr, limits in zip(YEARS, [(1, 6, 69, 336), (-2, 3, -54, 171)]):
         assert tuple(reached[("Q", "Ridge", "R"), obj, yr][side] for obj in ("H", "U")
                      for side in ("low", "high")) == limits
-    print("Shared loss  +6 to +11 hits in 2025 and +1 to +6 in 2026, 112 endpoints checked")
+    print("Shared loss  +1 to +6 hits in 2025 and -2 to +3 in 2026, 112 endpoints checked")
     return legal
 
 

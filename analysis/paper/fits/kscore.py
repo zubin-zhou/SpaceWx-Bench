@@ -10,7 +10,8 @@ def write(fn,rows):
   w=csv.DictWriter(fh,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 f=dict(np.load('kin.npz'));v=f['code']==1;te=f['code']==2
 arms={};choices={}
-for arm in 'BQA':
+sources = 'QA' if '--with-omni' in sys.argv else 'Q'
+for arm in 'B'+sources:
  data=[]
  for s in [17,43,101]:
   tag='K'+arm+str(s);meta=json.loads(P(tag+'.json').read_bytes())
@@ -54,7 +55,7 @@ def stress(p,L,R,src):
     def val(o):return int((o.hit if hit else o.false).sum())
     assert val(ee[1])-val(ee[0])==val(o2)-val(o1)+dif
     ends.append(dict(src=src,year=p.year,runs=runs,metric=metric,side=side,delta=val(ee[1])-val(ee[0]),B=val(ee[0]),H=val(ee[1]),files=' '.join(p.files[i] for i in lost)))
-for src in 'QA':
+for src in sources:
  fb=np.load('ref'+src+'.npz')['fallback']
  for si,seed in enumerate(['ensemble',17,43,101]):
   both=[arms[arm][si] for arm in ('B',src)]
@@ -95,4 +96,4 @@ for src in 'QA':
     print(res);stats.append(res)
 for k,items in [('scores',scores),('events',events),('endpoints',ends),('cut',calib)]:write('k'+k,items)
 dump('kstats',stats)
-assert len(events)==208 and len(ends)==32
+assert len(events)==104*len(sources) and len(ends)==16*len(sources)

@@ -1,12 +1,12 @@
 # SpaceWx-Bench: A Benchmark for Space Weather Forecasts and the Warnings They Support
 
-[Read the paper (PDF)](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/11c1f21ac19b9d677f84114789c81c14ae39291d/kits/SpaceWx-Bench-Start.zip) · [Run a model](../START-HERE.md#3-bring-a-predictor) · [Verify the edition](../docs/RELEASE.md)
+[Read the paper (PDF)](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Run a model](../START-HERE.md#3-bring-a-predictor) · [Verify the edition](../docs/RELEASE.md)
 
 The paper has eight pages of main text, one page of references and eleven pages of appendices. The PDF links to the frozen code revision 11c1f21a.
 
 ## Verify the main comparison
 
-Use edition **2026.12.21.1** of the checkout or starter with Python 3.11. Run these commands in the root, one directory above this guide in the repository. They use bundled records and the standard library.
+Use edition **2026.12.23.1** of the checkout or starter with Python 3.11. Run these commands in the root, one directory above this guide in the repository. They use bundled records and the standard library.
 
 ~~~sh
 python wxbench.py doctor
@@ -16,10 +16,10 @@ python analysis/decisions/notice.py
 
 | What to check | Expected result |
 |---|---|
-| First warnings vs. repeat hits | Both services hit 63 intervals. Bulletin covers 29 storms and History covers 38. |
-| Event identity | 12 short storms gain a warning and three storms lose one. |
-| Advance notice | Of the 26 storms caught by both, 24 have equal notice and two have later notice with History. |
-| False alerts | 1,089 versus 1,077 test hours at the same validation allowance of 127 quiet targets. |
+| First warnings vs. repeat hits | Bulletin reaches 29 storms in 64 timely intervals. History reaches 30 in 56. |
+| Event identity | Seven short storms gain a warning and six storms lose one. |
+| Advance notice | Of 23 shared storms, 21 receive equal notice and two receive less with History. |
+| False alerts | 1,077 versus 894 test hours at the same allowance of 127 quiet validation targets. |
 
 To inspect the example in Figure 2, find **30 October 2025 at 09:00 UTC** in [the storm records](../analysis/decisions/storms.csv). One bulletin supports both the first hit and a repeat. Removing it eliminates the warning.
 
@@ -33,7 +33,7 @@ python wxbench.py link --out ../trace
 python analysis/paper/outage.py
 ~~~
 
-The first command repeats the D1–D3 paired tests and computes the Table 5C interval. Requiring 24 quiet hours between groups leaves 59 groups and a difference of +5 [−1, 11]. The second follows a single ridge model through 4,840 D7 predictions at 24 hours, 4,824 matched targets, and 9,648 R1 calls. Only 630 missing-outlook calls use fallback. The retrospective OMNI result is 21 storms and 744 false hours. The third command reproduces a 2025 reversal from 23 vs 16 to 15 vs 18 under the strict ceiling in Table 7B.
+The first command repeats the D1–D3 paired tests and computes the Table 5C interval. Requiring 24 quiet hours between groups leaves 59 groups and a difference of +2 [−3, 8]. The second follows a single ridge model through 4,840 D7 predictions at 24 hours, 4,824 matched targets, and 9,648 R1 calls. Only 630 missing-outlook calls use fallback. The retrospective OMNI result is 21 storms and 744 false hours. The third command reproduces a 2025 reversal from 23 vs 16 to 15 vs 18 under the strict ceiling in Table 7B.
 
 ## Locate the evidence
 
@@ -53,14 +53,14 @@ The first command repeats the D1–D3 paired tests and computes the Table 5C int
 
 ## Understand the bounds
 
-With NumPy 2.2.6, `python wxbench.py coverage --solve` recomputes the paired two-run range. On the observed dates, History leads by **1 to 12 storms** when both services lose the same bulletins in at most two runs per year, up to 5% of files. With four runs, a feasible outage leaves Bulletin with 28 storms and History with 26. The positive two-run lower bound persists in 199 of 999 date resamples. This fraction measures sensitivity to the mix of storms.
+With NumPy 2.2.6, `python wxbench.py coverage --solve` recomputes the shared two-run range of −6 to +5 storms. With four runs the minimum is −9, attained by a replay covering 29 versus 20 storms.
 
 ## Version and data scope
 
-[Fixed checkout cited in the PDF](https://github.com/zubin-zhou/SpaceWx-Bench/tree/11c1f21ac19b9d677f84114789c81c14ae39291d)
+[Fixed checkout cited in the PDF](https://github.com/zubin-zhou/SpaceWx-Bench/tree/main)
 
 The starter includes the [paper checks](../analysis/paper/README.md), offline warning records and example predictors. The [download page](../kits/README.md) gives the full ZIP digest. If an upstream archive changes, see [what can still be reproduced](../docs/ACCESS.md#if-verification-stops).
 
-You can solve the Table 7A bounds offline. Refitting the proxy or replaying the joint interruptions in Appendix E.3 requires [154 provider inputs](../analysis/history/REBUILD.md). The offline OMNI example uses another feed. Keep its comparisons separate.
+You can solve the Table 7A bounds offline. Refitting the proxy or replaying the joint interruptions in Appendix E.3 requires [108 provider inputs](../analysis/history/REBUILD.md). The offline OMNI example uses another feed. Keep its comparisons separate.
 
 [Figure scripts](../analysis/tradeoffs/README.md) · [PDF layout report](layout.json) · [Supporting technical protocols](Protocols.pdf) · [Credits](../SOURCES.md)

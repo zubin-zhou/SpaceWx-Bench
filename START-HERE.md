@@ -23,10 +23,10 @@ Both commands use the standard library. The first checks readiness. The second r
 
 | Service | Timely intervals | Repeats | Storms warned (of 104) | Test false hours |
 |---|---:|---:|---:|---:|
-| Bulletin | 63 | 34 | 29 | 1,089 |
-| History | 63 | 25 | 38 | 1,077 |
+| Bulletin | 64 | 35 | 29 | 1,077 |
+| History | 56 | 26 | 30 | 894 |
 
-**Why do the counts differ?** Each storm contributes at most one hit. History reaches 12 storms missed by Bulletin and loses three that Bulletin reached. A warning counts when it comes at least 12 hours before onset. Coverage and lead time answer different questions.
+**Why do the counts differ?** Each storm contributes at most one hit. History reaches seven storms missed by Bulletin and loses six that Bulletin reached. A warning counts when it comes at least 12 hours before onset. Coverage and lead time answer different questions.
 
 To inspect a case, filter [storms.csv](analysis/decisions/storms.csv) to the same onset for **bulletin** and **history**. Start with 30 October 2025. A positive **timely_bins** value means the storm was covered. Compare **notice_h** only for shared hits. Join [episodes.csv](analysis/decisions/coverage/episodes.csv) by **onset** for storm intensity. Divide **peak_thirds** by three for peak Kp.
 
@@ -36,7 +36,7 @@ For a breakdown by duration, peak Kp and notice on shared storms, run `python an
 
 | Goal | Command after setup | What to check |
 |---|---|---|
-| Recompute the two-run bounds (Table 7A) | `python wxbench.py coverage --solve` | On the observed dates the range is +1 to +12 storms. The lower bound stays positive in 199 of 999 date resamples. |
+| Recompute the two-run bounds (Table 7A) | `python wxbench.py coverage --solve` | On the observed dates the range is −6 to +5 storms. The lower bound stays positive in 0 of 999 date resamples. |
 | Explore validation rules and costs (Figure 5) | `python wxbench.py tradeoff --out ../curve` | Open **../curve/report.html** to compare false hours and coverage. |
 | Score the D7 reference (Table 2) | `python wxbench.py run --tasks D7 --out ../trial` | **../trial/run/primary.csv** reports Brier loss 0.044440 on 4,840 targets at 24 h. |
 | Test the R1 model interface on bundled OMNI | `python wxbench.py trial --omni --out ../demo` | **../demo/verified.json** checks model and CSV agreement. The example predicts 23 storms at 894 false hours. |
@@ -49,7 +49,7 @@ Use **NumPy 2.2.6** for these four paths. Install it once with `python -m pip in
 
 ### Trace one fit through D7 and R1
 
-Use **retrospective OMNI** for this offline example. For the historical proxy comparison of 29 versus 38 storms use **coverage** in section 1. Run in the directory containing wxbench.py.
+Use **retrospective OMNI** for this offline example. For the historical proxy comparison of 29 versus 30 storms use **coverage** in section 1. Run in the directory containing wxbench.py.
 
 ~~~sh
 python -m pip install numpy==2.2.6
@@ -140,7 +140,7 @@ Copy the adapter outside the package before editing. Use only trusted Python fil
 
 ## 4. Rebuild from provider files
 
-Skip this step for saved alerts or the OMNI example. To fit on the historical proxy, check the 154 provider files before starting. See the [rebuild guide](analysis/history/REBUILD.md) for source versions and the [recovery options](docs/ACCESS.md#if-verification-stops) if the archive changed.
+Skip this step for saved alerts or the OMNI example. To fit on the historical proxy, check the 108 provider files before starting. See the [rebuild guide](analysis/history/REBUILD.md) for source versions and the [recovery options](docs/ACCESS.md#if-verification-stops) if the archive changed.
 
 ~~~sh
 python wxbench.py proxy --source ../inputs --audit ../inventory-proxy.json
@@ -153,13 +153,13 @@ python wxbench.py proxy --source ../inputs --fetch --audit ../retrieval-proxy.js
 python wxbench.py doctor proxy --source ../inputs
 ~~~
 
-**Already have D2?** Add `--reuse-d2 ../observations` to the proxy command to copy the 15 matching OMNI2 editions. Only 139 other inputs remain. Reuse works offline too. The helper checks up to three files at a time. Use `--workers 1` on a slow connection. [Rebuild both paths](docs/ACCESS.md#rebuild-both-paths) with a single Python environment.
+**Already have D2?** Add `--reuse-d2 ../observations` to the proxy command to copy the 15 matching OMNI2 editions. Only 93 other inputs remain. Reuse works offline too. The helper checks up to three files at a time. Use `--workers 1` on a slow connection. [Rebuild both paths](docs/ACCESS.md#rebuild-both-paths) with a single Python environment.
 
 The helper saves a file only after its digest matches. It never replaces a conflicting file. Retry interrupted requests with a new audit filename. For **different edition** or a provider revision, keep the newer copy separate and recover the registered version from an authorized archive. If that is impossible, report the refit as unavailable. You can still check the published event counts offline with `python wxbench.py coverage`.
 
 | Goal | Input and check | If a file is missing |
 |---|---|---|
-| Refit the R1 proxy | Put the 16 OMNI2 files and 138 compressed monthly responses in one folder. Run `python wxbench.py doctor proxy --source ../inputs`. | Match [these registered editions](analysis/history/data/input_manifest.csv) using the [rebuild guide](analysis/history/REBUILD.md). The monthly digest uses decompressed bytes. |
+| Refit the R1 proxy | Put the 16 OMNI2 files and 92 compressed monthly responses in one folder. Run `python wxbench.py doctor proxy --source ../inputs`. | Match [these registered editions](analysis/history/data/input_manifest.csv) using the [rebuild guide](analysis/history/REBUILD.md). The monthly digest uses decompressed bytes. |
 | Rebuild D1, D2 or D3 | Use `python wxbench.py doctor D2 --cache ../observations` with a parent folder containing D2. Substitute D1 or D3 as needed. | The [access guide](docs/ACCESS.md) covers all 249 provider files and two bundled trajectory tables. Start with D2 for a 16-file example. |
 
 Install [proxy requirements](docs/requirements/proxy.txt) or [D1–D3 requirements](docs/requirements/scalar.txt) in a separate environment for the selected route. With verified proxy inputs, run the following command from the full checkout or starter root.
@@ -172,9 +172,9 @@ Open **../proxy/verified.json**. Check that **feed** is **proxy**, then look und
 
 | Service key | Storms warned | False hours |
 |---|---:|---:|
-| Bulletin | 29 | 1,089 |
-| History | 38 | 1,077 |
-| User | 36 | 1,818 |
+| Bulletin | 29 | 1,077 |
+| History | 30 | 894 |
+| User | 32 | 1,359 |
 
 Use **coverage** for saved forecasts and **trial** to fit and replay the proxy services. See the [outage protocol](docs/PROTOCOL.md#what-makes-two-lost-files-consecutive) for the scheduled slots, archive gaps and independent count check.
 

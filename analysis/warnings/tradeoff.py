@@ -133,10 +133,10 @@ def compute(records, output):
                 print(label, int(mask.sum()), spans(caps, mask))
     main = next(r for r in curves if r["cap"] == MAIN)
     assert [main[k] for k in ("B_H", "H_H", "B_F", "H_F", "H_lo", "H_hi", "F_lo", "F_hi",
-                                "U48_lo", "U48_hi")] == [29, 38, 1089, 1077, 1, 17, -210, 192, 90, 819]
+                                "U48_lo", "U48_hi")] == [29, 30, 1077, 894, -7, 10, -360.075, 0, -108, 606]
     assert [(r["B_H"], r["H_H"], r["B_F"], r["H_F"]) for r in curves
             if r["design"] == "base" and r["cap"] in (25, 51, 127, 255)] == [
-                (9, 9, 192, 144), (16, 12, 471, 291), (29, 38, 1089, 1077), (46, 45, 2400, 2058)]
+                (9, 5, 192, 93), (16, 11, 471, 282), (29, 30, 1077, 894), (46, 45, 2295, 1848)]
     for r in curves:
         if r["cap"] == MAIN:
             print("{design:7s} lag={lag}h  H={B_H}/{H_H}  F={B_F}/{H_F}  "

@@ -27,7 +27,7 @@ def digest(file):
 
 def inputs(source):
     files = read(DATA / "input_manifest.csv")
-    assert len(files) == 154
+    assert len(files) == 108
     errors = []
     for r in files:
         file = source / r["file"]
@@ -42,8 +42,8 @@ def inputs(source):
     if errors:
         for file, reason in errors[:5]:
             print(file, reason)
-        sys.exit(f"Could not match {len(errors)} of 154 files. See data/input_manifest.csv.")
-    print("Matched all 154 historical inputs.", flush=True)
+        sys.exit(f"Could not match {len(errors)} of 108 files. See data/input_manifest.csv.")
+    print("Matched all 108 historical inputs.", flush=True)
 
 
 def compare(work, name, fields, metrics, generated=None):

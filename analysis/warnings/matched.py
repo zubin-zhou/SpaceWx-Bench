@@ -41,9 +41,7 @@ def load(path=None, study=None, add_history=False, omni=False):
 
         z, history = rebuild(study)
     else:
-        require(path and sha(path) == DIGEST, "Check the sealed local reference archive")
-        with np.load(path, allow_pickle=False) as f:
-            z = dict(f)
+        require(False, "Use --study with the registered OMNI2 Dst column. Legacy probability archives are incompatible.")
     for key in ("proxy", "fallback", *names):
         require(np.all((z[key] >= 0) & (z[key] <= 1)), "Invalid reference probability")
     parts = [split.train, split.val, split.test]
@@ -288,7 +286,7 @@ def main():
         "--study", type=Path, help="Private study from analysis/history/rebuild.py prepare"
     )
     src.add_argument(
-        "--archive", type=Path, help="Local sealed reference pack, if already available"
+        "--archive", type=Path, help="Retired. Use --study instead."
     )
     parser.add_argument(
         "--history", action="store_true", help="Append 48 history features for a Python predictor"

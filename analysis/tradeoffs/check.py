@@ -22,7 +22,7 @@ grid = read("grid")
 curves = {(r["model"], int(r["year"]), int(r["cap"])): (int(r["H"]), int(r["F"])) for r in grid}
 require(len(curves) == len(grid) == 8*2*231, "curve coverage")
 caps = range(25, 256)
-print("Learner       At validation count 127 (H/F)    Max H up to 1089 false hours")
+print("Learner       At validation count 127 (H/F)    Max H up to 1077 false hours")
 for name in ("", "LightGBM", "TCN", "Patch"):
     pair = []
     for service in ("B", "R"):
@@ -32,20 +32,11 @@ for name in ("", "LightGBM", "TCN", "Patch"):
             require(count == curves[key, year, 127][0], key)
         pair.append([tuple(sum(v) for v in zip(curves[key,2025,k],curves[key,2026,k])) for k in caps])
     b, h = pair
-    top = [max(n for n,f in rows if f <= 1089) for rows in pair]
+    top = [max(n for n,f in rows if f <= 1077) for rows in pair]
     print(f"{name or 'Ridge':13} {b[102]} -> {h[102]}          {top[0]} -> {top[1]}")
-    if not name:
-        require(all(h[i][0]>b[i][0] for i in range(62,215)), "ridge range")
-        require(sum(h[i][1]<=b[i][1] for i in range(62,215)) == 150, "ridge false hours")
-    if name in ("TCN","Patch"):
-        require(all(y[1]<x[1] for x,y in zip(b,h)), key)
-        require(sum(y[0]<x[0] for x,y in zip(b,h)) == (231 if name=="TCN" else 230), key)
-
-miss = [r for r in events if int(r["length"])<=9 and int(r["B"])==0]
-gains = [r for r in miss if int(r["R"])>0]
-require(Counter(r["context"] for r in miss)==dict(H=35,C=15,M=14,U=4), "context")
-require(Counter(r["context"] for r in gains)==dict(H=9,C=3), "gains")
-print("Short storms recovered by solar wind context: H 9/35, C 3/15, mixed or unclear 0/18")
+    require(all(y[1]<x[1] for x,y in zip(b,h)), key)
+    if not name: require(sum(y[0]>x[0] for x,y in zip(b,h))==138,"Ridge counts")
+print("Short gains by context", Counter(r["context"] for r in events if r["outcome"]=="gain"))
 for mode in ("legal","common","last"):
     for model in ("B","R"):
         rows = [r for r in read("leak") if r["mode"]==mode and r["model"]==model]

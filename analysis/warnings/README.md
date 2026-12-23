@@ -9,11 +9,11 @@ Choose **one** input source. Use Python 3.11 from the extracted starter or repos
 | Input | Command | Reference → example (storms / false hours) |
 |---|---|---|
 | Retrospective OMNI, included with NumPy 2.2.6 installed | python wxbench.py trial --omni --out ../demo | Bulletin 22 / 846 → 23 / 894 |
-| Historical proxy, [154 registered files](../history/REBUILD.md) in ../inputs | python wxbench.py trial --source ../inputs --out ../proxy | History 38 / 1077 → 36 / 1818 |
+| Historical proxy, [108 registered files](../history/REBUILD.md) in ../inputs | python wxbench.py trial --source ../inputs --out ../proxy | History 30 / 894 → 32 / 1359 |
 
 For the proxy run, install **python -m pip install -r docs/requirements/proxy.txt** in the checkout or **python -m pip install -r requirements-proxy.txt** in the extracted starter. A missing or revised input stops the run. For a new model, reuse the prepared inputs with **python wxbench.py trial --study ../proxy/study --model my_model.py --out ../mine**. Use only trusted model files.
 
-Open **verified.json**. The command scores a Python model, reverses 29,868 predictions and scores them again by CSV ID. Five result files must match. The proxy run also checks that losing the same files in at most four runs per year changes Bulletin versus History from 29 versus 38 to 28 versus 26. Find those file lists in four_run_minima and trace each affected storm in model/changes.csv. Keep the output private. For a single run or an external CSV, use [matched](#try-your-model-offline).
+Open **verified.json**. The command scores a Python model, reverses 29,868 predictions and scores them again by CSV ID. Five result files must match. The proxy run also checks that losing the same files in at most four runs per year changes Bulletin versus History from 29 versus 30 to 29 versus 20. Find those file lists in four_run_minima and trace each affected storm in model/changes.csv. Keep the output private. For a single run or an external CSV, use [matched](#try-your-model-offline).
 
 ## Try your model offline
 
@@ -62,15 +62,15 @@ python analysis/warnings/decision.py --out ../choices
 
 | Maximum runs per year | Event margin | Strictly positive / 999 | Utility margin at 48 h | Strictly positive / 999 |
 |---|---|---:|---|---:|
-| 2 | +1 to +12 | 199 | +93 to +627 | 298 |
-| 4 | −2 to +13 | 0 | −75 to +714 | 4 |
-| Unrestricted | −8 to +13 | 0 | −474 to +867 | 0 |
+| 2 | −6 to +5 | 0 | −81 to +429 | 43 |
+| 4 | −9 to +7 | 0 | −237 to +558 | 1 |
+| Unrestricted | −11 to +7 | 0 | −549 to +702 | 0 |
 
-**decision.py** compares the four proxy services with silence on intact dates. A hit earns c hours of credit and each alerted negative interval costs three hours. With equal weights, silence and History tie at 1077/38 hours per hit. At 48 hours per ordinary hit, valuing each Kp ≥ 7 event at 10.25 times that amount ties History and Bulletin. The crossover comes from one lost intense event among ten. See choices.csv for annual counts and envelope.csv for the optimal intervals. Boundary ties count for both services. These are illustrative values for the observed events.
+**decision.py** compares the four proxy services with silence. History breaks even at 29.8 false hours per storm. At 48 hours, weighting Kp ≥ 7 storms by six puts Bulletin ahead.
 
 ## Prepare private inputs once
 
-Obtain the [registered editions](../history/data/input_manifest.csv) following the [source and version guide](../history/REBUILD.md). Keep the 16 OMNI files and 138 monthly responses in one private folder. The same folder works for all entrants. The public ZIP omits those observations and individual proxy predictions. Use Python 3.11, NumPy 2.2.6, pandas 2.3.3, SciPy 1.15.3 and scikit-learn 1.7.2. If you completed the history prepare step, reuse that directory.
+Obtain the [registered editions](../history/data/input_manifest.csv) following the [source and version guide](../history/REBUILD.md). Keep the 16 OMNI files and 92 monthly responses in one private folder. The same folder works for all entrants. The public ZIP omits those observations and individual proxy predictions. Use Python 3.11, NumPy 2.2.6, pandas 2.3.3, SciPy 1.15.3 and scikit-learn 1.7.2. If you completed the history prepare step, reuse that directory.
 
 ~~~sh
 python analysis/history/rebuild.py prepare --source ../inputs --out ../study
@@ -81,10 +81,10 @@ The runner rebuilds only the required ridge and fallback fits. It checks all fou
 
 | Service | Events out of 104 | False hours | Hits at 48 h | Brier |
 |---|---:|---:|---:|---:|
-| Bulletin | 29 | 1,089 | 13 | 0.044683 |
-| Probability | 24 | 984 | 10 | 0.044769 |
-| History | 38 | 1,077 | 13 | 0.045184 |
-| Both | 30 | 936 | 11 | 0.045269 |
+| Bulletin | 29 | 1,077 | 14 | 0.044680 |
+| Probability | 25 | 1,035 | 11 | 0.044692 |
+| History | 30 | 894 | 12 | 0.045122 |
+| Both | 30 | 894 | 12 | 0.045121 |
 
 ## Rebuild the delay and allowance records
 
@@ -104,7 +104,7 @@ python wxbench.py matched --study ../study --model analysis/warnings/example.py 
 python wxbench.py matched --study ../study --history --out ../with_history
 ~~~
 
-The default ridge uses the measurement probability, forecast Kp in integer thirds and lead in hours. It should recover Probability. With --history it also sees 48 summary columns and should recover Both. To fit History alone, select columns 1 onward with --history. The [example](example.py) uses a smoothed Kp frequency and a fixed blend. It yields 36 hits and 1,818 false hours. It demonstrates the interface and was not selected to improve the score.
+The default ridge uses the measurement probability, forecast Kp in integer thirds and lead in hours. It should recover Probability. With --history it also sees 48 summary columns and should recover Both. To fit History alone, select columns 1 onward with --history. The [example](example.py) uses a smoothed Kp frequency and a fixed blend. It yields 32 hits and 1,359 false hours. It demonstrates the interface and was not selected to improve the score.
 
 Use only trusted model files. Implement candidates("D7") returning a dictionary of training functions. Each receives a partition with x, columns, issue, target, y and weight. Return a function that maps a batch without labels to one finite probability per row. Missing Kp on scheduled calls is NaN. The runner selects by Brier loss on all 5,312 validation calls, then applies the selected predictor to all eligible versions. Use only the current row's available inputs for each prediction. Multiple rows for one target may have different deadlines.
 

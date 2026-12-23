@@ -62,11 +62,11 @@ def verify():
     events = read("kevents", src="Q")
     require(len({z["onset"] for z in events}) == len(events) == 104, "Storm calendar")
     covered = [{r["onset"] for r in events if int(r[i]) >= 12} for i in "BH"]
-    require(list(map(len, covered)) == [29, 29] and len(set.intersection(*covered)) == 24, "LSTM events")
+    require(list(map(len, covered)) == [29, 26] and len(set.intersection(*covered)) == 21, "LSTM events")
     score = read("kscores", src="Q", pct=5, seed="ensemble")
     hours = [sum(int(x["false"]) for x in score if x["arm"] == i) for i in "BH"]
-    require(hours == [1089, 834], hours)
-    print("Table 6 | attention LSTM 29 and 29 storms, 24 shared | false hours", hours)
+    require(hours == [1074, 738], hours)
+    print("Table 6 | attention LSTM 29 and 26 storms, 21 shared | false hours", hours)
     for row in read("kbounds"):
         for key, side in [("low", "min"), ("high", "max")]:
             limits = read("kendpoints", src=row["feed"], metric=row["metric"], runs=row["runs"], side=side)
@@ -125,7 +125,7 @@ def grouped_intervals():
         observed = counts[row["group_start"]]
         np.testing.assert_array_equal(np.where(observed >= 12, observed, 0), expected)
     hits = np.array(list(counts.values())) >= 12
-    require(len(counts) == 59 and hits.sum(0).tolist() == [22, 27], "Group totals")
+    require(len(counts) == 59 and hits.sum(0).tolist() == [22, 24], "Group totals")
     by_day = {}
     for first, (b, h) in counts.items():
         date = first[:10]
@@ -140,8 +140,8 @@ def grouped_intervals():
         indices = ((starts[:, :, None] + np.arange(27)) % n).reshape(3000, -1)[:, :n]
         samples += delta[indices].sum(1)
     interval = np.quantile(samples, [.025, .975]).tolist()
-    require(interval == [-1.0, 11.0], "Group interval")
-    print("Table 5C | 24 h quiet gap | 59 groups | 22 -> 27 | paired 95% interval", interval)
+    require(interval == [-3.0, 8.0], "Group interval")
+    print("Table 5C | 24 h quiet gap | 59 groups | 22 -> 24 | paired 95% interval", interval)
 
 
 def resample():

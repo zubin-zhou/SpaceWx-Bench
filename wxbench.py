@@ -319,7 +319,8 @@ def export(a):
 def proxy_inventory(manifest):
     with manifest.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
-    need(len(rows) == len({r["file"] for r in rows}) == 154, "Unexpected proxy inventory")
+    need(len(rows) == len({r["file"] for r in rows}) == 108, "Unexpected proxy inventory")
+    need(all(r["file"].startswith(("omni2_", "m20", "p20")) for r in rows), "Unexpected proxy source")
     for item in rows:
         name = item["file"]
         need(name and Path(name).name == name and name not in (".", ".."), "Bad inventory path")
@@ -580,7 +581,7 @@ def main(argv):
         return
     p = argparse.ArgumentParser(description=__doc__, epilog="Also: template, validation-template, score, storm (D7 to R1), replay (R1-R3). See START-HERE.md.")
     sub = p.add_subparsers(dest="action", required=True)
-    q = sub.add_parser("proxy", help="Check 154 historical files offline or fetch missing copies on request")
+    q = sub.add_parser("proxy", help="Check 108 historical files offline or fetch missing copies on request")
     q.add_argument("--source", type=Path, required=True, help="Private flat folder for the proxy files")
     q.add_argument("--reuse-d2", type=Path, help="Copy matching files from D2 under this observation cache")
     q.add_argument("--workers", type=int, choices=(1, 2, 3), default=3, help="Maximum concurrent checks (default 3)")
@@ -590,7 +591,7 @@ def main(argv):
     q.add_argument("route", nargs="?", choices=("coverage", "solve", "omni", "proxy", *EXTERNAL),
                    default="coverage", help="Choose a workflow. The default checks the offline example.")
     source = q.add_mutually_exclusive_group()
-    source.add_argument("--source", type=Path, help="Flat folder with 154 proxy inputs")
+    source.add_argument("--source", type=Path, help="Flat folder with 108 proxy inputs")
     source.add_argument("--cache", type=Path, help="Parent of the D1, D2 or D3 input folder")
     q.add_argument("--json", action="store_true", help="List all issues in JSON for automation")
     sub.add_parser("link", help="Follow one fitted D7 predictor into R1 on OMNI")

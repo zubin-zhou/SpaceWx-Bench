@@ -54,6 +54,9 @@ def run(study, out, repo):
     sys.path[:0] = [str(repo), str(repo / "analysis/primary")]
     from spacewx.core import read
     from wx_metrics import join_leads, detect
+    with np.load(study/"hourly.npz") as hourly:
+        if "product" not in hourly or str(hourly["product"])!="P":
+            raise ValueError("A fresh proxy study with provisional Dst is required")
     files = study / "run"
     seal = study / "sealed.json"
     if seal.exists():

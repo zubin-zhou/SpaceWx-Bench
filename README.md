@@ -1,6 +1,8 @@
 # SpaceWx-Bench
 
-[Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/11c1f21ac19b9d677f84114789c81c14ae39291d/kits/SpaceWx-Bench-Start.zip) · [Add a model](START-HERE.md#3-bring-a-predictor) · [Reference scores](docs/LEADERBOARD.md) · [Data access](docs/ACCESS.md)
+[Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Add a model](START-HERE.md#3-bring-a-predictor) · [Reference scores](docs/LEADERBOARD.md) · [Data access](docs/ACCESS.md)
+
+**Prepare all external inputs.** Review [provider terms](docs/SNAPSHOT.md), then run `python snapshot.py --cache ../observations --all`. Repeat to resume. Add `--prepare ../training` after [installing dependencies](docs/SNAPSHOT.md) to build all seven tasks.
 
 **Rebuild Wind offline.** The [frozen input guide](docs/SNAPSHOT.md) covers all 219 Wind files and eight Parker Solar Probe files. Run **python snapshot.py --cache ../observations** from this checkout.
 
@@ -14,9 +16,9 @@
 Compare models and inputs on fixed dates across seven space weather tasks. Replay three decisions, trace a storm warning to its first alert and test both services under the same missing files.
 
 
-**Edition 2026.12.21.1** · [Verify your copy](docs/RELEASE.md) · [Recompute the paper tables](analysis/paper/README.md) · [Expanded baselines and training coverage](analysis/roster/README.md)
+**Edition 2026.12.23.1** · [Verify your copy](docs/RELEASE.md) · [Recompute the paper tables](analysis/paper/README.md) · [Expanded baselines and training coverage](analysis/roster/README.md)
 
-**First run** · From the extracted starter or checkout, run `python wxbench.py coverage` with Python 3.11. Expect 63 timely intervals for each service, covering 29 versus 38 storms. [Use one model for D7 and R1](START-HERE.md#3-bring-a-predictor) or [check the 154 historical inputs](START-HERE.md#4-rebuild-from-provider-files).
+**First run** · From the extracted starter or checkout, run `python wxbench.py coverage` with Python 3.11. Expect 64 versus 56 timely intervals, covering 29 versus 30 storms. [Use one model for D7 and R1](START-HERE.md#3-bring-a-predictor) or [check the 108 historical inputs](START-HERE.md#4-rebuild-from-provider-files).
 
 **Trace one model offline** · With NumPy 2.2.6, run **python wxbench.py link --out ../trace** in a fresh location. The default D7 ridge gives 21 storms and 744 false hours on retrospective OMNI. Inspect all 9,664 decisions in calls_by_path.csv. [Recompute the tables and replay a ranking reversal](analysis/paper/README.md).
 
@@ -38,7 +40,7 @@ Three tasks also support **decision replay**. [D7 → R1](analysis/decisions/REA
 
 ## Reproduce the main result offline
 
-Extract the [starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/11c1f21ac19b9d677f84114789c81c14ae39291d/kits/SpaceWx-Bench-Start.zip) or use a checkout. Run these commands in its root with **Python 3.11**. Both use only the standard library and bundled records.
+Extract the [starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) or use a checkout. Run these commands in its root with **Python 3.11**. Both use only the standard library and bundled records.
 
 ```sh
 python wxbench.py doctor
@@ -47,10 +49,10 @@ python wxbench.py coverage
 
 | Historical proxy · Table 5 | Timely intervals | Repeats | Storms warned | Test false hours |
 |---|---:|---:|---:|---:|
-| Bulletin | 63 | 34 | 29 of 104 | 1,089 |
-| History | 63 | 25 | 38 of 104 | 1,077 |
+| Bulletin | 64 | 35 | 29 of 104 | 1,077 |
+| History | 56 | 26 | 30 of 104 | 894 |
 
-Each storm counts once. At the same validation allowance, History reached 12 storms that Bulletin missed and lost three that Bulletin caught. None of the 26 shared warnings came earlier. [Inspect the events](analysis/decisions/storms.csv) · [Trace the paper's figures and tables](paper/README.md)
+Each storm counts once. At the same validation allowance, History reached seven storms that Bulletin missed and lost six that Bulletin caught. None of the 23 shared warnings came earlier. [Inspect the events](analysis/decisions/storms.csv) · [Trace the paper's figures and tables](paper/README.md)
 
 ## Choose a workflow
 
@@ -58,7 +60,7 @@ Each storm counts once. At the same validation allowance, History reached 12 sto
 |---|---|---|
 | Recompute outage bounds | [Solve the two-run case](START-HERE.md#2-choose-a-question) | Bundled records and NumPy 2.2.6 |
 | Evaluate a model or CSV | [Forecast adapter](examples/example.py) · [Warning adapter](analysis/warnings/example.py) · [Walkthrough](START-HERE.md#3-bring-a-predictor) | D4–D7 and the OMNI trial run offline with NumPy |
-| Refit the historical proxy | [Verify provider editions](analysis/history/REBUILD.md) | 154 external inputs and [proxy dependencies](docs/requirements/proxy.txt) |
+| Refit the historical proxy | [Verify provider editions](analysis/history/REBUILD.md) | 108 external inputs and [proxy dependencies](docs/requirements/proxy.txt) |
 | Rebuild D1–D3 | [Start with D2](docs/ACCESS.md) | 16 provider files for D2 alone, 22 remaining across D1–D3 with the optional snapshot |
 
 The offline OMNI trial and the historical proxy use different data feeds. Compare your model with a reference on the **same feed, dates and alert rule**. The [data card](docs/DATA_CARD.md) explains coverage and source restrictions.

@@ -15,17 +15,17 @@
   },
   {
     "table": "selection_rt_scores.csv",
-    "n": 10,
-    "sha256": "91c83ce6e7e9f7cdfe829935febc6110b5ba2dbe1f84a995f1c320ffe7ac8757",
-    "original_table_sha256": "5c53bf3d5fc740b83aee3c9e07212c89fd43e3b2b91c6c95a31cbb7529cef884",
-    "cutoff_utc": "2026-12-19T07:32:16Z"
+    "n": 4,
+    "sha256": "72a4dfd40869b350d85a1f5f2ce8cdabacc4a4c6168504a5cbd4966ee7caca9d",
+    "original_table_sha256": "72a4dfd40869b350d85a1f5f2ce8cdabacc4a4c6168504a5cbd4966ee7caca9d",
+    "cutoff_utc": "2026-12-23T07:26:39Z"
   },
   {
     "table": "selection_rt_complete.csv",
-    "n": 3,
-    "sha256": "3185f25b15f08bf9a48d87a8dcda6cf5f698202a6566fa97ae3d9cc1f566c7af",
-    "original_table_sha256": "221f51e453ebd2e5471da2e6a7c432558e042c719d7454962f1f2a38629c4fc3",
-    "cutoff_utc": "2026-12-19T07:32:16Z"
+    "n": 7,
+    "sha256": "273fbc3993742634b41a3ff7c25435c950bfe1ddc2d663b6833c37eb7d0927f3",
+    "original_table_sha256": "273fbc3993742634b41a3ff7c25435c950bfe1ddc2d663b6833c37eb7d0927f3",
+    "cutoff_utc": "2026-12-23T07:26:39Z"
   },
   {
     "table": "selection_early_dst.csv",

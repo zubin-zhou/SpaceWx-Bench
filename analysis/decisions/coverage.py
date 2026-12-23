@@ -47,7 +47,7 @@ def case():
         print(f"{k:15} {c['n']:5}   {c['left']:3} -> {c['right']:2}     "
               f"{c['B']:2} -> {c['H']:2}    {c['gained']:3}     {c['lost']:2}")
     require([counts["All"][k] for k in ("left", "right", "B", "H", "gained", "lost")] ==
-            [63, 63, 29, 38, 12, 3], "Unexpected matched scores")
+            [64, 56, 29, 30, 7, 6], "Unexpected matched scores")
     rules = rows(HERE / "policies.csv")
     def totals(product, policy):
         output = []
@@ -58,7 +58,7 @@ def case():
             output.append(tuple(sum(int(x[k]) for x in selected) for k in ("hits", "false_h", "actual48")))
         return output
     main, strict, omni = totals("Q", "equal"), totals("Q", "legacy"), totals("A", "equal")
-    require(main == [(29, 1089, 13), (38, 1077, 13)], "Check threshold mapping")
+    require(main == [(29, 1077, 14), (30, 894, 12)], "Check threshold mapping")
     print("At least 12 h before onset. Repeats", counts["All"]["left"] - main[0][0],
           "->", counts["All"]["right"] - main[1][0])
     print(f"False hours {main[0][1]} -> {main[1][1]}. With 48 h notice {main[0][2]} -> {main[1][2]}.")

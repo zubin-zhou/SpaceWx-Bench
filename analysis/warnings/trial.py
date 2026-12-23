@@ -30,7 +30,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     data = parser.add_mutually_exclusive_group(required=True)
     data.add_argument("--omni", action="store_true", help="Retrospective inputs included in the kit")
-    data.add_argument("--source", type=Path, help="Folder of 154 registered proxy files")
+    data.add_argument("--source", type=Path, help="Folder of 108 registered proxy files")
     data.add_argument("--study", type=Path, help="Reuse the study folder from an earlier proxy trial")
     parser.add_argument("--model", type=Path, help="Trusted Python adapter (default: shipped example)")
     parser.add_argument("--out", type=Path, required=True, help="New local directory outside the kit")
@@ -72,7 +72,7 @@ def main():
     scores = {r["model"]: [int(r["H"]), int(r["F"])] for r in rows(first / "scores.csv")
               if r["year"] == "all"}
     if not a.model:
-        check(scores["User"] == ([23, 894] if a.omni else [36, 1818]), "Example scores changed")
+        check(scores["User"] == ([23, 894] if a.omni else [32, 1359]), "Example scores changed")
     minima = [r for r in rows(first / "endpoints.csv")
               if (r["runs"], r["metric"], r["side"]) == ("4", "H", "min")]
     ledger = rows(first / "changes.csv")
@@ -86,7 +86,7 @@ def main():
                 check(hits == int(r[side + "_H"]), "Inconsistent replay ledger")
         pair = [sum(int(r[side + "_H"]) for r in checks) for side in ("left", "right")]
         if right == "History":
-            check(pair == [28, 26], "Unexpected four-run witness")
+            check(pair == [29, 20], "Unexpected four-run witness")
         print("Four-run minimum, coverage for", checks[0]["left"], "and", right, pair)
     receipt = dict(feed="OMNI" if a.omni else "proxy", option_ids=len(options),
                    coverage_and_false_hours=scores, four_run_minima=minima, matched_sha256=receipts)

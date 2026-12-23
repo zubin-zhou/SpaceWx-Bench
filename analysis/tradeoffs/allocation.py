@@ -17,9 +17,9 @@ def main():
     print("Proxy replay | 104 storms | timely intervals = covered storms + repeats")
     hits = {}
     for group, count, expected in [
-        ("Ridge", 104, (29, 38)), ("LightGBM", 104, (24, 25)),
-        ("TCN", 104, (30, 19)), ("Patch", 104, (30, 21)),
-        ("Fixed", 39, (8, 13)), ("Cutoffs", 39, (5, 7)), ("Refit", 39, (5, 5)),
+        ("Ridge", 104, (29, 30)), ("LightGBM", 104, (25, 23)),
+        ("TCN", 104, (27, 26)), ("Patch", 104, (27, 13)),
+        ("Fixed", 39, (8, 9)), ("Cutoffs", 39, (5, 7)), ("Refit", 39, (5, 5)),
     ]:
         if group == "Fixed":
             print("Same 39 storms in 2026 | fixed, cutoffs only, then refit with new cutoffs")
@@ -38,8 +38,8 @@ def main():
             print(f"{group:10} {'Bulletin' if arm=='B' else 'History ':8} {t:2} = {h:2} + {t-h:2}"
                   f" | {3*quiet:4} false hours ({quiet/int(b['quiet']):.2%} of quiet targets)")
     shared = len(hits["TCN", "R"] & hits["Patch", "R"])
-    check(shared == 14 and len(hits["Refit", "B"] & hits["Refit", "R"]) == 4, "Event overlap")
-    print(f"TCN and Patch with history share {shared} hits. The two refits share four.")
+    check(shared == 9 and len(hits["Refit", "B"] & hits["Refit", "R"]) == 4, "Event overlap")
+    print(f"TCN and Patch with history share {shared} hits. The two refits share 4.")
 
 
 if __name__ == "__main__":

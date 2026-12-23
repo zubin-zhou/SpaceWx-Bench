@@ -1,0 +1,16 @@
+group,period,shared,added,lost
+Ridge,valid,5,4,2
+Ridge,25,17,4,4
+Ridge,26,6,3,2
+Ridge,late,6,3,2
+LightGBM,valid,5,3,2
+LightGBM,25,9,4,7
+LightGBM,26,8,2,1
+TCN,valid,7,4,0
+TCN,25,16,3,4
+TCN,26,5,2,2
+Patch,valid,6,5,1
+Patch,25,4,6,16
+Patch,26,2,1,5
+threshold,late,3,4,2
+updated,late,4,1,1

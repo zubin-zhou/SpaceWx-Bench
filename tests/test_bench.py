@@ -89,7 +89,7 @@ class BenchTest(unittest.TestCase):
     def test_proxy_inventory_is_offline(self):
         self.cli("proxy", "--source", "empty", "--audit", "missing.json", ok=False)
         audit = json.loads((self.root / "missing.json").read_bytes())
-        self.assertEqual((audit["verified"], len(audit["files"])), (0, 154))
+        self.assertEqual((audit["verified"], len(audit["files"])), (0, 108))
         self.assertTrue(all(a["status"] == "missing" for a in audit["files"]))
         self.assertFalse((self.root / "empty").exists())
 

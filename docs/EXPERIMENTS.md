@@ -14,21 +14,21 @@ Run from the extracted starter or repository with Python 3.11. The first command
 python wxbench.py coverage
 ~~~
 
-On the historical proxy, Bulletin and History each flag **63 timely positive intervals**. They cover **29 and 38 of 104 events**. The 12 gains all last 3–9 hours. There are three losses. [See each event](../analysis/decisions/storms.csv) and [compare the rules](../analysis/decisions/README.md).
+On the historical proxy, Bulletin flags 64 timely intervals covering 29 storms. History flags 56 covering 30. Seven short storms gain a warning and six storms lose one. [Inspect events](../analysis/decisions/storms.csv) and [compare rules](../analysis/decisions/README.md).
 
-**[Run a verified example](../START-HERE.md#verify-a-model-and-replay-a-shared-outage)** with **python wxbench.py trial --omni --out ../demo** after installing NumPy 2.2.6. This uses the retrospective feed. To reproduce the proxy fits from 154 local files, use **--source ../inputs** in place of **--omni**. Study the four model families and the 39-storm update test offline with **coverage** above.
+**[Run a verified example](../START-HERE.md#verify-a-model-and-replay-a-shared-outage)** with **python wxbench.py trial --omni --out ../demo** after installing NumPy 2.2.6. This uses the retrospective feed. To reproduce the proxy fits from 108 local files, use **--source ../inputs** in place of **--omni**. Study the four model families and the 39-storm update test offline with **coverage** above.
 
 | Goal | Command | What to expect |
 |---|---|---|
-| Verify the main example from records | python wxbench.py coverage | 29 → 38 events at matched validation use |
-| Recompute paired bounds with NumPy | python wxbench.py coverage --solve | +1 to +12 on the observed dates, positive lower bound in 199/999 resamples |
+| Verify the main example from records | python wxbench.py coverage | 29 → 30 events at matched validation use |
+| Recompute paired bounds with NumPy | python wxbench.py coverage --solve | −6 to +5 on the observed dates |
 | Fit the D7 reference with NumPy | python wxbench.py run --out ../trial | 0.044440 Brier loss over 4,840 targets |
 | [Explore coverage and false hours](../analysis/warnings/README.md#explore-the-main-result-offline) | python wxbench.py tradeoff --out ../curve | Open report.html for all allowances and delays |
 | [Score your model offline](../analysis/warnings/README.md#try-your-model-offline) | python wxbench.py matched --omni --out ../example_omni | Table 5 retrospective inputs, 22 and 21 events for the references |
 | [Score a model on the historical proxy](../analysis/warnings/README.md) | python wxbench.py matched --study ../study --out ../matched | Prepare the registered proxy inputs once |
 | [Test a custom warning service](REPLAY.md) | python wxbench.py storm --out ../warnings | A different calibration and fallback example |
 
-Use NumPy 2.2.6 for scoring. Install it with **python -m pip install numpy==2.2.6**. Only the proxy fit needs the [154 original files and extra packages](../analysis/warnings/README.md#prepare-private-inputs-once). Output folders must be new. For new forecasts, use the [model and CSV guide](../START-HERE.md). Keep a record of the commit or ZIP checksum, data versions, inputs, validation rule and fallback. These public dates support research comparisons. They are visible to model developers.
+Use NumPy 2.2.6 for scoring. Install it with **python -m pip install numpy==2.2.6**. Only the proxy fit needs the [108 original files and extra packages](../analysis/warnings/README.md#prepare-private-inputs-once). Output folders must be new. For new forecasts, use the [model and CSV guide](../START-HERE.md). Keep a record of the commit or ZIP checksum, data versions, inputs, validation rule and fallback. These public dates support research comparisons. They are visible to model developers.
 
 ## Fit a reference model
 
@@ -44,7 +44,7 @@ Expect **0.044440 Brier loss** in **../trial/run/primary.csv**. [Use your own mo
 
 ## Reproduce the matched warning comparison
 
-At the same validation use, two ridge models warn of **63 timely intervals each**. Those intervals cover 29 storms using the outlook alone and 38 with a day of observations. For both models 13 storms receive 48 hours of notice. Refit on a later window and the hit counts tie. See [event records, code and controls](../analysis/decisions/README.md).
+Bulletin reaches 29 storms in 64 timely intervals, History 30 in 56. At 48 hours of notice the respective counts are 14 and 12. See [event records, code and controls](../analysis/decisions/README.md).
 
 ~~~sh
 python analysis/decisions/check.py
@@ -94,7 +94,7 @@ Open **trial/overview.html**. The example fits a ridge model using the bulletin 
 python analysis/history/check.py
 ~~~
 
-This offline check uses the released research tables. In the near-real-time archive proxy, the bulletin service caught 23 storms. Refitting with 24 hours of measurements caught 38, at a cost of 123 more false alarm hours. Its 24-hour Brier loss rose from 0.044416 to 0.045068. The gain in detections held under every shared outage allowed in each window. With the original measurement product the history model caught six fewer storms than its bulletin reference.
+The strict joint ceiling allows different validation usage. On the SWPC proxy, adding history increases coverage from 24 to 30 storms and saves 45 false hours. Its 24-hour Brier loss rises from 0.044416 to 0.045003. The coverage difference spans −1 to +9 under two shared runs per year.
 
 The standard example uses the original product. The proxy study recomputes measurement inputs and recalibrates the services. Use each study's own reference when comparing hits. [See the inputs, checks and rebuild requirements](../analysis/history/README.md).
 

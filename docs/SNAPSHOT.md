@@ -1,29 +1,40 @@
 # Frozen Wind and Parker Solar Probe inputs
 
-## Quick start
+## Build all seven tasks
 
-From a checkout containing [snapshot.py](../snapshot.py) and [the archive](../kits/SpaceWx-Wind-PSP.zip), use a fresh environment. The first two commands after installation need no provider connection.
+From a full checkout in a fresh Python 3.12 environment, read the source terms below and install dependencies once. The second command prepares the cache, builds the training arrays and checks a model, CSV and proxy replay.
+
+~~~sh
+python -m pip install -r ml/requirements-scalar.txt
+python snapshot.py --cache ../observations --all --prepare ../training
+~~~
+
+Find train, validation and test arrays in ../training/arrays/D1 through D7. Test labels are withheld. Use a new output directory for each build. To run offline with the complete cache and bundled starter, omit --all. Never upload the cache or generated training folder. For a smaller example, see the [D7 tutorial](../ml/README.md).
+
+## Prepare the inputs
+
+Use Python 3.11 or 3.12 from the benchmark root. To prepare all external observations and the historical proxy after reviewing the provider terms, run:
+
+~~~sh
+python snapshot.py --cache ../observations --all
+~~~
+
+This downloads missing files. Repeat the command to resume. The script verifies the cache first, then uses a local ZIP, a configured Zenodo version, the pinned GitHub copy and finally original providers. Until a version DOI is configured the Zenodo step is skipped. A mirror must match the pinned ZIP SHA-256. Conflicting local data stop installation. Keep existing results and use a fresh directory for a different edition. The command prepares inputs only. It does not train a model or authorize redistribution.
+
+* Offline Wind only: python snapshot.py --cache ../observations
+* Local download from Zenodo: add --archive PATH to point to the downloaded ZIP.
+* Verify all without network: python snapshot.py --cache ../observations --check-all --proxy
+* For D1-D3 only use --download --fetch instead of --all.
+* With a version DOI add --doi 10.5281/zenodo.NUMBER to --all. The DOI must identify the exact ZIP.
+
+To reproduce D1 with a new output directory:
 
 ~~~sh
 python -m pip install -r docs/requirements/scalar.txt
-python snapshot.py --cache ../observations
 python wxbench.py run --tasks D1 --cache ../observations --out ../wind-run
 ~~~
 
-Expect 671 verified calls and 4.369873 nT ridge RMSE. For the smaller [starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/45a5bb48d4c20a1daea71b50c39db5aaf7e03738/kits/SpaceWx-Bench-Start.zip), copy snapshot.py beside wxbench.py and add **--download**. After reviewing the terms below, one command prepares all external inputs including the proxy.
-
-~~~sh
-python snapshot.py --cache ../observations --download --fetch --proxy
-~~~
-
-Use **--check-all --proxy** without download or fetch to verify the populated cache with the local snapshot. Choose a clean directory if a file conflicts. Reuse this same cache with the ML kit via **python prepare.py --all --cache ../observations --out full** from a sibling folder. This optional archive does not alter the starter or any forecast calendar.
-
-
-These 227 unchanged NASA SPDF files cover all 219 external D1 inputs and the eight PSP annual inputs for D3. This snapshot preserves the editions used to compute the published scores. It does not establish what a real-time user received. The D3 receipt JSON files describe exact provider bytes and are not extra observations.
-
-Use Python 3.11 or 3.12. From a SpaceWx-Bench checkout run **python snapshot.py --cache ../observations**. This uses the bundled archive in kits. From the pinned starter with snapshot.py copied beside wxbench.py, add **--download** to obtain the same archive. To use a separate local copy pass **--archive PATH**. Only **--fetch** authorizes upstream fallback and retrieval of the remaining D2 and D3 inputs. Add **--proxy** to include historical proxy inputs. D1 alone works offline with the archive.
-
-After extraction you can also copy the D1 and D3 folders into an empty observations directory. Keep their filenames intact. Install the scalar requirements, then run **python wxbench.py run --tasks D1 --cache ../observations --out ../wind-run** from the checkout. Use an unused output path. Only the listed public files are covered by this notice. Never republish a populated user cache.
+Expect 671 verified calls and 4.369873 nT ridge RMSE. For training, use the same cache from the ml directory with python prepare.py --all --cache ../../observations --out full.
 
 ## Rights and citation
 
@@ -37,11 +48,11 @@ The manifest gives original URLs and SHA-256 values. Hashes refer to the unchang
 
 ## Other inputs
 
-The [routing manifest](snapshot.csv) covers 403 external roles and 388 distinct files. Fifteen OMNI2 files serve both D2 and the proxy. The two bundled JPL vector tables are outside this count. The 227-file archive is optional. With it, D1 requires zero additional observations, D2 needs 16 OMNI2 files and D3 needs six Solar Orbiter files. The proxy still uses 154 inputs, 139 additional after D2. This leaves 161 distinct provider files across both paths. A hash mismatch is a failure, not a license to update the benchmark.
+The [routing manifest](snapshot.csv) covers 357 external roles and 342 distinct files. Fifteen OMNI2 files serve both D2 and the proxy. The two bundled JPL vector tables are outside this count. The 227-file archive is optional. With it, D1 requires zero additional observations, D2 needs 16 OMNI2 files and D3 needs six Solar Orbiter files. The proxy still uses 108 inputs, 93 additional after D2. This leaves 115 distinct provider files across both paths. A hash mismatch is a failure, not a license to update the benchmark.
 
 | Product | Decision for this snapshot |
 |---|---|
-| OMNI2 and ISWA quicklook Dst | Provider only. Mixed sources and [Kyoto conditions](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html). Contact WDC Kyoto before publishing or presenting work using quicklook Dst. No commercial use of indices. |
+| OMNI2 including provisional Dst | Provider only. Credit WDC Kyoto and the contributing observatories. Follow [Kyoto conditions](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html). No commercial use of indices. |
 | Solar Orbiter PAS | Provider only. Coverage by NASA's default was not established for ESA and team inputs. |
 | SWPC magnetic field and plasma via ISWA | Provider only. [NWS reuse](https://www.weather.gov/disclaimer) has exceptions. We have not established independent clearance for these aggregated ISWA responses. |
 | GFZ Kp and NOAA forecast fields from SWPC, NCEI and IEM | Existing D7 numerical fields retain [their attribution](../ml/RIGHTS.md), including [GFZ CC BY 4.0](https://kp.gfz.de/en/about-kp). No new archive of reports or labels. |

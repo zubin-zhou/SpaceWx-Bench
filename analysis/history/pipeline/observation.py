@@ -58,7 +58,8 @@ for y in range(2011, 2027):
     meta.append(dict(file=f.name, product='OMNI2', url='https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_%d.dat' % y, sha=dig, bytes=f.stat().st_size, rows=len(a)))
 all_a = np.vstack(parts)
 A = all_a[td(t0):, :5]
-tables = {k: [] for k in 'dmp'}
+assert len(manifest) == 108 and set(sources) == set('pm')
+tables = {k: [] for k in 'mp'}
 for k, b, e, u in jobs():
     fn = k + b + '.gz'
     f = earlier / fn
@@ -69,9 +70,9 @@ for k, b, e, u in jobs():
     meta.append(dict(file=fn, product=sources[k], url=u, sha=dig, bytes=len(z), rows=len(a)))
     ix = pd.to_datetime(a[0], utc=True).dt.tz_localize(None)
     assert ix.min() >= pd.Timestamp(b) and ix.max() < pd.Timestamp(e)
-    x = a if k == 'd' else a.loc[a.iloc[:, -2] == 1]
-    prov = 'Kyoto' if k == 'd' else ' '.join(sorted(set(x.iloc[:, -1].dropna().astype(str))))
-    x = x.loc[:, {'d': [1], 'm': [3, 4], 'p': [2, 1]}[k]].copy()
+    x = a.loc[a.iloc[:, -2] == 1]
+    prov = ' '.join(sorted(set(x.iloc[:, -1].dropna().astype(str))))
+    x = x.loc[:, {'m': [3, 4], 'p': [2, 1]}[k]].copy()
     x.index = ix.loc[x.index]
     assert x.index.is_monotonic_increasing
     if k == 'p':
@@ -80,25 +81,23 @@ for k, b, e, u in jobs():
     if k == 'm':
         x = x.mask(x <= -999)
         x.loc[x[4] < 0, 4] = np.nan
-    if k == 'd':
-        x = x.mask(abs(x) >= 9999)
     assert not np.isinf(x.values).any()
     nd = x.index.duplicated(keep=False)
     double = len(x.index[nd].unique())
     conflicts = 0
     if double:
-        assert k != 'd'
         disagree = x.loc[nd].groupby(level=0).nunique(dropna=False).max(axis=1) > 1
         conflicts = int(disagree.sum())
         x = x.loc[~x.index.isin(disagree.index[disagree])]
         x = x.loc[~x.index.duplicated()]
     assert x.index.is_unique
     g = x.groupby(x.index.floor('h'))
-    p = g.mean().where(g.count() >= (1 if k == 'd' else 30))
+    p = g.mean().where(g.count() >= 30)
     tables[k].append(p)
     rt.append(dict(product=sources[k], month=b, primary=prov, double=double, conflicts=conflicts, records=len(a), selected=len(x), hours=len(p), valid=len(p.dropna())))
 grid = pd.date_range('2022-12-01', '2026-10-01', freq='h', inclusive='left')
-Q = pd.concat([pd.concat(tables[k]) for k in 'dpm'], axis=1).reindex(grid).to_numpy(float)
+Q = np.column_stack([A[:, 0], pd.concat([pd.concat(tables[k]) for k in 'pm'], axis=1).reindex(grid).to_numpy(float)])
+assert np.array_equal(Q[:,0], A[:,0])
 assert Q.shape == A.shape
 save('observed', meta)
 save('inventory', rt)
@@ -140,7 +139,7 @@ for y in range(2023, 2027):
 save('annual', logs)
 np.testing.assert_allclose(out['A'], clock['n'], atol=1e-10, rtol=0)
 assert np.isfinite(np.stack(list(out.values()))).all()
-np.savez_compressed('hourly.npz', A=A, Q=Q, t0=t0, **{'n' + k: v for k, v in out.items()})
+np.savez_compressed('hourly.npz', product="P", A=A, Q=Q, t0=t0, **{'n' + k: v for k, v in out.items()})
 digest = sha(P('hourly.npz').read_bytes())
 P('hourly.sha256').write_text(digest, encoding='utf8')
 print('Annual verification passed', digest)

@@ -13,7 +13,7 @@ MIT covers project code. Keep this notice with the arrays. No agency endorses th
 
 ## Excluded from this ML archive
 
-[inputs.csv](inputs.csv) maps 251 scalar and 154 proxy entries to the policies below. Overlapping files are listed in both roles. Hashes identify registered versions, not rights. All local observation caches, derived folds and proxy studies stay private by default.
+[inputs.csv](inputs.csv) maps 251 scalar and 108 proxy entries to the policies below. Overlapping files are listed in both roles. Hashes identify registered versions, not rights. All local observation caches, derived folds and proxy studies stay private by default.
 
 | Key or task | Provider and decision |
 |---|---|
@@ -23,7 +23,7 @@ MIT covers project code. Keep this notice with the arrays. No agency endorses th
 | PAS | Solar Orbiter SWA/PAS via COHOWeb. Preserve ESA and team terms. No independent redistribution assumed. |
 | Horizons | Two [JPL vector tables](https://ssd-api.jpl.nasa.gov/doc/horizons.html) already in the starter. No new mirror. |
 | OMNI2 | [OMNI](https://omniweb.gsfc.nasa.gov/html/citing.html) includes Kyoto Dst. Obtain directly for research only. |
-| dst_quicklook | Kyoto Dst via NASA ISWA. Same Kyoto limits, including for preliminary values. |
+| Proxy Dst | The proxy uses the same registered OMNI2 Dst column. Keep measurements local under the source terms. |
 | swpc_rtsw_mag_P1M | NOAA SWPC real-time magnetic field via ISWA. Retrieve locally, no blanket rights inferred from hosting. |
 | swpc_rtsw_plasma_P1M | NOAA SWPC real-time plasma via ISWA. Same treatment. |
 | D4 | SWPC forecast fields and GFZ Kp under the notices above. Export locally. |

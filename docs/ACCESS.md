@@ -3,7 +3,7 @@
 [Use the frozen Wind and PSP archive](SNAPSHOT.md) to reduce upstream downloads from 249 to 22. The instructions below describe the original provider-only route.
 
 
-For the separate D7 to R1 historical proxy, use the [154-file check and optional retrieval](../START-HERE.md#4-rebuild-from-provider-files). D4–D7 forecast examples and the OMNI warning trial work offline.
+For the separate D7 to R1 historical proxy, use the [108-file check and optional retrieval](../START-HERE.md#4-rebuild-from-provider-files). D4–D7 forecast examples and the OMNI warning trial work offline.
 
 [Start](../START-HERE.md) · [Credits and usage conditions](../SOURCES.md) · [Data card](DATA_CARD.md) · [Access inventory](access.json)
 
@@ -48,9 +48,9 @@ python wxbench.py doctor proxy --source ../inputs
 python wxbench.py trial --source ../inputs --out ../proxy
 ~~~
 
-The first cache needs 249 external files and two bundled vector tables. Of 154 proxy inputs, 15 match D2 by name and SHA-256. With a complete D2 cache this leaves 139 provider files, or **388 distinct external inputs** across both paths. Reuse creates independent copies. A revised cache entry is never replaced. Retry failed fetches with the same cache and a fresh audit path. Omit `--fetch` for offline checks. Inspect `../scalar/run/primary.csv` for all seven scores and `../proxy/verified.json` for the warning trial. The example predictor and the paper's History reference are different models.
+The first cache needs 249 external files and two bundled vector tables. Of 108 proxy inputs, 15 match D2 by name and SHA-256. With a complete D2 cache this leaves 93 provider files, or **342 distinct external inputs** across both paths. Reuse creates independent copies. A revised cache entry is never replaced. Retry failed fetches with the same cache and a fresh audit path. Omit `--fetch` for offline checks. Inspect `../scalar/run/primary.csv` for all seven scores and `../proxy/verified.json` for the warning trial. The example predictor and the paper's History reference are different models.
 
-**Provenance and use.** The proxy includes 46 monthly ISWA responses for each of quicklook Dst, solar wind plasma and magnetic field. These are historical research inputs. The OMNI2 Dst status in the source guide applies to a different series. Check [WDC Kyoto's rules](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html), including prior contact for publications or presentations using quicklook Dst, and [NASA CCMC's ISWA publication guidance](https://ccmc.gsfc.nasa.gov/tools/ISWA/). Credit the [OMNI and COHO products](https://omniweb.gsfc.nasa.gov/html/citing.html) and retain the access date. Archive the exact editions privately with the receipts and record the release used. For public results share code, source credits, checksums and aggregate scores. Do not redistribute private caches. The separately documented Wind and PSP snapshot covers only the named NASA series.
+**Provenance and use.** Both feeds use Kyoto provisional Dst from the registered OMNI2 files during replay. The proxy adds 46 monthly ISWA responses each for SWPC plasma and magnetic field. Dst is retrospective. Check [WDC Kyoto’s rules](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html) and keep provider inputs local.
 
 ## If verification stops
 
@@ -59,7 +59,7 @@ The first cache needs 249 external files and two bundled vector tables. Of 154 p
 | Unavailable input | What still works offline | What needs the exact edition |
 |---|---|---|
 | Historical solar wind or spacecraft file | **python wxbench.py paper --resample** reproduces D1–D3 comparisons from block or orbit losses. | Refitting or scoring a new forecast on the affected raw calendar |
-| One of the 154 proxy files | **python wxbench.py coverage --solve** reproduces the two-run comparison from event and file records. | Refitting the historical proxy and preparing alternative predictions on that feed |
+| One of the 108 proxy files | **python wxbench.py coverage --solve** reproduces the two-run comparison from event and file records. | Refitting the historical proxy and preparing alternative predictions on that feed |
 | No provider access | **python wxbench.py link --out ../trace** fits a model on the bundled retrospective OMNI inputs. | Direct comparison to the proxy services requires the proxy inputs. |
 
 If the exact version cannot be recovered, document the mismatch. Use a separate calendar and identifier for revised data. Report [the original benchmark](RELEASE.md) and the revised experiment separately.

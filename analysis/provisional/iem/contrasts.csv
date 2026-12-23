@@ -1,0 +1,16 @@
+design,metric,contrast,value,low,high
+original,hits,gap,1.0,-7.0,10.0
+original,false_hours,gap,-183.0,-372.0,0.0
+original,Brier,gap,0.0004420205219956216,-5.98169053377236e-05,0.0011149108744367764
+filled,hits,gap,4.0,-4.0,13.0
+filled,false_hours,gap,-135.0,-291.0,18.075000000000273
+filled,Brier,gap,0.00041869580433360185,-6.815872224515505e-05,0.0010879581638518245
+filled,hits,change,3.0,0.0,7.0
+filled,false_hours,change,48.0,0.0,102.0
+filled,Brier,change,-2.3324717662019685e-05,-5.2115120186984014e-05,4.696995765547643e-06
+fixed_penalty,hits,gap,4.0,-4.0,13.0
+fixed_penalty,false_hours,gap,-135.0,-291.0,18.075000000000273
+fixed_penalty,Brier,gap,0.00041869580433360185,-6.815872224515505e-05,0.0010879581638518245
+fixed_penalty,hits,change,3.0,0.0,7.0
+fixed_penalty,false_hours,change,48.0,0.0,102.0
+fixed_penalty,Brier,change,-2.3324717662019685e-05,-5.2115120186984014e-05,4.696995765547643e-06

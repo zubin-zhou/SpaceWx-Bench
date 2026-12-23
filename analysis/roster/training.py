@@ -137,8 +137,8 @@ def main(study, folder, inspect):
         results.append(dict(design=key,model=name,penalty=alpha,cut24=q[0][0],cut48=q[1][0],hits=int(H),false_hours=int(F),brier=L))
         if not key.startswith('rotation'):
             print(key, name, alpha, int(H), int(F), round(L,8))
-    assert [(a['hits'],a['false_hours']) for a in results[:2]] == [(29,1089),(38,1077)]
-    np.testing.assert_allclose([a['brier'] for a in results[:2]],[.044683,.045184],atol=5e-7,rtol=0)
+    assert [(a['hits'],a['false_hours']) for a in results[:2]] == [(29,1077),(30,894)]
+    np.testing.assert_allclose([a['brier'] for a in results[:2]],[.044680,.045122],atol=5e-7,rtol=0)
     # Cross-check against the release runner, which predicts every eligible version.
     from build import fit
     from wx_metrics import read_csv

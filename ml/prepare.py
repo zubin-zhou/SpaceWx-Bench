@@ -66,7 +66,7 @@ def main():
                 source = cache/"proxy"
                 reuse = ["--reuse-d2", cache] if (cache/"D2").is_dir() else []
                 audits["proxy.json"] = receipts/"proxy.json"
-                step("Verify 154 proxy inputs", "proxy", "--source", source,
+                step("Verify 108 proxy inputs", "proxy", "--source", source,
                      *reuse, *fetch, "--audit", audits["proxy.json"])
             if a.check_only:
                 print("Starter and requested inputs verified. No arrays built.")

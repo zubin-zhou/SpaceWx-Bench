@@ -30,7 +30,7 @@ The two rosters use identical draws. The leading pair's ratio is its observed ga
 
 ## What if more training outlooks were available?
 
-[Prepare the proxy inputs](../history/REBUILD.md) under the applicable source terms. Only the published summaries are needed to inspect [service scores](services.csv) and [paired changes](contrasts.csv). To repeat the fits, use the same 154 files and dependencies as the [proxy trial](../warnings/README.md).
+[Prepare the proxy inputs](../history/REBUILD.md) under the applicable source terms. Only the published summaries are needed to inspect [service scores](services.csv) and [paired changes](contrasts.csv). To repeat the fits, use the same 108 files and dependencies as the [proxy trial](../warnings/README.md).
 
 ~~~sh
 python analysis/history/rebuild.py prepare --source ../inputs --out ../study

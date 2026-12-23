@@ -25,6 +25,10 @@ def inputs(study):
         )
         c = Obj(**dict(f))
     f = study / "hourly.npz"
+    with np.load(f) as sealed:
+        require("product" in sealed and str(sealed["product"]) == "P" and
+                np.array_equal(sealed["A"][:,0], sealed["Q"][:,0]),
+                "Rebuild this study with the registered OMNI2 Dst column.")
     require(
         hashlib.sha256(f.read_bytes()).hexdigest() == (study / "hourly.sha256").read_text().strip(),
         "Run the observation-history prepare step again",

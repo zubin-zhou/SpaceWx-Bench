@@ -25,14 +25,14 @@ def save(n):
 start(243,75)
 for x,s,c in [(1,'First hit per storm',teal),(144,'Repeat hits',ice)]:
  box(x,3,8,8,c);t(x+12,7,s,8.3,True,teal if c==teal else slate)
-for y,n,v in [(19,'Bulletin',29),(46,'History',38)]:
+for y,n,v in [(19,'Bulletin',29),(46,'History',30)]:
  t(0,y+10,n,8.7,True)
- w=188*v/63
- box(54,y,188,20,ice);box(54,y,w,20,teal)
+ w=188*v/64
+ total=64 if n=="Bulletin" else 56;box(54,y,188*total/64,20,ice);box(54,y,w,20,teal)
  t(54+w/2,y+10,str(v)+' storms',8.6,True,'white','center')
- t(148+w/2,y+10,str(63-v)+' repeats',8.4,True,ink,'center')
-ln(54+188*29/63,39,54+188*29/63,46,teal,1,(0,(1.5,1.5)))
-ln(54+188*38/63,39,54+188*38/63,46,teal,1,(0,(1.5,1.5)))
+ t(54+94*total/64+w/2,y+10,str(total-v)+' repeats',8.4,True,ink,'center')
+ln(54+188*29/64,39,54+188*29/64,46,teal,1,(0,(1.5,1.5)))
+ln(54+188*30/64,39,54+188*30/64,46,teal,1,(0,(1.5,1.5)))
 save('coverage')
 
 # Figure 2. Shared protocol, the three source tasks for replay, and one R1 case.
