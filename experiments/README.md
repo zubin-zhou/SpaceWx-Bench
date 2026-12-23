@@ -14,7 +14,7 @@ For the paper's main result, use [the offline walkthrough](../START-HERE.md). Fo
 
 ## Run a supporting study
 
-Some studies read files from neighboring folders. From the checkout root, run this once with Python 3.11 and a new destination.
+Some studies depend on the original file layout and byte offsets. Download [the archived study checkout](https://github.com/zubin-zhou/SpaceWx-Bench/archive/7da7f681baba21ddf11004156d7cdbb2e50ba82b.zip) and extract it separately. Run these commands from that extracted root with Python 3.11. Use the current checkout for the paper and normal scoring.
 
 ~~~sh
 python -IBS replay.py prepare ../spacewx-studies

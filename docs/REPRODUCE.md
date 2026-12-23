@@ -138,6 +138,8 @@ The paired study retains its original training pools. The development splits, ne
 
 ## Portable workspace
 
+The historical export uses byte offsets from a fixed edition. Download [the archived study checkout](https://github.com/zubin-zhou/SpaceWx-Bench/archive/7da7f681baba21ddf11004156d7cdbb2e50ba82b.zip) and extract it separately. Run the export below from that extracted root, not from the current branch.
+
 For scripts that expect benchmark/, companions/, examples/, reproduce/, scoring/ and weights/ directly under the working directory, export a new folder. This works offline with CPython 3.11 and the complete checkout. It preserves the pinned inputs and the original relative paths. The lightweight starter has its own layout and is unchanged.
 
 ~~~sh

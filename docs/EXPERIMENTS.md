@@ -16,7 +16,7 @@ python wxbench.py coverage
 
 On the historical proxy, Bulletin flags 64 timely intervals covering 29 storms. History flags 56 covering 30. Seven short storms gain a warning and six storms lose one. [Inspect events](../analysis/decisions/storms.csv) and [compare rules](../analysis/decisions/README.md).
 
-**[Run a verified example](../START-HERE.md#verify-a-model-and-replay-a-shared-outage)** with **python wxbench.py trial --omni --out ../demo** after installing NumPy 2.2.6. This uses the retrospective feed. To reproduce the proxy fits from 108 local files, use **--source ../inputs** in place of **--omni**. Study the four model families and the 39-storm update test offline with **coverage** above.
+**[Run a verified example](../START-HERE.md#2-choose-a-question)** with **python wxbench.py trial --omni --out ../demo** after installing NumPy 2.2.6. This uses the retrospective feed. To reproduce the proxy fits from 108 local files, use **--source ../inputs** in place of **--omni**. Study the four model families and the 39-storm update test offline with **coverage** above.
 
 | Goal | Command | What to expect |
 |---|---|---|

@@ -12,6 +12,20 @@ Start at [the walkthrough](../START-HERE.md) to reproduce a result, run a model 
 | Locate results by table or figure | [Paper map](../paper/README.md#locate-the-evidence) |
 | Verify a version or share results | [Reproduction checklist](RELEASE.md) · [Contributor guide](../.github/CONTRIBUTING.md) |
 
+## Repository layout
+
+| Workflow | Location | Purpose |
+|---|---|---|
+| Run | `wxbench.py`, `snapshot.py` | Score forecasts, replay decisions and prepare external observations |
+| Develop | `ml/`, `examples/`, `spacewx/`, `tests/` | Train a model, adapt your own predictor and test integrations |
+| Download | `kits/` | Standalone starter, training kit and frozen Wind and PSP inputs |
+| Reproduce | `paper/`, `analysis/` | Published tables, figures, study code and saved results |
+| Explore | `experiments/` | Supporting studies grouped by research question |
+
+The [model and CSV guide](guides/model.md) and [provider guide](guides/providers.md) cover advanced workflows. The original D1 through D6 notebooks are in [the notebook folder](../experiments/support/examples/notebooks/).
+
+The root scripts `start.py` and `benchmark.py` support existing adapters. Use `replay.py` to verify the checkout. For everyday use, start with `wxbench.py`.
+
 ## Supporting research
 
 The [CLI reference](START.md), [experiment index](EXPERIMENTS.md), [protocols](technical/README.md) and [full reproduction guide](REPRODUCE.md) cover additional comparisons. Use the [portable workspace](REPRODUCE.md#portable-workspace) for scripts that expect the original study layout. For routine use, the [starter](../kits/README.md) is sufficient.
