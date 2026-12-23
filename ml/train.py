@@ -12,8 +12,8 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 NAME = "SpaceWx-Bench-Start.zip"
 URL = ("https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/"
-       "a0db4c3e9f5b9711be271503390149b9873192ee/kits/" + NAME)
-SHA = "c5170c06200c28f7e23c4da13f8766d46091a69a7e67f28a2be1bec6316e1d60"
+       "a0189177cc6cc60452e268a339700c79f580615c/kits/" + NAME)
+SHA = "f8e35574df5deef4c64fe35978a61a38486b5d3818e7d43d0f43fe32e620f69d"
 
 
 def unpack(folder):

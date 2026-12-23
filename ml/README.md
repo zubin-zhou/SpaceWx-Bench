@@ -4,7 +4,7 @@ Predict whether Kp reaches 5 in a target interval. Then see which storms your pr
 
 1. [Download the ML kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip), extract it into a writable folder and open a terminal there. From a checkout, work in ml instead. See [source terms](RIGHTS.md).
 2. In a fresh Python 3.11 environment run `python -m pip install -r requirements.txt`. If your environment already has NumPy and PyTorch, try it directly.
-3. Run `python train.py`. First use retrieves a [pinned 34 MB starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/a0db4c3e9f5b9711be271503390149b9873192ee/kits/SpaceWx-Bench-Start.zip) and checks SHA-256. For offline use place SpaceWx-Bench-Start.zip next to train.py before running. No provider account, GPU or raw observations needed.
+3. Run `python train.py`. First use retrieves a [pinned 34 MB starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/a0189177cc6cc60452e268a339700c79f580615c/kits/SpaceWx-Bench-Start.zip) and checks SHA-256. For offline use place SpaceWx-Bench-Start.zip next to train.py before running. No provider account, GPU or raw observations needed.
 
 Open **forecast/primary.csv** in the printed run folder for 24 h Brier loss (lower is better). **summary.json** connects the forecast and warning populations. **warning/endpoints.csv** contains the stress results. Storm hits and false warning hours must be read together. The warning scorer has its own matched targets and fallback rules.
 
