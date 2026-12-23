@@ -2,7 +2,7 @@
 
 [Read the paper (PDF)](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Run a model](../START-HERE.md#3-bring-a-predictor) · [Verify the edition](../docs/RELEASE.md)
 
-The paper has eight pages of main text, one page of references and eleven pages of appendices. The PDF links to the frozen code revision 11c1f21a.
+The paper has eight pages of main text, one page of references and eleven pages of appendices. The PDF links to the frozen code revision 70ddcd4b.
 
 ## Verify the main comparison
 
