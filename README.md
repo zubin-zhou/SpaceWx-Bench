@@ -1,12 +1,14 @@
 # SpaceWx-Bench
 
+[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
+
 SpaceWx-Bench tests how well models forecast space weather and how those forecasts translate into warnings. It connects **seven forecasting tasks** to **three decision replays** using spacecraft observations and operational bulletins.
 
 Models answer the same scheduled requests, including those with missing inputs. Each request specifies a forecast deadline, a target and which reports were available. You can trace a warning to the report that triggered it or remove the same reports from two services to see whether their ranking changes.
 
 ## Try it in one command
 
-[Download the starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) and extract it. Open a terminal in the folder containing `wxbench.py`. The same command works from a full checkout. Use Python 3.11. No extra packages, GPU or network access are needed after download.
+Extract the Starter ZIP linked above. Open a terminal in the folder containing `wxbench.py`. The same command works from a full checkout. Use Python 3.11. No extra packages, GPU or network access are needed after download.
 
 ```sh
 python wxbench.py coverage
@@ -33,7 +35,7 @@ python train.py
 
 Open `resolution.html` in the printed run directory to compare your model with ridge regression. The tutorial uses retrospective OMNI measurements. The table above uses a different historical feed. Compare models on the same feed and dates.
 
-To replace the model or prepare all seven tasks, follow the [training guide](ml/README.md).
+To replace the model or prepare all seven tasks, see the training guide linked above.
 
 ## What the benchmark measures
 
@@ -58,8 +60,7 @@ The calendar contains 67,028 scheduled requests. The primary scores use 23,489 v
 ## Where to go next
 
 - [Run your own predictor](START-HERE.md) or score a CSV file.
-- [Browse the guides](docs/README.md) for data access, baselines, evaluation rules and repository layout.
-- [Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) or [reproduce its figures and tables](paper/README.md).
+- [Reproduce the paper’s figures and tables](paper/README.md).
 
 Edition `2026.12.23.1`. Cite the exact Git commit and the original data providers. The MIT license covers the code. Review the [data terms](SOURCES.md) before sharing observations.
 
