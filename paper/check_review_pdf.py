@@ -70,7 +70,7 @@ def inspect(path, log=None):
             else:
                 need(all((k<=12)==(n<=8) for k,n in found), "table section")
         references = re.findall(r'(?m)^\[(\d+)\]', pages[8] if len(pages)>8 else '')
-        need(list(map(int,references)) == list(range(1,52)), "bibliography")
+        need(list(map(int,references)) == list(range(1,55)), "bibliography")
         for term in ('67,028','24,089','23,489','9,648','4,594','264 of 585','24 of 70',
                      '38 of 104','20.75','127','3.72%','0.000148','287,840','987 of 999',
                      '0.044440','0.044385','0.044700','0.044675','33 of 662','27 of 542'):

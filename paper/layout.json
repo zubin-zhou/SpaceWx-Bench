@@ -1,11 +1,11 @@
 {
-  "pdf_sha256": "bb50d3c1f75f6f54d34e44f04e47c8609668817202dcc66f7dfb6f9edc9ce9c2",
+  "pdf_sha256": "a6c244a1086c2ac05440c8ccbf179cbd663bfbb9899318c7a947782fedcb99c6",
   "pages": 20,
   "references_page": 9,
   "appendix_page": 10,
   "figures": 5,
   "tables": 32,
-  "references": 51,
+  "references": 54,
   "embedded_font_check_count": 36,
   "command_pages": [
     8,
