@@ -63,9 +63,11 @@ def inspect(path, log=None):
         need(not any(ch in whole for ch in ('\u2014','\u2015')), "prose dash")
         captions = {}
         for name, count in [('Figure',5),('Table',23)]:
-            found = [(int(k),i+1) for i,txt in enumerate(pages)
+            found = [(int(k),i+1) for i,txt in enumerate([t.replace('Table 2A:', 'Table 2:') for t in pages])
                      for k in re.findall(r'(?m)^' + name + r' (\d+):',txt)]
             captions[name] = found
+            if name == 'Table':
+                need([(k,i+1) for i,t in enumerate(pages) for k in re.findall(r'(?m)^Table (2[AB]):',t)] == [('2A',2),('2B',3)],'protocol and benchmark panels')
             need([k for k,n in found] == list(range(1,count+1)), name+" sequence")
             if name == 'Figure':
                 need(all(n<=8 for k,n in found), "figure outside main text")
@@ -131,7 +133,7 @@ def inspect(path, log=None):
             need(not re.search(pattern,text,re.M|re.I),'compile log '+pattern)
     return dict(pdf_sha256=hashlib.sha256(data).hexdigest(),pages=len(pages),
                 references_page=toc.get('References'),appendix_page=toc.get('A Forecast Calendars and Data Access'),
-                figures=len(captions['Figure']),tables=len(captions['Table']),references=len(references),
+                figures=len(captions['Figure']),tables=len(captions['Table']),table_panels={"2A":2,"2B":3},references=len(references),
                 embedded_font_check_count=font_count,command_pages=cmd_pages,
                 checked_log=bool(log),issues=issues,result="inspect" if issues else "pass")
 

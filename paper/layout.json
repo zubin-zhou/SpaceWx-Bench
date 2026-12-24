@@ -1,10 +1,14 @@
 {
-  "pdf_sha256": "9d95671413c753e61ee02da6daec4c4467b8b406bb81b98a8d446dc405ae509b",
+  "pdf_sha256": "6e05cf1c2f54ad1d6751966fc8715b730a5c5e5bb7ab2b771f6bef7447e124f5",
   "pages": 18,
   "references_page": 9,
   "appendix_page": 10,
   "figures": 5,
   "tables": 23,
+  "table_panels": {
+    "2A": 2,
+    "2B": 3
+  },
   "references": 54,
   "embedded_font_check_count": 37,
   "command_pages": [
