@@ -51,13 +51,13 @@ def verify():
             same(sum(float(z["holm"]) < .05 for z in pairs), row["sig"])
         totals.append(int(row["sig"]))
     require(totals == [38, 115, 30, 12, 3, 64, 2], totals)
-    print("Tables 2, 10 | open contrasts", totals, sum(totals), "of 585")
+    print("Table 23 | initial 87 entries, open contrasts", totals, sum(totals), "of 585")
     for task in ["D" + str(i) for i in range(1, 8)]:
         row = read("exploratory_leaders", TABLES, task=task)[0]
         primary = one("primary", TABLES, task=task)
         gap = float(primary[row["reference"]]) - float(primary[row["leader"]])
         same(gap, row["advantage"])
-        print("Figure 3 |", task, row["leader"], primary[row["leader"]], "gap / MDE %.2f" %
+        print("Figure 3 | fixed |", task, row["leader"], primary[row["leader"]], "gap / MDE %.2f" %
               (gap / float(row["mde80_gain"])))
     events = read("kevents", src="Q")
     require(len({z["onset"] for z in events}) == len(events) == 104, "Storm calendar")
@@ -66,7 +66,7 @@ def verify():
     score = read("kscores", src="Q", pct=5, seed="ensemble")
     hours = [sum(int(x["false"]) for x in score if x["arm"] == i) for i in "BH"]
     require(hours == [1074, 738], hours)
-    print("Table 6 | attention LSTM 29 and 26 storms, 21 shared | false hours", hours)
+    print("Table 7 | attention LSTM 29 and 26 storms, 21 shared | false hours", hours)
     for row in read("kbounds"):
         for key, side in [("low", "min"), ("high", "max")]:
             limits = read("kendpoints", src=row["feed"], metric=row["metric"], runs=row["runs"], side=side)
@@ -84,7 +84,7 @@ def verify():
                 for y, m in zip(scores, ("level", "delta")):
                     same(y, mean(float(x[win + "_lgb_pick_" + m]) for x in daily))
             vals.extend(scores + [diff])
-        print("Table 23 |", win, "tree then ridge (level, change, gap)", " ".join("%.3f" % x for x in vals))
+        print("Table 21 |", win, "tree then ridge (level, change, gap)", " ".join("%.3f" % x for x in vals))
     for key in ("dsummary", "tsummary"):
         for row in read(key, slice="full"):
             if row["individual"]:
@@ -97,7 +97,7 @@ def verify():
 
 
 def grouped_intervals():
-    """Table 5C. Use the same daily draws as the unmerged storm analysis."""
+    """Table 6C. Use the same daily draws as the unmerged storm analysis."""
     from datetime import datetime, timedelta
     import numpy as np
 
@@ -141,7 +141,7 @@ def grouped_intervals():
         samples += delta[indices].sum(1)
     interval = np.quantile(samples, [.025, .975]).tolist()
     require(interval == [-3.0, 8.0], "Group interval")
-    print("Table 5C | 24 h quiet gap | 59 groups | 22 -> 24 | paired 95% interval", interval)
+    print("Table 6C | 24 h quiet gap | 59 groups | 22 -> 24 | paired 95% interval", interval)
 
 
 def resample():
@@ -163,7 +163,7 @@ def resample():
         result = one("solar_contrasts", model="lgb", selection="pick", group="all", comparison=win+"_gap")
         for k, value in zip(("low", "high"), ci):
             same(result[k], value)
-        print("Table 23 | %s 95%% interval [%.3f, %.3f]" % (win, *ci))
+        print("Table 21 | %s 95%% interval [%.3f, %.3f]" % (win, *ci))
     for task in ("D1", "D2", "D3"):
         span = 0 if task == "D3" else 28
         panels = read(task, span=span)

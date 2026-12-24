@@ -9,7 +9,7 @@ python wxbench.py doctor
 python wxbench.py coverage
 ~~~
 
-Both commands use the standard library. The first checks readiness. The second reads the saved predictions and event records. It does not fit a model. Look for these counts from the historical proxy in Table 5.
+Both commands use the standard library. The first checks readiness. The second reads the saved predictions and event records. It does not fit a model. Look for these counts from the historical proxy in Table 6.
 
 | Service | Timely intervals | Repeats | Storms warned (of 104) | Test false hours |
 |---|---:|---:|---:|---:|
@@ -26,9 +26,9 @@ For a breakdown by duration, peak Kp and notice on shared storms, run `python an
 
 | Goal | Command after setup | What to check |
 |---|---|---|
-| Recompute the two-run bounds (Table 7A) | `python wxbench.py coverage --solve` | On the observed dates the range is −6 to +5 storms. The lower bound stays positive in 0 of 999 date resamples. |
+| Recompute the two-run bounds (Table 8A) | `python wxbench.py coverage --solve` | On the observed dates the range is −6 to +5 storms. The lower bound stays positive in 0 of 999 date resamples. |
 | Explore validation rules and costs (Figure 5) | `python wxbench.py tradeoff --out ../curve` | Open **../curve/report.html** to compare false hours and coverage. |
-| Score the D7 reference (Table 2) | `python wxbench.py run --tasks D7 --out ../trial` | **../trial/run/primary.csv** reports Brier loss 0.044440 on 4,840 targets at 24 h. |
+| Score the D7 reference (Table 23) | `python wxbench.py run --tasks D7 --out ../trial` | **../trial/run/primary.csv** reports Brier loss 0.044440 on 4,840 targets at 24 h. |
 | Test the R1 model interface on bundled OMNI | `python wxbench.py trial --omni --out ../demo` | **../demo/verified.json** checks model and CSV agreement. The example predicts 23 storms at 894 false hours. |
 
 Use **NumPy 2.2.6** for these four paths. Install it once with `python -m pip install numpy==2.2.6`. Check the exact environment with `python wxbench.py doctor solve` or `python wxbench.py doctor omni`.
@@ -59,5 +59,7 @@ Keep the cache private. For one task or the historical storm comparison, see the
 
 ## Verify the tables
 
-Run **python wxbench.py paper** with Python 3.11 to verify saved results. Check D3 DLinear (97.739 km/s) and 264 of 585 open comparisons. Add **--resample** with NumPy 2.2.6 to recompute 444 D1–D3 contrasts, the D6 intervals and the 59 storm groups in Table 5C. [Table guide and training code](analysis/paper/README.md).
+Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 585 of 1,190 and 264 of 585 distinguishable pairs, respectively.
+
+Run **python wxbench.py paper** with Python 3.11 to verify saved results. Check D3 DLinear (97.739 km/s) and 264 of 585 open comparisons. Add **--resample** with NumPy 2.2.6 to recompute 444 D1–D3 contrasts, the D6 intervals and the 59 storm groups in Table 6C. [Table guide and training code](analysis/paper/README.md).
 

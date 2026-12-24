@@ -1,4 +1,4 @@
-"""Audit Table 5B and the shared notices with the Python standard library.
+"""Audit Table 6B and the shared notices with the Python standard library.
 
 Optionally use the benchmark checkout and the locally rebuilt private inputs
 to replay Appendix D false alerts and the fixed scenarios in Appendix E.4.

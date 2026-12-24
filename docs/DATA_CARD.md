@@ -12,7 +12,7 @@ Compare forecasts made at specified times, isolate the information a predictor r
 
 ## Reuse the main example
 
-The [warning guide](../analysis/warnings/README.md) distinguishes three paths. The starter includes daily false hours and event notice changes for 231 validation allowances and four delay scenarios. It also includes retrospective OMNI probabilities and bulletin versions for new predictions. Fitting the main historical proxy requires 154 original files under their providers' terms. No proxy measurement series or individual proxy probabilities are bundled. The separate 251-file inventory below describes D1 through D3.
+The [warning guide](../analysis/warnings/README.md) distinguishes three paths. The starter includes daily false hours and event notice changes for 231 validation rules and four delay scenarios. It also includes retrospective OMNI probabilities and bulletin versions for new predictions. The [historical proxy manifest](../analysis/history/data/input_manifest.csv) lists 108 provider files. A complete D2 cache supplies 15 matching files by name and SHA-256, leaving 93 more to obtain under the providers' terms. See the [access guide](ACCESS.md) for reuse instructions. No proxy measurement series or individual proxy probabilities are bundled. The separate 251-file inventory below describes D1 through D3.
 
 ## What is included
 

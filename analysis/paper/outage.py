@@ -46,7 +46,7 @@ def solve(data, columns):
 
 def audit():
     data = json.loads((D/"outage.json").read_bytes())
-    print("Table 7B | strict joint ceiling | 2025 | at most 33 files in four runs")
+    print("Table 8B | strict joint ceiling | 2025 | at most 33 files in four runs")
     for case in data["cases"]:
         columns = [1+data["names"].index(name) for name in case["pair"]]
         print(" vs ".join(case["pair"]))

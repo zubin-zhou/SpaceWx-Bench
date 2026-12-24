@@ -1,6 +1,6 @@
 # How the comparison set and training archive affect results
 
-Use a full checkout with Python 3.11 and NumPy 2.2.6. Run from the repository root with fresh output paths. The [original scores](../../docs/LEADERBOARD.md) and the starter refer to the fixed set in Table 2. The following checks extend that comparison without changing the benchmark calendars.
+Use the starter or a full checkout with Python 3.11 and NumPy 2.2.6. Run from the repository root with fresh output paths. The [original scores](../../docs/LEADERBOARD.md) and the default paper command refer to the fixed set in Table 23. The following checks extend that comparison without changing the benchmark calendars.
 
 ## Which models take part in Figure 3?
 
@@ -8,15 +8,15 @@ Use a full checkout with Python 3.11 and NumPy 2.2.6. Run from the repository ro
 python analysis/roster/compare.py --out ../comparison
 ~~~
 
-The command recomputes [scores](scores.csv), [leading pairs](summary.csv) and all within-task pairs. It needs only the supplied aggregates. The 87 original task entries are the nonempty model columns in [primary.csv](../primary/results/primary.csv). The retrospective extension adds 33 task entries, including alternatives with worse outcomes. An entry is a forecaster on one task. Each uses the task's train and validation periods, eligible inputs, required outcomes and loss. History length and architecture may differ in the open comparison. Use Table 2's common features to compare learners with the input held fixed.
+The command recomputes [scores](scores.csv), [leading pairs](summary.csv) and all within-task pairs. It needs only the supplied aggregates. The 87 original task entries are the nonempty model columns in [primary.csv](../primary/results/primary.csv). The retrospective extension adds 33 task entries, including alternatives with worse outcomes. An entry is a forecaster on one task. Each uses the task's train and validation periods, eligible inputs, required outcomes and loss. History length and architecture may differ in the open comparison. Use Table 23's common features to compare learners with the input held fixed.
 
 | Task | Added entries | Basis |
 |---|---:|---|
 | D1, D3 | 1 each | Adapted Chronos-2, Appendix G.2 |
 | D2 | 13 | Adapted Chronos-2, three bidirectional LSTMs with direct, recovery and decaying injection offsets, three physical forecasts (recovery, held and decaying driver) and six trees on the original folds |
-| D4, D5 | 1 each | Single-field calibrated outlook, Table 3 |
-| D6 | 10 | Two change targets on the original inputs, six 81-day fits in Table 18 and frozen and adapted Chronos-2 on 81 days |
-| D7 | 6 | Single-field calibration and five additional Table 17 fits. Ridge on both inputs is already present |
+| D4, D5 | 1 each | Single-field calibrated outlook, Section 4.1 |
+| D6 | 10 | Two change targets on the original inputs, six 81-day fits in Table 16 and frozen and adapted Chronos-2 on 81 days |
+| D7 | 6 | Single-field calibration and five additional Section C.3 fits. Ridge on both inputs is already present |
 
 The D2 trees use direct prediction or decaying-driver residuals on their own (direct, resid) or with the physical forecasts added (plus, hybrid). The two other offsets are persistence and recovery (offsetLast, offsetQuiet). D6 H81 columns use the [matched blocks](../matched/results/d6_blocks.csv), averaged across training seeds before summation because MAE is linear in the absolute errors. D7's one-field calibration uses the primary lead, unlike the two-lead fits. See [model details](../../docs/technical/README.md) and the [paired studies](../paper/README.md).
 

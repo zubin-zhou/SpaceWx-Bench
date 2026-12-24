@@ -24,7 +24,7 @@ On the historical proxy, Bulletin flags 64 timely intervals covering 29 storms. 
 | Recompute paired bounds with NumPy | python wxbench.py coverage --solve | −6 to +5 on the observed dates |
 | Fit the D7 reference with NumPy | python wxbench.py run --out ../trial | 0.044440 Brier loss over 4,840 targets |
 | [Explore coverage and false hours](../analysis/warnings/README.md#explore-the-main-result-offline) | python wxbench.py tradeoff --out ../curve | Open report.html for all allowances and delays |
-| [Score your model offline](../analysis/warnings/README.md#try-your-model-offline) | python wxbench.py matched --omni --out ../example_omni | Table 5 retrospective inputs, 22 and 21 events for the references |
+| [Score your model offline](../analysis/warnings/README.md#try-your-model-offline) | python wxbench.py matched --omni --out ../example_omni | Table 6 retrospective inputs, 22 and 21 events for the references |
 | [Score a model on the historical proxy](../analysis/warnings/README.md) | python wxbench.py matched --study ../study --out ../matched | Prepare the registered proxy inputs once |
 | [Test a custom warning service](REPLAY.md) | python wxbench.py storm --out ../warnings | A different calibration and fallback example |
 

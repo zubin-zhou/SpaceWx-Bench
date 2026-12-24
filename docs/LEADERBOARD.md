@@ -1,6 +1,8 @@
 # Forecast scores on the paper calendars
 
-Run **python wxbench.py paper** for Table 2 or open the [scores for all models](../analysis/primary/results/primary.csv). Lower loss is better. Each row shows the smallest observed loss on its task. The open comparison allows different inputs. See the [paired tests](../analysis/paper/README.md) before interpreting a lead.
+Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 585 of 1,190 and 264 of 585 distinguishable pairs, respectively.
+
+For the initial set below, run **python wxbench.py paper** or open the [scores for all models](../analysis/primary/results/primary.csv). Lower loss is better. Each row shows the smallest observed loss on its task. The open comparison allows different inputs. See the [paired tests](../analysis/paper/README.md) before interpreting a lead.
 
 | Task | Verified | Metric | Ridge | Open leader | Loss |
 |---|---:|---|---:|---|---:|

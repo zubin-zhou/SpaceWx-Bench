@@ -1,6 +1,6 @@
 # Test a model on the warning comparison
 
-How many **different storms** get a warning? At what cost in false hours? Table 5 compares services at the same validation allowance. Each can flag 127 distinct quiet targets out of 2,559 across both leads. The test data cover 104 events. The scorer keeps all model and alert choices fixed while removing the same bulletin files for both services.
+How many **different storms** get a warning? At what cost in false hours? Table 6 compares services at the same validation allowance. Each can flag 127 distinct quiet targets out of 2,559 across both leads. The test data cover 104 events. The scorer keeps all model and alert choices fixed while removing the same bulletin files for both services.
 
 ## Verify a model and replay a shared outage
 

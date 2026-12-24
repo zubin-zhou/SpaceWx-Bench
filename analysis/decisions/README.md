@@ -30,7 +30,7 @@ The [2025](coverage/score2025.json) and [2026](coverage/score2026.json) response
 The independent NumPy solver checks all 999 annual pairs of draws and the original dates. In 535 of the 999 draws History leads with intact files. No draw retains that lead across all two-run outages. The observed range is −6 to +5 storms.
 
 
-## Check Table 5B and first warnings
+## Check Table 6B and first warnings
 
 From the current package root run **python analysis/decisions/notice.py** with Python 3.11. This joins the storm and peak records by onset, separates first warnings from repeat hits, and compares notice only on shared hits.
 

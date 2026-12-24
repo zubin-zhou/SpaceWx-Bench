@@ -597,7 +597,7 @@ def main(argv):
     sub.add_parser("link", help="Follow one fitted D7 predictor into R1 on OMNI")
     sub.add_parser("paper", help="Recount paper tables and paired tests offline")
     sub.add_parser("trial", help="Verify a model, shuffled CSV and outage replay on OMNI or proxy data")
-    sub.add_parser("matched", help="Score your model under Table 5 on packaged OMNI or prepared proxy inputs")
+    sub.add_parser("matched", help="Score your model under Table 6 on packaged OMNI or prepared proxy inputs")
     sub.add_parser("tradeoff", help="Reproduce the budget and measurement-delay comparisons")
     sub.add_parser("coverage", help="Reproduce the matched warning example (add --solve for outage bounds)")
     sub.add_parser("check", help="Verify packaged evidence offline, standard library only")

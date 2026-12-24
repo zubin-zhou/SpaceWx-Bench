@@ -15,14 +15,14 @@ The first command checks the extracted files. The second should show 29 and 30 s
 
 | Item | Purpose |
 |---|---|
-| [Paper starter for edition 2026.12.23.1](SpaceWx-Bench-Start.zip) | Verify the download against the SHA-256 below. It includes **link**, **paper --resample** and the offline coverage solver. |
+| [Paper starter for edition 2026.12.24.1](SpaceWx-Bench-Start.zip) | Verify the download against the SHA-256 below. It includes **link**, **paper --resample** and the offline coverage solver. |
 | [Study packages](studies/) | Standalone analyses named in the [reproduction guide](../docs/REPRODUCE.md). Each has its own inputs and checks. |
 | [Python wheel](spacewx_bench-2026.12.17-py3-none-any.whl) | Install the [spacewx package](../spacewx/README.md) for the module API. The full walkthrough uses the starter. |
 | [Calendar inputs](calendar-input.zip) · [Decisions](SpaceWx-Bench-Decisions.zip) · [Compare](SpaceWx-Bench-Compare.zip) · [Records](SpaceWx-Bench-Records.zip) | Pinned inputs used by supporting research scripts. Keep their filenames and paths in a checkout. |
 
 Starter SHA-256 for this checkout
 
-**f8e35574df5deef4c64fe35978a61a38486b5d3818e7d43d0f43fe32e620f69d**
+**412ecb4a179a3bfff5aba2589a43892ab8df49b276fa10cd8f7571e7ef80548b**
 
 Record the Git commit or [file digest](../experiments/support/SHA256SUMS) when sharing results. The [source register](../SOURCES.md) explains data access and redistribution.
 

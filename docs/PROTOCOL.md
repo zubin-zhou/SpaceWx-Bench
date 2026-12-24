@@ -31,10 +31,10 @@ python tests/test_bench.py BenchTest.test_replay_preparation_from_checkout Bench
 
 | Question | Feed | Validation at 5% | Evidence |
 |---|---|---|---|
-| Does adding a history change event coverage? | Proxy (Q) | Matched | Table 5, Table 7A |
-| How does the observation product matter? | Retrospective OMNI (A) | Matched | Table 5 |
-| Does allowing unused slots matter? | Each feed separately | Joint ceiling | Table 20, last four rows |
-| How many orders survive shared loss? | OMNI, extended services | Joint ceiling | Table 19, Table 7B, R1 in Tables 21–22 |
+| Does adding a history change event coverage? | Proxy (Q) | Matched | Tables 6 and 8A |
+| How does the observation product matter? | Retrospective OMNI (A) | Matched | Table 6 |
+| Does allowing unused slots matter? | Each feed separately | Joint ceiling | Table 19, last four rows |
+| How many orders survive shared loss? | OMNI, extended services | Joint ceiling | Tables 17 and 8B, R1 in Tables 9 and 20 |
 
 Matched uses exactly 127 of 2,559 quiet validation targets across leads with deterministic tie handling. Joint ceiling permits unused slots and uses a strict threshold. Both freeze cutoffs on validation. Neither enforces a 5% test false alarm rate. The separate 5% file cap concerns outage size. A timely hit requires at least 12 hours before onset. Report distinct storms H and quiet hours F together. Utility U48 = 48H − F is in hours.
 
@@ -51,9 +51,9 @@ For [policies.csv](../analysis/decisions/policies.csv), prefix the arm with Q_ o
 
 For the OMNI ridge outage frequencies in Appendix E.2, use **Probability** (Fusion, Combined), **Bulletin** (Bulletin) and **Score only** (Measurements, Always Native, Always_cal). Score only fits score and lead and keeps that prediction even without a bulletin. It uses neither raw history nor a bulletin. These comparisons use the joint ceiling. The linked walkthrough also calls the OMNI combined ridge Fusion. In particular, Combined is not the four-input-set label Both.
 
-The [extended comparison](../analysis/evidence/strict.csv) identifies learners and services rather than input sets. Its Patch is a different experiment from adding history to the Patch Transformer in Table 6.
+The [extended comparison](../analysis/evidence/strict.csv) identifies learners and services rather than input sets. Its Patch is a different experiment from adding history to the Patch Transformer in Table 7.
 
-| Table 19 service | Code | Description |
+| Table 17 service | Code | Description |
 |---|---|---|
 | Reserve | fallback | Lead-specific logistic calibration of measurement log odds, even on covered calls |
 | Linear | linear | Logistic regression including forecast Kp |

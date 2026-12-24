@@ -30,7 +30,7 @@ Install [proxy requirements](../../docs/requirements/proxy.txt) or [D1–D3 requ
 python wxbench.py trial --source ../inputs --out ../proxy
 ~~~
 
-Open **../proxy/verified.json**. Check that **feed** is **proxy**, then look under **coverage_and_false_hours**. The first two rows below reproduce the ridge comparison in Table 5. The third is the submitted example. The offline OMNI example uses a different measurement feed.
+Open **../proxy/verified.json**. Check that **feed** is **proxy**, then look under **coverage_and_false_hours**. The first two rows below reproduce the ridge comparison in Table 6. The third is the submitted example. The offline OMNI example uses a different measurement feed.
 
 | Service key | Storms warned | False hours |
 |---|---:|---:|

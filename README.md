@@ -60,7 +60,8 @@ The calendar contains 67,028 scheduled requests. The primary scores use 23,489 v
 ## Where to go next
 
 - [Run your own predictor](START-HERE.md) or score a CSV file.
+- Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 585 of 1,190 and 264 of 585 distinguishable pairs, respectively.
 - [Reproduce the paper’s figures and tables](paper/README.md).
 
-Edition `2026.12.23.1`. Cite the exact Git commit and the original data providers. The MIT license covers the code. Review the [data terms](SOURCES.md) before sharing observations.
+Edition `2026.12.24.1`. Cite the exact Git commit and the original data providers. The MIT license covers the code. Review the [data terms](SOURCES.md) before sharing observations.
 
