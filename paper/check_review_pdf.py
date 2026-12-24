@@ -1,6 +1,6 @@
 """Layout checks for the SpaceWx-Bench review PDF. Requires PyMuPDF.
 
-Run python check_review_pdf.py SpaceWx-Bench-KDD-2027-preview.pdf --log path/to/main.log
+Run python check_v11.py path/to/SpaceWx-Bench.pdf --log path/to/main.log
 The log is optional. Layout checks do not validate experimental claims,
 author details, license decisions or eligibility for submission.
 """
@@ -12,12 +12,13 @@ import re
 import unicodedata
 import fitz
 
-TITLE = "SpaceWx-Bench: A Benchmark for Space Weather Forecasts and the Warnings They Support"
+TITLE = "SpaceWx-Bench: Evaluating Space Weather Forecasts and Warnings under Operational Constraints"
 COMMANDS = [
     "python -m pip install -r requirements.txt",
     "python train.py",
     "python wxbench.py doctor",
     "python wxbench.py paper --resample",
+    "python analysis/roster/compare.py",
     "python wxbench.py coverage --solve",
     "python wxbench.py trial --omni --out ../demo",
     "python -m pip install -r requirements-scalar.txt",
@@ -26,7 +27,6 @@ COMMANDS = [
     "python snapshot.py --cache ../c --fetch --proxy",
     "python wxbench.py run --tasks D1 D2 D3 --cache ../c --out ../a",
     "python wxbench.py trial --source ../c/proxy --out ../r1",
-    "python analysis/roster/compare.py",
 ]
 
 
@@ -50,9 +50,11 @@ def inspect(path, log=None):
         main = normalized(" ".join(pages[:8]))
         toc = {s: n for level, s, n in doc.get_toc() if level == 1}
         need(normalized(doc.metadata.get('title') or '') == TITLE, "title")
-        need(len(pages) == 20, "expected 20 pages in this edition")
+        need(len(pages) == 18, "expected 18 pages in this edition")
         need(toc.get('References') == 9, "references should start on page 9")
-        need(toc.get('9 Conclusion') == 8 and toc.get("Acknowledgments") == 8, "main text")
+        need(toc.get('6 Discussion and Conclusion') == 8 and [toc.get(k) for k in ('3 Evaluation Methods','4 Forecast Comparisons','5 Warnings and Shared Outages')] == [3,4,5] and toc.get("Acknowledgments") == 8, "main text")
+        need([x[1] for x in doc.get_toc() if x[0]==1 and re.match(r'^\d+ ',x[1])] == ['1 Introduction','2 The SpaceWx-Bench Protocol','3 Evaluation Methods','4 Forecast Comparisons','5 Warnings and Shared Outages','6 Discussion and Conclusion'], "six sections")
+        need([2, '6.5 Conclusion', 8] in doc.get_toc(),'conclusion')
         need(toc.get('A Forecast Calendars and Data Access') == 10, "appendix start")
         need([s[0] for s in toc if re.match('^[A-G] ',s)] == list('ABCDEFG'), "appendix sequence")
         need('Corresponding author' in pages[0], "correspondence marker")
@@ -60,7 +62,7 @@ def inspect(path, log=None):
         need('??' not in whole and '\ufffd' not in whole, "unresolved or invalid text")
         need(not any(ch in whole for ch in ('\u2014','\u2015')), "prose dash")
         captions = {}
-        for name, count in [('Figure',5),('Table',32)]:
+        for name, count in [('Figure',5),('Table',23)]:
             found = [(int(k),i+1) for i,txt in enumerate(pages)
                      for k in re.findall(r'(?m)^' + name + r' (\d+):',txt)]
             captions[name] = found
@@ -68,24 +70,26 @@ def inspect(path, log=None):
             if name == 'Figure':
                 need(all(n<=8 for k,n in found), "figure outside main text")
             else:
-                need(all((k<=12)==(n<=8) for k,n in found), "table section")
+                need(all((k<=9)==(n<=8) for k,n in found), "table section")
         references = re.findall(r'(?m)^\[(\d+)\]', pages[8] if len(pages)>8 else '')
         need(list(map(int,references)) == list(range(1,55)), "bibliography")
-        for term in ('67,028','24,089','23,489','9,648','13 storms','264 of 585','24 of 70',
-                     '104 storms','20.75','127','3.72%','0.000148','287,840','535 times',
-                     '0.044440','0.044385','0.044700','0.044675','33 of 662','27 of 542'):
+        for term in ('1,062','419','304','97 ms','67,028','24,089','23,489','9,648','13 storms','264 of 585','24 of 70',
+                     '104 storms','20.75','127','2,287','1,080','897','24 to 31','535 times',
+                     '0.044440','0.044385','0.044700','0.044675','33 of 662','27 of 542','439 draws','GFZ verification','9,018'):
             need(term in main, "missing body anchor "+term)
         for term in ('4.369873','22.430920','101.140010','94,797,086','45,189,129',
-                     '0.000442','0.001139','0.044416','0.045003','1,359','894'):
+                     '3.72%','0.000148','287,840','0.000442','0.001139','0.044416','0.045003','1,359','894'):
             need(term in normalized(whole), "missing anchor "+term)
         lines = [(n, normalized(l)) for n,txt in enumerate(pages,1) for l in txt.splitlines()]
         cmd_pages = []
         for idx,cmd in enumerate(COMMANDS):
             matches = [n for n,l in lines if l==cmd]
-            need(len(matches)==1 and (matches[0]==8 if idx<2 else matches[0]>=toc.get('F Reproduction Guide',99)),
+            need(len(matches)==1 and (matches[0]==toc.get('F Reproduction Guide',99) if idx<2 else matches[0]>=toc.get('F Reproduction Guide',99)),
                  "missing, split or misplaced command "+cmd)
             cmd_pages.extend(matches)
+        need(cmd_pages==[17]*13, 'all 13 commands in Appendix F')
         need(cmd_pages==sorted(cmd_pages), "command order")
+        need(all(k in normalized(pages[16]) for k in ('expanded','fixed','120 entries','87 entries','Table 23','Table 3')), 'correct roster instructions')
         fonts=set()
         links=[]
         for n,p in enumerate(doc,1):
@@ -121,7 +125,7 @@ def inspect(path, log=None):
         font_count=len(fonts)
     if log:
         text=log.read_text(encoding='utf8',errors='replace')
-        need('Output written on main.pdf (20 pages' in text,'incomplete compilation')
+        need('Output written on main.pdf (18 pages' in text,'incomplete compilation')
         for pattern in [r"Overfull \\[hv]box",r"Missing character:",r"undefined (?:references|citations)",
                         r'(?:Citation|Reference) .+ undefined',r'^! ',r'Label\(s\) may have changed']:
             need(not re.search(pattern,text,re.M|re.I),'compile log '+pattern)
@@ -140,3 +144,4 @@ if __name__ == '__main__':
     report=inspect(args.pdf,args.log)
     print(json.dumps(report,indent=2))
     raise SystemExit(bool(report['issues']))
+
