@@ -1,6 +1,6 @@
 # SpaceWx-Bench
 
-[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
+[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Data card](docs/DATA_CARD.md) · [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
 
 SpaceWx-Bench tests how well models forecast space weather and how those forecasts translate into warnings. It connects **seven forecasting tasks** to **three decision replays** using spacecraft observations and operational bulletins.
 
@@ -59,7 +59,8 @@ The calendar contains 67,028 scheduled requests. The primary scores use 23,489 v
 
 ## Where to go next
 
-- [Run your own predictor](START-HERE.md) or score a CSV file.
+- [Run a predictor or score a CSV](docs/guides/model.md). For outage replay, supply predictions for each eligible report version.
+- [Report a model](docs/RELEASE.md#training-and-pretraining-disclosure) or [check how corrections affect scores](docs/RELEASE.md#version-and-correction-policy).
 - Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 585 of 1,190 and 264 of 585 distinguishable pairs, respectively.
 - [Reproduce the paper’s figures and tables](paper/README.md).
 

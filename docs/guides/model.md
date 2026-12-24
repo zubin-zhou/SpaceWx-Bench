@@ -2,6 +2,14 @@
 
 Run commands from the repository root. Use a fresh output directory for each run.
 
+Choose the interface that matches your question. Start with the [data card](../DATA_CARD.md) for task coverage and input restrictions.
+
+| Goal | Input | What to check |
+|---|---|---|
+| Score a forecast on the original calendar | [Validation and test CSVs](../EVALUATION.md#enter-your-own-forecasts) | Keep the supplied keys. Use validation to choose thresholds. |
+| Trace a D7 model into R1 warnings | [Python adapter](../../analysis/warnings/example.py) | Compare the same fit across leads and fallbacks in summary.json. |
+| Replay shared outages | Adapter or its options.csv | Supply one probability per eligible option. A final forecast alone cannot recover fallback predictions. |
+
 ## Trace one fit through D7 and R1
 
 Use **retrospective OMNI** for this offline example. For the historical proxy comparison of 29 versus 30 storms run `python wxbench.py coverage`. Run in the directory containing wxbench.py.
@@ -29,6 +37,10 @@ First run the bundled adapter. Expect 23 storms and 894 false hours. Then copy [
 ~~~sh
 python wxbench.py link --model analysis/warnings/example.py --out ../example-trace
 ~~~
+
+For D7, candidates(task) returns a mapping from model names to fit functions. Each fit(train) returns a predict(batch) function. Return one probability per input row, in order. Prediction batches have no labels. Keep the input clock, validation rule and fallback fixed when changing only the model.
+
+Save the commit, task, fold, model revision, seed, inputs, validation choices and [training disclosure](../RELEASE.md#training-and-pretraining-disclosure) with your results. Mark unknown pretraining dates explicitly. For a [model proposal](../../.github/CONTRIBUTING.md), share runnable code and aggregate checks. Keep row-level output local.
 
 ## Inspect the training data
 

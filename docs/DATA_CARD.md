@@ -1,6 +1,6 @@
 # SpaceWx-Bench data card
 
-[Fit the reference or submit predictions](../START-HERE.md) · [Rebuild the observation cache](ACCESS.md)
+[Fit the reference or submit predictions](../START-HERE.md) · [Rebuild the observation cache](ACCESS.md) · [Report a model](RELEASE.md#training-and-pretraining-disclosure) · [Version and correction policy](RELEASE.md#version-and-correction-policy)
 
 Use **python wxbench.py data --audit ../inventory.json** for file identities and source locations. The public schedule fixes the evaluation sample. Use **python wxbench.py export** with a new **--out** directory to obtain the screened model inputs, paired test keys and per-fold manifests. Public test outcomes support reproducibility. Keep them out of model selection and disclose external training data.
 
