@@ -1,5 +1,7 @@
 # SpaceWx-Bench data card
 
+**Replay IDs.** The paper labels D7 storms R1, D6 radio flux R2 and D5 flares R3. For compatibility, the frozen starter, CLI and stored results use R1/KP, R3/D6 and R2/D5, respectively. Use the command examples as written.
+
 [Fit the reference or submit predictions](../START-HERE.md) · [Rebuild the observation cache](ACCESS.md) · [Report a model](RELEASE.md#training-and-pretraining-disclosure) · [Version and correction policy](RELEASE.md#version-and-correction-policy)
 
 Use **python wxbench.py data --audit ../inventory.json** for file identities and source locations. The public schedule fixes the evaluation sample. Use **python wxbench.py export** with a new **--out** directory to obtain the screened model inputs, paired test keys and per-fold manifests. Public test outcomes support reproducibility. Keep them out of model selection and disclose external training data.
@@ -41,8 +43,8 @@ At each issue, the model may use only the eligible inputs for that row. Archived
 | View | Parent | Exposure and default interpretation |
 |---|---|---|
 | R1 | D7 | 9,648 paired calls, 64 and 40 adjacent Kp threshold episodes in two partial windows. Each event gets one timely hit at most. The 5% validation allowance applies to the union of negative bins alerted at either lead. |
-| R2 | D5 | Three updates per UTC day. The matched fit uses 1,062 training calls. The edited labels cover 598 of 605 test days with 22 positives. The science labels add seven days and share the 598 other days. |
-| R3 | D6 | 981 complete issues and three leads each. Long-history ablations use intact inputs. The exact outage replay enumerates the short-history input options only. |
+| R2 | D6 | 981 complete issues and three leads each. Long-history ablations use intact inputs. The exact outage replay enumerates the short-history input options only. |
+| R3 | D5 | Three updates per UTC day. The matched fit uses 1,062 training calls. The edited labels cover 598 of 605 test days with 22 positives. The science labels add seven days and share the 598 other days. |
 
 Two services receive the same missing-file list. The default 5% file cap with up to two runs is a stress test. It is separate from the validation alert allowance. Archive clocks do not measure operator receipt. Forecasts are retrospective and must not be used as safety alerts. Outcomes and source overlap across views. Performance over these dates does not imply transfer to other solar cycles. See [sensitivity checks](../experiments/validation/README.md).
 
@@ -58,6 +60,6 @@ The repository maintainers review corrections through [issues](https://github.co
 
 The [training disclosure guide](RELEASE.md#training-and-pretraining-disclosure) distinguishes checkpoint availability from the last training observation. Disclose unknown pretraining overlap. The [linked example](REPLAY.md) uses the standard measurement probability. The [observation-history study](../analysis/history/README.md) separately tests richer inputs on two measurement products.
 
-The 67,028 scheduled calls in D1–D7 include repeated targets, clock variants and unavailable labels. R1, R2 and R3 reuse D7, D5 and D6. R1 has 104 events across two partial windows, of which ten reach Kp 7. R2 has 22 positive days among 598 verified days. R3 has 981 complete issues. The same bulletin can affect multiple services. Samples and comparisons overlap.
+The 67,028 scheduled calls in D1–D7 include repeated targets, clock variants and unavailable labels. R1, R2 and R3 reuse D7, D6 and D5. R1 has 104 events across two partial windows, of which ten reach Kp 7. R3 has 22 positive days among 598 verified days. R2 has 981 complete issues. The same bulletin can affect multiple services. Samples and comparisons overlap.
 
 The default file stress allows at most two runs and at most 5% of files. A separate 5% allowance applies to validation negatives in alert calibration. Neither percentage estimates operational risk. Historical receipt times, future performance and the relative value of a warning are unknown. Check the unmodified issue schedule, version manifest and fallback policy before comparing submissions.

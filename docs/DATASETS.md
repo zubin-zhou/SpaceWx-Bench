@@ -1,6 +1,6 @@
 # Train, validate and test
 
-The paper uses R1, R2 and R3 for reliability evaluations of D7, D5 and D6. Stored codes T1, T2 and T3 remain valid. Use R2 for the matched flare fit. The all and matrix commands use the wider development fit.
+**Replay IDs.** The paper labels D7 storms R1, D6 radio flux R2 and D5 flares R3. For compatibility, the frozen starter, CLI and stored results use R1/KP, R3/D6 and R2/D5, respectively. Use the command examples as written. The matched flare fit uses CLI key R2 (paper R3). The all and matrix commands use the wider development fit.
 
 [Task registry](../docs/TASKS.md) · [Scores, outages and physical references](../experiments/unified/scope/README.md)
 

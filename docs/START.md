@@ -1,5 +1,7 @@
 # Command reference and supporting workflows
 
+**Replay IDs.** The paper labels D7 storms R1, D6 radio flux R2 and D5 flares R3. For compatibility, the frozen starter, CLI and stored results use R1/KP, R3/D6 and R2/D5, respectively. Use the command examples as written.
+
 For grouped studies, [prepare the original study paths](../experiments/README.md#run-a-supporting-study) before running historical commands. The [main CLI](../START-HERE.md) runs directly in the checkout.
 
 For the paper, start with the [offline walkthrough](../START-HERE.md) or [evidence by table and figure](../paper/README.md#locate-the-evidence). The studies below can use different calendars, model names and thresholds.
@@ -26,7 +28,7 @@ Run `python benchmark.py tables --out tables` with Python alone. With NumPy 2.2.
 
 [Paper and figure guide](../paper/README.md) · [Protocol sensitivity](../experiments/unified/stability/README.md) · [Later decisions](../experiments/unified/decision/README.md)
 
-Use R1 (Kp), R2 (X1+ flare days) and R3 (F10.7), stored as T1, T2 and T3, with python benchmark.py core --out numbered. T2 uses training rows matched to entrants. The core is a small example with six T1 services. Rebuild the paper's eleven-service study and the paired time analysis from the repository root in an x64 MSVC tools shell.
+Use legacy CLI keys R1 (Kp), R2 (X1+ flare days) and R3 (F10.7), stored as T1, T2 and T3, with python benchmark.py core --out numbered. T2 uses training rows matched to entrants. The core is a small example with six T1 services. Rebuild the paper's eleven-service study and the paired time analysis from the repository root in an x64 MSVC tools shell.
 
 ~~~sh
 python benchmark.py study --out scores

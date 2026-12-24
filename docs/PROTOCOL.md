@@ -1,5 +1,7 @@
 # From a forecast to a warning
 
+**Replay IDs.** The paper labels D7 storms R1, D6 radio flux R2 and D5 flares R3. For compatibility, the frozen starter, CLI and stored results use R1/KP, R3/D6 and R2/D5, respectively. Use the command examples as written.
+
 For a first model use the [ML kit](../ml/README.md). For the scored forecast and CSV route use [the starter](../START-HERE.md). To interpret an R1 result, record the learner, input set, feed, validation rule, event rule and calendar together.
 
 ## What may change during testing?
@@ -12,7 +14,7 @@ For a first model use the [ML kit](../ml/README.md). For the scored forecast and
 
 ## What makes two lost files consecutive?
 
-Use the scheduled time in each exported files CSV. R1 and R2 use 12-hour slots, R3 uses 24-hour slots. Each window starts afresh. Within a window, a lost file starts a run if the previous file survived or the two scheduled times are not exactly one slot apart. An existing archive gap consumes no loss budget. For example, if the 12:30 UTC bulletin is absent from the archive, losing both surrounding 00:30 UTC bulletins costs two files and two runs. The gap breaks run continuity but does not erase earlier file choices needed for scoring.
+Use the scheduled time in each exported files CSV. R1 and R3 use 12-hour slots, R2 uses 24-hour slots. Each window starts afresh. Within a window, a lost file starts a run if the previous file survived or the two scheduled times are not exactly one slot apart. An existing archive gap consumes no loss budget. For example, if the 12:30 UTC bulletin is absent from the archive, losing both surrounding 00:30 UTC bulletins costs two files and two runs. The gap breaks run continuity but does not erase earlier file choices needed for scoring.
 
 The first file has no predecessor. For subsequent files the export marks a gap with `break_before=1`. To check the R1 counts in Appendix E, split the file list at those flags. Within an uninterrupted block of L files there are C(b−1,h−1) × C(L−b+1,h) ways to remove b files (b > 0) in h nonempty runs, plus one way to lose nothing. Multiply the counts across blocks and sum over allocations within the window limits.
 

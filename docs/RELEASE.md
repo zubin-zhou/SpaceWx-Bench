@@ -50,8 +50,8 @@ The MIT license covers software. Provider-specific terms apply to data and deriv
 | D2 | 16 annual provider files | NASA OMNI and contributing instruments, WDC for Geomagnetism, Kyoto. Review Kyoto scientific-use conditions. |
 | D3 | 14 provider files and two bundled trajectory tables | PSP and Solar Orbiter teams and providers, JPL Horizons. Keep vector receipts and orbit keys. |
 | D4, D7 and R1 | Packaged evaluation records | SWPC outlooks and archive credits, GFZ Kp under CC BY 4.0. Identify derived bins, thresholds and merged events. Retain native model credits for D7 and R1. |
-| D5 and R2 | Packaged evaluation records | SWPC outlooks, edited and scientific flare catalogs. Specify the label source. |
-| D6 and R3 | Packaged evaluation records | SWPC radio reports and observation providers. Preserve measurement and forecast attribution. |
+| D5 and R3 | Packaged evaluation records | SWPC outlooks, edited and scientific flare catalogs. Specify the label source. |
+| D6 and R2 | Packaged evaluation records | SWPC radio reports and observation providers. Preserve measurement and forecast attribution. |
 
 The [edition and recovery guide](ACCESS.md) explains all 251 checks. The [observation-history analysis](../analysis/history/README.md) additionally uses NASA CCMC ISWA archives of SWPC solar wind products, and Kyoto provisional Dst from OMNI2. Its summary check uses the released tables. Rebuilding those measurements requires the corresponding input editions and provider terms.
 

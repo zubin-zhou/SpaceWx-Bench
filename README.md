@@ -54,8 +54,10 @@ The calendar contains 67,028 scheduled requests. The primary scores use 23,489 v
 | Replay | Forecast | Question |
 |---|---|---|
 | R1 | D7 | Which storms receive a first warning, how early, and at what false alarm cost? |
-| R2 | D5 | Which flare days receive a warning across successive updates? |
-| R3 | D6 | How does a missing report affect errors across forecasts that reuse it? |
+| R2 | D6 | How does a missing report affect errors across forecasts that reuse it? |
+| R3 | D5 | Which flare days receive a warning across successive updates? |
+
+**Replay IDs.** The paper labels D7 storms R1, D6 radio flux R2 and D5 flares R3. For compatibility, the frozen starter, CLI and stored results use R1/KP, R3/D6 and R2/D5, respectively. Use the command examples as written.
 
 ## Where to go next
 

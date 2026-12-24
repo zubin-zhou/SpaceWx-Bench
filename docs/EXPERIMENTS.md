@@ -1,5 +1,7 @@
 # Experiment guide
 
+**Replay IDs.** The paper labels D7 storms R1, D6 radio flux R2 and D5 flares R3. For compatibility, the frozen starter, CLI and stored results use R1/KP, R3/D6 and R2/D5, respectively. Use the command examples as written.
+
 For grouped studies, [prepare the original study paths](../experiments/README.md#run-a-supporting-study) before running historical commands. The [main CLI](../START-HERE.md) runs directly in the checkout.
 
 [Overview](../README.md) · [Data access](ACCESS.md) · [Paper guide](../paper/README.md)
@@ -146,11 +148,11 @@ The **start.py** walkthrough uses separate D7 and R1 adapter functions. Open **f
 | D2 Dst | RMSE at 24 h | — |
 | D3 Cross-spacecraft speed | Orbit-weighted RMSE in each direction | — |
 | D4 Kp bulletin updates | Brier by cycle, clock and label | Supplies the outlook matched to D7 |
-| D5 Flare outlooks | Daily X1+ probability | R2 merges three updates and uses matched training rows |
-| D6 F10.7 | MAE at 21, 45 and 69 h | R3 keeps complete issues |
+| D5 Flare outlooks | Daily X1+ probability | R3 merges three updates and uses matched training rows |
+| D6 F10.7 | MAE at 21, 45 and 69 h | R2 keeps complete issues |
 | D7 Combined Kp | Brier at 24 and 48 h | R1 pairs leads and counts one hit per event |
 
-The [join table](../experiments/resource/bridge.csv) maps each development decision to its test option count. R1–R3 correspond to stored codes T1–T3. D7 uses KP in the development CLI. The legacy all and matrix commands retain the wider D5 training fit.
+The [join table](../experiments/resource/bridge.csv) maps each development decision to its test option count. Paper R1, R2 and R3 correspond to T1, T3 and T2. D7 uses KP in the development CLI. The legacy all and matrix commands retain the wider D5 training fit.
 
 ## Which cases entered the score?
 

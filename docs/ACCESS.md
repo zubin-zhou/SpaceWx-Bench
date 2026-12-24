@@ -87,7 +87,7 @@ python benchmark.py core --out example
 python benchmark.py inputs --json
 ```
 
-Catalog lists the development splits. Core replays stored predictions. Inputs inventories external editions without downloading them. D1 to D3 official scores require the pinned versions. D4 to D7 can use offline records. A forecast count includes repeated decisions or verification variants. Target counts here are sums within task folds, not independent observations. R1, R2 and R3 reuse D7, D5 and D6 records.
+Catalog lists the development splits. Core replays stored predictions. Inputs inventories external editions without downloading them. D1 to D3 official scores require the pinned versions. D4 to D7 can use offline records. A forecast count includes repeated decisions or verification variants. Target counts here are sums within task folds, not independent observations. R1, R2 and R3 reuse D7, D6 and D5 records.
 
 | Task | Sources | Access | Calls | Targets within folds | Conditions to check |
 |---|---|---|---:|---:|---|

@@ -1,5 +1,7 @@
 # Reproduction details for supporting studies
 
+**Replay IDs.** The paper labels D7 storms R1, D6 radio flux R2 and D5 flares R3. For compatibility, the frozen starter, CLI and stored results use R1/KP, R3/D6 and R2/D5, respectively. Use the command examples as written.
+
 For grouped studies, [prepare the original study paths](../experiments/README.md#run-a-supporting-study) before running historical commands. The [main CLI](../START-HERE.md) runs directly in the checkout.
 
 For the paper, start with the [offline walkthrough](../START-HERE.md) or [evidence by table and figure](../paper/README.md#locate-the-evidence). The studies below can use different calendars, model names and thresholds.
@@ -20,7 +22,7 @@ To explore the coverage and bulletin examples, open [Evidence.html](reports/Evid
 
 [Paper and figure guide](../paper/README.md) · [Protocol sensitivity](../experiments/unified/stability/README.md) · [Later decisions](../experiments/unified/decision/README.md)
 
-The small example uses six R1 services. Its stored identifiers T1, T2 and T3 map to R1, R2 and R3. R2 uses training rows matched to entrants. The full study uses eleven R1 services. For the commands below use the repository root and an x64 MSVC tools shell or Linux with GCC.
+The small example uses six R1 services. Its stored identifiers T1, T2 and T3 map to R1, R3 and R2. R3 uses training rows matched to entrants. The full study uses eleven R1 services. For the commands below use the repository root and an x64 MSVC tools shell or Linux with GCC.
 
 ~~~sh
 python benchmark.py study --out scores
