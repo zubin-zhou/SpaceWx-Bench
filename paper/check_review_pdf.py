@@ -1,6 +1,6 @@
 """Layout checks for the SpaceWx-Bench review PDF. Requires PyMuPDF.
 
-Run python check_v11.py path/to/SpaceWx-Bench.pdf --log path/to/main.log
+Run python check_review_pdf.py path/to/SpaceWx-Bench.pdf --log path/to/main.log
 The log is optional. Layout checks do not validate experimental claims,
 author details, license decisions or eligibility for submission.
 """
@@ -144,4 +144,3 @@ if __name__ == '__main__':
     report=inspect(args.pdf,args.log)
     print(json.dumps(report,indent=2))
     raise SystemExit(bool(report['issues']))
-
