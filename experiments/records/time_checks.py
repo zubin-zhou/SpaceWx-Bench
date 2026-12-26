@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 from datetime import date
 
-TIME = "645574df74fd323fb9016cf0e92818aa31af6322a99473018db265c4b1b0dcec"
+TIME = "ef7f5b9ca41d95ead0010251670958dd648eee462984cd7a0fbbd6bf311ddee2"
 
 
 def panels():

@@ -53,7 +53,7 @@ def collect(main,reported):
         value=(main/name).read_bytes()
         verify(digest(value)==target,name)
         result[name]=value
-    for name,expected in (("LICENSE","73267f31f46580da7d1d95ee8780a386d3678dcbd456d58a51781d92300adbc7"),
+    for name,expected in (("LICENSE","ed990d506b6c21b8ba1392db9873733ec7cd9d1100645b3aa27b56bb84608fc6"),
                           ("SOURCES.md","134939a0c6e10fcad934dc8ed587c7879d66952148054002b1889c7dcc1cba8b"),
                           ("docs/UPDATE-SOURCES.md","44959fe97da2dd2bb415669b57fddf8fb988ba386bdd097d058aada1b5f33740")):
         raw=(main/name).read_bytes()

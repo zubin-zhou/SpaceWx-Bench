@@ -13,7 +13,7 @@ def build(out):
     for key,other,sig in [("submitted.py",HERE.parent/"radio_entry/submitted.py",
                           "e51efde861406d398c05708fdde30abb1e328cc16f7a1c3a75708492148f38ad"),
                          ("LICENSE",HERE.parent.parent/"LICENSE",
-                          "73267f31f46580da7d1d95ee8780a386d3678dcbd456d58a51781d92300adbc7")]:
+                          "ed990d506b6c21b8ba1392db9873733ec7cd9d1100645b3aa27b56bb84608fc6")]:
         data=(HERE/key if (HERE/key).is_file() else other).read_bytes()
         if sha256(data).hexdigest()!=sig:
             raise ValueError("Solver or license")

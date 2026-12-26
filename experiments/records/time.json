@@ -1,5 +1,5 @@
 {
-  "earlier": "c03ffd5f81e4ebd6f9fec469db27819a7b51d60300d1636d1f09be7183719e58",
+  "earlier": "9fa12c4b1fadb74a24f4426a60da2ac6069769aaeb59a97a563154cdf39d5f2c",
   "output": {
     "CREDIT.txt": "437d4d708d217b95df4a4462179d1d85898cb2c1794140649f314030ab6789e4",
     "annual.csv": "91b4ba167f3eb77c40ec8fee62692036230168263eec26667243fbcdf1786fe2",
@@ -16,7 +16,7 @@
   "plan": "ef62a094bad8dc2eff0ee91886fa9fd783c75f2328797bab786dc4d25bf130cf",
   "recorded": "2026-12-16T02:37:24+00:00",
   "source": {
-    "extra.py": "1aa8cde725ea6f8d934140bfc926822f107b8cb68ace1ee3032154f68f3b7a38",
+    "extra.py": "2327b58eac805c3b3fdde5ed88e0a8dd7fb084ae74dfe8cbdf81501ca91929a8",
     "mechanisms.py": "a2ebef036dcf03d7cc37b37157f932c62e92bbd08f4028c1846f2aa17c45d8ab",
     "solar_history.py": "d2228bb16dde123d4e16a346f4f800f702978a00fcdebf24108f3a2b869db874"
   },

@@ -3,10 +3,10 @@
   "files": {
     "CORRECTIONS.md": "2a36a4ad5375edb83b4d2ddd2c2b5d652c3ab8f6772241cbd4abb69366bfbf2b",
     "FOLLOWUP.md": "2ae09eaa3813e8f77f53e139247013de95e86630669ccc6ae68e583db814b383",
-    "choices.json": "41adaa3393d17fe1558f513ec31c11e88d63d12094aaa534164a42d3a472c003",
+    "choices.json": "c29adfe78924799a655fce47e307bd0b2466a4202f930f1ab9cec93d57134d0c",
     "fields.py": "1f0917d041b63b92898126fef59e5d8ff2fa2ebe0ca864199f90939e732d9e01",
-    "score.py": "2c4830df248f8a34d79934f7fe953ac75c700a2a3f679a3a5a05680141608158",
-    "void-choices.json": "a4be508303cda814927af7ad43e66268710ce3acf01003c559d19fc51f1a271c"
+    "score.py": "65a3cfb5318fa98d84d76760fa1ed7f257ddb93f11cca6e08ac43a72d8f56d0b",
+    "void-choices.json": "11bff0d375122c1c0d14dc3f006d33539df667eeed8070c09b6a42efb0728557"
   },
   "first_tables": {
     "CREDIT.txt": "437d4d708d217b95df4a4462179d1d85898cb2c1794140649f314030ab6789e4",

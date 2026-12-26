@@ -7,7 +7,7 @@ import solar_history
 from records import HERE, load, check, sha, manifest, credit
 from ledger import evidence, outcomes
 
-EXTRA = "c03ffd5f81e4ebd6f9fec469db27819a7b51d60300d1636d1f09be7183719e58"
+EXTRA = "cd3e943dc9a22bda5df79ca07434eb44dc1a3df010156f939cc03da7e3b3e0a1"
 
 
 def additions(forecasts, choices, first, out):

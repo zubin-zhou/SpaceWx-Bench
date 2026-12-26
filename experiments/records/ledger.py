@@ -19,7 +19,7 @@ from records import (
 )
 from outages import additive, worst_association, solve, iid_interval
 
-SEAL = "ce9a7f6f2ee2e04e58b7984f8de457c12869fda5239d87229d8205db1c02a9dc"
+SEAL = "70bd197e70e8bb2ec80d5283ae41a8fb125f8770eab9564d3a9aa9cf4b2b0264"
 DEPTH = 13
 
 

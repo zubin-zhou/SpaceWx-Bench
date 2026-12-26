@@ -30,7 +30,7 @@ import test_choices
 from outages import one_run, additive, direct_damage, iid_interval
 from ledger import boards, actual, missing, evidence, outcomes, frame
 
-CHOICE = "41adaa3393d17fe1558f513ec31c11e88d63d12094aaa534164a42d3a472c003"
+CHOICE = "730bc79800c98661f24dc511f3b05aca536cecc1723a4554916715126d1ab958"
 
 
 def identity():
