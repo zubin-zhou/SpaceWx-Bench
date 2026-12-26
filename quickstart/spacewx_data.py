@@ -40,6 +40,50 @@ OFFLINE = "SpaceWx-Offline.zip"
 OFFLINE_SHA = "2af1c3f34f68cb99b6100f155043a5d597b7119f97fbc1f902815ceb956dd3bb"
 
 
+INPUTS = "SpaceWx-Inputs.zip"
+INPUTS_SHA = "48c0b75ddad7fd49bba374391c746cee73b0fdd245638ebceb97908a2a9b48d0"
+
+
+def install_inputs(archive, cache):
+    """Only import pinned observations. A different gzip header is harmless."""
+    import gzip
+    import zipfile
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != INPUTS_SHA:
+        raise ValueError(f"Unrecognized {archive}. Move it aside and retry.")
+    with zipfile.ZipFile(archive) as z, tempfile.TemporaryDirectory(dir=cache.parent) as tmp:
+        pending = []
+        for entry in z.namelist():
+            _, group, name = entry.split("/", 2) if entry.count("/") == 2 else ("", "", "")
+            if group not in ("D3", "proxy") or Path(name).name != name:
+                continue
+            path = cache / group / name
+            data = z.read(entry)
+            if path.exists():
+                saved = path.read_bytes()
+                if saved == data or (name.endswith(".gz") and
+                                     gzip.decompress(saved) == gzip.decompress(data)):
+                    continue
+                raise ValueError(f"Cache conflict at {path}. Preserve it separately before retrying.")
+            staged = Path(tmp) / name
+            staged.write_bytes(data)
+            pending.append((staged, path))
+        for staged, path in pending:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("xb") as target:
+                target.write(staged.read_bytes())
+    print("Verified 92 SWPC and 6 Solar Orbiter files. Up to 17 OMNI2 files remain.", flush=True)
+
+
+def check_inputs():
+    """Run the bundled downloader and audit only, without fitting models."""
+    sys.path.insert(0, str(ML))
+    from train import unpack
+    cache = ROOT / "observations"
+    with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+        unpack(Path(tmp) / "starter")("offline", "--cache", cache)
+    call(ML / "prepare.py", "--all", "--fetch", "--check-only", "--cache", cache, compact=True)
+
+
 def reuse_offline(cache):
     """Import only the six pinned Solar Orbiter files and their receipts."""
     import zipfile
@@ -80,7 +124,6 @@ def prepare(full=False):
             sys.path.insert(0, str(ML))
             from train import unpack
             run = unpack(Path(tmp) / "starter")
-            reuse_offline(ROOT / "observations")
             run("offline", "--cache", ROOT / "observations")
         print("Preparing D1-D7 and the proxy" if full else "Preparing D4-D7 from the included data", flush=True)
         call(ML / "prepare.py", "--cache", ROOT / "observations", "--out", stage, *args, compact=True)

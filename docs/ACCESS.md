@@ -2,6 +2,10 @@
 
 **V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
 
+## Quickstart download
+
+From the [current Quickstart](../quickstart/README.md), run `python start.py --check-inputs` for inputs only or `python start.py --all` for the arrays. Review [terms](../SOURCES.md) first. The [Inputs ZIP](INPUTS.md) supplies 92 SWPC and six Solar Orbiter files. Only 17 OMNI2 files come from NASA (16 for D2 plus the January–September 2026 prefix for R1). The stored proxy still verifies all 108 files. For a separate checkout or Starter, copy the D3 and proxy directories from the Inputs ZIP into a new cache before running the commands below.
+
 ## Prepare the supplied files offline
 
 Use Python 3.11 in a full checkout or an extracted Starter. Keep the cache outside that folder. The ML ZIP also includes this same Starter.
@@ -12,7 +16,7 @@ python wxbench.py offline --cache ../observations --audit ../inputs.json
 
 This command makes no provider requests. It validates and installs the existing 227 Wind and Parker Solar Probe files plus two preserved JPL vector tables. You can repeat it with the same cache and a fresh audit filename. An existing conflicting edition is never replaced. The JSON lists missing data by name, SHA-256 and task. Fifteen annual OMNI2 files are shared by D2 and the proxy and counted once.
 
-| Workflow | Additional provider files from an empty cache |
+| Workflow | Additional provider files with Starter alone |
 |---|---:|
 | Read saved scores, run the three examples or use D4–D7 | 0 |
 | Rebuild D1 and prepare its 219 Wind files | 0 |
@@ -73,7 +77,7 @@ python wxbench.py doctor proxy --source ../inputs
 python wxbench.py trial --source ../inputs --out ../proxy
 ~~~
 
-The first cache needs 249 external files and two bundled vector tables. Of 108 proxy inputs, 15 match D2 by name and SHA-256. With a complete D2 cache this leaves 93 provider files, or **342 distinct external inputs** across both paths. Reuse creates independent copies. A revised cache entry is never replaced. Retry failed fetches with the same cache and a fresh audit path. Omit `--fetch` for offline checks. Inspect `../scalar/run/primary.csv` for all seven scores and `../proxy/verified.json` for the warning trial. The example predictor and the paper's History reference are different models.
+The first cache contains 249 provider files (227 bundled with Starter) and two bundled vector tables. Of 108 proxy inputs, 15 match D2 by name and SHA-256. With a complete D2 cache this leaves 93 provider files, or **342 distinct provider inputs** across both paths. With Starter and Inputs, 325 are packaged and 17 require retrieval. Reuse creates independent copies. A revised cache entry is never replaced. Retry failed fetches with the same cache and a fresh audit path. Omit `--fetch` for offline checks. Inspect `../scalar/run/primary.csv` for all seven scores and `../proxy/verified.json` for the warning trial. The example predictor and the paper's History reference are different models.
 
 **Provenance and use.** Both feeds use Kyoto provisional Dst from the registered OMNI2 files during replay. The proxy adds 46 monthly ISWA responses each for SWPC plasma and magnetic field. Dst is retrospective. Check [WDC Kyoto’s rules](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html) and keep provider inputs local.
 

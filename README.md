@@ -18,6 +18,8 @@ d = load_dataset("D7")
 print(d.train.x.shape)  # (5816, 3)
 ~~~
 
+**Need all seven tasks?** Read the [source terms](SOURCES.md), then run `python start.py --all`. To download and verify inputs without training, use `python start.py --check-inputs`. Quickstart fetches one [Inputs ZIP](docs/INPUTS.md) from GitHub (58.8 MB) and up to 17 OMNI2 files from NASA (48.2 MB). No manual file selection. Keep the observations folder private.
+
 [Download offline D3 and R1 refits](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) · [All seven tasks, image downloads and data access](quickstart/README.md) · [Reproduce the paper](docs/FROZEN.md)
 
 SpaceWx-Bench tests how well models forecast space weather and how those forecasts translate into warnings. It connects **seven forecasting tasks** to **three decision replays** using spacecraft observations, solar images and operational bulletins.
@@ -28,7 +30,7 @@ The SUVI track evaluates solar image contributions to radio flux and flare forec
 
 ## Check published storm counts without installing packages
 
-Extract the [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) inside the Quickstart kits folder. Open a terminal in the folder containing `wxbench.py`. The same command works from a full checkout. Use Python 3.11. No extra packages, GPU or network access are needed after download.
+Extract SpaceWx-Bench-Start.zip from the Quickstart kits folder to a separate directory. Leave the original ZIP in place. Open a terminal in the folder containing `wxbench.py`. The same command works from a full checkout. Use Python 3.11. No extra packages, GPU or network access are needed after download.
 
 ```sh
 python wxbench.py coverage
@@ -87,7 +89,7 @@ python wxbench.py replay --tasks R1 R2 R3 --out ../example-services
 
 ## Where to go next
 
-- [Data card](docs/DATA_CARD.md) and [offline inputs](docs/ACCESS.md). Run **python wxbench.py offline --cache ../observations --audit ../inputs.json** to install the packaged observations and list the remaining editions. D1 and D4–D7 need no provider downloads. The standalone offline refit ZIP also covers D3 and R1 without Dst. From a bare Starter, D2 and D3 require 22 files, or 115 with the primary historical proxy.
+- [Data card](docs/DATA_CARD.md) and [offline inputs](docs/ACCESS.md). Run **python wxbench.py offline --cache ../observations --audit ../inputs.json** to install the packaged observations and list the remaining editions. D1 and D4–D7 need no provider downloads. The standalone offline refit ZIP also covers D3 and R1 without Dst. The standalone Starter has a separate [provider route](docs/ACCESS.md).
 
 - [Run a predictor or score a CSV](docs/guides/model.md). For outage replay, supply predictions for each eligible report version.
 - [Report a model](docs/RELEASE.md#training-and-pretraining-disclosure) or [check how corrections affect scores](docs/RELEASE.md#version-and-correction-policy).

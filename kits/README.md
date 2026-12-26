@@ -1,5 +1,7 @@
 # Downloads
 
+[Start with Quickstart](SpaceWx-Quickstart.zip) · [Inputs](SpaceWx-Inputs.zip) (automatic for --all) · [Download options and terms](../docs/ML.md)
+
 [Frozen zip](SpaceWx-Bench-Frozen.zip) · [Images zip](SpaceWx-Bench-Images.zip) · [V12 instructions](../docs/FROZEN.md)
 
 Use **Frozen** for the two rosters and exact warning comparisons. Use **Images** for SUVI and C2. The Python wheel and specialized study archives are separate tools. Use the Starter for D7 and R1.

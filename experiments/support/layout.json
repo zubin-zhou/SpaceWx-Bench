@@ -2302,22 +2302,22 @@
   "docs/ACCESS.md": {
     "edits": [
       [
-        10800,
-        10840,
+        11470,
+        11510,
         "../scoring/RIGHTS.md"
       ],
       [
-        9202,
-        9210,
+        9872,
+        9880,
         "../START.md"
       ],
       [
-        3439,
-        3499,
+        4011,
+        4071,
         "../companions/horizons-vectors/README.md"
       ]
     ],
-    "sha256": "41584615b4c1446762c999592b83d8e754d06fa334cba0b52e317a2d8c424993"
+    "sha256": "cda9f88479457fdfee16a9894a85e83765c5247252e5f12bb51b6d98b283b51f"
   },
   "docs/DATA_CARD.md": {
     "edits": [
@@ -2457,12 +2457,12 @@
   "kits/README.md": {
     "edits": [
       [
-        1531,
-        1551,
+        1681,
+        1701,
         "../REPRODUCE.md"
       ]
     ],
-    "sha256": "214102efd227e4fb8e68f3d4b29157d2153c1073d449cf522810191faeb530ed"
+    "sha256": "3bc4bf0704741777cf236c15200288425af5a703c9a3ffa4d161d496e3af6214"
   },
   "start.py": {
     "edits": [

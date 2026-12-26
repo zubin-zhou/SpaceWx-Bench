@@ -12,7 +12,7 @@ Start with one ZIP. Extract to a short writable path and open a terminal in the 
 | Audit inputs or submit | [Starter](../kits/SpaceWx-Bench-Start.zip) 56.83 | 3.11, standard library for doctor | `python wxbench.py doctor` | local installation check |
 | Build all arrays and proxy | Quickstart above | 3.11/3.12, pip and provider access | `python start.py --all` | full/arrays/D1 through D7 |
 
-Quickstart already contains Starter. For D1 only, use Starter and `python wxbench.py offline --cache ../observations`. D2 requires 16 OMNI2 files including archived Kyoto Dst. Read [provider terms](../SOURCES.md) before fetching. For --all keep SpaceWx-Offline.zip beside start.py or one directory above to reuse six D3 inputs. This leaves up to 109 external files instead of 115. Keep the cache private. [Recovery and version checks](ACCESS.md) · [Paper results](REPLAY-MAP.md)
+Quickstart already contains Starter. For D1 only, use Starter and `python wxbench.py offline --cache ../observations`. D2 requires 16 OMNI2 files including archived Kyoto Dst. Read [provider terms](../SOURCES.md) before fetching. Quickstart `python start.py --check-inputs` verifies all inputs without fitting. Both this and --all download the [Inputs ZIP](INPUTS.md) automatically (58.8 MB) and request at most 17 OMNI2 files (48.2 MB, 2010 through September 2026). D2 and the proxy share 15 of those files. Keep the cache private. [Recovery and version checks](ACCESS.md) · [Paper results](REPLAY-MAP.md)
 
 ## Read one row
 

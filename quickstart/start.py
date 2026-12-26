@@ -9,9 +9,10 @@ import sys
 import time
 from urllib.request import Request, urlopen
 
+from spacewx_data import INPUTS, INPUTS_SHA, check_inputs, install_inputs, reuse_offline
 from spacewx_data import ROOT, ML, LOCAL, call, prepare, OFFLINE, OFFLINE_SHA
 
-URL = "https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/4849a47808cbdaf321426cfa350a8ccc8647848a/kits/"
+URL = "https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b50f642161e482db51318057ada492858cd6d747/kits/"
 
 
 def download(name, expected, size):
@@ -68,11 +69,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     modes = ap.add_mutually_exclusive_group()
     modes.add_argument("--all", action="store_true", help="Fetch provider data for D1-D7 and the proxy after reading README.md")
+    modes.add_argument("--check-inputs", action="store_true", help="Download and check inputs without training")
+    ap.add_argument("--providers", action="store_true", help="Use original provider route instead of Inputs ZIP")
     modes.add_argument("--offline", action="store_true", help="Download the D3 and wind-only R1 kit for offline use")
     modes.add_argument("--images", action="store_true", help="Download the verified Linux image evaluation kit")
     modes.add_argument("--frozen", action="store_true", help="Download the standalone ranking and warning replay")
     modes.add_argument("--data-only", action="store_true", help="Prepare D4-D7 without fitting")
     args = ap.parse_args()
+    if args.providers and not (args.all or args.check_inputs):
+        ap.error("--providers requires --all or --check-inputs")
     if args.offline:
         print("Verified Offline ZIP:", download(OFFLINE, OFFLINE_SHA, 59223012))
         return
@@ -82,6 +87,19 @@ def main():
         return
     if sys.version_info[:2] not in [(3, 11), (3, 12)]:
         raise ValueError("Use Python 3.11 or 3.12 with pip.")
+    if args.check_inputs or (args.all and not (ROOT / "full/READY").is_file()):
+        if args.providers:
+            reuse_offline(ROOT / "observations")
+        else:
+            folders = (ROOT, ROOT.parent, ROOT / "kits", ROOT.parent / "kits")
+            archive = next((d / INPUTS for d in folders if (d / INPUTS).is_file()), None)
+            if archive is None:
+                print("Downloading SpaceWx-Inputs.zip (58.8 MB) from GitHub...", flush=True)
+                archive = download(INPUTS, INPUTS_SHA, 58775347)
+            install_inputs(archive, ROOT / "observations")
+        if args.check_inputs:
+            check_inputs()
+            return
     dependencies(args.all)
     base = prepare(args.all)
     print("Ready:", base / "arrays", flush=True)
