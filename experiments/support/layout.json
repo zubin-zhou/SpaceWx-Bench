@@ -1965,11 +1965,11 @@
     ]
   },
   "pyproject.toml": {
-    "sha256": "759141b8b8ae6af12b79f9fc9db0c535955e98622c78481e5b537ed7d888d1c5",
+    "sha256": "559e1053a0e33e3af4697b76943c1b485bcdca59c1a5ec5d4d4e141d9d928ba2",
     "edits": [
       [
-        331,
-        352,
+        442,
+        463,
         "readme = \"START.md\"\n"
       ],
       [
