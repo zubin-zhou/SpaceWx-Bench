@@ -13,7 +13,7 @@ from zipfile import ZipFile
 from check_inputs import ROOT, report, specs
 
 
-def acquire(item):
+def acquire(item, *, local_only=False):
     task, folder, spec, meta, reuse, provider_only = item
     name = spec["file"]
     url = spec["provider"]
@@ -34,6 +34,8 @@ def acquire(item):
         raw = ((tables if preserved else reuse)/name).read_bytes()
         row["source"] = "preserved vector" if preserved else "local copy"
     else:
+        if local_only:
+            raise ValueError("Missing local input: " + name)
         row["source"] = "provider"
         for attempt in range(2):
             try:

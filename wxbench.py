@@ -112,7 +112,7 @@ def check():
     print("Use python wxbench.py run --tasks D7 --out trial to fit a model.")
 
 
-def obtain(cache, records):
+def obtain(cache, records, *, local_only=False):
     # Never overwrite a user's data or treat a changed edition as a benchmark input.
     from fetch import acquire
     jobs, skipped = [], []
@@ -148,7 +148,7 @@ def obtain(cache, records):
         reuse = folder if spec["status"] == "missing receipt" else None
         with tempfile.TemporaryDirectory(dir=folder) as tmp:
             stage = Path(tmp)
-            row = acquire((task, stage, spec, details, reuse, False))
+            row = acquire((task, stage, spec, details, reuse, False), local_only=local_only)
             if not (stage/name).exists():
                 return row
             if reuse:
@@ -182,6 +182,62 @@ def install(src, dest):
             f.write(src.read_bytes())
 
 
+def bundled(tasks, cache):
+    """Restore only requested, already distributed assets. Never call a provider."""
+    import snapshot
+    cache = cache.resolve()
+    need(cache != ROOT and ROOT not in cache.parents, "Keep the cache outside the package.")
+    need(not cache.exists() or cache.is_dir(), "--cache must be a directory")
+    subset = set(tasks) & {"D1", "D3"}
+    if subset:
+        archive = ROOT / "kits" / snapshot.NAME
+        need(archive.is_file(), "Missing Wind/PSP archive. Extract the complete Starter.")
+        snapshot.restore(archive.read_bytes(), cache, subset)
+    if "D3" in subset:
+        record, = inventory(["D3"], cache)
+        vectors = [r for r in record["items"] if r["part"] == "JPL table"]
+        need(len(vectors) == 2, "Unexpected JPL inventory")
+        if any(r["status"] != "ok" for r in vectors):
+            obtain(cache, [dict(record, items=vectors)], local_only=True)
+
+
+def offline(cache, audit):
+    """Separate local assets, remaining upstream editions and shared D2/proxy files."""
+    need(not audit or not audit.exists(), "Choose a fresh --audit path.")
+    cache = cache.resolve()
+    bundled(EXTERNAL, cache)
+    records = inventory(EXTERNAL, cache)
+    need(records[0]["matched"], "D1 verification failed")
+    for task in records:
+        print(task["task"], task["counts"])
+    remaining = {}
+    conflicts = []
+    for task in records:
+        for r in task["items"]:
+            if r["status"] == "ok":
+                continue
+            key = (r["file"], r["sha256"])
+            if r["status"] != "missing":
+                conflicts.append(dict(task=task["task"], file=r["file"], status=r["status"]))
+                continue
+            remaining[key] = [task["task"]]
+    proxy = proxy_inventory(ROOT / "analysis/history/data/input_manifest.csv")
+    for r in proxy:
+        problem = proxy_problem(cache / "proxy", r)
+        if problem is None:
+            continue
+        if problem != "missing":
+            conflicts.append(dict(task="proxy", file=r["file"], status=problem))
+        elif proxy_problem(cache / "D2", r):
+            remaining.setdefault((r["file"], r["sha"]), []).append("proxy")
+    missing = [dict(file=k[0], sha256=k[1], used_by=v) for k, v in sorted(remaining.items())]
+    if audit:
+        write_json(audit, dict(offline=True, tasks=records, missing=missing, conflicts=conflicts))
+    print("No provider requests. D1 ready. D4-D7 and all three replays use packaged data.")
+    print("Missing unique provider files including the optional proxy:", len(missing))
+    need(not conflicts, "Conflicting or incomplete cache entries. Review --audit and keep editions separate.")
+
+
 def data(tasks, cache, fetch, audit):
     need(not audit or not audit.exists(), "Choose a new --audit filename.")
     need(not fetch or cache, "Use --cache PATH with --fetch.")
@@ -190,6 +246,9 @@ def data(tasks, cache, fetch, audit):
         need(not fetch or (cache != ROOT and ROOT not in cache.parents),
              "Keep the observation cache outside the package.")
         need(not cache.exists() or cache.is_dir(), "--cache must be a directory")
+    # A provider request is the last resort. Do not mutate a read-only inventory.
+    if fetch and set(tasks) & {"D1", "D3"} and (ROOT / "kits/SpaceWx-Wind-PSP.zip").is_file():
+        bundled(tasks, cache)
     before = inventory(tasks, cache)
     result = obtain(cache, before) if fetch else []
     items = inventory(tasks, cache) if fetch else before
@@ -557,7 +616,50 @@ def paper(argv):
     call(ROOT / "analysis/paper/check.py", *argv)
 
 
+def images(argv):
+    """Use a separately supplied, verified image kit. No downloads or data transfer."""
+    parser = argparse.ArgumentParser(description=images.__doc__)
+    parser.add_argument("action", choices=("check", "example", "score", "submit", "train"))
+    parser.add_argument("--kit", type=Path, required=True, help="Local SpaceWx-Images.zip (separate research kit)")
+    parser.add_argument("--out", type=Path, help="New output folder outside the kit")
+    parser.add_argument("--entry", type=Path, help="Image contributions for submit")
+    parser.add_argument("--bounds", action="store_true", help="Replay paired outages with g++")
+    a = parser.parse_args(argv)
+    if (a.action == "submit") != bool(a.entry):
+        parser.error("--entry is required for submit only")
+    if (a.action != "check") != bool(a.out):
+        parser.error("Pass a new --out for every action except check")
+    if a.bounds and a.action not in ("score", "submit", "train"):
+        parser.error("--bounds requires score, submit or train")
+    if a.out and a.out.exists():
+        parser.error("Choose a fresh output folder.")
+    if a.entry and not a.entry.is_file():
+        parser.error("Missing --entry file")
+    if not a.kit.is_file():
+        parser.error("Supply the separate local image kit. No download attempted.")
+    import io
+    expected = "1dc762b21057322f1ec9467a171f4e9e21724bc4796e08030270e962a0cb2bdc"
+    content = a.kit.read_bytes()
+    need(hashlib.sha256(content).hexdigest() == expected, "Image kit SHA-256 mismatch")
+    with tempfile.TemporaryDirectory() as temp:
+        with ZipFile(io.BytesIO(content)) as bundle:
+            bundle.extractall(temp)
+        options = [a.action]
+        if a.out:
+            options += ["--out", str(a.out.resolve())]
+        if a.entry:
+            options += ["--entry", str(a.entry.resolve())]
+        if a.bounds:
+            options.append("--bounds")
+        env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "SOLAR_ASSETS", "D27")}
+        env["PYTHONUTF8"] = "1"
+        subprocess.run([sys.executable, "-B", "images.py", *options],
+                       cwd=Path(temp) / "SpaceWx-Images", env=env, check=True)
+
+
 def main(argv):
+    if argv and argv[0] == "images":
+        return images(argv[1:])
     if argv and argv[0] == "link":
         return call(ROOT / "analysis/paper/link.py", *argv[1:])
     if argv and argv[0] == "paper":
@@ -579,8 +681,13 @@ def main(argv):
     if argv and argv[0] == "storm":
         call(PRIMARY / "try_forecast.py", "--replay", *argv[1:])
         return
-    p = argparse.ArgumentParser(description=__doc__, epilog="Also: template, validation-template, score, storm (D7 to R1), replay (R1-R3). See START-HERE.md.")
+    p = argparse.ArgumentParser(description=__doc__, epilog="Also: template, validation-template, score, storm (D7 to R1), replay (R1 storms, R2 radio flux, R3 flare days). See START-HERE.md.")
     sub = p.add_subparsers(dest="action", required=True)
+    sub.add_parser("images", help="Run a separately supplied local SUVI kit (optional)")
+    sub.add_parser("catalog", help="List seven forecast tasks and their paper replay IDs")
+    q = sub.add_parser("offline", help="Install packaged inputs into a private cache and audit the rest")
+    q.add_argument("--cache", required=True, type=Path, help="Directory outside this package")
+    q.add_argument("--audit", type=Path, help="Write a new JSON inventory, including missing editions")
     q = sub.add_parser("proxy", help="Check 108 historical files offline or fetch missing copies on request")
     q.add_argument("--source", type=Path, required=True, help="Private flat folder for the proxy files")
     q.add_argument("--reuse-d2", type=Path, help="Copy matching files from D2 under this observation cache")
@@ -621,6 +728,10 @@ def main(argv):
     q.add_argument("--out", type=Path, required=True)
     q.add_argument("--calendars", type=Path)
     a = p.parse_args(argv)
+    if a.action == "catalog":
+        return call(ROOT / "experiments/resource/catalog.py")
+    if a.action == "offline":
+        return offline(a.cache, a.audit)
     if a.action == "proxy":
         return prepare_proxy(a.source, a.fetch, a.audit, a.reuse_d2, a.workers)
     if a.action == "doctor":

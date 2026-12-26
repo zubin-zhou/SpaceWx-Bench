@@ -7,7 +7,7 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
-from train import HERE, unpack
+from train import HERE, NAME, unpack
 
 
 def build(root):
@@ -20,6 +20,8 @@ def build(root):
     for name in ("README.md", "RIGHTS.md", "inputs.csv", "mlp.py", "train.py",
                  "prepare.py", "compare.py", "pack.py", "requirements.txt"):
         shutil.copy(HERE/name, root)
+    archive = next(p for p in (HERE / NAME, HERE.parent / "kits" / NAME) if p.is_file())
+    shutil.copyfile(archive, root / NAME)
     files = sorted(p for p in root.rglob("*") if p.is_file())
     with zipfile.ZipFile("SpaceWx-Bench-ML.zip", "x", zipfile.ZIP_DEFLATED) as z:
         sums = []
@@ -27,8 +29,8 @@ def build(root):
             data = path.read_bytes()
             key = path.relative_to(root).as_posix()
             sums.append(hashlib.sha256(data).hexdigest() + "  " + key)
-            z.writestr(key, data)
-        z.writestr("SHA256SUMS", "\n".join(sums) + "\n")
+            z.writestr(zipfile.ZipInfo(key), data, compress_type=zipfile.ZIP_DEFLATED)
+        z.writestr(zipfile.ZipInfo("SHA256SUMS"), "\n".join(sums) + "\n")
 
 
 def versions(folder, root):

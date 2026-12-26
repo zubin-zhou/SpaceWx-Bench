@@ -293,7 +293,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def restore(blob, cache):
+def restore(blob, cache, tasks=('D1', 'D3')):
     if digest(blob) != SHA:
         raise ValueError("Unexpected snapshot SHA-256. Get the archive matching this script.")
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
@@ -305,7 +305,8 @@ def restore(blob, cache):
             if name.endswith("_receipt.json"):
                 entries[name] = z.read(name)
     pending = []
-    for name, data in entries.items():
+    selected = {name: value for name, value in entries.items() if name.split("/")[0] in tasks}
+    for name, data in selected.items():
         path = cache / name
         if not path.resolve().is_relative_to(cache):
             raise ValueError(f"Cache link points outside cache: {name}")
@@ -318,7 +319,7 @@ def restore(blob, cache):
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("xb") as stream:
             stream.write(data)
-    print(f"Verified 227 observations. Installed {len(pending)} files including receipts.", flush=True)
+    print(f"Verified snapshot (227 observations). Installed {len(pending)} selected files including receipts.", flush=True)
 
 
 def main():

@@ -1,3 +1,5 @@
+Archived study. R2 denotes flare days and R3 denotes radio flux in the original records below. For new commands use the [current registry](../../docs/TASKS.md#commands-and-compatibility).
+
 # Version and access audit
 
 Retrospective extension of the fixed evaluation panels. No new forecast dates, training inputs, labels or model searches. Existing panels and clock controls were already examined. Retain the NOAA archive ceiling 2026-12-13 15:09:54 UTC and all earlier per-task locks. No receipt-time claims. The paired 27-day check of the latest-version reversals was added after inspecting the reversals.

@@ -4,6 +4,14 @@ Use Python 3.11 from the repository root. Choose a new output folder for each ru
 
 ## 1. Verify the paper offline
 
+Run **python wxbench.py catalog** for the forecast and replay mapping. R1 uses D7 storms, R2 uses D6 radio flux and R3 uses D5 flare days. [Migrate older adapters](docs/TASKS.md#commands-and-compatibility) before using this edition.
+
+~~~sh
+python wxbench.py replay --tasks R2 R3 --out ../solar
+~~~
+
+With Python 3.11 and NumPy, open **../solar/scores.csv** to inspect both comparisons. For a complete offline data check, run **python wxbench.py offline --cache ../observations --audit ../inputs.json**. This installs the included Wind, PSP and JPL inputs. See [remaining provider files](docs/ACCESS.md).
+
 ~~~sh
 python wxbench.py doctor
 python wxbench.py coverage

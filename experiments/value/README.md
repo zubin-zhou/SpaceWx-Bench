@@ -9,10 +9,10 @@ Start at the repository root or extract the [Starter kit](https://raw.githubuser
 | Inspect results without installing packages | `python benchmark.py tables --out tables` | table3.csv, cells.csv, folds.csv and all_panels.csv |
 | Check the paper's main examples | `python benchmark.py audit --out review` | review/README.md |
 | Fit the example development model | `python benchmark.py enter D7 --out kp` | kp/selection.json and kp/scores |
-| Replay one new reliability entry | `python benchmark.py enter R2 --out trial` | trial/report/summary.csv and witnesses.json |
+| Replay one new reliability entry | `python benchmark.py enter R3 --out trial` | trial/report/summary.csv and witnesses.json |
 | List required editions without network access | `python benchmark.py inputs --json` | Inventory with expected SHA-256 values |
 
-Only **audit** and **enter** in this table need NumPy (`python -m pip install numpy==2.2.6`). All five examples run offline after setup. Tables are assembled from published losses. Audit verifies the calendar, recomputes the R1 version experiment and refits short-history ridge on R3 with direct replay. It reads the existing R1 outage extrema, date resamples and R2 loss breakdown. It does not retrain the full roster. Running the complete eleven-service study separately requires a compiler and a full checkout.
+Only **audit** and **enter** in this table need NumPy (`python -m pip install numpy==2.2.6`). All five examples run offline after setup. Tables are assembled from published losses. Audit verifies the calendar, recomputes the R1 version experiment and refits short-history ridge on R2 with direct replay. It reads the existing R1 outage extrema, date resamples and R3 loss breakdown. It does not retrain the full roster. Running the complete eleven-service study separately requires a compiler and a full checkout.
 
 [Input audit](availability.md) · The [fold registry](../resource/registry.csv) gives the exact cutoff for each task. Table 2 spans the first issue through the last target for each task. D4–D7 end in September 2026. D1 ends with the 14 October issue and 17 October target. D2 and D3 end in 2025. Forecast calls include repeated targets.
 
@@ -22,12 +22,12 @@ Copy [entry.py](entry.py) to my.py. Edit just the relevant function. Run only tr
 
 ~~~sh
 python benchmark.py enter D5 --model my.py --out development
-python benchmark.py enter R2 --model my.py --out warnings
+python benchmark.py enter R3 --model my.py --out warnings
 ~~~
 
 * **D1–D7** use `candidates(task)`. Supply named training functions. Each receives a training partition and returns a predictor on unlabeled batches. The framework selects on validation per fold, saves the predictions, then scores. D4, D5 and D7 use the screened inputs. D7 maps to KP. D4–D7 work offline. D1–D3 require a prepared calendar in the full checkout. Scores for those three are per-direction or per-task JSON files.
-* **R1–R3** use `fit(task, train, validation)`. Return a function from one CSV row dictionary to a scalar probability (R1, R2) or flux (R3). The wrapper supplies IDs. Use only that row's available fields. The query count includes backups. The three examples compare to Linear, Latest and Trend respectively. Change the opponent with `--reference`. The report may swap the order of a and b. Read its labels before interpreting signs. The replay verifies the attaining lists.
-* These interfaces keep different prediction units. R1 pairs D7 leads, R2 uses D5 updates with 1,062 matched training rows and R3 retains 981 complete D6 issues. The simple adapter illustrates the API. It has no official ranking. The alternative [CSV interface](https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/certify) accepts precomputed predictions.
+* **R1–R3** use `fit(task, train, validation)`. Return a function from one CSV row dictionary to a scalar probability (R1, R3) or flux (R2). The wrapper supplies IDs. Use only that row's available fields. The query count includes backups. The three examples compare to Linear, Trend and Latest respectively. Change the opponent with `--reference`. The report may swap the order of a and b. Read its labels before interpreting signs. The replay verifies the attaining lists.
+* These interfaces keep different prediction units. R1 pairs D7 leads, R3 uses D5 updates with 1,062 matched training rows and R2 retains 981 complete D6 issues. The simple adapter illustrates the API. It has no official ranking. The alternative [CSV interface](https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/certify) accepts precomputed predictions.
 
 ## Which editions can I obtain?
 

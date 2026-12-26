@@ -2,7 +2,7 @@
 
 [Use one model for D7 and R1](REPLAY.md) · [Check the history study](../analysis/history/README.md) · [Access the data](ACCESS.md)
 
-**Replay IDs.** The paper labels D7 storms R1, D6 radio flux R2 and D5 flares R3. For compatibility, the frozen starter, CLI and stored results use R1/KP, R3/D6 and R2/D5, respectively. Use the command examples as written. The matched flare fit uses CLI key R2 (paper R3). The all and matrix commands use the wider development fit.
+R1, R2 and R3 follow the paper in commands, adapters and new results. T1, T3 and T2 identify the corresponding stored protocols.
 
 The identifiers below separate shared-outage evaluations, forecast development and external checks. They do not designate independent datasets. Join records only within the same schedule and calendar hash.
 
@@ -15,6 +15,23 @@ The identifiers below separate shared-outage evaluations, forecast development a
 R1 and R3 share some versions of the same NOAA product. R2 uses a distinct daily report. R1 and R3 cover partial 2025 and 2026 windows. R2 pools targets from January 2024 through September 2026. See [file coverage](../experiments/unified/scope/out/coverage.csv).
 
 ## Commands and compatibility
+
+Edition 2026.12.26.1 aligns the public commands, adapters and score folders with the paper. For previous results, first check the edition and the forecast target. Do not relabel a file based only on an R number.
+
+| Target | Current replay | Forecast | Protocol | Starter 2026.12.24.1 replay |
+|---|---|---|---|---|
+| Kp storms | R1 | D7 | T1 | R1 |
+| F10.7 radio flux | R2 | D6 | T3 | R3 |
+| X-class flare days | R3 | D5 | T2 | R2 |
+
+For a custom adapter, update the checks inside **fit(task, train, validation)**. R2 returns flux in sfu. R3 returns a probability. Remove any catch-all branch for an unknown ID. Consult **entry.json** for the forecast, protocol, reference and number of options. Old scripts, archived study tables and the [paper's fixed Starter](https://github.com/zubin-zhou/SpaceWx-Bench/tree/f0adb242ca84940fdce5ba4f040185c4f6f70445) retain their original conventions.
+
+~~~sh
+python wxbench.py catalog
+python wxbench.py replay --tasks R2 R3 --out ../solar
+~~~
+
+The radio example uses 5,886 options and compares negative MAE against Trend. The flare example uses 8,869 options across validation and testing and compares warned days against Latest. The test-only counts in the catalog exclude validation options.
 
 Run the [numbered core](../experiments/unified/README.md) with Python 3.11 and NumPy 2.2.6. Use a fresh folder for each run.
 

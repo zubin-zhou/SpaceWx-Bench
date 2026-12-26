@@ -1,6 +1,6 @@
 # Train, validate and test
 
-**Replay IDs.** The paper labels D7 storms R1, D6 radio flux R2 and D5 flares R3. For compatibility, the frozen starter, CLI and stored results use R1/KP, R3/D6 and R2/D5, respectively. Use the command examples as written. The matched flare fit uses CLI key R2 (paper R3). The all and matrix commands use the wider development fit.
+**Replay IDs.** R1 pairs D7 storm alerts, R2 replays D6 radio flux and R3 replays D5 flare days. The stable protocol codes are T1, T3 and T2, respectively. Use the [migration table](TASKS.md#commands-and-compatibility) for older results.
 
 [Task registry](../docs/TASKS.md) · [Scores, outages and physical references](../experiments/unified/scope/README.md)
 

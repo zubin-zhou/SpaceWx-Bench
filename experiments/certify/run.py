@@ -2,6 +2,7 @@
 
 import argparse, csv
 from pathlib import Path
+from replay_ids import REPLAYS, HELP
 from interface import prepare, example, report, replay, validate, need, load
 
 
@@ -10,7 +11,7 @@ def main(joint=True):
     subs = parser.add_subparsers(dest="action", required=True)
     for cmd in ["demo", "prepare", "example", "compare", "replay"]:
         p = subs.add_parser(cmd)
-        p.add_argument("task", type=str.upper, choices=[*load, "R1", "R2", "R3", "T1", "T2", "T3"])
+        p.add_argument("task", type=str.upper, choices=[*load, *REPLAYS, "T1", "T2", "T3"], help=HELP)
         p.add_argument("--out", required=True, type=Path, help="new output directory")
         if cmd in ["compare", "demo"]:
             p.add_argument("--per-lead", action="store_true", help="KP only, fit separate 5% allowances")
@@ -25,11 +26,12 @@ def main(joint=True):
             p.add_argument("--report", type=Path, required=True)
     a = parser.parse_args()
     cmd, t, out = a.action, a.task, a.out
-    t = {"R1": "T1", "R2": "T2", "R3": "T3"}.get(t, t)
+    if t in REPLAYS:
+        t = REPLAYS[t].protocol
     matched = t == "T2"
     t = {"T1": "KP", "T2": "D5", "T3": "D6"}.get(t, t)
     if matched and cmd in ("compare", "demo"):
-        print("R2 uses entrant-matched flare fits. D5 reproduces the broader fits.")
+        print("R3 uses entrant-matched flare fits. D5 reproduces the broader fits.")
     if getattr(a, "per_lead", False):
         if t != "KP":
             parser.error("--per-lead applies to KP only")

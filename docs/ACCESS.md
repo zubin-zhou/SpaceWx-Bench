@@ -1,7 +1,30 @@
 # Rebuild D1–D3 from provider observations
 
-[Use the frozen Wind and PSP archive](SNAPSHOT.md) to reduce upstream downloads from 249 to 22. The instructions below describe the original provider-only route.
+## Prepare the supplied files offline
 
+Use Python 3.11 in a full checkout or an extracted Starter. Keep the cache outside that folder. The ML ZIP also includes this same Starter.
+
+~~~sh
+python wxbench.py offline --cache ../observations --audit ../inputs.json
+~~~
+
+This command makes no provider requests. It validates and installs the existing 227 Wind and Parker Solar Probe files plus two preserved JPL vector tables. You can repeat it with the same cache and a fresh audit filename. An existing conflicting edition is never replaced. The JSON lists missing data by name, SHA-256 and task. Fifteen annual OMNI2 files are shared by D2 and the proxy and counted once.
+
+| Workflow | Additional provider files from an empty cache |
+|---|---:|
+| Read saved scores, run the three examples or use D4–D7 | 0 |
+| Rebuild D1 and prepare its 219 Wind files | 0 |
+| Rebuild D2 and D3 | 16 OMNI2 + 6 Solar Orbiter |
+| Add the optional R1 historical proxy to all seven tasks | 93 more, 115 total |
+
+To fetch only remaining inputs after reviewing the source terms, run the following in order. A changed file stays unverified. Keep the verified cache for future runs.
+
+~~~sh
+python wxbench.py data --cache ../observations --fetch --audit ../scalar.json
+python wxbench.py proxy --source ../observations/proxy --reuse-d2 ../observations --fetch --audit ../history.json
+~~~
+
+For a machine without internet access, install the listed Python dependencies beforehand. Data distribution and Python installation are separate. The optional **images** command accepts a separate verified research archive. Neither public ZIP contains SUVI or LASCO data. No image download is attempted.
 
 For the separate D7 to R1 historical proxy, use the [108-file check and optional retrieval](../START-HERE.md#4-rebuild-from-provider-files). D4–D7 forecast examples and the OMNI warning trial work offline.
 
@@ -33,7 +56,7 @@ python wxbench.py data --cache ../observations --audit ../verified.json
 python wxbench.py run --tasks D1 D2 D3 --cache ../observations --out ../scalar
 ~~~
 
-Only **--fetch** enables observation requests. The first command checks all 251 items and requests at most 249 files on an empty cache, with retries for transient failures. The last two commands use local inputs only. To fit all seven tasks, add **D4 D5 D6 D7** to the task list. To inventory every expected file without accessing your cache use **python wxbench.py data --audit ../inventory.json**.
+Only **--fetch** enables observation requests. The first command checks all 251 items and uses the bundled snapshot before requesting at most 22 files on an empty cache, with retries for transient failures. The last two commands use local inputs only. To fit all seven tasks, add **D4 D5 D6 D7** to the task list. To inventory every expected file without accessing your cache use **python wxbench.py data --audit ../inventory.json**.
 
 ## Rebuild both paths
 

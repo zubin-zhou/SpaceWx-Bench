@@ -1,6 +1,6 @@
 # SpaceWx-Bench
 
-[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Data card](docs/DATA_CARD.md) · [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
+[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
 
 SpaceWx-Bench tests how well models forecast space weather and how those forecasts translate into warnings. It connects **seven forecasting tasks** to **three decision replays** using spacecraft observations and operational bulletins.
 
@@ -25,7 +25,7 @@ This replays saved predictions for 104 geomagnetic storms. Both services use the
 
 ## Train a model
 
-For a full checkout, use `git clone --depth 1 https://github.com/zubin-zhou/SpaceWx-Bench.git`. Open the `SpaceWx-Bench` folder and use a fresh Python 3.11 environment. D7 training arrays are included. The example trains a small PyTorch network on CPU and scores its forecasts and warnings.
+For a full checkout, use `git clone --depth 1 https://github.com/zubin-zhou/SpaceWx-Bench.git`. Open the `SpaceWx-Bench` folder and use a fresh Python 3.11 environment. D7 training arrays are included. The ML ZIP includes its own verified Starter. Training and scoring run offline after dependency installation. The example trains a small PyTorch network on CPU and scores its forecasts and warnings.
 
 ```sh
 cd ml
@@ -57,14 +57,22 @@ The calendar contains 67,028 scheduled requests. The primary scores use 23,489 v
 | R2 | D6 | How does a missing report affect errors across forecasts that reuse it? |
 | R3 | D5 | Which flare days receive a warning across successive updates? |
 
-**Replay IDs.** The paper labels D7 storms R1, D6 radio flux R2 and D5 flares R3. For compatibility, the frozen starter, CLI and stored results use R1/KP, R3/D6 and R2/D5, respectively. Use the command examples as written.
+**Replay IDs.** R1 pairs D7 storm alerts, R2 replays D6 radio flux and R3 replays D5 flare days. The stable protocol codes are T1, T3 and T2, respectively. Use the [migration table](docs/TASKS.md#commands-and-compatibility) for older results.
+
+Run all three example services offline with NumPy. The output includes a score table, an entry record and file lists that attain the outage bounds. Try one replay by giving a single ID.
+
+~~~sh
+python wxbench.py replay --tasks R1 R2 R3 --out ../example-services
+~~~
 
 ## Where to go next
+
+- [Data card](docs/DATA_CARD.md) and [offline inputs](docs/ACCESS.md). Run **python wxbench.py offline --cache ../observations --audit ../inputs.json** to install the packaged observations and list the remaining editions. D1 and D4–D7 need no provider downloads. Rebuilding D2 and D3 needs 22 additional files, or 115 in total including the optional historical proxy.
 
 - [Run a predictor or score a CSV](docs/guides/model.md). For outage replay, supply predictions for each eligible report version.
 - [Report a model](docs/RELEASE.md#training-and-pretraining-disclosure) or [check how corrections affect scores](docs/RELEASE.md#version-and-correction-policy).
 - Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 585 of 1,190 and 264 of 585 distinguishable pairs, respectively.
 - [Reproduce the paper’s figures and tables](paper/README.md).
 
-Edition `2026.12.24.1`. Cite the exact Git commit and the original data providers. The MIT license covers the code. Review the [data terms](SOURCES.md) before sharing observations.
+Edition `2026.12.26.1`. Cite the exact Git commit and the original data providers. The MIT license covers the code. Review the [data terms](SOURCES.md) before sharing observations.
 

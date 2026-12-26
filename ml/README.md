@@ -4,7 +4,7 @@ Predict whether Kp reaches 5 in a target interval. Then see which storms your pr
 
 1. [Download the ML kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip), extract it into a writable folder and open a terminal there. From a checkout, work in ml instead. See [source terms](RIGHTS.md).
 2. In a fresh Python 3.11 environment run `python -m pip install -r requirements.txt`. If your environment already has NumPy and PyTorch, try it directly.
-3. Run `python train.py`. First use retrieves a [pinned 34 MB starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/44bf6cc5aa412c4a77445c2112d1eef8dba371a6/kits/SpaceWx-Bench-Start.zip) and checks SHA-256. For offline use place SpaceWx-Bench-Start.zip next to train.py before running. No provider account, GPU or raw observations needed.
+3. Run **python train.py**. The ML ZIP includes its pinned scoring archive and verifies its SHA-256 locally. No first-run download, provider account or GPU is required after setup. In a checkout, keep the kits directory beside ml.
 
 Open **forecast/primary.csv** in the printed run folder for 24 h Brier loss (lower is better). **summary.json** connects the forecast and warning populations. **warning/endpoints.csv** contains the stress results. Storm hits and false warning hours must be read together. The warning scorer has its own matched targets and fallback rules.
 
@@ -57,7 +57,7 @@ python -m pip install -r requirements-scalar.txt
 python prepare.py --all --fetch --out full
 ```
 
-Allow time for hundreds of archive requests. The script checks the starter and provider versions before building. It reuses shared files, builds scalar calendars and reference scores, writes split NPZ files to **full/arrays** and runs the proxy in **full/trial**. Check **full/scalar-inputs.json** and **full/proxy.json** for input details.
+On an empty cache, preparing all tasks and the optional historical proxy requires 115 distinct provider files. To start offline, run **python prepare.py --tasks D4 D5 D6 D7 --out local**. For a verified private cache omit **--fetch**. The script checks the starter and provider versions before building. It reuses shared files, builds scalar calendars and reference scores, writes split NPZ files to **full/arrays** and runs the proxy in **full/trial**. Check **full/scalar-inputs.json** and **full/proxy.json** for input details.
 
 To train on D2, install requirements.txt as above, then run
 

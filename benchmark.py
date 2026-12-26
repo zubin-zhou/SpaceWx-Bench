@@ -1,4 +1,4 @@
-"""Inspect D1-D7 and compare R1 (Kp), R2 (flare days) and R3 (F10.7) on shared outages. KP uses joint validation calibration."""
+"""Inspect D1-D7 and compare R1 (Kp), R2 (F10.7) and R3 (flare days) on shared outages. KP uses joint validation calibration."""
 import argparse
 import csv
 import subprocess
@@ -10,7 +10,9 @@ EXP = ROOT / "experiments"
 sys.path.insert(0, str(EXP / "certify"))
 
 
-CODES = {"KP": "T1", "D5": "T2", "D6": "T3"}
+from replay_ids import REPLAYS
+
+VIEWS = {("KP" if r.forecast == "D7" else r.forecast): key for key, r in REPLAYS.items()}
 
 
 def matrix(out, numbered=False):
@@ -50,14 +52,14 @@ def matrix(out, numbered=False):
                     keep.discard(b)
             if numbered:
                 for r in pairs:
-                    r.update(code=CODES[task], view="R"+CODES[task][1], fit="matched-5" if task == "D5" else t.rule)
+                    r.update(code=REPLAYS[VIEWS[task]].protocol, view=VIEWS[task], fit="matched-5" if task == "D5" else t.rule)
             rows.extend(pairs)
             windows.append(dict(task=task, period=t.period, pairs=len(pairs),
                                 independent=sum(int(p["separate"] > 0) for p in pairs),
                                 shared=sum(int(p["low"] > 0) for p in pairs),
                                 retained=" ".join(sorted(keep))))
             if numbered:
-                windows[-1].update(code=CODES[task], view="R"+CODES[task][1], fit="matched-5" if task == "D5" else t.rule)
+                windows[-1].update(code=REPLAYS[VIEWS[task]].protocol, view=VIEWS[task], fit="matched-5" if task == "D5" else t.rule)
             print({"KP": "joint-5, 12h notice, continuous events, any timely hit",
                    "D5": "5% negative days", "D6": "negative MAE"}[task],
                   "5% files, at most two runs", windows[-1], flush=True)
@@ -104,15 +106,15 @@ if __name__ == "__main__":
                                 "--out", args.out / task], check=True)
     elif len(sys.argv) == 1 or sys.argv[1] in ("--help", "-h"):
         print(__doc__)
-        print("python benchmark.py validate --out checks   # replay R1 events, R2 and D6 contrasts")
+        print("python benchmark.py validate --out checks   # replay R1 events, flare and D6 contrasts")
         print("python benchmark.py tables --out paper-tables  # standard library only")
-        print("python benchmark.py audit --out review          # version controls, R3 and tables")
+        print("python benchmark.py audit --out review          # version controls, radio flux and tables")
         print("python benchmark.py enter D7 --out models     # D1-D7, scalar tasks need --calendar")
         print("python benchmark.py enter R2 --model my.py --out trial")
         print("python benchmark.py inputs --json               # inspect D1-D3 editions")
         print("python benchmark.py fetch --tasks D2 --out raw  # contacts data providers")
         print("python benchmark.py catalog                 # D1-D7 schedules and R1-R3 links")
-        print("python benchmark.py core --out result       # R1–R3 with aligned R2 fits")
+        print("python benchmark.py core --out result       # R1–R3 with aligned R3 fits")
         if (EXP / "unified/scope/run_all.py").is_file():
             print("python benchmark.py study --out study       # complete matrix, Linux g++ or MSVC x64")
         print("KP demo/compare use joint-5 by default. Add --per-lead for separate caps.")

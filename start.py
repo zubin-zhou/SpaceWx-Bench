@@ -38,7 +38,7 @@ def results(task,folder):
 def main():
  ap=argparse.ArgumentParser(description=__doc__)
  ap.add_argument('--repo',type=Path,default=ROOT)
- ap.add_argument('--tasks',nargs='+',choices=PRIVATE+FREE,default=['D7','R1'])
+ ap.add_argument('--tasks',nargs='+',choices=PRIVATE+FREE,help='R1 storms, R2 radio flux, R3 flare days',default=['D7','R1'])
  ap.add_argument('--out',type=Path)
  ap.add_argument('--model',type=Path,help='Trusted local adapter defining candidates and/or fit')
  ap.add_argument('--note',default='',help='Training data, dates, preprocessing and model provenance')

@@ -58,6 +58,8 @@ def main():
                 print(f"\n[{time.monotonic()-start:.0f}s] {name}", flush=True)
                 run(*args)
 
+            if scalar and not a.fetch and not a.check_only and set(scalar) & {"D1", "D3"}:
+                step("Restore packaged inputs", "offline", "--cache", cache)
             if scalar:
                 audits["scalar-inputs.json"] = receipts/"scalar-inputs.json"
                 step("Verify " + ", ".join(scalar), "data", "--tasks", *scalar,

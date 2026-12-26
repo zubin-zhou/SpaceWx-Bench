@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Cite the exact SpaceWx-Bench commit and the data providers listed in SOURCES.md."
 title: "SpaceWx-Bench"
 type: software
-version: "2026.12.24.1"
+version: "2026.12.26.1"
 authors:
   - name: "SpaceWx-Bench contributors"
 repository-code: "https://github.com/zubin-zhou/SpaceWx-Bench"

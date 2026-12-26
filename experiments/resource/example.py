@@ -4,7 +4,7 @@ import csv,sys,subprocess,numpy as np
 from types import SimpleNamespace as Obj
 out=Path(sys.argv[1]).resolve();out.mkdir()
 def call(cmd,*args):
- subprocess.run([sys.executable,'-B','experiments/certify/run.py',cmd,'R3',*args],check=True)
+ subprocess.run([sys.executable,'-B','experiments/certify/run.py',cmd,'R2',*args],check=True)
 data=out/'data'
 call('prepare','--out',data)
 choices=[]

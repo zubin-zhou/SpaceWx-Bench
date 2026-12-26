@@ -1,14 +1,14 @@
 # Compare two forecasts under the same outages
 
-The paper uses R1, R2 and R3 for reliability evaluations of D7, D5 and D6. Stored codes T1, T2 and T3 remain valid. Use R2 for the matched flare fit. The all and matrix commands use the wider development fit.
+Use the [task registry](../../docs/TASKS.md#commands-and-compatibility) for the paper IDs and older archives.
 
 ## Task numbers
 
-Use **R1** for Kp events, **R2** for X1+ flare days and **R3** for F10.7. The protocol is recorded in witnesses.json. The commands also accept KP, D5 and D6 as stored in file manifests. R2 loads ridge, boost and MLP references matched to the 1,062 training rows and the six masked cells available to entrants. D5 reproduces the broader fit. Both use the same query IDs. Replay reads the saved protocol, including matched-5. The radio service default uses 100 sfu on loss of the current report.
+Use **R1** for Kp events, **R3** for X1+ flare days and **R2** for F10.7. The protocol is recorded in witnesses.json. The commands also accept KP, D5 and D6 as stored in file manifests. R3 loads ridge, boost and MLP references matched to the 1,062 training rows and the six masked cells available to entrants. D5 reproduces the broader fit. Both use the same query IDs. Replay reads the saved protocol, including matched-5. The radio service default uses 100 sfu on loss of the current report.
 
 ~~~sh
 python benchmark.py core --out numbered
-python benchmark.py demo R2 --out example
+python benchmark.py demo R3 --out example
 ~~~
 
 [Version-aware Kp training CSVs](options/README.md#use-the-version-export-with-your-own-model) · [Backup counterexample, learned radio forecasts and decision intervals](options/README.md) · [Same-window Top-K](rosters/README.md) · [Later-window replay](replay/README.md)

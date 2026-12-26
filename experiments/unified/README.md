@@ -1,6 +1,6 @@
 # Three tasks, one shared-outage protocol
 
-The paper uses R1, R2 and R3 for reliability evaluations of D7, D5 and D6. Stored codes T1, T2 and T3 remain valid. Use R2 for the matched flare fit. The all and matrix commands use the wider development fit.
+Use the [task registry](../../docs/TASKS.md#commands-and-compatibility) for the paper IDs and older archives.
 
 [Task registry](../../docs/TASKS.md) · [Scores, outages and physical references](../../experiments/unified/scope/README.md)
 
@@ -13,21 +13,21 @@ python benchmark.py views --out examples
 python benchmark.py core --out core
 ~~~
 
-R1 covers Kp events, R2 flare days and R3 radio flux. The numbered core uses entrant-matched R2 fits. The all and matrix commands retain the broader D5 training fit. To rebuild the expanded cross-score results use the full checkout and GCC on Linux or x64 MSVC on Windows with python benchmark.py study --out rebuilt. For paired time resampling and fixed decision rules use python experiments/unified/time/run_all.py time-out.
+R1 covers Kp events, R3 flare days and R2 radio flux. The numbered core uses entrant-matched R3 fits. The all and matrix commands retain the broader D5 training fit. To rebuild the expanded cross-score results use the full checkout and GCC on Linux or x64 MSVC on Windows with python benchmark.py study --out rebuilt. For paired time resampling and fixed decision rules use python experiments/unified/time/run_all.py time-out.
 
-The first command exports options, scores two example entries and directly replays the lists for every task. Inspect examples/R1/report/summary.csv and witnesses.json. The second recomputes all 48 pairs in the six/four/four service pools, checks R1 and R3 against the [reference table](matrix/out/pairs.csv) and R2 against the [matched fits](stability/out/d5_pairs.csv) and writes summary.csv and pairs.csv. R1 expands to eleven services in the full study. These additional predictions have different training inputs.
+The first command exports options, scores two example entries and directly replays the lists for every task. Inspect examples/R1/report/summary.csv and witnesses.json. The second recomputes all 48 pairs in the six/four/four service pools, checks R1 and R2 against the [reference table](matrix/out/pairs.csv) and R3 against the [matched fits](stability/out/d5_pairs.csv) and writes summary.csv and pairs.csv. R1 expands to eleven services in the full study. These additional predictions have different training inputs.
 
 |Task|Unit|Missing input|Validation|Core pairs|Strict, separate to shared|
 |---|---|---|---|---:|---:|
 |R1|Timely threshold event|Next eligible version, then Base|Joint 5% negative bins|30|8 to 9|
-|R2|Verified X1+ day|Remaining updates, then training frequency|5% negative days|12|0 to 0|
-|R3|Negative mean absolute error|Prior-aware rule, 100 sfu for missing current|Fixed rules|6|0 to 5|
+|R3|Verified X1+ day|Remaining updates, then training frequency|5% negative days|12|0 to 0|
+|R2|Negative mean absolute error|Prior-aware rule, 100 sfu for missing current|Fixed rules|6|0 to 5|
 
 See the [protocol sensitivity study](stability/README.md) for the same-pair analysis and aligned D5 forecasts.
 
 ## Bring a forecast
 
-Replace R1 with R2 or R3 throughout. The example step creates sample CSV files. Replace entry.csv with your predictions or supply a new path. Use one id,p per query. Predictions are probabilities for R1 and R2 and flux in sfu for R3. Task-specific features, validation labels, data limitations, accepted reference names and input checks are in the [file contract](../certify/README.md#bring-a-model).
+Replace R1 with R2 or R3 throughout. The example step creates sample CSV files. Replace entry.csv with your predictions or supply a new path. Use one id,p per query. Predictions are probabilities for R1 and R3 and flux in sfu for R2. Task-specific features, validation labels, data limitations, accepted reference names and input checks are in the [file contract](../certify/README.md#bring-a-model).
 
 ~~~sh
 python benchmark.py prepare R1 --out data

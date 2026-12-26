@@ -250,7 +250,7 @@
     ],
     "access": "Offline after setup",
     "external": false,
-    "view": "R2",
+    "view": "R3",
     "splits": [
       {
         "task": "D5",
@@ -267,7 +267,7 @@
         "last_target": "2026-09-30T00:00:00Z",
         "input": "bulletin cycles and timing",
         "zero_shot": "unscored: no calibrated event adapter",
-        "stress": "R2 entrant fit",
+        "stress": "R3 entrant fit",
         "test_sha256": "f4fec08e7616279e636b3eb7d0e76c9c70a4e112eb037b39428542784efa4b1c"
       }
     ]
@@ -283,7 +283,7 @@
     ],
     "access": "Offline after setup",
     "external": false,
-    "view": "R3",
+    "view": "R2",
     "splits": [
       {
         "task": "D6",
@@ -300,7 +300,7 @@
         "last_target": "2026-09-30T20:00:00Z",
         "input": "current + prior + forecast or reserve",
         "zero_shot": "Bolt-Tiny / Chronos-2",
-        "stress": "R3 complete issues",
+        "stress": "R2 complete issues",
         "test_sha256": "9923bf4167589031bc20ab6d133f932df6cb262e290a7c3a51a68120ef52d955"
       }
     ]

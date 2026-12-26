@@ -1,3 +1,5 @@
+Archived study. R2 denotes flare days and R3 denotes radio flux in the original records below. For new commands use the [current registry](../../docs/TASKS.md#commands-and-compatibility).
+
 # Can another user obtain the inputs?
 
 The fixed calendar needs 219 Wind files, 16 annual OMNI2 files and 16 spacecraft inputs, including two Horizons vector tables. A local inventory on Linux matched all 251 requirements. A separate clean download to an empty directory on 18 December 2026 UTC matched **249 of 251** requirements in 554.8 seconds with three workers. This is one network and archive snapshot. Provider access and terms can change.

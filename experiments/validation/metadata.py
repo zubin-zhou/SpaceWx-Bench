@@ -5,7 +5,7 @@ import csv,json,sys,hashlib
 ROOT=Path(__file__).resolve().parents[2]
 WEB="https://github.com/zubin-zhou/SpaceWx-Bench"
 RAW="https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/"
-VERSION="2026.12.19.2"
+VERSION="2026.12.26.1"
 
 
 def build():

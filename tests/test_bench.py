@@ -53,8 +53,8 @@ class BenchTest(unittest.TestCase):
     def test_replay_preparation_from_checkout(self):
         # Exercise the public subprocess from outside the repository.
         cases = {"R1": (29868, 12, {"2025": 662, "2026": 542}),
-                 "R2": (8869, 12, {"2025": 661, "2026": 545}),
-                 "R3": (5886, 24, {"test": 981})}
+                 "R3": (8869, 12, {"2025": 661, "2026": 545}),
+                 "R2": (5886, 24, {"test": 981})}
         expected = {"2025": ([21, 310, 186, 118, 27], 5182409, 94797086),
                     "2026": ([212, 25, 305], 3128346, 45189129)}
         for task, (queries, hours, windows) in cases.items():
@@ -176,6 +176,37 @@ class BenchTest(unittest.TestCase):
             self.assertEqual(set(batch), {"x", "mask", "index"})
             indices.extend(batch["index"].tolist())
         self.assertEqual(indices, list(range(9664)))
+
+    def test_offline_bundle_and_reuse(self):
+        cache = self.root / "private cache"
+        with patch("urllib.request.urlopen", side_effect=AssertionError("offline")), patch("builtins.print"):
+            for i in range(2):
+                audit = self.root / f"local{i}.json"
+                bench.offline(cache, audit)
+                report = json.loads(audit.read_bytes())
+                self.assertEqual([x["counts"].get("ok", 0) for x in report["tasks"]], [219, 0, 10])
+                self.assertEqual(len(report["missing"]), 115)
+                self.assertEqual(sum(len(x["used_by"]) == 2 for x in report["missing"]), 15)
+                self.assertFalse(report["conflicts"])
+            self.assertEqual((self.root / "local0.json").read_bytes(), audit.read_bytes())
+            wind = next((cache / "D1/wind").glob("*.asc"))
+            wind.write_bytes(b"other version")
+            with self.assertRaisesRegex(ValueError, "Conflicting"):
+                bench.offline(cache, None)
+            self.assertEqual(wind.read_bytes(), b"other version")
+
+    def test_paper_ids(self):
+        import runpy
+        entry = runpy.run_path(str(bench.ROOT / "experiments/value/entry.py"))["fit"]
+        self.assertEqual(entry("R2", [], [])({"current": "120", "forecast": "100"}), 115)
+        self.assertEqual(entry("R3", [], [])(dict.fromkeys(["value_" + str(i) for i in range(4)], ".5")), .5)
+        registry = json.loads((bench.ROOT / "docs/access.json").read_bytes())
+        self.assertEqual({x["task"]: x["view"] for x in registry if x["task"] in ("D7", "D6", "D5")},
+                         {"D7": "R1", "D6": "R2", "D5": "R3"})
+        self.cli("catalog")
+        bad = self.root / "bad.zip"
+        bad.write_bytes(b"unverified")
+        self.cli("images", "check", "--kit", str(bad), ok=False)
 
     def test_inventory(self):
         self.cli("data", "--audit", "inputs.json")

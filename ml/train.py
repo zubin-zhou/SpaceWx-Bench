@@ -6,28 +6,21 @@ import subprocess
 import sys
 import tempfile
 import time
-import urllib.request
 import zipfile
 
 HERE = Path(__file__).resolve().parent
 NAME = "SpaceWx-Bench-Start.zip"
-URL = ("https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/"
-       "44bf6cc5aa412c4a77445c2112d1eef8dba371a6/kits/" + NAME)
-SHA = "412ecb4a179a3bfff5aba2589a43892ab8df49b276fa10cd8f7571e7ef80548b"
+SHA = "d22224467a64de07d8c0e5c0d9e9e0cc307452b43e4461978d2a48c072605bd3"
 
 
 def unpack(folder):
     archive = next((f for f in (HERE / NAME, HERE.parent / "kits" / NAME)
                     if f.is_file()), HERE / NAME)
     if not archive.exists():
-        print("Downloading pinned scorer and fixtures (34 MB)", flush=True)
-        with urllib.request.urlopen(URL, timeout=90) as response:
-            data = response.read()
-        if hashlib.sha256(data).hexdigest() != SHA:
-            raise SystemExit("Unexpected download. Check connection and release.")
-        archive.write_bytes(data)
+        raise SystemExit(f"Missing {NAME}. Extract the complete ML ZIP or restore kits/{NAME}. "
+                         "No download attempted.")
     if hashlib.sha256(archive.read_bytes()).hexdigest() != SHA:
-        raise SystemExit(f"Checksum mismatch. Replace {archive} with {URL}")
+        raise SystemExit(f"Checksum mismatch for {archive}. Use the Starter from this same edition.")
     with zipfile.ZipFile(archive) as z:
         z.extractall(folder)
 

@@ -1,3 +1,5 @@
+Archived study. R2 denotes flare days and R3 denotes radio flux in the original records below. For new commands use the [current registry](../../docs/TASKS.md#commands-and-compatibility).
+
 # What do we need to replay a missing bulletin?
 
 [Section 2.3](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf#page=3) discusses related benchmarks. The table below compares the records available for a specific experiment. Suppose the 00:30 bulletin disappears. Keep the verification calendar unchanged. Which calls lose a primary forecast or an older observation? Which backup does each service use? Does the same disturbance still receive a timely warning?

@@ -32,7 +32,7 @@ def main():
         check(len(sub) == int(r["calls"]) and len({x["target_utc"] for x in sub}) == int(r["targets"]), fold)
         print(f'{task}     {fold:21s} {len(sub):6d}  {r["targets"]:>6s}    {r["stress"]}')
     check(Counter(map(key, links)) == Counter(key(r) for r in calls if r["task"] in ("D7", "D5", "D6")), "join")
-    for view, task, n, total in [("R1", "D7", 9018, 21557), ("R2", "D5", 1794, 6492), ("R3", "D6", 2943, 5886)]:
+    for view, task, n, total in [("R1", "D7", 9018, 21557), ("R2", "D6", 2943, 5886), ("R3", "D5", 1794, 6492)]:
         counts = [int(r["test_options"]) for r in links if r["view"] == view and r["task"] == task]
         check(sum(x > 0 for x in counts) == n and sum(counts) == total, view)
         print(f"{task} -> {view}   {n} test calls with options, {total} input options")

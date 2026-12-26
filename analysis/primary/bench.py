@@ -4,8 +4,10 @@ from pathlib import Path
 
 ALL=[f'D{i}' for i in range(1,8)]
 LOCAL=ALL[:3]
-R=['R1','R2','R3']
 BASE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(BASE / "experiments/certify"))
+from replay_ids import REPLAYS, HELP
+R = list(REPLAYS)
 DEFAULT = BASE if (BASE / "spacewx/core.py").is_file() else Path(os.environ.get("SPACEWX_REPO", "."))
 def digest(f): return hashlib.sha256(f.read_bytes()).hexdigest()
 FIELDS=['call_id','panel','issue_utc','target_utc','prediction']
@@ -137,7 +139,7 @@ def main():
         p=subs.add_parser(cmd,help={'example':'Fit and score a development adapter','replay':'Score every eligible forecast option on the shared outage schedules',
                  'inputs':'List pinned source requirements or check a local folder offline','prepare':'Verify local files and build calendars, with optional explicit fetch'}[cmd])
         choices=R if cmd=='replay' else ALL if cmd=='example' else LOCAL
-        p.add_argument('--tasks',nargs='+',choices=choices,default=['D7'] if cmd=='example' else ['R1'] if cmd=='replay' else LOCAL)
+        p.add_argument('--tasks',nargs='+',choices=choices,help=HELP if cmd=='replay' else None,default=['D7'] if cmd=='example' else ['R1'] if cmd=='replay' else LOCAL)
         if cmd in ('example','replay'):
             p.add_argument('--model',type=Path,help='Trusted Python adapter')
             p.add_argument('--note',default='')
@@ -209,6 +211,10 @@ def main():
             for t in a.tasks:calendar(t,out)
             print('Use --calendars',out)
         return
+    if a.command == "replay":
+        for t in a.tasks:
+            item = REPLAYS[t]
+            print(f"{t} <- {item.forecast} {item.target} ({item.protocol})", flush=True)
     cmd=['--tasks',*a.tasks,'--out',a.out.resolve(),'--note',a.note]
     if a.command=='example':
         for t in a.tasks:calendar(t,a.calendars)

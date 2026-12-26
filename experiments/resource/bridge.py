@@ -11,7 +11,7 @@ for k,t,d in [('D7','T1','T1'),('D5','T2','T2'),('D6','T3','demo/data')]:
  assert set(q)<=set(map(key,sub)),list(set(q)-set(map(key,sub)))[:2]
  print(t,len(q),sum(q.values()),len({a[1] for a in q}),collections.Counter(q.values()))
  for a in sub:
-  a.update(view="R"+t[1],test_options=q[key(a)])
+  a.update(view={"T1":"R1", "T2":"R3", "T3":"R2"}[t],test_options=q[key(a)])
 with (w/'bridge.csv').open('w',newline='') as f:
  v=csv.DictWriter(f,fieldnames=list(rows[-1]));v.writeheader();v.writerows(a for a in rows if 'view' in a)
 import json,hashlib

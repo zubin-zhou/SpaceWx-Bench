@@ -166,7 +166,7 @@ def storm_alerts(split,p,valid,cuts_given,folder):
     return dict(annual=annual,mode=mode,paired_targets=len(tt),excluded_calls=len(p)-2*len(tt),**meta,changes=summary[:3])
 
 def flare(split,p,b,valid,bval,folder):
-    # This is a D5 diagnostic, not an option-by-option R2 replay.
+    # This is a D5 diagnostic, not an option-by-option R3 replay.
     test=read('D5','test')
     keys={(r['target_utc'],r['cycle']):i for i,r in enumerate(test) if r['clock']=='header'}
     truth={r['target_utc']:int(r['edited']) for r in read('D5','verify') if r['edited']}
@@ -272,7 +272,7 @@ def present(d,folder):
         text.append('Timing uses distinct minima on both trajectories. The windows are retrospective. Risk scores use negative predicted Dst.')
     if 'flare' in d:
         r=d['flare']
-        text.append(f"## Flare days\n\nUsing {r['mode']}, the first three cycles detect {r['hits']} of {r['positive_days']} flare days. Relative to ridge the entry gains {r['extra']} and loses {r['lost']}, with {r['false_days']} false days versus {r['ridge_false_days']}. This is a D5 diagnostic. Use the R2 replay for option-level policies.")
+        text.append(f"## Flare days\n\nUsing {r['mode']}, the first three cycles detect {r['hits']} of {r['positive_days']} flare days. Relative to ridge the entry gains {r['extra']} and loses {r['lost']}, with {r['false_days']} false days versus {r['ridge_false_days']}. This is a D5 diagnostic. Use the R3 replay for option-level policies.")
     if 'flux' in d:block('Flux MAE by lead',d['flux'],['lead','n','entry','ridge'])
     text.append('Full output is in [evaluation.json](evaluation.json). The submitted CSV cannot describe backup behavior. Use the replay command for disruptions.')
     (folder/'evaluation.md').write_text('\n\n'.join(text)+'\n',encoding='utf8')
