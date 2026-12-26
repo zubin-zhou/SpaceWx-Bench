@@ -6,9 +6,9 @@
 
 **Which forecasts improve, which storms get timely warnings, and do service rankings survive missing reports?** SpaceWx-Bench aligns measurements, solar images and bulletins at each forecast deadline. It separates model gains from changes in inputs or scoring dates, then tests competing services under the same outages.
 
-[Quickstart](#run-your-first-forecast) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Data card](docs/DATA_CARD.md) · [Reproduce a result](docs/REPLAY-MAP.md) · [Documentation](docs/README.md) · [Citation](#citation) · [Terms](#data-and-licensing)
+[Quickstart](#run-your-first-forecast) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Dataset map](docs/DATA_CARD.md#dataset-map) · [Reproduce a result](docs/REPLAY-MAP.md) · [Documentation](docs/README.md) · [Citation](#citation) · [Terms](#data-and-licensing)
 
-[![D1–D4 are scored directly. D7 feeds the storm replay R1 with Proxy or OMNI, D6 feeds the flux replay R2 without an alert threshold, and D5 feeds the flare replay R3.](paper/illustrations/replay-map.png)](paper/SpaceWx-Bench-KDD-2027-preview.pdf#page=2)
+[![Seven forecast tasks, solar image diagnostics and two external tests. D1–D4 are scored directly. D7 feeds the storm replay R1 with Proxy or OMNI, D6 feeds the flux replay R2 without an alert threshold, and D5 feeds the flare replay R3.](paper/illustrations/replay-map.png)](paper/SpaceWx-Bench-KDD-2027-preview.pdf#page=2)
 
 The main storm replay pairs archived NOAA solar wind (**Proxy**) with provisional Kyoto Dst. A separate replay uses retrospective **OMNI** solar wind. [Compare the feeds and the control without Dst](docs/FROZEN.md).
 

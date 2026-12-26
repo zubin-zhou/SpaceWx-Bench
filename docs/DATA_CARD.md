@@ -34,6 +34,34 @@ The [warning guide](../analysis/warnings/README.md) distinguishes three paths. T
 
 D1–D3 require prepared calendars. The [edition guide](ACCESS.md) covers recovery and local preparation in the starter or checkout using 249 external files and two bundled trajectory tables. D4–D7 can run offline after setup. D7 is stored as KP. The [access inventory](access.json) records data terms and file requirements separately from the MIT software license. Source terms remain in force. For GFZ Kp, see the [source attribution and transformation notes](../SOURCES.md). Keep upstream files, receipts with local paths and individual predictions private. The published material is an evaluation resource with derived records and reconstructible calendars. It does not relicense all provider data.
 
+## Dataset map
+
+[Figure 2](../paper/SpaceWx-Bench-KDD-2027-preview.pdf#page=2) links each forecast to its data and evaluation. **R1–R3 reuse forecast records.** A data source listed here may provide inputs, verification labels, or an independent check. Some kits contain derived records or saved forecasts only.
+
+| Forecast | Input data | Verification and replay |
+|---|---|---|
+| D1 · Field strength | NASA SPDF Wind magnetic field (MFI) and plasma (SWE) | Wind field magnitude. [Spacecraft files](SNAPSHOT.md) |
+| D2 · Dst | NASA OMNI2 solar wind and Kyoto Dst histories | Kyoto Dst at 24 h. [Rebuild inputs](ACCESS.md) |
+| D3 · Radial speed | Parker Solar Probe and Solar Orbiter plasma records, JPL Horizons trajectories | Hold out one spacecraft at a time. [Input sources](../SOURCES.md) |
+| D4 · Kp | NOAA SWPC successive geomagnetic outlooks | GFZ Kp, with NOAA Daily Geomagnetic Data (DGD) for label checks. [Forecast archives](UPDATE-SOURCES.md) |
+| D5 · X1+ flare days | SWPC radio-blackout outlooks, optional GOES SUVI images | GOES flare reports and SWPC edited X-ray events (XRA). R3 uses edited labels and the maximum risk across three eligible updates. [Label sources](UPDATE-SOURCES.md) |
+| D6 · Radio flux | SWPC observations and forecasts, optional GOES SUVI images | Canadian F10.7 measurements. R2 uses one daily report across three leads. [Flux series and archive checks](../experiments/generalization/radio/sources.md) |
+| D7 · Storm risk | SWPC Kp outlooks and a frozen OMNI2 risk model | GFZ Kp. R1 pairs two leads and counts the first timely warning per storm. [Kp and bulletin sources](../experiments/choice/CREDIT.md) |
+
+**R1 feeds.** The primary Proxy uses archived SWPC solar wind from NASA CCMC/ISWA. The alternative uses retrospective OMNI solar wind. Both include Kyoto provisional Dst from OMNI2. The [Dst-free control](FROZEN.md) refits the Proxy services without Dst. The main comparison matches 127 false alarms on 2,559 quiet validation targets per service. The joint ceiling allows fewer.
+
+| Additional data | Role in the study |
+|---|---|
+| GOES-16 and GOES-18 SUVI | Formal solar image evaluation on D5 and D6 with a processing deadline and a scalar fallback. [Image kit](FROZEN.md) |
+| NASA/IBM core-SDO AIA and HMI, SDO HMI SHARP | Cached image comparisons on D1, D2 and D5. SHARP adds a local line-of-sight magnetic map on D6. |
+| SOHO/LASCO C2 | Historical coronagraph diagnostic on D7 and R1. The kit supports rescoring from stored predictions. [Reproduction scope](REPLAY-MAP.md) |
+| SuryaBench calendars and Richardson–Cane ICME catalog | D2 sample selection and overlap checks with fixed forecasts. |
+| IEM wire archive and NOAA NCEI editions | Compare issue, modification and receipt times and examine missing reports. |
+| NASA CCMC DONKI / WSA–ENLIL | R1 sensitivity test using predicted arrivals. The original message archive is outside the release. |
+| E1 · NYISO and E2 · NHC | External tests of the shared-outage method on peak electricity load and eastern Pacific cyclone intensity. |
+
+For separate studies such as MagNet, Helios, Australian Ap forecasts, [Belgian SIDC archive comparisons](../experiments/generalization/transfer/README.md) and [electricity archive checks](../experiments/records/README.md), see the [source inventory](../SOURCES.md). These studies do not add tasks to D1–D7. Historical SEP onset and CME shock-arrival experiments have separate event protocols.
+
 ## How to interpret a row
 
 Use [schedule.csv](../experiments/resource/schedule.csv) and the composite key task, fold, issue_utc, target_utc and group. A day-level target identifies a UTC day. A lead to a nominal timestamp and notice before the start of an episode measure different intervals. Check [registry.csv](../experiments/resource/registry.csv) for targets, information sets, external dependencies and test CSV hashes. The [manifest](../experiments/resource/manifest.csv) records first issue and last target for train, validation and test. JSON-LD contains the exact last test issue as well. The scheduled date range varies by task and D1 extends through 17 October 2026.
