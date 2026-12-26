@@ -159,7 +159,9 @@ def inspect(path, log=None):
         for num,pg in captions['Figure']:
             txt=normalized(pages[pg-1])
             labels={1:['29 storms','30 storms','35 repeats','26 repeats','104 storms'],
-                    2:['Schedule forecasts','Replay decisions','Remove shared files','28 Oct','First hit'],
+                    2:['Scored without replay','R1','R2','R3','SWPC wind (Proxy) or OMNI',
+                       'Matched 5%: 127','Joint 5%: at most 127','No alert threshold',
+                       'Flag at most 5% of quiet days','28 Oct','First hit'],
                     3:['87 entries','120 entries','1.06','0.154','0.497'],
                     4:['13 input additions','LightGBM','ridge'],
                     5:['231','1,080','Ridge','LSTM'],

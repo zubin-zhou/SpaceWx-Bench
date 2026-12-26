@@ -6,7 +6,9 @@
 
 Can a more accurate forecast warn of more storms? SpaceWx-Bench tests models on the same forecast dates, then replays what happens when observations, solar images or bulletins arrive late or go missing.
 
-[Quickstart](#run-your-first-forecast) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Data card](docs/DATA_CARD.md) · [Reproduce a result](docs/REPLAY-MAP.md) · [Documentation](docs/README.md) · [Citation](#authors-and-citation) · [Terms](#data-and-licensing)
+[Quickstart](#run-your-first-forecast) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Data card](docs/DATA_CARD.md) · [Reproduce a result](docs/REPLAY-MAP.md) · [Documentation](docs/README.md) · [Citation](#citation) · [Terms](#data-and-licensing)
+
+[![D1–D4 are scored directly. D7 feeds the storm replay R1 with Proxy or OMNI, D6 feeds the flux replay R2 without an alert threshold, and D5 feeds the flare replay R3.](paper/illustrations/replay-map.png)](paper/SpaceWx-Bench-KDD-2027-preview.pdf#page=2)
 
 ## Run your first forecast
 
@@ -111,20 +113,11 @@ python wxbench.py coverage
 | [Paper](paper/) · [Analysis](analysis/) · [Studies](experiments/) | Results, evidence and supporting experiments |
 | [Kits](kits/) · [Research tools](analysis/tools/) · [Tests](tests/) | Standalone packages, advanced commands and checks |
 
-See the [command guide](docs/README.md) for replay IDs, legacy commands and verification. Cite the [software](CITATION.cff), the exact revision and the original data providers.
+See the [command guide](docs/README.md) for replay IDs, legacy commands and verification.
 
-## Authors and citation
+## Citation
 
-**Zhibin Zhou**¹˒² · **Yanjie Fu**³ · **Yunlong Li**¹˒⁴ · **Ziming Zou**¹˒⁴
-
-¹ National Space Science Center, Chinese Academy of Sciences<br>
-² University of Chinese Academy of Sciences<br>
-³ University of Macau<br>
-⁴ National Space Science Data Center, Chinese Academy of Sciences
-
-Correspondence · Ziming Zou (primary) and Yanjie Fu (secondary)
-
-[Download citation metadata](CITATION.cff) · [Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf)
+Use **Cite this repository** on GitHub to copy a BibTeX or APA citation from [CITATION.cff](CITATION.cff). Include the commit you ran and credit the [original data providers](SOURCES.md).
 
 ## Data and licensing
 
