@@ -6,7 +6,7 @@ The paper has eight main pages, one reference page and eleven appendix pages. Th
 
 ## Verify the main comparison
 
-Use edition **2026.12.26.2** of the checkout or starter with Python 3.11. Run these commands in the root without installing dependencies.
+Use [edition 2026.12.26.2](https://github.com/zubin-zhou/SpaceWx-Bench/tree/06fc38a7b6c1f21a220acf479b5cb7b2958ca5da) of the checkout or starter with Python 3.11. Run these commands in the root without installing dependencies.
 
 ~~~sh
 python wxbench.py doctor
