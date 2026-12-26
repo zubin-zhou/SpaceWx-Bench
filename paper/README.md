@@ -6,7 +6,7 @@ The paper has eight main pages, one reference page and eleven appendix pages. Th
 
 ## Verify the main comparison
 
-Use [edition 2026.12.26.3](https://github.com/zubin-zhou/SpaceWx-Bench/tree/04f913774113dca27f6ff797363ac0719453b95a) of the checkout or starter with Python 3.11. Run these commands in the root without installing dependencies.
+Use [edition 2026.12.26.3](https://github.com/zubin-zhou/SpaceWx-Bench/tree/d5667b7cf1a0a21c101bb0c441f9f4ca5dca2e7a) of the checkout or starter with Python 3.11. Run these commands in the root without installing dependencies.
 
 ~~~sh
 python wxbench.py doctor
@@ -22,6 +22,10 @@ python wxbench.py paper
 | False alerts | 1,080 versus 897 test hours at the same allowance of 127 quiet validation targets. |
 
 Inspect notice_h by model and onset in [the proxy event ledger](../analysis/frozen/events.csv). The timely warning threshold is 12 hours.
+
+## R1 without Dst
+
+Use the [Frozen kit](../docs/FROZEN.md#r1-control-without-dst) for Tables 7 and 18. The same run also scores the control. Its own Bulletin fallback yields 29 storms at 1,077 false hours. History covers 26 at 777. The change in coverage margin is −4 storms with a paired 95% interval of [−10, 2].
 
 ## Run the detailed checks
 

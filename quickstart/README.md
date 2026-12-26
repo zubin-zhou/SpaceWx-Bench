@@ -25,7 +25,7 @@ Each split has x, mask, columns, issue and target. Use train for fitting and val
 |---|---|---|
 | Data only | `python start.py --data-only` | D4 storm outlook updates, D5 flare days, D6 radio flux and D7 storm risk |
 | Add external measurements | `python start.py --all` | D1 magnetic field, D2 storm index, D3 solar wind transfer, D4–D7 and the proxy warning example |
-| Recompute paper rankings | `python start.py --frozen` | Downloads the independent Frozen ZIP. Extract it and follow its README. |
+| Recompute rankings and both R1 replays | `python start.py --frozen` | Downloads the independent Frozen ZIP. Extract it and follow its README. |
 | Evaluate images | `python start.py --images` | Downloads the Linux SUVI and historical C2 ZIP. Extract it and follow its README. |
 
 Before --all read [provider terms](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md). This mode installs additional dependencies locally. It uses the packaged Wind and PSP files and requests up to 115 external files. Keep observations and full private. Repeat the command after interruptions. Verified files are reused. An interrupted provider file may restart. The two optional ZIP downloads resume within a file if the host supports ranges. A changed provider file fails verification. Keep it separate and use the [recovery guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/docs/ACCESS.md). The four local tasks remain usable.

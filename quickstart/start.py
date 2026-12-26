@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 
 from spacewx_data import ROOT, ML, LOCAL, call, prepare
 
-URL = "https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/04f913774113dca27f6ff797363ac0719453b95a/kits/"
+URL = "https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/d5667b7cf1a0a21c101bb0c441f9f4ca5dca2e7a/kits/"
 
 
 def download(name, expected, size):
@@ -73,7 +73,7 @@ def main():
     modes.add_argument("--data-only", action="store_true", help="Prepare D4-D7 without fitting")
     args = ap.parse_args()
     if args.images or args.frozen:
-        name, digest, size = ("Images", "e48b8d3408ccdffb4f87fef116b39a5f615f1c9398c1d09c8be022603dd51727", 42419989) if args.images else ("Frozen", "6b9570db213f9cf7597452466034d433a2f24a4f5e1385ad22980165f5854826", 6725450)
+        name, digest, size = ("Images", "e48b8d3408ccdffb4f87fef116b39a5f615f1c9398c1d09c8be022603dd51727", 42419989) if args.images else ("Frozen", "9cdbc89004e9c0cd592c721a4f6ac1316fea9c461babdaadcd60716981a609c9", 7794839)
         print("Verified. Extract and follow the enclosed README:", download("SpaceWx-Bench-" + name + ".zip", digest, size))
         return
     if sys.version_info[:2] not in [(3, 11), (3, 12)]:
