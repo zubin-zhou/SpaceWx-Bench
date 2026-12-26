@@ -4,15 +4,17 @@ Start with one ZIP. Extract to a short writable path and open a terminal in the 
 
 | Goal | Download (MB) | Python and data | Run | Check |
 |---|---|---|---|---|
-| First forecast, D4–D7 | [Quickstart](../kits/SpaceWx-Quickstart.zip) 56.15 | 3.11/3.12, pip installs NumPy locally if missing | `python start.py` | D7 tutorial 0.044863 |
+| First forecast, D4–D7 | [Quickstart](../kits/SpaceWx-Quickstart.zip) 56.02 | 3.11/3.12, pip installs NumPy locally if missing | `python start.py` | D7 tutorial 0.044863 |
 | Check paper rankings and R1 | [Frozen](../kits/SpaceWx-Bench-Frozen.zip) 7.79 | 3.11*, stored forecasts | `python run.py --out results --all-pairs` | 29 vs 30 storms, control 29 vs 26 |
 | Refit D3 and wind-only R1 | [Offline](../kits/SpaceWx-Offline.zip) 59.22 | 3.11*, included inputs | `python run.py` | D3 RMSE 101.140010 km/s |
 | Check SUVI and C2 | [Images](../kits/SpaceWx-Bench-Images.zip) 42.42 | Linux 3.10*, processed data | `python run.py --out results` | R3 verifies 598 days |
-| Train a neural model | [ML](../kits/SpaceWx-Bench-ML.zip) 57.96 | 3.11*, PyTorch | `python train.py` | D7 scores and R1 example |
-| Audit inputs or submit | [Starter](../kits/SpaceWx-Bench-Start.zip) 56.83 | 3.11, standard library for doctor | `python wxbench.py doctor` | local installation check |
+| Train a neural model | [ML](../kits/SpaceWx-Bench-ML.zip) 57.83 | 3.11*, PyTorch | `python train.py` | D7 scores and R1 example |
+| Audit inputs or submit | [Starter](../kits/SpaceWx-Bench-Start.zip) 56.71 | 3.11, standard library for doctor | `python wxbench.py doctor` | local installation check |
 | Build all arrays and proxy | Quickstart above | 3.11/3.12, pip and provider access | `python start.py --all` | full/arrays/D1 through D7 |
 
 Quickstart already contains Starter. For D1 only, use Starter and `python wxbench.py offline --cache ../observations`. D2 requires 16 OMNI2 files including archived Kyoto Dst. Read [provider terms](../SOURCES.md) before fetching. Quickstart `python start.py --check-inputs` verifies all inputs without fitting. Both this and --all download the [Inputs ZIP](INPUTS.md) automatically (58.8 MB) and request at most 17 OMNI2 files (48.2 MB, 2010 through September 2026). D2 and the proxy share 15 of those files. Keep the cache private. [Recovery and version checks](ACCESS.md) · [Paper results](REPLAY-MAP.md)
+
+The trial under full/trial is an adapter example using historical annual reissues. For the paper’s primary comparison use the Frozen kit. Its pre-test model and the D7 arrays are unchanged.
 
 ## Read one row
 

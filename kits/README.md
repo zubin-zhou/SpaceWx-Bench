@@ -29,7 +29,7 @@ The first command checks the extracted files. The second should show 29 and 30 s
 
 Starter SHA-256 for this checkout
 
-**aec8a11730114a8d32d80dbf9ae00944debae4c1e39aa3edcbe1ef4a748c94a8**
+**698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac**
 
 Record the Git commit or [file digest](../experiments/support/SHA256SUMS) when sharing results. The [source register](../SOURCES.md) explains data access and redistribution.
 

@@ -11,6 +11,11 @@ x = np.concatenate([a.x for a in g])
 target, issue = [np.concatenate([getattr(a, k) for a in g]) for k in ('target', 'issue')]
 assert np.all((target.astype('U13').astype('datetime64[h]') - issue.astype('U13').astype('datetime64[h]')).astype(int) == x[:, 2])
 code = np.repeat(np.arange(3), [len(a) for a in g])
+# This auxiliary study checks annual reissues, not the Frozen primary fit.
+from spacewx.paired.models import pack
+historical = {(date, target): risk for date, target, lead, risk, options in pack("header")["cases"]}
+for j in np.flatnonzero(code == 2):
+    x[j, 0] = historical[issue[j], target[j]]
 np.savez_compressed('clock.npz', issue=issue, target=target, code=code, n=x[:, 0], b=x[:, 1], h=x[:, 2], train=s.train.y, valid=s.val.y)
 
 
