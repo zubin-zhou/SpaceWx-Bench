@@ -12,7 +12,7 @@ import re
 import unicodedata
 import fitz
 
-TITLE = "SpaceWx-Bench: Evaluating Space Weather Forecasts and Warnings under Operational Constraints"
+TITLE = "SpaceWx-Bench: A Multimodal Benchmark for Space Weather Forecasting and Warning under Operational Constraints"
 COMMANDS = [
     "python -m pip install -r requirements.txt",
     "python train.py",

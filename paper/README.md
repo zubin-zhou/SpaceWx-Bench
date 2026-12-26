@@ -1,4 +1,4 @@
-# SpaceWx-Bench: Evaluating Space Weather Forecasts and Warnings under Operational Constraints
+# SpaceWx-Bench: A Multimodal Benchmark for Space Weather Forecasting and Warning under Operational Constraints
 
 [Read the paper (PDF)](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Run a model](../START-HERE.md#3-bring-a-predictor) · [Verify the edition](../docs/RELEASE.md)
 
@@ -30,6 +30,8 @@ Inspect notice_h by model and onset in [the proxy event ledger](../analysis/froz
 ## R1 without Dst
 
 Use the [Frozen kit](../docs/FROZEN.md#r1-control-without-dst) for Tables 7 and 18. The same run also scores the control. Its own Bulletin fallback yields 29 storms at 1,077 false hours. History covers 26 at 777. The change in coverage margin is −4 storms with a paired 95% interval of [−10, 2].
+
+For the 2, 4 and 6 hour controls in Table 18, use the [wind replay kit](../kits/SpaceWx-R1-Wind.zip). These retrospective tests impose operational constraints. Validating delivery requires time-stamped receipt logs and prospective online evaluation.
 
 ## Run the detailed checks
 

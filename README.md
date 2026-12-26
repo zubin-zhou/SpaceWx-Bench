@@ -122,6 +122,8 @@ See the [command guide](docs/README.md) for replay IDs, legacy commands and veri
 
 ## Citation
 
+**Paper** · [SpaceWx-Bench: A Multimodal Benchmark for Space Weather Forecasting and Warning under Operational Constraints](paper/SpaceWx-Bench-KDD-2027-preview.pdf)
+
 Use **Cite this repository** on GitHub to copy a BibTeX or APA citation from [CITATION.cff](CITATION.cff). Include the commit you ran and credit the [original data providers](SOURCES.md).
 
 ## Data and licensing
