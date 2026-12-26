@@ -10,7 +10,7 @@
 
 [![In situ data, bulletins and GOES SUVI images feed seven forecast tasks. D7, D6 and D5 lead to storm, flux and flare replays under the same missing files.](paper/illustrations/replay-map.png)](paper/SpaceWx-Bench-KDD-2027-preview.pdf#page=2)
 
-The main storm replay pairs archived NOAA solar wind (**Proxy**) with provisional Kyoto Dst. A separate replay uses retrospective **OMNI** solar wind. [Compare the feeds and the control without Dst](docs/FROZEN.md).
+Retrospective scores measure forecast skill on archived data. Replays add operational deadlines, fallbacks and shared outages. The main storm comparison uses provisional Kyoto Dst and archived NOAA wind (**Proxy**). [Compare OMNI and the wind-only controls](docs/FROZEN.md). Neither feed establishes live receipt times.
 
 ## Run your first forecast
 
@@ -51,13 +51,14 @@ Each row is a forecast request. Fit on `train`, tune on `val` and preserve `test
 
 ## Choose a workflow
 
-Download just the kit you need. Extract each kit into its own folder. For Frozen, ML, Images and Offline, install dependencies with `python -m pip install -r requirements.txt` inside that folder first.
+Download just the kit you need. Extract each kit into its own folder. For Frozen, R1 Wind, ML, Images and Offline, install dependencies with `python -m pip install -r requirements.txt` inside that folder first.
 
 | Goal | Download | Python | Run inside the extracted folder |
 |---|---|---|---|
 | Check paper rankings and storm warnings | [Frozen · 8 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Frozen.zip) | 3.11 | `python run.py --out results --all-pairs` |
 | Train a PyTorch model on CPU | [ML · 58 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip) | 3.11 | `python train.py` |
 | Evaluate solar images | [Images · 42 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) | 3.10 on Linux | `python run.py --out results` |
+| Test wind cutoffs without Dst | [R1 Wind · 0.5 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-R1-Wind.zip) | 3.11 | `python run.py --out results` |
 | Refit D3 and the wind-only R1 control | [Offline · 59 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) | 3.11 | `python run.py` |
 | Check storm counts without dependencies | [Starter · 57 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) | 3.11 | `python wxbench.py coverage` |
 

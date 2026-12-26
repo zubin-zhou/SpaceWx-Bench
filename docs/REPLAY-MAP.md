@@ -7,6 +7,7 @@
 | Tables 1–3, 23 and Figure 3 | Frozen `python run.py --out results --all-pairs` | results/roster/summary.csv and [scores](../analysis/frozen/primary.csv). Expanded 580/1190 pairs, initial 263/585 |
 | Figures 1–2 and Tables 6–8, 18 | Same Frozen command | results/events.csv, policy.csv, limits.csv and paired.csv under results. Bulletin/History cover 29/30 storms at 1080/897 false hours |
 | Tables 7 and 18, no Dst | Same run, results/r1_no_dst/ | policy.csv and comparison.csv. 29/26 at 1077/777 hours. Change in margin −4 storms, interval [−10, 2] |
+| Table 18, no Dst at 2, 4 and 6 h | [R1 Wind](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-R1-Wind.zip) · `python run.py --out results` | summary.csv, events.csv and contrasts.csv. History covers 26, 27 and 27 storms with 777, 840 and 900 false hours. |
 | D3 and control refits | Offline `python run.py` | results/D3/run/primary.csv and results/R1/policy.csv |
 | Figure 4 and Table 4 | Inspect [input gains](../analysis/history/data/interaction.csv) and [timing](../analysis/decisions/timing.csv) | Historical studies |
 | Figure 5 and Table 7 | Starter `python wxbench.py tradeoff --out ../curve` | Compare with Frozen checks/curves.csv |
