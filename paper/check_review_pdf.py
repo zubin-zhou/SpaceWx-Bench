@@ -149,8 +149,8 @@ def inspect(path, log=None):
                                ('/snapshot.py','app'), ('/docs/ACCESS.md','main')]:
             need(any((n<=8 if section=='main' else n>=10) and u.endswith(needle)
                      for n,u in links), 'link '+needle+' in '+section)
-        need(any(n==16 and u.endswith('/tree/06fc38a7b6c1f21a220acf479b5cb7b2958ca5da') for n,u in links), 'community release')
-        need(all('/06fc38a7b6c1f21a220acf479b5cb7b2958ca5da/' in u for n,u in links if 'raw.githubusercontent.com/zubin-zhou/' in u and u.endswith('.zip')), 'paper reproduction pin')
+        need(any(n==16 and u.endswith('/tree/04f913774113dca27f6ff797363ac0719453b95a') for n,u in links), 'community release')
+        need(all('/04f913774113dca27f6ff797363ac0719453b95a/' in u for n,u in links if 'raw.githubusercontent.com/zubin-zhou/' in u and u.endswith('.zip')), 'paper reproduction pin')
         need(any(n==8 and 'AEDst_version_def_v2.pdf' in u for n,u in links), 'Dst version guide')
         need('two-hour cutoff limits observation times' in normalized(whole), 'observation cutoff')
         for example in ('python run.py --out results', '--bounds --train', '--all-pairs'):
