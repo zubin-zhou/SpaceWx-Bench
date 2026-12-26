@@ -89,14 +89,16 @@ The image track tests whether solar imagery improves D5 and D6 when the original
 
 ### Why count storms?
 
-One storm can trigger several correct forecasts. In the historical R1 replay, adding recent measurements to bulletins yields fewer timely intervals but covers one more storm out of 104. Both services use the same validation allowance for false alarms.
+One storm can trigger several correct forecasts. With the same validation budget, adding observations yields eight fewer timely hits but nine fewer repeats.
+
+<p align="center"><img src="paper/illustrations/storm-overlap.png" width="515" alt="Of 104 storms, both services warn of 23 and neither warns of 68. History gains seven storms and loses six relative to Bulletin, a net gain of one."></p>
 
 | Service | Timely intervals | Repeat hits | Storms warned | False alarm hours |
 |---|---:|---:|---:|---:|
 | Bulletin | 64 | 35 | 29 | 1,080 |
 | History | 56 | 26 | 30 | 897 |
 
-History catches seven storms that Bulletin misses and misses six that Bulletin catches. D2 and the primary R1 replay use retrospective Dst. Archive timestamps cannot establish real-time receipt. [Check the control without Dst](docs/FROZEN.md).
+**Seven gains and six losses** give a net change of one storm (paired 95% interval, −7 to +10). D2 and the primary R1 replay use retrospective Dst. Archive timestamps cannot establish real-time receipt. [Check the control without Dst](docs/FROZEN.md).
 
 ## Work from a checkout
 

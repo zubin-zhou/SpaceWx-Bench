@@ -158,7 +158,7 @@ def inspect(path, log=None):
         need(any(n==20 and 'soho.nascom.nasa.gov/data/REPROCESSING/' in u for n,u in links), 'C2 archive')
         for num,pg in captions['Figure']:
             txt=normalized(pages[pg-1])
-            labels={1:['29 storms','30 storms','35 repeats','26 repeats','104 storms'],
+            labels={1:['29 storms','30 storms','35 repeats','26 repeats','104 storms','23 warned by both','68 by neither','7 gained','6 lost','+1 storm'],
                     2:['Multimodal inputs','Fixed forecast calendar','Decision replays','Shared outages',
                        'Wind MFI','OMNI2','PSP','SolO','GFZ Kp','SUVI','Canadian F10.7',
                        'Proxy / OMNI','127 false alarms','no threshold','quiet days','SHARP','LASCO C2',
