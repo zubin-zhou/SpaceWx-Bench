@@ -16,7 +16,7 @@ d = load_dataset("D7")
 print(d.train.x.shape)  # (5816, 3)
 ~~~
 
-[All seven tasks, image downloads and data access](quickstart/README.md) · [Reproduce the paper](docs/FROZEN.md)
+[Download offline D3 and R1 refits](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) · [All seven tasks, image downloads and data access](quickstart/README.md) · [Reproduce the paper](docs/FROZEN.md)
 
 SpaceWx-Bench tests how well models forecast space weather and how those forecasts translate into warnings. It connects **seven forecasting tasks** to **three decision replays** using spacecraft observations, solar images and operational bulletins.
 
@@ -85,7 +85,7 @@ python wxbench.py replay --tasks R1 R2 R3 --out ../example-services
 
 ## Where to go next
 
-- [Data card](docs/DATA_CARD.md) and [offline inputs](docs/ACCESS.md). Run **python wxbench.py offline --cache ../observations --audit ../inputs.json** to install the packaged observations and list the remaining editions. D1 and D4–D7 need no provider downloads. Rebuilding D2 and D3 needs 22 additional files, or 115 in total including the optional historical proxy.
+- [Data card](docs/DATA_CARD.md) and [offline inputs](docs/ACCESS.md). Run **python wxbench.py offline --cache ../observations --audit ../inputs.json** to install the packaged observations and list the remaining editions. D1 and D4–D7 need no provider downloads. The standalone offline refit ZIP also covers D3 and R1 without Dst. From a bare Starter, D2 and D3 require 22 files, or 115 with the primary historical proxy.
 
 - [Run a predictor or score a CSV](docs/guides/model.md). For outage replay, supply predictions for each eligible report version.
 - [Report a model](docs/RELEASE.md#training-and-pretraining-disclosure) or [check how corrections affect scores](docs/RELEASE.md#version-and-correction-policy).

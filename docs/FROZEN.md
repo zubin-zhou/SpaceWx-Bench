@@ -2,6 +2,20 @@
 
 Both test windows use the upstream risk fit trained before testing. The forecast deadline limits the observation times used in each history. The Kyoto provisional Dst series was processed later. R1 uses archived real-time solar wind in its Proxy arm, with retrospective Dst in both original arms. The additional R1 control removes Dst throughout. D2 and R1 do not establish real-time availability of every input.
 
+## One download for offline training
+
+[Download offline D3 and R1 refits](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) (59 MB, Python 3.11). Extract to a short path. From the folder containing run.py:
+
+~~~sh
+python -m pip install -r requirements.txt
+python run.py
+~~~
+
+After installing dependencies, no provider access is required. To run one task, use `python run.py --task R1 --out wind` or `python run.py --task D3 --out transfer`. Choose a new output folder. The ZIP includes the pinned Starter, six NASA COHO files with receipts, and two arrays for the wind-only control. The model inputs add about 2.4 MB compressed to the Starter. See the [data and rights notes](OFFLINE.md).
+
+* D3 uses the original 14 spacecraft files and two trajectory tables. Check results/D3/run/primary.csv for 101.140010 km/s.
+* R1 retrains from four hourly solar wind fields and Kp labels. Check results/R1/policy.csv for 29 versus 26 storms at 1,077 versus 777 false hours. This replaces 106 provider downloads for this control. For minute-level reprocessing and the primary R1 service use the original provider route. D2 remains unchanged.
+
 ## Choose a starting point
 
 | Goal | Archive in the [download directory](https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/kits) | Run inside the extracted folder |
