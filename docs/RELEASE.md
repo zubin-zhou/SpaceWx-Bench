@@ -30,7 +30,7 @@ Credit the [software](../CITATION.cff) and the providers of the inputs you used.
 
 ## Training and pretraining disclosure
 
-Record the latest training and validation examples by timestamp, every external source and its version, the model revision, the preprocessing fit window, compute and the trials used for selection. For pretrained models give a documented data cutoff or mark it unknown. Record any known overlap with the test window. Use **--note** with start.py or save these details alongside run.json for the linked replay. The scorer checks keys, coverage and values. It cannot verify an entrant's training history.
+Record the latest training and validation examples by timestamp, every external source and its version, the model revision, the preprocessing fit window, compute and the trials used for selection. For pretrained models give a documented data cutoff or mark it unknown. Record any known overlap with the test window. Use **--note** with analysis/tools/adapter.py or save these details alongside run.json for the linked replay. The scorer checks keys, coverage and values. It cannot verify an entrant's training history.
 
 The released [score matrix](../analysis/primary/results/primary.csv) includes the following frozen models on D1, D2, D3 and D6. In the [registered splits](../analysis/primary/results/registry.csv) those tasks start in 2023. The latest targets are October 2026 for D1, December 2025 for D2, November 2025 for D3 and September 2026 for D6. These are retrospective comparisons.
 

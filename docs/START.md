@@ -16,11 +16,11 @@ To check the coverage and archive examples, open [Evidence.html](reports/Evidenc
 
 [Run the starter](../START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Versions and credit](RELEASE.md) · [Paper and reproduction map](../paper/README.md) · [Historical checks](../experiments/coverage/atlas/README.md)
 
-[Paper and figure sources](../paper/README.md) · [Data card](DATA_CARD.md) · [Event cases and validation](../experiments/validation/README.md) · Use `python benchmark.py validate --out checks` with Python 3.11 and NumPy 2.2.6.
+[Paper and figure sources](../paper/README.md) · [Data card](DATA_CARD.md) · [Event cases and validation](../experiments/validation/README.md) · Use `python analysis/tools/benchmark.py validate --out checks` with Python 3.11 and NumPy 2.2.6.
 
 [Single-command examples for D1–D7 and R1–R3](../experiments/value/README.md) · [Resource comparison](../experiments/value/COMPARISON.md)
 
-Run `python benchmark.py tables --out tables` with Python alone. With NumPy 2.2.6 run `python benchmark.py audit --out review`. Open review/README.md for the results.
+Run `python analysis/tools/benchmark.py tables --out tables` with Python alone. With NumPy 2.2.6 run `python analysis/tools/benchmark.py audit --out review`. Open review/README.md for the results.
 
 ## Detailed workflows
 
@@ -28,16 +28,16 @@ Run `python benchmark.py tables --out tables` with Python alone. With NumPy 2.2.
 
 [Paper and figure guide](../paper/README.md) · [Protocol sensitivity](../experiments/unified/stability/README.md) · [Later decisions](../experiments/unified/decision/README.md)
 
-Use R1 (Kp), R2 (F10.7) and R3 (X1+ flare days), stored as T1, T3 and T2, with python benchmark.py core --out numbered. T2 uses training rows matched to entrants. The core is a small example with six T1 services. Rebuild the paper's eleven-service study and the paired time analysis from the repository root in an x64 MSVC tools shell.
+Use R1 (Kp), R2 (F10.7) and R3 (X1+ flare days), stored as T1, T3 and T2, with python analysis/tools/benchmark.py core --out numbered. T2 uses training rows matched to entrants. The core is a small example with six T1 services. Rebuild the paper's eleven-service study and the paired time analysis from the repository root in an x64 MSVC tools shell.
 
 ~~~sh
-python benchmark.py study --out scores
+python analysis/tools/benchmark.py study --out scores
 python experiments/unified/time/run_all.py time-out
 ~~~
 
 [Time blocks, omissions and fixed actions](../experiments/unified/time/README.md) · [Figures and tables](../paper/README.md#locate-the-evidence)
 
-**Start with the [three-task evaluator](../experiments/unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python benchmark.py matrix --out core` to check the separate 48-pair development comparison with the broader D5 fit. The checkout and current comparison kit use joint KP calibration. KP demo and compare accept --per-lead for separate caps.
+**Start with the [three-task evaluator](../experiments/unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python analysis/tools/benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python analysis/tools/benchmark.py matrix --out core` to check the separate 48-pair development comparison with the broader D5 fit. The checkout and current comparison kit use joint KP calibration. KP demo and compare accept --per-lead for separate caps.
 
 ## Additional studies and tools
 

@@ -39,7 +39,7 @@ def enter(a):
         k = "KP" if a.task=="D7" else a.task
         scalar = k in ("D1","D2","D3")
         if scalar and not a.calendar:
-            raise SystemExit("D1-D3 require --calendar from a prepared full checkout. See benchmark.py inputs --help")
+            raise SystemExit("D1-D3 require --calendar from a prepared full checkout. See analysis/tools/benchmark.py inputs --help")
         if a.reference or (a.calendar and not scalar):
             raise SystemExit("Use --calendar only for D1-D3 and --reference only for R1-R3.")
         ds = Controlled(k) if k in ("D4","D5","KP") else load_dataset(k,a.calendar)

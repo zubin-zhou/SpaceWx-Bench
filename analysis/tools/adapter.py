@@ -3,7 +3,7 @@ import argparse,csv,hashlib,json,sys,subprocess,os,platform,importlib.util
 from pathlib import Path
 from importlib.metadata import version, PackageNotFoundError
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[2]
 PIN='4b9856e0a91f6d23711921f4787c62bc46aa8aa7'
 PRIVATE=['D1','D2','D3']
 FREE=['D4','D5','D6','D7','R1','R2','R3']
@@ -49,7 +49,8 @@ def main():
  args=ap.parse_args()
  if len(set(args.tasks))!=len(args.tasks):ap.error('duplicate task')
  if args.inspect and args.fetch:ap.error('inspection never downloads')
- root=args.repo.resolve();cli=root/'benchmark.py'
+ root=args.repo.resolve();cli=root/'analysis/tools/benchmark.py'
+ if not cli.is_file():cli=root/'benchmark.py'
  if not cli.is_file():ap.error('use --repo with a full checkout or unpack the complete kit')
  adapter=(args.model or root/'experiments/value/entry.py').resolve()
  if not adapter.is_file():ap.error('missing model adapter')

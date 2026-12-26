@@ -38,8 +38,8 @@ The radio example uses 5,886 options and compares negative MAE against Trend. Th
 Run the [numbered core](../experiments/unified/README.md) with Python 3.11 and NumPy 2.2.6. Use a fresh folder for each run.
 
 ~~~sh
-python benchmark.py core --out numbered
-python benchmark.py demo R2 --out example
+python analysis/tools/benchmark.py core --out numbered
+python analysis/tools/benchmark.py demo R2 --out example
 ~~~
 
 R1 and R2 use the KP and D6 calculations. R3 uses entrant-matched training for its learned references. D5 selects the broader development fit. Both use the same calendar. The core table has explicit code and fit columns. Reports preserve the stored keys and record the fit protocol. The matrix and all commands retain the development fit. The paper uses the matched R3 fit. See the [time-block study](../experiments/unified/time/README.md) for the 366 pair, score and window combinations. The [multi-score study](../experiments/unified/scope/README.md) expands R1 from six to eleven services and evaluates additional references separately.
@@ -56,7 +56,7 @@ R1 and R2 use the KP and D6 calculations. R3 uses entrant-matched training for i
 | D6 | Radio flux by target and lead | D6 |
 | D7 | Joint Kp probability development | KP |
 
-Use D7 in the starter, start.py and analysis/primary/bench.py. The lower-level development CLI uses KP. The [13 development splits](../experiments/development/manifest.csv) have different eligibility and call counts from R1–R3. For example D7 has 9,664 test calls before R1 pairs both leads. See [development cards](DATASETS.md).
+Use D7 in the starter, analysis/tools/adapter.py and analysis/primary/bench.py. The lower-level development CLI uses KP. The [13 development splits](../experiments/development/manifest.csv) have different eligibility and call counts from R1–R3. For example D7 has 9,664 test calls before R1 pairs both leads. See [development cards](DATASETS.md).
 
 | Code | External check | Source |
 |---|---|---|

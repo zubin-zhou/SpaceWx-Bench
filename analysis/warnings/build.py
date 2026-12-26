@@ -62,7 +62,7 @@ def rebuild(study):
     c, _, history = inputs(study)
     import io
     sys.path.insert(0, str(ROOT))
-    from frozen import read_member
+    from analysis.tools.frozen import read_member
     with np.load(io.BytesIO(read_member("calls.npz"))) as fit_data:
         for key in ("issue", "target", "code"):
             np.testing.assert_array_equal(getattr(c, key), fit_data[key])

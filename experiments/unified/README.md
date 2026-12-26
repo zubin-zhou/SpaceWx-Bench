@@ -6,14 +6,14 @@ Use the [task registry](../../docs/TASKS.md#commands-and-compatibility) for the 
 
 [Paper and figure guide](../../paper/README.md) · [Ranking stability](stability/README.md) · [Decision study](decision/README.md) · [Losses and witnesses](decision/out/rosters.csv) · [Endpoint error and cost](decision/out/efficiency.csv)
 
-From the full repository root or the extracted comparison kit, use Python 3.11 and NumPy 2.2.6. The [entry point](../../benchmark.py) runs offline. Use new output directories.
+From the full repository root or the extracted comparison kit, use Python 3.11 and NumPy 2.2.6. The [entry point](../../analysis/tools/benchmark.py) runs offline. Use new output directories.
 
 ~~~sh
-python benchmark.py views --out examples
-python benchmark.py core --out core
+python analysis/tools/benchmark.py views --out examples
+python analysis/tools/benchmark.py core --out core
 ~~~
 
-R1 covers Kp events, R3 flare days and R2 radio flux. The numbered core uses entrant-matched R3 fits. The all and matrix commands retain the broader D5 training fit. To rebuild the expanded cross-score results use the full checkout and GCC on Linux or x64 MSVC on Windows with python benchmark.py study --out rebuilt. For paired time resampling and fixed decision rules use python experiments/unified/time/run_all.py time-out.
+R1 covers Kp events, R3 flare days and R2 radio flux. The numbered core uses entrant-matched R3 fits. The all and matrix commands retain the broader D5 training fit. To rebuild the expanded cross-score results use the full checkout and GCC on Linux or x64 MSVC on Windows with python analysis/tools/benchmark.py study --out rebuilt. For paired time resampling and fixed decision rules use python experiments/unified/time/run_all.py time-out.
 
 The first command exports options, scores two example entries and directly replays the lists for every task. Inspect examples/R1/report/summary.csv and witnesses.json. The second recomputes all 48 pairs in the six/four/four service pools, checks R1 and R2 against the [reference table](matrix/out/pairs.csv) and R3 against the [matched fits](stability/out/d5_pairs.csv) and writes summary.csv and pairs.csv. R1 expands to eleven services in the full study. These additional predictions have different training inputs.
 
@@ -30,10 +30,10 @@ See the [protocol sensitivity study](stability/README.md) for the same-pair anal
 Replace R1 with R2 or R3 throughout. The example step creates sample CSV files. Replace entry.csv with your predictions or supply a new path. Use one id,p per query. Predictions are probabilities for R1 and R3 and flux in sfu for R2. Task-specific features, validation labels, data limitations, accepted reference names and input checks are in the [file contract](../certify/README.md#bring-a-model).
 
 ~~~sh
-python benchmark.py prepare R1 --out data
-python benchmark.py example R1 --data data --out predictions
-python benchmark.py compare R1 --data data --predictions predictions/entry.csv --against predictions/other.csv --out report
-python benchmark.py replay R1 --report report --out checked
+python analysis/tools/benchmark.py prepare R1 --out data
+python analysis/tools/benchmark.py example R1 --data data --out predictions
+python analysis/tools/benchmark.py compare R1 --data data --predictions predictions/entry.csv --against predictions/other.csv --out report
+python analysis/tools/benchmark.py replay R1 --report report --out checked
 ~~~
 
 Omit --against to compare with a built-in service or use --reference NAME. The output puts the intact leader first and divides by the score denominator in summary.csv. Check a and b before interpreting the sign. Positive low means a wins on every allowed list. Zero permits a tie. Negative low and positive high mean either service can win. The witnesses file retains thresholds, file IDs and endpoint scores. Replay checks both outcomes and regenerates the report. The checkout, kit and direct command default to joint-5. Add --per-lead to KP demo or compare for separate caps. Joint calibration uses a shared rank with at most 5% validation negatives alerted at either lead. The prediction CSVs are interchangeable. The report records the protocol.

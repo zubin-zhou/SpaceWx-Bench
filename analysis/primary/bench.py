@@ -67,7 +67,7 @@ def diagnostics(root,t,ds,folder,keys,values,validation=None,thresholds=None):
 
 def table(a,root):
     from spacewx import core
-    import start
+    from analysis.tools import adapter as start
     t=a.task
     ds=core.load_dataset('KP' if t=='D7' else t,calendar(t,a.calendars))
     keys=list(schedule(ds,core))
@@ -151,7 +151,7 @@ def main():
         if cmd!='inputs':p.add_argument('--out',required=True,type=Path)
     a=parser.parse_args()
     root=a.repo.resolve()
-    require(all((root/f).is_file() for f in ['benchmark.py','start.py','spacewx/core.py']),'Use --repo PATH before the command, or set SPACEWX_REPO to the full checkout.')
+    require(all((root/f).is_file() for f in ['analysis/tools/benchmark.py','analysis/tools/adapter.py','spacewx/core.py']),'Use --repo PATH before the command, or set SPACEWX_REPO to the full checkout.')
     sys.path.insert(0,str(root))
     os.environ.update(PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1')
     if a.command=='validation-template':
@@ -176,7 +176,7 @@ def main():
                 folder=out.parent/(out.name+'-source')
                 require(not folder.exists(),'Choose a fresh path for the source cache.')
                 try:
-                    call('benchmark.py','fetch','--tasks',*a.tasks,'--out',folder,*(['--reuse',raw] if raw else []))
+                    call('analysis/tools/benchmark.py','fetch','--tasks',*a.tasks,'--out',folder,*(['--reuse',raw] if raw else []))
                 except subprocess.CalledProcessError:
                     fetch_failed=True
                     print('Retrieval incomplete. Keep the source folder and use it with --sources on the next attempt.',file=sys.stderr)
@@ -193,7 +193,7 @@ def main():
             print('Edition report',a.audit)
         require(not fetch_failed,'Fetch failed. See the retrieval log and the source audit before retrying.')
         opts=[z for t in a.tasks for z in ['--'+t.lower(),raw/t]] if raw else []
-        check=call('benchmark.py','inputs','--tasks',*a.tasks,*opts,'--json',quiet=True)
+        check=call('analysis/tools/benchmark.py','inputs','--tasks',*a.tasks,*opts,'--json',quiet=True)
         if not check.stdout:raise ValueError(check.stderr.decode('utf8',errors='replace')[-400:])
         records=json.loads(check.stdout)
         require({r['task'] for r in records}==set(a.tasks),'Incomplete inventory')
@@ -207,7 +207,7 @@ def main():
             return
         require(not check.returncode and all(r['matched'] for r in records),'Inputs incomplete. Recheck editions or use prepare --sources RAW --fetch --out NEW. Offline D4-D7 and R1-R3 remain available.')
         if a.command=='prepare':
-            call('benchmark.py','inputs','--tasks',*a.tasks,*opts,'--local-only','--prepare',out)
+            call('analysis/tools/benchmark.py','inputs','--tasks',*a.tasks,*opts,'--local-only','--prepare',out)
             for t in a.tasks:calendar(t,out)
             print('Use --calendars',out)
         return
@@ -220,7 +220,7 @@ def main():
         for t in a.tasks:calendar(t,a.calendars)
         if a.calendars:cmd+=['--calendars',a.calendars.resolve()]
     if a.model:cmd+=['--model',a.model.resolve()]
-    call('start.py',*cmd)
+    call('analysis/tools/adapter.py',*cmd)
     if a.command=='example':
         report_primary(a.out)
         from spacewx import core
@@ -240,7 +240,7 @@ def main():
             diagnostics(root,t,ds,folder,keys,[values[ident(p,k)] for p,k in keys])
         print('Ready-to-score calls.csv files are inside the task folders. Keep predictions private.')
     for t in a.tasks:require((a.out/t/('report/summary.csv' if t in R else 'selection.json')).is_file(),'Missing task result '+t)
-    info=dict(adapter=digest(Path(__file__).resolve()),runner=digest(root/'start.py'),cli=digest(root/'benchmark.py'),
+    info=dict(adapter=digest(Path(__file__).resolve()),runner=digest(root/'analysis/tools/adapter.py'),cli=digest(root/'analysis/tools/benchmark.py'),
               evaluator=digest(root/'spacewx/core.py'),scores=digest(a.out/'scores.csv'))
     (a.out/'version.json').write_text(json.dumps(info,indent=2)+'\n',encoding='utf8')
 

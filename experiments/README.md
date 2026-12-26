@@ -54,16 +54,16 @@ Use the prepared workspace for the commands below.
 
 [Paper and figure guide](../paper/README.md) · [Protocol sensitivity](../experiments/unified/stability/README.md) · [Later decisions](../experiments/unified/decision/README.md)
 
-Use the numbered tasks T1 (Kp), T2 (X1+ flare days) and T3 (F10.7) with python benchmark.py core --out numbered. T2 uses training rows matched to entrants. The core is a small example with six T1 services. Rebuild the paper's eleven-service study and the paired time analysis from the repository root in an x64 MSVC tools shell.
+Use the numbered tasks T1 (Kp), T2 (X1+ flare days) and T3 (F10.7) with python analysis/tools/benchmark.py core --out numbered. T2 uses training rows matched to entrants. The core is a small example with six T1 services. Rebuild the paper's eleven-service study and the paired time analysis from the repository root in an x64 MSVC tools shell.
 
 ~~~sh
-python benchmark.py study --out scores
+python analysis/tools/benchmark.py study --out scores
 python experiments/unified/time/run_all.py time-out
 ~~~
 
 [Time blocks, omissions and fixed actions](../experiments/unified/time/README.md) · [Figures and tables](../paper/README.md#locate-the-evidence)
 
-**Start with the [three-task evaluator](unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python benchmark.py matrix --out core` to check the separate 48-pair development comparison with the broader D5 fit. The checkout and current comparison kit use joint KP calibration. KP demo and compare accept --per-lead for separate caps.
+**Start with the [three-task evaluator](unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python analysis/tools/benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python analysis/tools/benchmark.py matrix --out core` to check the separate 48-pair development comparison with the broader D5 fit. The checkout and current comparison kit use joint KP calibration. KP demo and compare accept --per-lead for separate caps.
 
 ## Additional studies and tools
 

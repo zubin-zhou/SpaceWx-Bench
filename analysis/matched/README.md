@@ -32,7 +32,7 @@ The three services share a validation false alarm allowance. Unavailable bulleti
 Use the full checkout with the dependencies in [the access guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/1825db67b546115fdfe10dce16191e2a1356266f/docs/ACCESS.md). See [source terms](https://github.com/zubin-zhou/SpaceWx-Bench/blob/1825db67b546115fdfe10dce16191e2a1356266f/SOURCES.md) for attribution and redistribution. Retrieve Wind, OMNI2, Parker Solar Probe and Solar Orbiter inputs from their providers. Two preserved JPL Horizons tables are included. The example below uses Bash. Only the first command retrieves provider files.
 
 ~~~sh
-python -B benchmark.py fetch --tasks D1 D2 D3 --out ../raw
+python -B analysis/tools/benchmark.py fetch --tasks D1 D2 D3 --out ../raw
 python -B analysis/primary/bench.py inputs --sources ../raw
 python -B analysis/primary/bench.py prepare --sources ../raw --out ../calendars
 python -B analysis/primary/bench.py example --tasks D1 D2 D3 --calendars ../calendars --out ../demo

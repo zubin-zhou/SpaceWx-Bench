@@ -26,11 +26,11 @@ For Figure 2 including the native-complete sample, see the [storm comparison](..
 Use a fresh private output directory outside the checkout and an environment with Python 3.11, numpy==2.2.6, scipy==1.15.3 and lightgbm==4.6.0. Read the [access conditions](../../../docs/ACCESS.md). Inspect input hashes before fetching. The original files stay local. Provider editions can change.
 
 ~~~sh
-python benchmark.py inputs --tasks D2 --json
+python analysis/tools/benchmark.py inputs --tasks D2 --json
 python experiments/comparisons/external/reproduce_dst.py --originals RAW_D2 --download-wind --out ../dst-run
 ~~~
 
-RAW_D2 is the directory of annual files. To request the matching provider editions, use python benchmark.py fetch --tasks D2 --out ../raw-run and check its audit before proceeding. Alternatively replace --originals RAW_D2 with --prepared PATH_TO_LOCAL_D2 to use a trusted, prepared calendar containing dst-grid and folds. Replace --download-wind with --wind WIND_DIR for fully offline execution using the pinned train.csv, test.csv and README.md. Hash mismatches stop the run.
+RAW_D2 is the directory of annual files. To request the matching provider editions, use python analysis/tools/benchmark.py fetch --tasks D2 --out ../raw-run and check its audit before proceeding. Alternatively replace --originals RAW_D2 with --prepared PATH_TO_LOCAL_D2 to use a trusted, prepared calendar containing dst-grid and folds. Replace --download-wind with --wind WIND_DIR for fully offline execution using the pinned train.csv, test.csv and README.md. Hash mismatches stop the run.
 
 The runner uses the same verified input loader and evaluation code as the separate commands. It compares seven output tables against the published aggregates, including counts, paired intervals, the substitution check and the wind-speed example. Inspect dst.csv, uncertainty.csv and substitute.csv in external-results. Printed wall time depends on the host and download route. If a check fails, keep the failed directory for inspection and choose a new output directory on retry.
 

@@ -1,72 +1,69 @@
-# SpaceWx-Bench
+<h1 align="center">SpaceWx-Bench</h1>
 
-[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
+<p align="center"><strong>Multimodal space weather forecasting and warnings under operational constraints</strong></p>
 
-[Choose a download and read the arrays](docs/ML.md) · [Find a paper result](docs/REPLAY-MAP.md)
+<p align="center">7 forecast tasks &nbsp;·&nbsp; 3 service replays &nbsp;·&nbsp; 120 model entries &nbsp;·&nbsp; 104 storms</p>
 
-**First visit?** Extract Quickstart ZIP and open a terminal beside Quickstart.ipynb. With Python 3.11 or 3.12 and pip, run
+Can a more accurate forecast warn of more storms? SpaceWx-Bench tests models on the same forecast dates, then replays what happens when observations, solar images or bulletins arrive late or go missing.
 
-~~~sh
+[Quickstart](#run-your-first-forecast) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Data card](docs/DATA_CARD.md) · [Reproduce a result](docs/REPLAY-MAP.md) · [Documentation](docs/README.md) · [Citation](#authors-and-citation) · [Terms](#data-and-licensing)
+
+## Run your first forecast
+
+**[Download Quickstart · 56 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip)**  ·  [Preview the notebook](quickstart/Quickstart.ipynb)
+
+1. Extract the ZIP. Open a terminal in the folder containing `Quickstart.ipynb`.
+2. Use Python 3.11 or 3.12 with pip. No GPU, repository clone or data provider account is needed.
+3. Run the example. It installs NumPy locally if needed, prepares D4–D7 and fits a storm probability model.
+
+```sh
 python start.py
-~~~
+```
 
-This installs NumPy locally if needed, prepares four datasets and trains a small model. Expect **4,840 verified forecasts** and **0.044863 Brier loss** for the tutorial model. The paper’s D7 ridge reference scores 0.044433. No GPU or provider download is needed. Open [the notebook](quickstart/Quickstart.ipynb) to change the model, or use the loader in the same folder.
+**Expected output** for the 24-hour tutorial
 
-~~~python
+```text
+D7 storm probability | 4840 verified forecasts at 24 h | Brier loss 0.044863 (lower is better)
+```
+
+The paper's D7 ridge reference scores **0.044433**. Use [Frozen](docs/FROZEN.md) to check the paper's results.
+
+<details>
+<summary><strong>Load the arrays in Python</strong></summary>
+
+Run this in the same extracted folder after the example.
+
+```python
 from spacewx_data import load_dataset
-d = load_dataset("D7")
-print(d.train.x.shape)  # (5816, 3)
-~~~
 
-**Data rights.** MIT covers project code only. Keep provider notices with all copies, including nested archives. GFZ Kp is CC BY 4.0. The full build fetches 17 OMNI2 files separately. Kyoto Dst excludes commercial use.
-
-* **Belgian forecasts.** Historical Records tables B01 and B13 (also nested in Quickstart and Offline) contain parsed values from [SIDC, RWC Belgium, Royal Observatory of Belgium](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/). Under the [ROB policy](https://www.astro.oma.be/common/internet/en/data-policy-en.pdf), use these data only for private, educational or scientific purposes. Include the project name and source URL on every copy and publication. Commercial use requires prior express written consent from the Director General of ROB.
-* **Solar Orbiter.** Inputs and Offline include six unchanged [NASA SPDF COHO hourly files](https://omniweb.gsfc.nasa.gov/coho/form/solo.html) (2020–2025). Credit the ESA/NASA Solar Orbiter mission, SWA/PAS and MAG teams, NASA SPDF and HelioWeb. [SPDF policy](https://spdf.gsfc.nasa.gov/data_use_policy.html) has exceptions. ESA’s SWA archive entry (10.5270/esa-ahypgn6) lists [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/). Preserve these credits and use the merged files for noncommercial research unless further rights are confirmed. We make no blanket CC0 claim.
-
-**Need all seven tasks?** Read the [source terms](SOURCES.md), then run `python start.py --all`. To download and verify inputs without training, use `python start.py --check-inputs`. Quickstart fetches one [Inputs ZIP](docs/INPUTS.md) from GitHub (58.8 MB) and up to 17 OMNI2 files from NASA (48.2 MB). No manual file selection. Keep the observations folder private.
-
-[Download offline D3 and R1 refits](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) · [All seven tasks, image downloads and data access](quickstart/README.md) · [Reproduce the paper](docs/FROZEN.md)
-
-SpaceWx-Bench tests how well models forecast space weather and how those forecasts translate into warnings. It connects **seven forecasting tasks** to **three decision replays** using spacecraft observations, solar images and operational bulletins.
-
-Models answer the same scheduled requests, including those with missing inputs. Each request specifies a forecast deadline, a target and which reports were available. You can trace a warning to the report that triggered it or remove the same reports from two services to see whether their ranking changes.
-
-The SUVI track evaluates solar image contributions to radio flux and flare forecasts. LASCO C2 is a separate historical storm diagnostic. D2 and the primary R1 replay use archived Dst. The [Frozen kit](docs/FROZEN.md) also scores R1 without Dst. Observation cutoffs do not establish real-time receipt.
-
-## Check published storm counts without installing packages
-
-Extract SpaceWx-Bench-Start.zip from the Quickstart kits folder to a separate directory. Leave the original ZIP in place. Open a terminal in the folder containing `wxbench.py`. The same command works from a full checkout. Use Python 3.11. No extra packages, GPU or network access are needed after download.
-
-```sh
-python wxbench.py coverage
+data = load_dataset("D7")
+print(data.train.x.shape)  # (5816, 3)
+print(data.train.columns)
 ```
 
-This checks the saved proxy replay for 104 geomagnetic storms. Both services use the same validation allowance for false alarms. History adds recent measurements to the bulletin forecast.
+Each row is a forecast request. Fit on `train`, tune on `val` and preserve `test` order. Test labels are withheld. See the [feature and split guide](docs/ML.md).
 
-| Service | Timely intervals | Repeat hits | Storms warned | False alarm hours |
-|---|---:|---:|---:|---:|
-| Bulletin | 64 | 35 | 29 | 1,080 |
-| History | 56 | 26 | 30 | 897 |
+</details>
 
-**Why count storms?** Several forecasts can warn of the same event. History hits eight fewer intervals but warns of one more storm. It catches seven storms that Bulletin misses and misses six that Bulletin catches.
+## Choose a workflow
 
-## Train a model
+Download just the kit you need. Extract each kit into its own folder. For Frozen, ML, Images and Offline, install dependencies with `python -m pip install -r requirements.txt` inside that folder first.
 
-For a full checkout, use `git clone --depth 1 https://github.com/zubin-zhou/SpaceWx-Bench.git`. Open the `SpaceWx-Bench` folder and use a fresh Python 3.11 environment. D7 training arrays are included. The ML ZIP includes its own verified Starter. Training and scoring run offline after dependency installation. The example trains a small PyTorch network on CPU and scores its forecasts and warnings.
+| Goal | Download | Python | Run inside the extracted folder |
+|---|---|---|---|
+| Check paper rankings and storm warnings | [Frozen · 8 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Frozen.zip) | 3.11 | `python run.py --out results --all-pairs` |
+| Train a PyTorch model on CPU | [ML · 58 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip) | 3.11 | `python train.py` |
+| Evaluate solar images | [Images · 42 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) | 3.10 on Linux | `python run.py --out results` |
+| Refit D3 and the wind-only R1 control | [Offline · 59 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) | 3.11 | `python run.py` |
+| Check storm counts without dependencies | [Starter · 57 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) | 3.11 | `python wxbench.py coverage` |
 
-```sh
-cd ml
-python -m pip install -r requirements.txt
-python train.py
-```
+**Need all seven tasks?** Read the [provider terms](SOURCES.md), then run `python start.py --all` inside Quickstart. It fetches the [Inputs archive](docs/INPUTS.md) (59 MB) and up to 17 version-matched NASA OMNI2 files (48 MB). Use `python start.py --check-inputs` to fetch and verify inputs without training. Keep the observation cache private.
 
-Open `resolution.html` in the printed run directory to compare your model with ridge regression. The tutorial uses retrospective OMNI measurements. The table above uses a different historical feed. Compare models on the same feed and dates.
-
-To replace the model or prepare all seven tasks, see the training guide linked above.
+[All downloads and requirements](docs/ML.md) · [Use your own model](docs/guides/model.md) · [Find a figure or table](paper/README.md)
 
 ## What the benchmark measures
 
-The calendar contains 67,028 scheduled requests. The primary scores use 23,489 verified requests. Several requests can refer to the same target.
+Seven forecasting tasks cover **67,028 scheduled requests**. Primary scores use **23,489 verified requests**. Three replays turn forecasts into decisions under fixed deadlines and missing reports.
 
 | Task | Forecast target | Inputs | Primary score | Verified calls |
 |---|---|---|---|---:|
@@ -84,22 +81,56 @@ The calendar contains 67,028 scheduled requests. The primary scores use 23,489 v
 | R2 | D6 | How does a missing report affect errors across forecasts that reuse it? |
 | R3 | D5 | Which flare days receive a warning across successive updates? |
 
-**Replay IDs.** R1 pairs D7 storm alerts, R2 replays D6 radio flux and R3 replays D5 flare days. The stable protocol codes are T1, T3 and T2, respectively. Use the [migration table](docs/TASKS.md#commands-and-compatibility) for older results.
+The image track tests whether solar imagery improves D5 and D6 when the original forecast remains available as a fallback. SUVI supports evaluation and refitting from processed inputs. LASCO C2 is a separate historical storm diagnostic.
 
-Run all three example services offline with NumPy. The output includes a score table, an entry record and file lists that attain the outage bounds. Try one replay by giving a single ID.
+### Why count storms?
 
-~~~sh
-python wxbench.py replay --tasks R1 R2 R3 --out ../example-services
-~~~
+One storm can trigger several correct forecasts. In the historical R1 replay, adding recent measurements to bulletins yields fewer timely intervals but covers one more storm out of 104. Both services use the same validation allowance for false alarms.
 
-## Where to go next
+| Service | Timely intervals | Repeat hits | Storms warned | False alarm hours |
+|---|---:|---:|---:|---:|
+| Bulletin | 64 | 35 | 29 | 1,080 |
+| History | 56 | 26 | 30 | 897 |
 
-- [Data card](docs/DATA_CARD.md) and [offline inputs](docs/ACCESS.md). Run **python wxbench.py offline --cache ../observations --audit ../inputs.json** to install the packaged observations and list the remaining editions. D1 and D4–D7 need no provider downloads. The standalone offline refit ZIP also covers D3 and R1 without Dst. The standalone Starter has a separate [provider route](docs/ACCESS.md).
+History catches seven storms that Bulletin misses and misses six that Bulletin catches. D2 and the primary R1 replay use retrospective Dst. Archive timestamps cannot establish real-time receipt. [Check the control without Dst](docs/FROZEN.md).
 
-- [Run a predictor or score a CSV](docs/guides/model.md). For outage replay, supply predictions for each eligible report version.
-- [Report a model](docs/RELEASE.md#training-and-pretraining-disclosure) or [check how corrections affect scores](docs/RELEASE.md#version-and-correction-policy).
-- Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 580 of 1,190 and 263 of 585 distinguishable pairs, respectively.
-- [Reproduce the paper’s figures and tables](paper/README.md).
+## Work from a checkout
 
-Edition `2026.12.26.3`. Cite the exact Git commit and the original data providers. The MIT license covers the code. Review the [data terms](SOURCES.md) before sharing observations.
+Use this route to inspect the code or run several workflows. For the tutorial alone, download Quickstart above.
 
+```sh
+git clone --depth 1 https://github.com/zubin-zhou/SpaceWx-Bench.git
+cd SpaceWx-Bench
+python wxbench.py coverage
+```
+
+| Start here | What you will find |
+|---|---|
+| [Walkthrough](START-HERE.md) · [Quickstart](quickstart/) | First run, scoring and examples |
+| [Training](ml/) · [Adapters](examples/) · [Python API](spacewx/) | Build a model or submit predictions |
+| [Paper](paper/) · [Analysis](analysis/) · [Studies](experiments/) | Results, evidence and supporting experiments |
+| [Kits](kits/) · [Research tools](analysis/tools/) · [Tests](tests/) | Standalone packages, advanced commands and checks |
+
+See the [command guide](docs/README.md) for replay IDs, legacy commands and verification. Cite the [software](CITATION.cff), the exact revision and the original data providers.
+
+## Authors and citation
+
+**Zhibin Zhou**¹˒² · **Yanjie Fu**³ · **Yunlong Li**¹˒⁴ · **Ziming Zou**¹˒⁴
+
+¹ National Space Science Center, Chinese Academy of Sciences<br>
+² University of Chinese Academy of Sciences<br>
+³ University of Macau<br>
+⁴ National Space Science Data Center, Chinese Academy of Sciences
+
+Correspondence · Ziming Zou (primary) and Yanjie Fu (secondary)
+
+[Download citation metadata](CITATION.cff) · [Read the paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf)
+
+## Data and licensing
+
+**Data rights.** MIT covers project code only. Keep provider notices with all copies, including nested archives. GFZ Kp is CC BY 4.0. The full build fetches 17 OMNI2 files separately. Kyoto Dst excludes commercial use.
+
+* **Belgian forecasts.** Historical Records tables B01 and B13 (also nested in Quickstart and Offline) contain parsed values from [SIDC, RWC Belgium, Royal Observatory of Belgium](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/). Under the [ROB policy](https://www.astro.oma.be/common/internet/en/data-policy-en.pdf), use these data only for private, educational or scientific purposes. Include the project name and source URL on every copy and publication. Commercial use requires prior express written consent from the Director General of ROB.
+* **Solar Orbiter.** Inputs and Offline include six unchanged [NASA SPDF COHO hourly files](https://omniweb.gsfc.nasa.gov/coho/form/solo.html) (2020–2025). Credit the ESA/NASA Solar Orbiter mission, SWA/PAS and MAG teams, NASA SPDF and HelioWeb. [SPDF policy](https://spdf.gsfc.nasa.gov/data_use_policy.html) has exceptions. ESA’s SWA archive entry (10.5270/esa-ahypgn6) lists [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/). Preserve these credits and use the merged files for noncommercial research unless further rights are confirmed. We make no blanket CC0 claim.
+
+[Full source credits](SOURCES.md) · [Code license](LICENSE) · [Report a correction](docs/RELEASE.md)

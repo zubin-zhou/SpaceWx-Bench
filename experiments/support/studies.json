@@ -12,13 +12,19 @@
     "experiments/updates/README.md",
     "experiments/warnings/README.md",
     "experiments/ranking/README.md",
-    "experiments/generalization/README.md"
+    "experiments/generalization/README.md",
+    "analysis/tools/__init__.py",
+    "analysis/__init__.py",
+    "analysis/tools/README.md"
   ],
   "renames": {
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
-    "docs/requirements/scalar.txt": "requirements-scalar.txt"
+    "docs/requirements/scalar.txt": "requirements-scalar.txt",
+    "analysis/tools/benchmark.py": "benchmark.py",
+    "analysis/tools/frozen.py": "frozen.py",
+    "analysis/tools/adapter.py": "start.py"
   },
-  "manifest": "bf19d32acad85814c63c6dfdb345abd6d2e94c83d9dbea128bf0b779a967b61e",
+  "manifest": "8685af626e214ee342b7e6af8a419e54f1efbe167bd2ad7f65beccd044402ae6",
   "edits": {
     "SOURCES.md": [
       [
@@ -126,6 +132,21 @@
     ],
     "docs/EXPERIMENTS.md": [
       [
+        17171,
+        17399,
+        "python benchmark.py tables --out tables\npython benchmark.py audit --out review\npython benchmark.py enter D7 --out development\npython benchmark.py enter R3 --out alerts\n"
+      ],
+      [
+        9091,
+        9506,
+        "The **start.py** walkthrough uses separate D7 and R1 adapter functions. Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely detections relative to Linear. Use [the linked replay](REPLAY.md) for one shared predictor against Fusion. In 2025 the default example ties on the intact archive. Depending on which files are missing, the difference ranges from −2 to +5 hits.\n"
+      ],
+      [
+        8698,
+        8797,
+        "| Score a forecast | Run python start.py --out first | Python 3.11, NumPy 2.2.6 |\n"
+      ],
+      [
         23579,
         23617,
         "../experiments/cost/README.md"
@@ -169,6 +190,16 @@
       ]
     ],
     "docs/REPRODUCE.md": [
+      [
+        3388,
+        3911,
+        "**Start with the [three-task evaluator](../experiments/unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python benchmark.py matrix --out core` to check the separate 48-pair development comparison with the broader D5 fit. The checkout and current comparison kit use joint KP calibration. KP demo and compare accept --per-lead for separate caps.\n"
+      ],
+      [
+        3130,
+        3184,
+        "python benchmark.py study --out scores\n"
+      ],
       [
         18149,
         18188,
@@ -232,6 +263,31 @@
     ],
     "docs/START.md": [
       [
+        3792,
+        4315,
+        "**Start with the [three-task evaluator](../experiments/unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python benchmark.py matrix --out core` to check the separate 48-pair development comparison with the broader D5 fit. The checkout and current comparison kit use joint KP calibration. KP demo and compare accept --per-lead for separate caps.\n"
+      ],
+      [
+        3534,
+        3588,
+        "python benchmark.py study --out scores\n"
+      ],
+      [
+        3176,
+        3527,
+        "Use R1 (Kp), R2 (F10.7) and R3 (X1+ flare days), stored as T1, T3 and T2, with python benchmark.py core --out numbered. T2 uses training rows matched to entrants. The core is a small example with six T1 services. Rebuild the paper's eleven-service study and the paired time analysis from the repository root in an x64 MSVC tools shell.\n"
+      ],
+      [
+        2663,
+        2860,
+        "Run `python benchmark.py tables --out tables` with Python alone. With NumPy 2.2.6 run `python benchmark.py audit --out review`. Open review/README.md for the results.\n"
+      ],
+      [
+        2273,
+        2518,
+        "[Paper and figure sources](../paper/README.md) · [Data card](DATA_CARD.md) · [Event cases and validation](../experiments/validation/README.md) · Use `python benchmark.py validate --out checks` with Python 3.11 and NumPy 2.2.6.\n"
+      ],
+      [
         25628,
         25679,
         "../experiments/stressnet/results/joint.csv"
@@ -273,6 +329,16 @@
       ]
     ],
     "docs/TASKS.md": [
+      [
+        3809,
+        4158,
+        "Use D7 in the starter, start.py and analysis/primary/bench.py. The lower-level development CLI uses KP. The [13 development splits](../experiments/development/manifest.csv) have different eligibility and call counts from R1–R3. For example D7 has 9,664 test calls before R1 pairs both leads. See [development cards](DATASETS.md).\n"
+      ],
+      [
+        2593,
+        2705,
+        "python benchmark.py core --out numbered\npython benchmark.py demo R2 --out example\n"
+      ],
       [
         4302,
         4346,
@@ -401,6 +467,21 @@
       ]
     ],
     "experiments/README.md": [
+      [
+        3345,
+        3853,
+        "**Start with the [three-task evaluator](unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python benchmark.py matrix --out core` to check the separate 48-pair development comparison with the broader D5 fit. The checkout and current comparison kit use joint KP calibration. KP demo and compare accept --per-lead for separate caps.\n"
+      ],
+      [
+        3087,
+        3141,
+        "python benchmark.py study --out scores\n"
+      ],
+      [
+        2736,
+        3080,
+        "Use the numbered tasks T1 (Kp), T2 (X1+ flare days) and T3 (F10.7) with python benchmark.py core --out numbered. T2 uses training rows matched to entrants. The core is a small example with six T1 services. Rebuild the paper's eleven-service study and the paired time analysis from the repository root in an x64 MSVC tools shell.\n"
+      ],
       [
         11514,
         11544,
@@ -1161,6 +1242,16 @@
       ]
     ],
     "experiments/comparisons/external/README.md": [
+      [
+        3669,
+        4161,
+        "RAW_D2 is the directory of annual files. To request the matching provider editions, use python benchmark.py fetch --tasks D2 --out ../raw-run and check its audit before proceeding. Alternatively replace --originals RAW_D2 with --prepared PATH_TO_LOCAL_D2 to use a trusted, prepared calendar containing dst-grid and folds. Replace --download-wind with --wind WIND_DIR for fully offline execution using the pinned train.csv, test.csv and README.md. Hash mismatches stop the run.\n"
+      ],
+      [
+        3495,
+        3555,
+        "python benchmark.py inputs --tasks D2 --json\n"
+      ],
       [
         5969,
         6451,
@@ -2775,6 +2866,26 @@
     ],
     "experiments/unified/README.md": [
       [
+        523,
+        714,
+        "From the full repository root or the extracted comparison kit, use Python 3.11 and NumPy 2.2.6. The [entry point](../../benchmark.py) runs offline. Use new output directories.\n"
+      ],
+      [
+        2712,
+        3059,
+        "python benchmark.py prepare R1 --out data\npython benchmark.py example R1 --data data --out predictions\npython benchmark.py compare R1 --data data --predictions predictions/entry.csv --against predictions/other.csv --out report\npython benchmark.py replay R1 --report report --out checked\n"
+      ],
+      [
+        818,
+        1260,
+        "R1 covers Kp events, R3 flare days and R2 radio flux. The numbered core uses entrant-matched R3 fits. The all and matrix commands retain the broader D5 training fit. To rebuild the expanded cross-score results use the full checkout and GCC on Linux or x64 MSVC on Windows with python benchmark.py study --out rebuilt. For paired time resampling and fixed decision rules use python experiments/unified/time/run_all.py time-out.\n"
+      ],
+      [
+        706,
+        813,
+        "python benchmark.py views --out examples\npython benchmark.py core --out core\n"
+      ],
+      [
         6054,
         6086,
         "../reliability/README.md"
@@ -2799,12 +2910,22 @@
     ],
     "experiments/unified/scope/README.md": [
       [
+        6413,
+        6468,
+        "python benchmark.py study --out rebuilt\n"
+      ],
+      [
         7805,
         8300,
         "[Source register](../../../SOURCES.md) · [Kp attribution](../../choice/CREDIT.md) · [Radio archive](../../radio/sources.md). Peak levels in [peak.csv](peak.csv) derive from NOAA SWPC three-day forecasts archived by NCEI. The [extractor](peak.py) takes the parent of kp_raw and late_raw, the experiments directory and a fresh CSV path. It checks source digests against the Kp manifests. Recovering original text requires matching historical files. No raw report text is bundled.\n"
       ]
     ],
     "experiments/unified/stability/README.md": [
+      [
+        5508,
+        5827,
+        "python benchmark.py prepare D5 --out d5\npython benchmark.py compare D5 --data d5 --predictions experiments/unified/stability/aligned/mlp.csv --against experiments/unified/stability/aligned/ridge.csv --out matched\npython benchmark.py replay D5 --report matched --out checked\n"
+      ],
       [
         6897,
         7780,
@@ -2919,6 +3040,16 @@
       ]
     ],
     "wxbench.py": [
+      [
+        29101,
+        29158,
+        "    from frozen import summary, reproduce\n"
+      ],
+      [
+        13338,
+        13440,
+        "               ROOT/\"start.py\", ROOT/\"spacewx/core.py\", ROOT/\"spacewx/selection.py\",\n"
+      ],
       [
         24697,
         24715,
@@ -3086,6 +3217,397 @@
         351,
         393,
         "../ACCESS.md#if-verification-stops"
+      ]
+    ],
+    "README.md": [
+      [
+        6967,
+        7467,
+        ""
+      ],
+      [
+        495,
+        769,
+        "[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Data card](docs/DATA_CARD.md) · [Reproduce a result](docs/REPLAY-MAP.md) · [Documentation](docs/README.md) · [Data terms](#data-and-licensing)\n"
+      ],
+      [
+        39,
+        290,
+        "**A multimodal benchmark for space weather forecasts and warnings under operational constraints.**\n"
+      ],
+      [
+        0,
+        38,
+        "# SpaceWx-Bench\n"
+      ],
+      [
+        5921,
+        8240,
+        ""
+      ],
+      [
+        5808,
+        5920,
+        "Edition `2026.12.26.3`. Cite the exact Git commit and the original data providers. The MIT license covers the code. Review the [data terms](SOURCES.md) before sharing observations.\n"
+      ],
+      [
+        5783,
+        5807,
+        "- [Run a predictor or score a CSV](docs/guides/model.md). For outage replay, supply predictions for each eligible report version.\n- [Report a model](docs/RELEASE.md#training-and-pretraining-disclosure) or [check how corrections affect scores](docs/RELEASE.md#version-and-correction-policy).\n- Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 580 of 1,190 and 263 of 585 distinguishable pairs, respectively.\n- [Reproduce the paper’s figures and tables](paper/README.md).\n"
+      ],
+      [
+        5538,
+        5782,
+        "- [Data card](docs/DATA_CARD.md) and [offline inputs](docs/ACCESS.md). Run **python wxbench.py offline --cache ../observations --audit ../inputs.json** to install the packaged observations and list the remaining editions. D1 and D4–D7 need no provider downloads. The standalone offline refit ZIP also covers D3 and R1 without Dst. The standalone Starter has a separate [provider route](docs/ACCESS.md).\n"
+      ],
+      [
+        5361,
+        5537,
+        "## Where to go next\n"
+      ],
+      [
+        5108,
+        5360,
+        "~~~sh\npython wxbench.py replay --tasks R1 R2 R3 --out ../example-services\n~~~\n"
+      ],
+      [
+        5085,
+        5107,
+        "Run all three example services offline with NumPy. The output includes a score table, an entry record and file lists that attain the outage bounds. Try one replay by giving a single ID.\n"
+      ],
+      [
+        4847,
+        5084,
+        "**Replay IDs.** R1 pairs D7 storm alerts, R2 replays D6 radio flux and R3 replays D5 flare days. The stable protocol codes are T1, T3 and T2, respectively. Use the [migration table](docs/TASKS.md#commands-and-compatibility) for older results.\n"
+      ],
+      [
+        3533,
+        3730,
+        "The calendar contains 67,028 scheduled requests. The primary scores use 23,489 verified requests. Several requests can refer to the same target.\n"
+      ],
+      [
+        1319,
+        3500,
+        "To replace the model or prepare all seven tasks, see the training guide linked above.\n"
+      ],
+      [
+        1207,
+        1318,
+        "Open `resolution.html` in the printed run directory to compare your model with ridge regression. The tutorial uses retrospective OMNI measurements. The table above uses a different historical feed. Compare models on the same feed and dates.\n"
+      ],
+      [
+        1099,
+        1202,
+        "| Service | Timely intervals | Repeat hits | Storms warned | False alarm hours |\n|---|---:|---:|---:|---:|\n| Bulletin | 64 | 35 | 29 | 1,080 |\n| History | 56 | 26 | 30 | 897 |\n\n**Why count storms?** Several forecasts can warn of the same event. History hits eight fewer intervals but warns of one more storm. It catches seven storms that Bulletin misses and misses six that Bulletin catches.\n\n## Train a model\n\nFor a full checkout, use `git clone --depth 1 https://github.com/zubin-zhou/SpaceWx-Bench.git`. Open the `SpaceWx-Bench` folder and use a fresh Python 3.11 environment. D7 training arrays are included. The ML ZIP includes its own verified Starter. Training and scoring run offline after dependency installation. The example trains a small PyTorch network on CPU and scores its forecasts and warnings.\n\n```sh\ncd ml\npython -m pip install -r requirements.txt\npython train.py\n"
+      ],
+      [
+        1053,
+        1098,
+        "This checks the saved proxy replay for 104 geomagnetic storms. Both services use the same validation allowance for false alarms. History adds recent measurements to the bulletin forecast.\n"
+      ],
+      [
+        1032,
+        1048,
+        "python wxbench.py coverage\n"
+      ],
+      [
+        736,
+        1025,
+        "~~~python\nfrom spacewx_data import load_dataset\nd = load_dataset(\"D7\")\nprint(d.train.x.shape)  # (5816, 3)\n~~~\n\n**Data rights.** MIT covers project code only. Keep provider notices with all copies, including nested archives. GFZ Kp is CC BY 4.0. The full build fetches 17 OMNI2 files separately. Kyoto Dst excludes commercial use.\n\n* **Belgian forecasts.** Historical Records tables B01 and B13 (also nested in Quickstart and Offline) contain parsed values from [SIDC, RWC Belgium, Royal Observatory of Belgium](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/). Under the [ROB policy](https://www.astro.oma.be/common/internet/en/data-policy-en.pdf), use these data only for private, educational or scientific purposes. Include the project name and source URL on every copy and publication. Commercial use requires prior express written consent from the Director General of ROB.\n* **Solar Orbiter.** Inputs and Offline include six unchanged [NASA SPDF COHO hourly files](https://omniweb.gsfc.nasa.gov/coho/form/solo.html) (2020–2025). Credit the ESA/NASA Solar Orbiter mission, SWA/PAS and MAG teams, NASA SPDF and HelioWeb. [SPDF policy](https://spdf.gsfc.nasa.gov/data_use_policy.html) has exceptions. ESA’s SWA archive entry (10.5270/esa-ahypgn6) lists [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/). Preserve these credits and use the merged files for noncommercial research unless further rights are confirmed. We make no blanket CC0 claim.\n\n**Need all seven tasks?** Read the [source terms](SOURCES.md), then run `python start.py --all`. To download and verify inputs without training, use `python start.py --check-inputs`. Quickstart fetches one [Inputs ZIP](docs/INPUTS.md) from GitHub (58.8 MB) and up to 17 OMNI2 files from NASA (48.2 MB). No manual file selection. Keep the observations folder private.\n\n[Download offline D3 and R1 refits](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) · [All seven tasks, image downloads and data access](quickstart/README.md) · [Reproduce the paper](docs/FROZEN.md)\n\nSpaceWx-Bench tests how well models forecast space weather and how those forecasts translate into warnings. It connects **seven forecasting tasks** to **three decision replays** using spacecraft observations, solar images and operational bulletins.\n\nModels answer the same scheduled requests, including those with missing inputs. Each request specifies a forecast deadline, a target and which reports were available. You can trace a warning to the report that triggered it or remove the same reports from two services to see whether their ranking changes.\n\nThe SUVI track evaluates solar image contributions to radio flux and flare forecasts. LASCO C2 is a separate historical storm diagnostic. D2 and the primary R1 replay use archived Dst. The [Frozen kit](docs/FROZEN.md) also scores R1 without Dst. Observation cutoffs do not establish real-time receipt.\n\n## Check published storm counts without installing packages\n\nExtract SpaceWx-Bench-Start.zip from the Quickstart kits folder to a separate directory. Leave the original ZIP in place. Open a terminal in the folder containing `wxbench.py`. The same command works from a full checkout. Use Python 3.11. No extra packages, GPU or network access are needed after download.\n"
+      ],
+      [
+        550,
+        735,
+        "This installs NumPy locally if needed, prepares four datasets and trains a small model. Expect **4,840 verified forecasts** and **0.044863 Brier loss** for the tutorial model. The paper’s D7 ridge reference scores 0.044433. No GPU or provider download is needed. Open [the notebook](quickstart/Quickstart.ipynb) to change the model, or use the loader in the same folder.\n"
+      ],
+      [
+        522,
+        549,
+        "~~~sh\npython start.py\n~~~\n"
+      ],
+      [
+        321,
+        521,
+        "**First visit?** Extract Quickstart ZIP and open a terminal beside Quickstart.ipynb. With Python 3.11 or 3.12 and pip, run\n"
+      ],
+      [
+        117,
+        320,
+        "[Choose a download and read the arrays](docs/ML.md) · [Find a paper result](docs/REPLAY-MAP.md)\n"
+      ],
+      [
+        17,
+        116,
+        "[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)\n"
+      ]
+    ],
+    "analysis/matched/README.md": [
+      [
+        3644,
+        3718,
+        "python -B benchmark.py fetch --tasks D1 D2 D3 --out ../raw\n"
+      ]
+    ],
+    "analysis/primary/bench.py": [
+      [
+        14604,
+        14755,
+        "    info=dict(adapter=digest(Path(__file__).resolve()),runner=digest(root/'start.py'),cli=digest(root/'benchmark.py'),\n"
+      ],
+      [
+        13407,
+        13450,
+        "    call('start.py',*cmd)\n"
+      ],
+      [
+        12755,
+        12868,
+        "            call('benchmark.py','inputs','--tasks',*a.tasks,*opts,'--local-only','--prepare',out)\n"
+      ],
+      [
+        11719,
+        11823,
+        "        check=call('benchmark.py','inputs','--tasks',*a.tasks,*opts,'--json',quiet=True)\n"
+      ],
+      [
+        10448,
+        10580,
+        "                    call('benchmark.py','fetch','--tasks',*a.tasks,'--out',folder,*(['--reuse',raw] if raw else []))\n"
+      ],
+      [
+        8848,
+        9052,
+        "    require(all((root/f).is_file() for f in ['benchmark.py','start.py','spacewx/core.py']),'Use --repo PATH before the command, or set SPACEWX_REPO to the full checkout.')\n"
+      ],
+      [
+        3257,
+        3305,
+        "    import start\n"
+      ]
+    ],
+    "analysis/v4/README.md": [
+      [
+        831,
+        1087,
+        "Run python benchmark.py tables --out tables in the release to assemble Table 3 from its 102 source cells. See [the study guide](https://github.com/zubin-zhou/SpaceWx-Bench/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/findings).\n"
+      ]
+    ],
+    "analysis/warnings/build.py": [
+      [
+        2391,
+        2441,
+        "    from frozen import read_member\n"
+      ]
+    ],
+    "analysis/warnings/matched.py": [
+      [
+        15017,
+        15073,
+        "    from frozen import rows as reference\n"
+      ]
+    ],
+    "analysis/warnings/tradeoff.py": [
+      [
+        7782,
+        7833,
+        "        from frozen import tradeoff\n"
+      ]
+    ],
+    "benchmark.py": [
+      [
+        6701,
+        7022,
+        "        print(\"python benchmark.py views --out trial      # demo + replay R1-R3\")\n        print(\"python benchmark.py matrix --out core      # verify 48 core pairs\")\n        print(\"python benchmark.py {demo,prepare,example,compare,replay} {R1,R2,R3,T1,T2,T3,KP,D5,D6} --help\")\n"
+      ],
+      [
+        6489,
+        6610,
+        "            print(\"python benchmark.py study --out study       # complete matrix, Linux g++ or MSVC x64\")\n"
+      ],
+      [
+        5457,
+        6432,
+        "        print(\"python benchmark.py validate --out checks   # replay R1 events, flare and D6 contrasts\")\n        print(\"python benchmark.py tables --out paper-tables  # standard library only\")\n        print(\"python benchmark.py audit --out review          # version controls, radio flux and tables\")\n        print(\"python benchmark.py enter D7 --out models     # D1-D7, scalar tasks need --calendar\")\n        print(\"python benchmark.py enter R2 --model my.py --out trial\")\n        print(\"python benchmark.py inputs --json               # inspect D1-D3 editions\")\n        print(\"python benchmark.py fetch --tasks D2 --out raw  # contacts data providers\")\n        print(\"python benchmark.py catalog                 # D1-D7 schedules and R1-R3 links\")\n        print(\"python benchmark.py core --out result       # R1–R3 with aligned R3 fits\")\n"
+      ],
+      [
+        211,
+        254,
+        "ROOT = Path(__file__).resolve().parent\n"
+      ]
+    ],
+    "docs/ACCESS.md": [
+      [
+        12856,
+        12966,
+        "python benchmark.py study --out scores\npython benchmark.py time --out resampled\n"
+      ],
+      [
+        12206,
+        12378,
+        "python benchmark.py inputs --tasks D1 --d1 PATH --local-only --prepare new-local\npython benchmark.py inputs --tasks D2 --prepare new-provider\n"
+      ],
+      [
+        9973,
+        10119,
+        "python benchmark.py catalog\npython benchmark.py core --out example\npython benchmark.py inputs --json\n"
+      ],
+      [
+        9538,
+        9832,
+        "Run `python benchmark.py inputs --json` without network access. The optional `python benchmark.py fetch --tasks D2 --out private` retrieves pinned historical files into a fresh private directory, writes audit.csv and returns a nonzero status on incomplete access.\n"
+      ],
+      [
+        8769,
+        9107,
+        "- **JPL table**. The digest covers the vector section between the Horizons markers. Each receipt also binds the local response bytes. The default route uses the two credited tables supplied in the kit. A separate live-provider check is available with **python benchmark.py fetch --tasks D3 --provider-only --out ../live**.\n"
+      ]
+    ],
+    "docs/README.md": [
+      [
+        2198,
+        2391,
+        "The root scripts `start.py` and `benchmark.py` support existing adapters. Use `replay.py` to verify the checkout. For everyday use, start with `wxbench.py`.\n"
+      ],
+      [
+        1310,
+        1435,
+        ""
+      ],
+      [
+        194,
+        428,
+        "Start at [the walkthrough](../START-HERE.md) to reproduce a result, run a model or verify the local files. All commands use the repository root unless a guide specifies another folder.\n"
+      ]
+    ],
+    "docs/RELEASE.md": [
+      [
+        3046,
+        3565,
+        "Record the latest training and validation examples by timestamp, every external source and its version, the model revision, the preprocessing fit window, compute and the trials used for selection. For pretrained models give a documented data cutoff or mark it unknown. Record any known overlap with the test window. Use **--note** with start.py or save these details alongside run.json for the linked replay. The scorer checks keys, coverage and values. It cannot verify an entrant's training history.\n"
+      ]
+    ],
+    "docs/REPLAY.md": [
+      [
+        5631,
+        5832,
+        "The separate [start.py walkthrough](../START-HERE.md) calls an R1 **fit** function and compares with Linear. The linked runner only uses **candidates(\"D7\")** and compares with Fusion.\n"
+      ]
+    ],
+    "examples/walkthrough.ipynb": [
+      [
+        1739,
+        1846,
+        "    \"    result = subprocess.run([python, \\\"start.py\\\", *args], cwd=root, check=True,\\n\",\n"
+      ],
+      [
+        1533,
+        1654,
+        "    \"assert (root / \\\"start.py\\\").is_file(), \\\"Run from the repository root or examples directory\\\"\\n\",\n"
+      ]
+    ],
+    "experiments/certify/README.md": [
+      [
+        677,
+        789,
+        "python benchmark.py core --out numbered\npython benchmark.py demo R3 --out example\n"
+      ]
+    ],
+    "experiments/comparisons/external/reproduce_dst.py": [
+      [
+        3422,
+        3573,
+        "        run(ROOT/\"benchmark.py\", \"inputs\", \"--tasks\", \"D2\", \"--d2\", args.originals.resolve(), \"--local-only\", \"--prepare\", out/\"local\")\n"
+      ],
+      [
+        2608,
+        2743,
+        "        run(ROOT/\"benchmark.py\", \"inputs\", \"--tasks\", \"D2\", \"--d2\", args.originals.resolve(), \"--local-only\", cwd=ROOT)\n"
+      ]
+    ],
+    "experiments/findings/README.md": [
+      [
+        162,
+        481,
+        "From the repository root, run `python benchmark.py tables --out tables` and `python experiments/findings/check.py`. Both use only the standard library. The former reconstructs 102 displayed scores in 13 rows with a source index. The latter checks the comparisons below. Use a fresh directory for output.\n"
+      ]
+    ],
+    "experiments/forecast-audit/README.md": [
+      [
+        2834,
+        3067,
+        "python benchmark.py inputs --tasks D2 --d2 PATH_TO_D2_FILES --local-only --prepare ../dst-calendar\npython benchmark.py inputs --tasks D3 --d3 PATH_TO_D3_FILES --local-only --prepare ../transfer-calendar\n"
+      ]
+    ],
+    "experiments/resource/README.md": [
+      [
+        1452,
+        2059,
+        "* [Development scores](development.csv) report 75 panels. Do not sum panels over verification products or clocks. Smaller is better. Blank entries are unscored. Rule is persistence, a bulletin rule or the native Kp model. Classic and neural use validation selection. The patch field in development.csv is the temporal patch mixer. Table 3 uses patch attention from tests/deep.csv. Use `python benchmark.py tables --out tables` from the repository root for distinct columns and a cell-level source map. The two frozen models use the target series only. No event probability adapter is fitted.\n"
+      ],
+      [
+        233,
+        295,
+        "    python benchmark.py core --out comparisons\n"
+      ],
+      [
+        138,
+        185,
+        "    python benchmark.py catalog\n"
+      ]
+    ],
+    "experiments/validation/README.md": [
+      [
+        741,
+        869,
+        "python benchmark.py validate --out checks\npython benchmark.py validate --out extended --nonlinear\n"
+      ]
+    ],
+    "experiments/value/README.md": [
+      [
+        4256,
+        4582,
+        "D3 defaults to the bundled Horizons extracts with verified vector hashes. To recover a partial fetch without downloading matched files again, run `python benchmark.py fetch --tasks D3 --reuse private --out recovered`. It checks existing copies and requests missing annual files. Changed editions stay excluded.\n"
+      ],
+      [
+        4012,
+        4251,
+        "python benchmark.py fetch --tasks D1 --out private\npython benchmark.py inputs --tasks D1 --d1 private/D1 --local-only --prepare local\npython benchmark.py enter D1 --calendar local/D1 --out wind\n"
+      ],
+      [
+        2213,
+        2362,
+        "python benchmark.py enter D5 --model my.py --out development\npython benchmark.py enter R3 --model my.py --out warnings\n"
+      ],
+      [
+        442,
+        1132,
+        "| Inspect results without installing packages | `python benchmark.py tables --out tables` | table3.csv, cells.csv, folds.csv and all_panels.csv |\n| Check the paper's main examples | `python benchmark.py audit --out review` | review/README.md |\n| Fit the example development model | `python benchmark.py enter D7 --out kp` | kp/selection.json and kp/scores |\n| Replay one new reliability entry | `python benchmark.py enter R3 --out trial` | trial/report/summary.csv and witnesses.json |\n| List required editions without network access | `python benchmark.py inputs --json` | Inventory with expected SHA-256 values |\n"
+      ]
+    ],
+    "experiments/value/workflow.py": [
+      [
+        1096,
+        1230,
+        "            raise SystemExit(\"D1-D3 require --calendar from a prepared full checkout. See benchmark.py inputs --help\")\n"
+      ]
+    ],
+    "frozen.py": [
+      [
+        197,
+        240,
+        "ROOT = Path(__file__).resolve().parent\n"
+      ]
+    ],
+    "start.py": [
+      [
+        2851,
+        2962,
+        " root=args.repo.resolve();cli=root/'benchmark.py'\n"
+      ],
+      [
+        255,
+        296,
+        "ROOT=Path(__file__).resolve().parent\n"
       ]
     ]
   }

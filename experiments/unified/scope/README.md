@@ -39,7 +39,7 @@ NOAA and IEM differ at the same 27 and 5 scheduled slots in the two T1 and T2 wi
 Use the full repository, Python 3.11, NumPy 2.2.6 and either GCC on Linux or the x64 MSVC tools shell. Choose a fresh output directory.
 
 ~~~sh
-python benchmark.py study --out rebuilt
+python analysis/tools/benchmark.py study --out rebuilt
 ~~~
 
 This rebuilds the tables from archived forecasts and derived observations and compares them byte for byte. No neural retraining is needed. The two windows per warning task are partial years. All records have been inspected previously. There are 8,844 intervals across tasks, metrics, rosters, caps and windows. A backward scan checks both endpoints of each interval and independent ranges. Forecast-level replay verifies 17,688 endpoint lists. Regression checks include [702 overlapping intervals](out/checks.csv). None verifies real receipt, training independence or future transfer.

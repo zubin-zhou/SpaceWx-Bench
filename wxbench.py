@@ -299,7 +299,7 @@ def run(a):
         need(all(abs(float(r["ridge_minus_entry"])) < 1e-8 for r in rows), "Reference score mismatch")
     hashes = {p.relative_to(ROOT).as_posix(): digest(p) for p in
               (Path(__file__).resolve(), PRIMARY/"bench.py", ROOT/"analysis/frozen/panels.csv",
-               ROOT/"start.py", ROOT/"spacewx/core.py", ROOT/"spacewx/selection.py",
+               ROOT/"analysis/tools/adapter.py", ROOT/"spacewx/core.py", ROOT/"spacewx/selection.py",
                ROOT/"experiments/controls/controlled.py", ROOT/"experiments/value/workflow.py",
                ROOT/"spacewx/development.py")}
     receipt = dict(tasks=tasks, python=sys.version.split()[0], packages=versions, adapter_sha256=digest(model),
@@ -606,7 +606,7 @@ def doctor(args):
 
 
 def paper(argv, coverage=False):
-    from frozen import summary, reproduce
+    from analysis.tools.frozen import summary, reproduce
     parser = argparse.ArgumentParser(description="Check the pre-test Frozen release offline")
     parser.add_argument("--solve" if coverage else "--resample", dest="recompute", action="store_true",
                         help="Recompute paired tests and storm bounds with NumPy 2.2.6")

@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT / "experiments"
 sys.path.insert(0, str(EXP / "certify"))
 
@@ -106,21 +106,21 @@ if __name__ == "__main__":
                                 "--out", args.out / task], check=True)
     elif len(sys.argv) == 1 or sys.argv[1] in ("--help", "-h"):
         print(__doc__)
-        print("python benchmark.py validate --out checks   # replay R1 events, flare and D6 contrasts")
-        print("python benchmark.py tables --out paper-tables  # standard library only")
-        print("python benchmark.py audit --out review          # version controls, radio flux and tables")
-        print("python benchmark.py enter D7 --out models     # D1-D7, scalar tasks need --calendar")
-        print("python benchmark.py enter R2 --model my.py --out trial")
-        print("python benchmark.py inputs --json               # inspect D1-D3 editions")
-        print("python benchmark.py fetch --tasks D2 --out raw  # contacts data providers")
-        print("python benchmark.py catalog                 # D1-D7 schedules and R1-R3 links")
-        print("python benchmark.py core --out result       # R1–R3 with aligned R3 fits")
+        print("python analysis/tools/benchmark.py validate --out checks   # replay R1 events, flare and D6 contrasts")
+        print("python analysis/tools/benchmark.py tables --out paper-tables  # standard library only")
+        print("python analysis/tools/benchmark.py audit --out review          # version controls, radio flux and tables")
+        print("python analysis/tools/benchmark.py enter D7 --out models     # D1-D7, scalar tasks need --calendar")
+        print("python analysis/tools/benchmark.py enter R2 --model my.py --out trial")
+        print("python analysis/tools/benchmark.py inputs --json               # inspect D1-D3 editions")
+        print("python analysis/tools/benchmark.py fetch --tasks D2 --out raw  # contacts data providers")
+        print("python analysis/tools/benchmark.py catalog                 # D1-D7 schedules and R1-R3 links")
+        print("python analysis/tools/benchmark.py core --out result       # R1–R3 with aligned R3 fits")
         if (EXP / "unified/scope/run_all.py").is_file():
-            print("python benchmark.py study --out study       # complete matrix, Linux g++ or MSVC x64")
+            print("python analysis/tools/benchmark.py study --out study       # complete matrix, Linux g++ or MSVC x64")
         print("KP demo/compare use joint-5 by default. Add --per-lead for separate caps.")
-        print("python benchmark.py views --out trial      # demo + replay R1-R3")
-        print("python benchmark.py matrix --out core      # verify 48 core pairs")
-        print("python benchmark.py {demo,prepare,example,compare,replay} {R1,R2,R3,T1,T2,T3,KP,D5,D6} --help")
+        print("python analysis/tools/benchmark.py views --out trial      # demo + replay R1-R3")
+        print("python analysis/tools/benchmark.py matrix --out core      # verify 48 core pairs")
+        print("python analysis/tools/benchmark.py {demo,prepare,example,compare,replay} {R1,R2,R3,T1,T2,T3,KP,D5,D6} --help")
     else:
         from run import main
         main(joint=True)

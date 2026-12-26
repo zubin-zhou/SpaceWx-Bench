@@ -6,11 +6,11 @@ Start at the repository root or extract the [Starter kit](https://raw.githubuser
 
 | Goal | Command | Read next |
 |---|---|---|
-| Inspect results without installing packages | `python benchmark.py tables --out tables` | table3.csv, cells.csv, folds.csv and all_panels.csv |
-| Check the paper's main examples | `python benchmark.py audit --out review` | review/README.md |
-| Fit the example development model | `python benchmark.py enter D7 --out kp` | kp/selection.json and kp/scores |
-| Replay one new reliability entry | `python benchmark.py enter R3 --out trial` | trial/report/summary.csv and witnesses.json |
-| List required editions without network access | `python benchmark.py inputs --json` | Inventory with expected SHA-256 values |
+| Inspect results without installing packages | `python analysis/tools/benchmark.py tables --out tables` | table3.csv, cells.csv, folds.csv and all_panels.csv |
+| Check the paper's main examples | `python analysis/tools/benchmark.py audit --out review` | review/README.md |
+| Fit the example development model | `python analysis/tools/benchmark.py enter D7 --out kp` | kp/selection.json and kp/scores |
+| Replay one new reliability entry | `python analysis/tools/benchmark.py enter R3 --out trial` | trial/report/summary.csv and witnesses.json |
+| List required editions without network access | `python analysis/tools/benchmark.py inputs --json` | Inventory with expected SHA-256 values |
 
 Only **audit** and **enter** in this table need NumPy (`python -m pip install numpy==2.2.6`). All five examples run offline after setup. Tables are assembled from published losses. Audit verifies the calendar, recomputes the R1 version experiment and refits short-history ridge on R2 with direct replay. It reads the existing R1 outage extrema, date resamples and R3 loss breakdown. It does not retrain the full roster. Running the complete eleven-service study separately requires a compiler and a full checkout.
 
@@ -21,8 +21,8 @@ Only **audit** and **enter** in this table need NumPy (`python -m pip install nu
 Copy [entry.py](entry.py) to my.py. Edit just the relevant function. Run only trusted Python files. The scorer validates the submission but cannot enforce the training history of arbitrary code.
 
 ~~~sh
-python benchmark.py enter D5 --model my.py --out development
-python benchmark.py enter R3 --model my.py --out warnings
+python analysis/tools/benchmark.py enter D5 --model my.py --out development
+python analysis/tools/benchmark.py enter R3 --model my.py --out warnings
 ~~~
 
 * **D1–D7** use `candidates(task)`. Supply named training functions. Each receives a training partition and returns a predictor on unlabeled batches. The framework selects on validation per fold, saves the predictions, then scores. D4, D5 and D7 use the screened inputs. D7 maps to KP. D4–D7 work offline. D1–D3 require a prepared calendar in the full checkout. Scores for those three are per-direction or per-task JSON files.
@@ -34,12 +34,12 @@ python benchmark.py enter R3 --model my.py --out warnings
 From a full checkout with the [scalar dependencies](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/docs/ACCESS.md), replace D1 and d1 together for D2 or D3. Fetch itself needs only Python and also works in the kit. It accesses external providers only on explicit request. Check [source terms](../../SOURCES.md) first.
 
 ~~~sh
-python benchmark.py fetch --tasks D1 --out private
-python benchmark.py inputs --tasks D1 --d1 private/D1 --local-only --prepare local
-python benchmark.py enter D1 --calendar local/D1 --out wind
+python analysis/tools/benchmark.py fetch --tasks D1 --out private
+python analysis/tools/benchmark.py inputs --tasks D1 --d1 private/D1 --local-only --prepare local
+python analysis/tools/benchmark.py enter D1 --calendar local/D1 --out wind
 ~~~
 
-D3 defaults to the bundled Horizons extracts with verified vector hashes. To recover a partial fetch without downloading matched files again, run `python benchmark.py fetch --tasks D3 --reuse private --out recovered`. It checks existing copies and requests missing annual files. Changed editions stay excluded.
+D3 defaults to the bundled Horizons extracts with verified vector hashes. To recover a partial fetch without downloading matched files again, run `python analysis/tools/benchmark.py fetch --tasks D3 --reuse private --out recovered`. It checks existing copies and requests missing annual files. Changed editions stay excluded.
 
 If you already have the files, skip fetch. For all tasks at once, omit `--tasks D1` and provide all three folder flags to inputs. A nonzero fetch exit indicates an incomplete set or error. Inspect private/audit.csv. Exact source files, the verified original prefix of a growing Wind annual file and identical Horizons vector tables are distinguished. Different bytes are discarded. Do not substitute a new edition. With missing inputs you can still check published scores, run the audit or enter D4–D7 and R1–R3. Never upload originals or row predictions.
 

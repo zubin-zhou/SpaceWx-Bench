@@ -364,7 +364,7 @@ def main():
     scores, limits, events, endpoints = evaluate(
         z, panels, options, budgets, a.against, z["fallback"]
     )
-    from frozen import rows as reference
+    from analysis.tools.frozen import rows as reference
     if not a.omni:
         stored = {(r["model"], r["onset"]): int(r["notice_h"]) for r in reference("events.csv")}
         require(stored == {(r["model"], r["onset"]): int(r["notice_h"])

@@ -5,6 +5,7 @@ backend-path = ["experiments/support"]
 
 [project]
 name = "spacewx-bench"
+authors = [{ name = "Zhibin Zhou" }, { name = "Yanjie Fu" }, { name = "Yunlong Li" }, { name = "Ziming Zou" }]
 version = "2026.12.17"
 description = "Historical space weather tasks, model selection and common-report comparisons"
 requires-python = ">=3.11"

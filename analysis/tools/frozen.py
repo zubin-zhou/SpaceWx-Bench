@@ -7,7 +7,7 @@ import hashlib
 import io
 import tempfile
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 NAME = "SpaceWx-Bench-Frozen"
 SHA = "9cdbc89004e9c0cd592c721a4f6ac1316fea9c461babdaadcd60716981a609c9"
 

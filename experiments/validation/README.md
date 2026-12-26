@@ -9,8 +9,8 @@
 Use fresh output directories at the project root. The first command runs offline with Python 3.11 and NumPy 2.2.6. The second adds nonlinear fits (reference nonlinear fits used Python 3.9.2, NumPy 2.0.2 and scikit-learn 1.6.1). The last command requires a full checkout with [prepared calendars](../value/README.md#which-editions-can-i-obtain) under local/D1, local/D2 and local/D3.
 
 ~~~sh
-python benchmark.py validate --out checks
-python benchmark.py validate --out extended --nonlinear
+python analysis/tools/benchmark.py validate --out checks
+python analysis/tools/benchmark.py validate --out extended --nonlinear
 python experiments/validation/scalar.py local scalar-results
 ~~~
 

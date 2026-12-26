@@ -1,5 +1,14 @@
 # SpaceWx-Bench: Evaluating Space Weather Forecasts and Warnings under Operational Constraints
 
+**Zhibin Zhou**¹˒² · **Yanjie Fu**³ · **Yunlong Li**¹˒⁴ · **Ziming Zou**¹˒⁴
+
+¹ National Space Science Center, Chinese Academy of Sciences<br>
+² University of Chinese Academy of Sciences<br>
+³ University of Macau<br>
+⁴ National Space Science Data Center, Chinese Academy of Sciences
+
+Correspondence · Ziming Zou (primary) and Yanjie Fu (secondary)
+
 [Read the paper (PDF)](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Run a model](../START-HERE.md#3-bring-a-predictor) · [Verify the edition](../docs/RELEASE.md)
 
 The paper has eight main pages, one reference page and eleven appendix pages. The [Frozen and Images kits](../docs/FROZEN.md) can be run independently.

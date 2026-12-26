@@ -62,7 +62,7 @@ The [example adapter](../examples/guide_model.py) includes Fusion. The selected 
 2. The three columns of **x** are the Native measurement probability, the bulletin Kp in integer thirds and the lead in hours. Missing outlooks are NaN. Fit preprocessing on the training partition. A held-out batch has no supplied labels or weights.
 3. The smallest validation Brier loss across both leads selects the factory, with dictionary order breaking ties. Keep predictions deterministic and independent of batch composition. Retain the selected fit across file replacements.
 
-The separate [start.py walkthrough](../START-HERE.md) calls an R1 **fit** function and compares with Linear. The linked runner only uses **candidates("D7")** and compares with Fusion.
+The separate [analysis/tools/adapter.py walkthrough](../START-HERE.md) calls an R1 **fit** function and compares with Linear. The linked runner only uses **candidates("D7")** and compares with Fusion.
 
 ## Use predictions from another system
 

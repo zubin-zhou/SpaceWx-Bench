@@ -27,8 +27,8 @@ Use the [project environment](../../docs/START.md) with Python 3.11 and NumPy 2.
 To prepare D2 or D3 from verified local provider files, run the applicable line with a new destination. Substitute your input paths. The D2 wind directory must contain the exact train.csv, test.csv and README.md identified by [the wind manifest](../comparisons/external/sources.json). The [D2 guide](../comparisons/external/README.md) describes acquisition and checksum checks.
 
 ~~~sh
-python benchmark.py inputs --tasks D2 --d2 PATH_TO_D2_FILES --local-only --prepare ../dst-calendar
-python benchmark.py inputs --tasks D3 --d3 PATH_TO_D3_FILES --local-only --prepare ../transfer-calendar
+python analysis/tools/benchmark.py inputs --tasks D2 --d2 PATH_TO_D2_FILES --local-only --prepare ../dst-calendar
+python analysis/tools/benchmark.py inputs --tasks D3 --d3 PATH_TO_D3_FILES --local-only --prepare ../transfer-calendar
 ~~~
 
 For these examples pass ../dst-calendar/D2 and ../transfer-calendar/D3 to --prepared. Existing calendars use the same directory structure. If a historical edition is unavailable, the summary check and R1 remain usable.

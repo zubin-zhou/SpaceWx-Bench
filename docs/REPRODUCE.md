@@ -27,13 +27,13 @@ To explore the coverage and bulletin examples, open [Evidence.html](reports/Evid
 The small example uses six R1 services. Its stored identifiers T1, T2 and T3 map to R1, R3 and R2. R3 uses training rows matched to entrants. The full study uses eleven R1 services. For the commands below use the repository root and an x64 MSVC tools shell or Linux with GCC.
 
 ~~~sh
-python benchmark.py study --out scores
+python analysis/tools/benchmark.py study --out scores
 python experiments/unified/time/run_all.py time-out
 ~~~
 
 [Time blocks, omissions and fixed actions](../experiments/unified/time/README.md) · [Figures and tables](../paper/README.md#locate-the-evidence)
 
-**Start with the [three-task evaluator](../experiments/unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python benchmark.py matrix --out core` to check the separate 48-pair development comparison with the broader D5 fit. The checkout and current comparison kit use joint KP calibration. KP demo and compare accept --per-lead for separate caps.
+**Start with the [three-task evaluator](../experiments/unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python analysis/tools/benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python analysis/tools/benchmark.py matrix --out core` to check the separate 48-pair development comparison with the broader D5 fit. The checkout and current comparison kit use joint KP calibration. KP demo and compare accept --per-lead for separate caps.
 
 ## Additional studies and tools
 

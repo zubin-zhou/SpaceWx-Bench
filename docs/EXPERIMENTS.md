@@ -120,11 +120,11 @@ D4–D7 and R1–R3 run offline after setup. D1–D3 require [249 provider files
 | See what changes a score | Open [Evidence.html](reports/Evidence.html) locally and switch years | Browser, no network |
 | Check the primary comparisons | Run python analysis/audit.py | Kit or checkout, standard Python 3.9+ |
 | Check coverage and archive effects | Run python experiments/comparisons/evidence.py | Python 3.9+, included tables |
-| Score a forecast | Run python start.py --out first | Python 3.11, NumPy 2.2.6 |
+| Score a forecast | Run python analysis/tools/adapter.py --out first | Python 3.11, NumPy 2.2.6 |
 | Compare two services | Open [Explore.html](reports/Explore.html) locally and change the credit per hit | Browser, no network |
 | Fit the Dst models | Follow the [D2 selection guide](../experiments/comparisons/external/README.md) | Full checkout, verified D2 data, wind series and LightGBM |
 
-The **start.py** walkthrough uses separate D7 and R1 adapter functions. Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely detections relative to Linear. Use [the linked replay](REPLAY.md) for one shared predictor against Fusion. In 2025 the default example ties on the intact archive. Depending on which files are missing, the difference ranges from −2 to +5 hits.
+The **analysis/tools/adapter.py** walkthrough uses separate D7 and R1 adapter functions. Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely detections relative to Linear. Use [the linked replay](REPLAY.md) for one shared predictor against Fusion. In 2025 the default example ties on the intact archive. Depending on which files are missing, the difference ranges from −2 to +5 hits.
 
 [Submit a model](../START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Prepare observations](ACCESS.md) · [Versions and attribution](RELEASE.md)
 
@@ -194,10 +194,10 @@ Additional studies and diagnostic commands
 Use fresh output directories. Extracting tables needs only the standard library.
 
 ~~~sh
-python benchmark.py tables --out tables
-python benchmark.py audit --out review
-python benchmark.py enter D7 --out development
-python benchmark.py enter R3 --out alerts
+python analysis/tools/benchmark.py tables --out tables
+python analysis/tools/benchmark.py audit --out review
+python analysis/tools/benchmark.py enter D7 --out development
+python analysis/tools/benchmark.py enter R3 --out alerts
 ~~~
 
 For a new service, inspect **alerts/report/summary.csv** and replay a limiting case from **alerts/report/witnesses.json**. The scorer applies the same file losses and alert rules to both services.

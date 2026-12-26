@@ -41,9 +41,9 @@ Keep the published baseline for replication. Full refits on 2,832 rows reproduce
 From the repository root or extracted comparison kit, supply an entrant-matched reference as an ordinary prediction file. Ridge, boost and mlp are available.
 
 ~~~sh
-python benchmark.py prepare D5 --out d5
-python benchmark.py compare D5 --data d5 --predictions experiments/unified/stability/aligned/mlp.csv --against experiments/unified/stability/aligned/ridge.csv --out matched
-python benchmark.py replay D5 --report matched --out checked
+python analysis/tools/benchmark.py prepare D5 --out d5
+python analysis/tools/benchmark.py compare D5 --data d5 --predictions experiments/unified/stability/aligned/mlp.csv --against experiments/unified/stability/aligned/ridge.csv --out matched
+python analysis/tools/benchmark.py replay D5 --report matched --out checked
 ~~~
 
 ## Archive shape and late recovery

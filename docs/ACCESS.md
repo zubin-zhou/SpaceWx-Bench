@@ -97,7 +97,7 @@ If the exact version cannot be recovered, document the mismatch. Use a separate 
 - **Interrupted or missing file**. Retry with the same cache and a new audit filename or output directory. Completed files that pass verification are skipped. A missing D3 receipt can be reconstructed from matching bytes.
 - **Different edition or conflicting receipt**. Check the per-file report. Existing files stay untouched. Use a clean cache or recover the exact edition from an authorized archive. Preserve any original and its receipt together. A digest identifies an edition but cannot ensure future access. [Provider checks](../experiments/value/availability.md) describe an earlier retrieval.
 - **Wind prefix only**. Local verification requires the registered bytes. When downloading an extended 2026 merged file the fetcher retains the pinned prefix only after its hash matches. It records the full response hash and the retained hash. For a local extended copy, request the pinned version in a fresh cache.
-- **JPL table**. The digest covers the vector section between the Horizons markers. Each receipt also binds the local response bytes. The default route uses the two credited tables supplied in the kit. A separate live-provider check is available with **python benchmark.py fetch --tasks D3 --provider-only --out ../live**.
+- **JPL table**. The digest covers the vector section between the Horizons markers. Each receipt also binds the local response bytes. The default route uses the two credited tables supplied in the kit. A separate live-provider check is available with **python analysis/tools/benchmark.py fetch --tasks D3 --provider-only --out ../live**.
 - **Unavailable edition**. Report the blocked task. D4–D7 and R1–R3 remain available independently.
 
 ## Further checkout workflows
@@ -106,14 +106,14 @@ If the exact version cannot be recovered, document the mismatch. Use a separate 
 
 [Quickstart, verified downloads and fallback paths](../experiments/value/README.md) · [Compared resources](../experiments/value/COMPARISON.md)
 
-Run `python benchmark.py inputs --json` without network access. The optional `python benchmark.py fetch --tasks D2 --out private` retrieves pinned historical files into a fresh private directory, writes audit.csv and returns a nonzero status on incomplete access.
+Run `python analysis/tools/benchmark.py inputs --json` without network access. The optional `python analysis/tools/benchmark.py fetch --tasks D2 --out private` retrieves pinned historical files into a fresh private directory, writes audit.csv and returns a nonzero status on incomplete access.
 
 For these additional commands, use a full checkout. For the environment see [setup](START.md). Use a fresh output path for each run.
 
 ```sh
-python benchmark.py catalog
-python benchmark.py core --out example
-python benchmark.py inputs --json
+python analysis/tools/benchmark.py catalog
+python analysis/tools/benchmark.py core --out example
+python analysis/tools/benchmark.py inputs --json
 ```
 
 Catalog lists the development splits. Core replays stored predictions. Inputs inventories external editions without downloading them. D1 to D3 official scores require the pinned versions. D4 to D7 can use offline records. A forecast count includes repeated decisions or verification variants. Target counts here are sums within task folds, not independent observations. R1, R2 and R3 reuse D7, D6 and D5 records.
@@ -137,8 +137,8 @@ Start with the [coverage and substitution guide](../experiments/comparisons/exte
 ## Prepare a scalar task
 
 ```sh
-python benchmark.py inputs --tasks D1 --d1 PATH --local-only --prepare new-local
-python benchmark.py inputs --tasks D2 --prepare new-provider
+python analysis/tools/benchmark.py inputs --tasks D1 --d1 PATH --local-only --prepare new-local
+python analysis/tools/benchmark.py inputs --tasks D2 --prepare new-provider
 ```
 
 The second example may contact providers. For D3 use --tasks D3 and optionally --d3 PATH with --local-only. On a checksum or receipt failure, recover the matching edition or stop. Never silently substitute a later release. Report edition problems with task, version and digest, omitting local paths. Pin the checkout commit and archive access.json with scores. Changed editions require a new manifest and separate scores.
@@ -146,8 +146,8 @@ The second example may contact providers. For D3 use --tasks D3 and optionally -
 ## Rebuild the two full comparison studies
 
 ```sh
-python benchmark.py study --out scores
-python benchmark.py time --out resampled
+python analysis/tools/benchmark.py study --out scores
+python analysis/tools/benchmark.py time --out resampled
 ```
 
 Use Linux with g++ (C++17, or set CXX to an equivalent compiler) or an x64 MSVC shell. Linux loads ELF libraries with the existing .dll filenames. Both runners compare every generated reference table to its stored bytes. This checks scoring of archived forecasts, not model retraining. See the [paper guide](../paper/README.md) for figure inputs.

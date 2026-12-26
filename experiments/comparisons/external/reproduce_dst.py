@@ -60,7 +60,7 @@ def main():
         if out.is_relative_to(args.prepared.resolve()):
             p.error("Keep the output outside the prepared input folder.")
     else:
-        run(ROOT/"benchmark.py", "inputs", "--tasks", "D2", "--d2", args.originals.resolve(), "--local-only", cwd=ROOT)
+        run(ROOT/"analysis/tools/benchmark.py", "inputs", "--tasks", "D2", "--d2", args.originals.resolve(), "--local-only", cwd=ROOT)
     files = ("train.csv", "test.csv", "README.md")
     if args.wind:
         pins = json.loads((HERE/"sources.json").read_bytes())
@@ -76,7 +76,7 @@ def main():
     if args.prepared:
         shutil.copytree(args.prepared, out/"local/D2")
     else:
-        run(ROOT/"benchmark.py", "inputs", "--tasks", "D2", "--d2", args.originals.resolve(), "--local-only", "--prepare", out/"local")
+        run(ROOT/"analysis/tools/benchmark.py", "inputs", "--tasks", "D2", "--d2", args.originals.resolve(), "--local-only", "--prepare", out/"local")
     if args.wind:
         dest = out/"external-results/vendor"
         dest.mkdir(parents=True)

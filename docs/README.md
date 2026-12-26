@@ -2,7 +2,7 @@
 
 **V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
 
-Start at [the walkthrough](../START-HERE.md) to reproduce a result, run a model or verify the local files. All commands use the repository root unless a guide specifies another folder.
+For a first model, [download Quickstart](ML.md). Start at [the walkthrough](../START-HERE.md) to reproduce a result, run a model or verify the local files. All commands use the repository root unless a guide specifies another folder.
 
 | I want to… | Read |
 |---|---|
@@ -16,6 +16,8 @@ Start at [the walkthrough](../START-HERE.md) to reproduce a result, run a model 
 
 ## Repository layout
 
+See [advanced commands and the old-to-new path map](../analysis/tools/README.md). Extracted kits keep their original paths.
+
 | Workflow | Location | Purpose |
 |---|---|---|
 | Run | `wxbench.py`, `snapshot.py` | Score forecasts, replay decisions and prepare external observations |
@@ -26,7 +28,7 @@ Start at [the walkthrough](../START-HERE.md) to reproduce a result, run a model 
 
 The [model and CSV guide](guides/model.md) and [provider guide](guides/providers.md) cover advanced workflows. The original D1 through D6 notebooks are in [the notebook folder](../experiments/support/examples/notebooks/).
 
-The root scripts `start.py` and `benchmark.py` support existing adapters. Use `replay.py` to verify the checkout. For everyday use, start with `wxbench.py`.
+The research scripts `analysis/tools/adapter.py` and `analysis/tools/benchmark.py` support existing adapters. Use `replay.py` to verify the checkout. For everyday use, start with `wxbench.py`.
 
 ## Supporting research
 
