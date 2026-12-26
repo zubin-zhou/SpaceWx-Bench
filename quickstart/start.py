@@ -9,9 +9,9 @@ import sys
 import time
 from urllib.request import Request, urlopen
 
-from spacewx_data import ROOT, ML, LOCAL, call, prepare
+from spacewx_data import ROOT, ML, LOCAL, call, prepare, OFFLINE, OFFLINE_SHA
 
-URL = "https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/d5667b7cf1a0a21c101bb0c441f9f4ca5dca2e7a/kits/"
+URL = "https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/4849a47808cbdaf321426cfa350a8ccc8647848a/kits/"
 
 
 def download(name, expected, size):
@@ -68,10 +68,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     modes = ap.add_mutually_exclusive_group()
     modes.add_argument("--all", action="store_true", help="Fetch provider data for D1-D7 and the proxy after reading README.md")
+    modes.add_argument("--offline", action="store_true", help="Download the D3 and wind-only R1 kit for offline use")
     modes.add_argument("--images", action="store_true", help="Download the verified Linux image evaluation kit")
     modes.add_argument("--frozen", action="store_true", help="Download the standalone ranking and warning replay")
     modes.add_argument("--data-only", action="store_true", help="Prepare D4-D7 without fitting")
     args = ap.parse_args()
+    if args.offline:
+        print("Verified Offline ZIP:", download(OFFLINE, OFFLINE_SHA, 59223012))
+        return
     if args.images or args.frozen:
         name, digest, size = ("Images", "e48b8d3408ccdffb4f87fef116b39a5f615f1c9398c1d09c8be022603dd51727", 42419989) if args.images else ("Frozen", "9cdbc89004e9c0cd592c721a4f6ac1316fea9c461babdaadcd60716981a609c9", 7794839)
         print("Verified. Extract and follow the enclosed README:", download("SpaceWx-Bench-" + name + ".zip", digest, size))

@@ -2,13 +2,15 @@
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
 
+[Choose a download and read the arrays](docs/ML.md) · [Find a paper result](docs/REPLAY-MAP.md)
+
 **First visit?** Extract Quickstart ZIP and open a terminal beside Quickstart.ipynb. With Python 3.11 or 3.12 and pip, run
 
 ~~~sh
 python start.py
 ~~~
 
-This installs NumPy locally if needed, prepares four datasets and trains a small model. Expect **4,840 verified forecasts** and **0.044863 Brier loss**. No GPU or provider download is needed. Open [the notebook](quickstart/Quickstart.ipynb) to change the model, or use the loader in the same folder.
+This installs NumPy locally if needed, prepares four datasets and trains a small model. Expect **4,840 verified forecasts** and **0.044863 Brier loss** for the tutorial model. The paper’s D7 ridge reference scores 0.044433. No GPU or provider download is needed. Open [the notebook](quickstart/Quickstart.ipynb) to change the model, or use the loader in the same folder.
 
 ~~~python
 from spacewx_data import load_dataset

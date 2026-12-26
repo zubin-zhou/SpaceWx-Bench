@@ -1,5 +1,7 @@
 # V12 Frozen
 
+[Choose a download and read the arrays](ML.md) · [Find a paper result](REPLAY-MAP.md)
+
 Both test windows use the upstream risk fit trained before testing. The forecast deadline limits the observation times used in each history. The Kyoto provisional Dst series was processed later. R1 uses archived real-time solar wind in its Proxy arm, with retrospective Dst in both original arms. The additional R1 control removes Dst throughout. D2 and R1 do not establish real-time availability of every input.
 
 ## One download for offline training

@@ -36,6 +36,36 @@ def call(*args, cwd=ROOT, compact=False):
             raise subprocess.CalledProcessError(proc.returncode, command)
 
 
+OFFLINE = "SpaceWx-Offline.zip"
+OFFLINE_SHA = "2af1c3f34f68cb99b6100f155043a5d597b7119f97fbc1f902815ceb956dd3bb"
+
+
+def reuse_offline(cache):
+    """Import only the six pinned Solar Orbiter files and their receipts."""
+    import zipfile
+    folders = (ROOT, ROOT.parent, ROOT / "kits", ROOT.parent / "kits")
+    archive = next((d / OFFLINE for d in folders if (d / OFFLINE).is_file()), None)
+    if archive is None:
+        print("No Offline ZIP found. Up to 115 provider files including six for D3.", flush=True)
+        return
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != OFFLINE_SHA:
+        raise ValueError(f"Unrecognized {archive}. Move it aside or replace it with the pinned ZIP.")
+    folder = cache / "D3"
+    with zipfile.ZipFile(archive) as z:
+        files = {folder / name: z.read("SpaceWx-Offline/D3/" + name)
+                 for year in range(2020, 2026)
+                 for name in (f"solo_merged_hr{year}.txt", f"solo_annual_{year}_receipt.json")}
+    for path, data in files.items():
+        if path.exists() and path.read_bytes() != data:
+            raise ValueError(f"Conflicting cache file {path}. Preserve it separately before retrying.")
+    folder.mkdir(parents=True, exist_ok=True)
+    for path, data in files.items():
+        if not path.exists():
+            with path.open("xb") as stream:
+                stream.write(data)
+    print("Verified Offline ZIP. D3 is local. Up to 109 provider files remain.", flush=True)
+
+
 def prepare(full=False):
     """Use a persistent provider cache. Publish arrays only after successful checks."""
     dest = ROOT / ("full" if full else "data")
@@ -50,6 +80,7 @@ def prepare(full=False):
             sys.path.insert(0, str(ML))
             from train import unpack
             run = unpack(Path(tmp) / "starter")
+            reuse_offline(ROOT / "observations")
             run("offline", "--cache", ROOT / "observations")
         print("Preparing D1-D7 and the proxy" if full else "Preparing D4-D7 from the included data", flush=True)
         call(ML / "prepare.py", "--cache", ROOT / "observations", "--out", stage, *args, compact=True)

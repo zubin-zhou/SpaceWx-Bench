@@ -24,10 +24,13 @@ Each split has x, mask, columns, issue and target. Use train for fitting and val
 | Goal | Command | Contents |
 |---|---|---|
 | Data only | `python start.py --data-only` | D4 storm outlook updates, D5 flare days, D6 radio flux and D7 storm risk |
+| Download offline refits | `python start.py --offline` | Extract for standalone D3 and wind-only R1. Keep the ZIP for --all. |
 | Add external measurements | `python start.py --all` | D1 magnetic field, D2 storm index, D3 solar wind transfer, D4–D7 and the proxy warning example |
 | Recompute rankings and both R1 replays | `python start.py --frozen` | Downloads the independent Frozen ZIP. Extract it and follow its README. |
 | Evaluate images | `python start.py --images` | Downloads the Linux SUVI and historical C2 ZIP. Extract it and follow its README. |
 
-Before --all read [provider terms](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md). This mode installs additional dependencies locally. It uses the packaged Wind and PSP files and requests up to 115 external files. Keep observations and full private. Repeat the command after interruptions. Verified files are reused. An interrupted provider file may restart. The two optional ZIP downloads resume within a file if the host supports ranges. A changed provider file fails verification. Keep it separate and use the [recovery guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/docs/ACCESS.md). The four local tasks remain usable.
+[Task and array guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/docs/ML.md) · [Paper results](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/docs/REPLAY-MAP.md)
+
+Before --all read [provider terms](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md). This mode installs additional dependencies locally. It uses the packaged Wind and PSP files and requests up to 115 external files. Place SpaceWx-Offline.zip beside start.py or one folder above it to reduce this to 109 (17 OMNI2 and 92 proxy files). The ZIP is also detected in kits under either folder. Conflicts stop the import without replacing existing data. The hourly R1 control cannot supply the original proxy feed. Keep observations and full private. Repeat the command after interruptions. Verified files are reused. An interrupted provider file may restart. The optional ZIP downloads resume within a file if the host supports ranges. A changed provider file fails verification. Keep it separate and use the [recovery guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/docs/ACCESS.md). The four local tasks remain usable.
 
 The default output is data/arrays. The full build uses full/arrays and takes precedence once complete. To use the original CLI, extract the Starter ZIP separately and follow START-HERE.md. [Paper and credits](https://github.com/zubin-zhou/SpaceWx-Bench)
