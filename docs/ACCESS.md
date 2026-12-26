@@ -1,6 +1,6 @@
 # Rebuild D1–D3 from provider observations
 
-**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
+**Frozen evaluation.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
 
 ## Quickstart download
 

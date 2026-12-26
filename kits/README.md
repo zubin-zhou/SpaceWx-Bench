@@ -2,7 +2,7 @@
 
 [Start with Quickstart](SpaceWx-Quickstart.zip) · [Inputs](SpaceWx-Inputs.zip) (automatic for --all) · [Download options and terms](../docs/ML.md)
 
-[Frozen zip](SpaceWx-Bench-Frozen.zip) · [Images zip](SpaceWx-Bench-Images.zip) · [V12 instructions](../docs/FROZEN.md)
+[Frozen zip](SpaceWx-Bench-Frozen.zip) · [Images zip](SpaceWx-Bench-Images.zip) · [Reproduction instructions](../docs/FROZEN.md)
 
 Use **Frozen** for the two rosters and exact warning comparisons. Use **Images** for SUVI and C2. The Python wheel and specialized study archives are separate tools. Use the Starter for D7 and R1.
 
@@ -18,6 +18,10 @@ python wxbench.py coverage
 The first command checks the extracted files. The second should show 29 and 30 storms covered from 64 and 56 timely intervals respectively. See [the walkthrough](../START-HERE.md) for model submission, outage replay and data requirements.
 
 ## Other downloads
+
+[Physics ZIP](SpaceWx-Bench-Physics.zip) · [Guide](../docs/PHYSICS.md) · [Wind control ZIP](SpaceWx-R1-Wind.zip)
+
+Use Physics for the 120-entry candidate sets, magnetic position controls and the two wind clocks. Wind control separately refits at each of three cutoffs.
 
 | Item | Purpose |
 |---|---|

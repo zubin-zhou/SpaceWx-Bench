@@ -1,6 +1,6 @@
 # Train your first space weather model
 
-**V12 Frozen** · The D7 arrays, edition features and embedded scorer share the same pre-test risk fit. The OMNI example uses a different input feed from the Proxy comparison.
+**Frozen evaluation** · The D7 arrays, edition features and embedded scorer share the same pre-test risk fit. The OMNI example uses a different input feed from the Proxy comparison.
 
 Predict whether Kp reaches 5 in a target interval. Then see which storms your probabilities catch under shared bulletin loss. This is a CPU tutorial for D7 and R1, with retrospective OMNI inputs. The small network illustrates the interface. It is not a recommended baseline.
 

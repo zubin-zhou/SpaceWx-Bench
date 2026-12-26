@@ -1,8 +1,10 @@
 # Reproduce and cite a result
 
-**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
+**Frozen evaluation.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
 
 [First run](../START-HERE.md) · [Provider inputs](ACCESS.md) · [Data card](DATA_CARD.md) · [Source terms](../SOURCES.md)
+
+Use the [Physics supplement](PHYSICS.md) for the candidate sets, HMI and data age tests. Its README pins the optional inputs.
 
 ## Verify the files before scoring
 

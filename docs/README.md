@@ -1,6 +1,6 @@
 # SpaceWx-Bench guides
 
-**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
+**Frozen evaluation.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
 
 For a first model, [download Quickstart](ML.md). Start at [the walkthrough](../START-HERE.md) to reproduce a result, run a model or verify the local files. All commands use the repository root unless a guide specifies another folder.
 
@@ -13,6 +13,8 @@ For a first model, [download Quickstart](ML.md). Start at [the walkthrough](../S
 | Follow a forecast into a warning | [D7 → R1](REPLAY.md) · [Matched validation comparison](../analysis/warnings/README.md) |
 | Locate results by table or figure | [Paper map](../paper/README.md#locate-the-evidence) |
 | Verify a version or share results | [Reproduction checklist](RELEASE.md) · [Contributor guide](../.github/CONTRIBUTING.md) |
+
+[Physics comparisons](PHYSICS.md) cover simultaneous model selection, solar magnetic positions and arrival-time sensitivity.
 
 ## Repository layout
 

@@ -6,7 +6,7 @@ For a first model use the [ML kit](../ml/README.md). For the scored forecast and
 
 ## What may change during testing?
 
-**V12 Frozen (paper default).** Fit the upstream risk model before testing and reuse it in both test years. Use the [Frozen kit](FROZEN.md) for the main D7 and R1 results, including the R1 control without Dst (Tables 7 and 18). Steps 3–4 below describe only the annual-update comparison (Table S2).
+**Frozen evaluation (paper default).** Fit the upstream risk model before testing and reuse it in both test years. Use the [Frozen kit](FROZEN.md) for the main D7 and R1 results, including the R1 control without Dst (Tables 7 and 18). Steps 3–4 below describe only the annual-update comparison (Table S2).
 
 1. D1 and D2 have four and three annual folds. Fit separately using the supplied training and validation partitions. D3 holds out the destination spacecraft in each direction. D4–D7 each have one chronological split. Keep all scheduled calls, including gaps. Scores use the registered targets with outcomes.
 2. For the fixed D7 comparison, fit on 2023 and select on 2024. Freeze the entrant before the first test prediction. Do not update its parameters, cutoffs or feature transforms from 2025–26 outcomes. All entrants can use the same precomputed classifier score. An entrant trained on later labels needs a separately identified rolling comparison. The open historical scorer checks submissions, not training provenance.

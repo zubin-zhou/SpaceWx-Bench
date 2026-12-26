@@ -1,12 +1,14 @@
 <h1 align="center">SpaceWx-Bench</h1>
 
+[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
+
 <p align="center"><strong>Multimodal space weather forecasting and warnings under operational constraints</strong></p>
 
 <p align="center">7 forecast tasks &nbsp;·&nbsp; 3 service replays &nbsp;·&nbsp; 120 model entries &nbsp;·&nbsp; 104 storms</p>
 
 **Which forecasts improve, which storms get timely warnings, and do service rankings survive missing reports?** SpaceWx-Bench aligns measurements, solar images and bulletins at each forecast deadline. It separates model gains from changes in inputs or scoring dates, then tests competing services under the same outages.
 
-[Quickstart](#run-your-first-forecast) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Dataset map](docs/DATA_CARD.md#dataset-map) · [Reproduce a result](docs/REPLAY-MAP.md) · [Documentation](docs/README.md) · [Citation](#citation) · [Terms](#data-and-licensing)
+[Dataset map](docs/DATA_CARD.md#dataset-map) · [Reproduce a result](docs/REPLAY-MAP.md) · [Citation](#citation) · [Terms](#data-and-licensing)
 
 [![In situ data, bulletins and GOES SUVI images feed seven forecast tasks. D7, D6 and D5 lead to storm, flux and flare replays under the same missing files.](paper/illustrations/replay-map.png)](paper/SpaceWx-Bench-KDD-2027-preview.pdf#page=2)
 
@@ -14,7 +16,7 @@ Retrospective scores measure forecast skill on archived data. Replays add operat
 
 ## Run your first forecast
 
-**[Download Quickstart · 56 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip)**  ·  [Preview the notebook](quickstart/Quickstart.ipynb)
+[Preview the Quickstart notebook](quickstart/Quickstart.ipynb)
 
 1. Extract the ZIP. Open a terminal in the folder containing `Quickstart.ipynb`.
 2. Use Python 3.11 or 3.12 with pip. No GPU, repository clone or data provider account is needed.
@@ -30,7 +32,7 @@ python start.py
 D7 storm probability | 4840 verified forecasts at 24 h | Brier loss 0.044863 (lower is better)
 ```
 
-The paper's D7 ridge reference scores **0.044433**. Use [Frozen](docs/FROZEN.md) to check the paper's results.
+The paper's D7 ridge reference scores **0.044433**. The tutorial fits a different model.
 
 <details>
 <summary><strong>Load the arrays in Python</strong></summary>
@@ -51,18 +53,19 @@ Each row is a forecast request. Fit on `train`, tune on `val` and preserve `test
 
 ## Choose a workflow
 
-Download just the kit you need. Extract each kit into its own folder. For Frozen, R1 Wind, ML, Images and Offline, install dependencies with `python -m pip install -r requirements.txt` inside that folder first.
+Download just the kit you need. Extract each kit into its own folder. For Frozen, R1 Wind, ML, Images, Physics and Offline, install dependencies with `python -m pip install -r requirements.txt` inside that folder first.
 
 | Goal | Download | Python | Run inside the extracted folder |
 |---|---|---|---|
 | Check paper rankings and storm warnings | [Frozen · 8 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Frozen.zip) | 3.11 | `python run.py --out results --all-pairs` |
 | Train a PyTorch model on CPU | [ML · 58 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip) | 3.11 | `python train.py` |
-| Evaluate solar images | [Images · 42 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) | 3.10 on Linux | `python run.py --out results` |
+| Evaluate SUVI and LASCO C2 | [Images · 42 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) | 3.10 on Linux | `python run.py --out results` |
+| Check model selection, HMI and wind data ages | [Physics · 5.37 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Physics.zip) | 3.11 | `python run.py --out results` |
 | Test wind cutoffs without Dst | [R1 Wind · 0.5 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-R1-Wind.zip) | 3.11 | `python run.py --out results` |
 | Refit D3 and the wind-only R1 control | [Offline · 59 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) | 3.11 | `python run.py` |
 | Check storm counts without dependencies | [Starter · 57 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) | 3.11 | `python wxbench.py coverage` |
 
-**Need all seven tasks?** Read the [provider terms](SOURCES.md), then run `python start.py --all` inside Quickstart. It fetches the [Inputs archive](docs/INPUTS.md) (59 MB) and up to 17 version-matched NASA OMNI2 files (48 MB). Use `python start.py --check-inputs` to fetch and verify inputs without training. Keep the observation cache private.
+**Need all seven tasks?** Read the provider terms below, then run `python start.py --all` inside Quickstart. It fetches the [Inputs archive](docs/INPUTS.md) (59 MB) and up to 17 version-matched NASA OMNI2 files (48 MB). Use `python start.py --check-inputs` to fetch and verify inputs without training. Keep the observation cache private.
 
 [All downloads and requirements](docs/ML.md) · [Use your own model](docs/guides/model.md) · [Find a figure or table](paper/README.md)
 
@@ -86,7 +89,7 @@ Seven forecasting tasks cover **67,028 scheduled requests**. Primary scores use 
 | R2 | D6 | How does a missing report affect errors across forecasts that reuse it? |
 | R3 | D5 | Which flare days receive a warning across successive updates? |
 
-The image track tests whether solar imagery improves D5 and D6 when the original forecast remains available as a fallback. SUVI supports evaluation and refitting from processed inputs. LASCO C2 is a separate historical storm diagnostic.
+The [solar and wind comparisons](docs/PHYSICS.md) test what location adds beyond scalar history. On 981 radio forecast issues, an HMI magnetic position correction lowers mean absolute error by **5.8%** with missing inputs included. A separate 2023 interval spans zero. SUVI supports scoring and refitting. LASCO C2 supplies a separate historical storm diagnostic.
 
 ### Why count storms?
 
@@ -114,15 +117,15 @@ python wxbench.py coverage
 | Start here | What you will find |
 |---|---|
 | [Walkthrough](START-HERE.md) · [Quickstart](quickstart/) | First run, scoring and examples |
-| [Training](ml/) · [Adapters](examples/) · [Python API](spacewx/) | Build a model or submit predictions |
+| [Adapters](examples/) · [Python API](spacewx/) | Build a model or submit predictions |
 | [Paper](paper/) · [Analysis](analysis/) · [Studies](experiments/) | Results, evidence and supporting experiments |
 | [Kits](kits/) · [Research tools](analysis/tools/) · [Tests](tests/) | Standalone packages, advanced commands and checks |
 
-See the [command guide](docs/README.md) for replay IDs, legacy commands and verification.
+See the [task guide](docs/TASKS.md#commands-and-compatibility) for replay IDs and compatible commands.
 
 ## Citation
 
-**Paper** · [SpaceWx-Bench: A Multimodal Benchmark for Space Weather Forecasting and Warning under Operational Constraints](paper/SpaceWx-Bench-KDD-2027-preview.pdf)
+**Paper** · SpaceWx-Bench: A Multimodal Benchmark for Space Weather Forecasting and Warning under Operational Constraints
 
 Use **Cite this repository** on GitHub to copy a BibTeX or APA citation from [CITATION.cff](CITATION.cff). Include the commit you ran and credit the [original data providers](SOURCES.md).
 

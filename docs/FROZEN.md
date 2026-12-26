@@ -1,4 +1,6 @@
-# V12 Frozen
+# Reproduce the frozen evaluation
+
+For Figure 4, the candidate sets in Table 3, magnetic maps and the two product clocks, use the [Physics supplement](PHYSICS.md).
 
 [Choose a download and read the arrays](ML.md) · [Find a paper result](REPLAY-MAP.md)
 

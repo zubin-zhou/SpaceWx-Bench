@@ -2,7 +2,7 @@
 
 [Read the paper (PDF)](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Run a model](../START-HERE.md#3-bring-a-predictor) · [Verify the edition](../docs/RELEASE.md)
 
-The paper has eight main pages, one reference page and eleven appendix pages. The [Frozen and Images kits](../docs/FROZEN.md) can be run independently.
+The paper has eight main pages, one reference page and thirteen appendix pages. The [Frozen and Images kits](../docs/FROZEN.md) and [Physics supplement](../docs/PHYSICS.md) can be run independently.
 
 ## Citation
 
@@ -43,6 +43,8 @@ python wxbench.py link --out ../trace
 python wxbench.py tradeoff --out ../curve
 ~~~
 
+To check the *Kept* column of Table 3, run `python run.py --out results` in Physics and inspect `results/roster/sets.csv`.
+
 Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (initial, 87 entries). The primary blocks distinguish 580 of 1,190 and 263 of 585 pairs, respectively.
 
 Use **--all-pairs** with the paper command to also reconstruct the 110 OMNI service comparisons. The trace example uses OMNI. The proxy comparison includes archived real-time solar wind. Both still use retrospective Dst.
@@ -52,7 +54,8 @@ Use **--all-pairs** with the paper command to also reconstruct the 110 OMNI serv
 | In the paper | What you can inspect or reproduce |
 |---|---|
 | Tables 1–3, 23 and Figure 3 | [Task definitions](../docs/TASKS.md), [primary scores](../analysis/frozen/primary.csv) and [paired comparisons](../analysis/roster/summary.csv) |
-| Figure 4 and Section 4 | [Gains from new inputs](../analysis/history/data/interaction.csv) and [case selection](../analysis/evidence/README.md) |
+| Figure 4, Tables 26 and 27, Appendices I and J | [Physics kit](../kits/SpaceWx-Bench-Physics.zip) for candidate sets, solar positions, local vectors and wind observation cutoffs |
+| Figure 7 and Section 4 | [Gains from new inputs](../analysis/history/data/interaction.csv) and [case selection](../analysis/evidence/README.md) |
 | Table 4 | [Depth and timing on 24 Dst storms](../analysis/decisions/timing.csv) |
 | Figures 1–2 and Table 6 | [Frozen notices](../analysis/frozen/events.csv) and [validation thresholds and service scores](../kits/SpaceWx-Bench-Frozen.zip) |
 | Figure 5 and Table 7 | Run the tradeoff command for 231 validation caps. Check the five families in checks/curves.csv inside Frozen. |

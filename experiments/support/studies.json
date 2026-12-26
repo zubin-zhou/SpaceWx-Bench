@@ -24,7 +24,7 @@
     "analysis/tools/frozen.py": "frozen.py",
     "analysis/tools/adapter.py": "start.py"
   },
-  "manifest": "29a42aa9bc3daad903efb03a3c13c747bfdcf7e5c23ede322d7743e31bfe9013",
+  "manifest": "9f492170ee9b17feb809fd22daa02572e6ed528a6b2293c560bd90a76ac20395",
   "edits": {
     "SOURCES.md": [
       [
@@ -120,9 +120,14 @@
     ],
     "docs/DATA_CARD.md": [
       [
-        4841,
-        8293,
+        4847,
+        8299,
         ""
+      ],
+      [
+        409,
+        585,
+        "**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.\n"
       ],
       [
         3911,
@@ -195,6 +200,11 @@
       ]
     ],
     "docs/REPRODUCE.md": [
+      [
+        47,
+        223,
+        "**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.\n"
+      ],
       [
         3388,
         3911,
@@ -334,6 +344,11 @@
       ]
     ],
     "docs/TASKS.md": [
+      [
+        17,
+        193,
+        "**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.\n"
+      ],
       [
         3809,
         4158,
@@ -3160,8 +3175,8 @@
     ],
     "docs/PROTOCOL.md": [
       [
-        7249,
-        7299,
+        7256,
+        7306,
         "../experiments/reliability/models/train.py"
       ]
     ],
@@ -3320,6 +3335,11 @@
     ],
     "docs/ACCESS.md": [
       [
+        46,
+        222,
+        "**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.\n"
+      ],
+      [
         12856,
         12966,
         "python benchmark.py study --out scores\npython benchmark.py time --out resampled\n"
@@ -3347,6 +3367,16 @@
     ],
     "docs/README.md": [
       [
+        1294,
+        1420,
+        ""
+      ],
+      [
+        24,
+        200,
+        "**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.\n"
+      ],
+      [
         2198,
         2391,
         "The root scripts `start.py` and `benchmark.py` support existing adapters. Use `replay.py` to verify the checkout. For everyday use, start with `wxbench.py`.\n"
@@ -3363,6 +3393,16 @@
       ]
     ],
     "docs/RELEASE.md": [
+      [
+        332,
+        459,
+        ""
+      ],
+      [
+        31,
+        207,
+        "**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.\n"
+      ],
       [
         3046,
         3565,
@@ -3495,9 +3535,21 @@
     ],
     "README.md": [
       [
-        7730,
-        7747,
+        8010,
+        8027,
         "(benchmark.py)"
+      ]
+    ],
+    "kits/README.md": [
+      [
+        1255,
+        1527,
+        ""
+      ],
+      [
+        163,
+        294,
+        "[Frozen zip](SpaceWx-Bench-Frozen.zip) · [Images zip](SpaceWx-Bench-Images.zip) · [V12 instructions](../docs/FROZEN.md)\n"
       ]
     ]
   }
