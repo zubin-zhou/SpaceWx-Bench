@@ -72,7 +72,7 @@ def main():
     scores = {r["model"]: [int(r["H"]), int(r["F"])] for r in rows(first / "scores.csv")
               if r["year"] == "all"}
     if not a.model:
-        check(scores["User"] == ([23, 894] if a.omni else [32, 1359]), "Example scores changed")
+        check(scores["User"] == ([22, 834] if a.omni else [30, 1263]), "Example scores changed")
     minima = [r for r in rows(first / "endpoints.csv")
               if (r["runs"], r["metric"], r["side"]) == ("4", "H", "min")]
     ledger = rows(first / "changes.csv")

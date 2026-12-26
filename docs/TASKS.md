@@ -1,5 +1,7 @@
 # Task registry
 
+**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
+
 [Use one model for D7 and R1](REPLAY.md) · [Check the history study](../analysis/history/README.md) · [Access the data](ACCESS.md)
 
 R1, R2 and R3 follow the paper in commands, adapters and new results. T1, T3 and T2 identify the corresponding stored protocols.
@@ -16,15 +18,15 @@ R1 and R3 share some versions of the same NOAA product. R2 uses a distinct daily
 
 ## Commands and compatibility
 
-Edition 2026.12.26.1 aligns the public commands, adapters and score folders with the paper. For previous results, first check the edition and the forecast target. Do not relabel a file based only on an R number.
+Edition 2026.12.26.2 aligns the public commands, adapters and score folders with the paper. For previous results, first check the edition and the forecast target. Do not relabel a file based only on an R number.
 
-| Target | Current replay | Forecast | Protocol | Starter 2026.12.24.1 replay |
-|---|---|---|---|---|
-| Kp storms | R1 | D7 | T1 | R1 |
-| F10.7 radio flux | R2 | D6 | T3 | R3 |
-| X-class flare days | R3 | D5 | T2 | R2 |
+| Target | Current replay | Forecast | Protocol |
+|---|---|---|---|
+| Kp storms | R1 | D7 | T1 |
+| F10.7 radio flux | R2 | D6 | T3 |
+| X-class flare days | R3 | D5 | T2 |
 
-For a custom adapter, update the checks inside **fit(task, train, validation)**. R2 returns flux in sfu. R3 returns a probability. Remove any catch-all branch for an unknown ID. Consult **entry.json** for the forecast, protocol, reference and number of options. Old scripts, archived study tables and the [paper's fixed Starter](https://github.com/zubin-zhou/SpaceWx-Bench/tree/f0adb242ca84940fdce5ba4f040185c4f6f70445) retain their original conventions.
+For a custom adapter, update the checks inside **fit(task, train, validation)**. R2 returns flux in sfu. R3 returns a probability. Remove any catch-all branch for an unknown ID. Consult **entry.json** for the forecast, protocol, reference and number of options. Read study-specific protocol codes before comparing feeds.
 
 ~~~sh
 python wxbench.py catalog

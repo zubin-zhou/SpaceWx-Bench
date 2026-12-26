@@ -1,5 +1,7 @@
 # Rebuild D1–D3 from provider observations
 
+**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
+
 ## Prepare the supplied files offline
 
 Use Python 3.11 in a full checkout or an extracted Starter. Keep the cache outside that folder. The ML ZIP also includes this same Starter.

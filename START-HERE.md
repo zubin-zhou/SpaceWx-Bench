@@ -1,5 +1,7 @@
 # Run SpaceWx-Bench
 
+[Forecast and storm replay](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Frozen.zip) · [SUVI and LASCO C2](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) · [Reproduction guide](docs/FROZEN.md)
+
 Use Python 3.11 from the repository root. Choose a new output folder for each run. The standalone starter includes its own walkthrough.
 
 ## 1. Verify the paper offline
@@ -21,12 +23,12 @@ Both commands use the standard library. The first checks readiness. The second r
 
 | Service | Timely intervals | Repeats | Storms warned (of 104) | Test false hours |
 |---|---:|---:|---:|---:|
-| Bulletin | 64 | 35 | 29 | 1,077 |
-| History | 56 | 26 | 30 | 894 |
+| Bulletin | 64 | 35 | 29 | 1,080 |
+| History | 56 | 26 | 30 | 897 |
 
 **Why do the counts differ?** Each storm contributes at most one hit. History reaches seven storms missed by Bulletin and loses six that Bulletin reached. A warning counts when it comes at least 12 hours before onset. Coverage and lead time answer different questions.
 
-To inspect a case, filter [storms.csv](analysis/decisions/storms.csv) to the same onset for **bulletin** and **history**. Start with 30 October 2025. A positive **timely_bins** value means the storm was covered. Compare **notice_h** only for shared hits. Join [episodes.csv](analysis/decisions/coverage/episodes.csv) by **onset** for storm intensity. Divide **peak_thirds** by three for peak Kp.
+Inspect [events.csv](analysis/frozen/events.csv) by onset and model. A notice of at least 12 hours counts as a timely storm warning.
 
 For a breakdown by duration, peak Kp and notice on shared storms, run `python analysis/decisions/notice.py`. This uses the current package and the standard library.
 
@@ -34,10 +36,10 @@ For a breakdown by duration, peak Kp and notice on shared storms, run `python an
 
 | Goal | Command after setup | What to check |
 |---|---|---|
-| Recompute the two-run bounds (Table 8A) | `python wxbench.py coverage --solve` | On the observed dates the range is −6 to +5 storms. The lower bound stays positive in 0 of 999 date resamples. |
+| Recompute the two-run bounds (Table 8A) | `python wxbench.py coverage --solve` | On the observed dates the range is −6 to +5 storms. The corresponding utility range is −81 to +429 hours. |
 | Explore validation rules and costs (Figure 5) | `python wxbench.py tradeoff --out ../curve` | Open **../curve/report.html** to compare false hours and coverage. |
-| Score the D7 reference (Table 23) | `python wxbench.py run --tasks D7 --out ../trial` | **../trial/run/primary.csv** reports Brier loss 0.044440 on 4,840 targets at 24 h. |
-| Test the R1 model interface on bundled OMNI | `python wxbench.py trial --omni --out ../demo` | **../demo/verified.json** checks model and CSV agreement. The example predicts 23 storms at 894 false hours. |
+| Score the D7 reference (Table 23) | `python wxbench.py run --tasks D7 --out ../trial` | **../trial/run/primary.csv** reports Brier loss 0.044433 on 4,840 targets at 24 h. |
+| Test the R1 model interface on bundled OMNI | `python wxbench.py trial --omni --out ../demo` | **../demo/verified.json** checks model and CSV agreement. The example predicts 22 storms at 834 false hours. |
 
 Use **NumPy 2.2.6** for these four paths. Install it once with `python -m pip install numpy==2.2.6`. Check the exact environment with `python wxbench.py doctor solve` or `python wxbench.py doctor omni`.
 
@@ -67,7 +69,7 @@ Keep the cache private. For one task or the historical storm comparison, see the
 
 ## Verify the tables
 
-Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 585 of 1,190 and 264 of 585 distinguishable pairs, respectively.
+Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 580 of 1,190 and 263 of 585 distinguishable pairs, respectively.
 
-Run **python wxbench.py paper** with Python 3.11 to verify saved results. Check D3 DLinear (97.739 km/s) and 264 of 585 open comparisons. Add **--resample** with NumPy 2.2.6 to recompute 444 D1–D3 contrasts, the D6 intervals and the 59 storm groups in Table 6C. [Table guide and training code](analysis/paper/README.md).
+Use **python wxbench.py paper --resample --out ../results** to reconstruct the paired tests and exact proxy outage ranges. Add **--all-pairs** for the OMNI comparisons.
 

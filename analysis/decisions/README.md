@@ -1,5 +1,7 @@
 # Forecast accuracy and event coverage
 
+**Scope.** These study-specific records include annual-update controls. Use the [V12 Frozen guide](../../docs/FROZEN.md) for current D7/R1 scores and paired comparisons.
+
 [Event records](storms.csv) · [Daily contributions](daily.csv) · [Timing errors](timing.csv) · [Input and model references](../history/REBUILD.md)
 
 Run at the root of the starter, checkout or paper source. Python 3.11 suffices for the first command. The second uses NumPy 2.2.6.

@@ -1,5 +1,7 @@
 # License, provenance and attribution
 
+The standalone [Frozen and Images kits](docs/FROZEN.md) include source notices for the distributed derived records. Preserve dataset credits and provider terms alongside the code license.
+
 [Frozen inputs and credits](docs/SNAPSHOT.md) apply to the separate Wind and Parker Solar Probe archive. The MIT code license does not cover the observations.
 
 

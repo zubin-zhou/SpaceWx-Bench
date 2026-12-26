@@ -58,7 +58,7 @@ def contrast(diff, leader):
 def run(folder):
     ranks, pairs, summary = [], [], []
     fixed_counts = []
-    for ref in read(HERE.parent / "primary/results/primary.csv"):
+    for ref in read(HERE.parent / "frozen/primary.csv"):
         t = ref["task"]
         fixed = [k for k in list(ref)[8:] if ref[k]]
         for days in ([0] if t == "D3" else [28, 14, 56]):
@@ -86,7 +86,7 @@ def run(folder):
                 if days in (0, 28):
                     s = summary[-1]
                     print(t, label, *order[:2], f"{nt}/{len(group)}", *(f"{s[k]:.7g}" for k in ("gap","mde","ratio","holm")))
-    assert fixed_counts == [38, 115, 30, 12, 3, 64, 2], fixed_counts
+    assert fixed_counts == [38, 115, 30, 12, 3, 64, 1], fixed_counts
     if folder:
         folder.mkdir(parents=True, exist_ok=False)
         for name, data in [("scores", ranks), ("pairs", pairs), ("summary", summary)]:

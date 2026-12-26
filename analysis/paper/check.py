@@ -213,6 +213,13 @@ def resample():
 
 
 if __name__ == "__main__":
+    import sys
+    if "--annual" not in sys.argv:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        import wxbench
+        sys.exit(wxbench.main(["paper", *sys.argv[1:]]))
+    sys.argv.remove("--annual")
+    print("Annual-update sensitivity analysis")
     verify()
     if "--resample" in sys.argv:
         resample()

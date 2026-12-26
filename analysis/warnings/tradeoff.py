@@ -156,9 +156,16 @@ def compute(records, output):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--records", type=Path, default=HERE / "points")
+    ap.add_argument("--records", type=Path, help="Explicitly replay a separate annual-update sensitivity dataset")
     ap.add_argument("--out", type=Path, required=True, help="A new output directory")
     args = ap.parse_args()
     if not __debug__:
         ap.error("Use Python without -O")
-    compute(args.records, args.out)
+    if args.records:
+        print("Annual-update sensitivity only")
+        compute(args.records, args.out)
+    else:
+        import sys
+        sys.path.insert(0, str(HERE.parents[1]))
+        from frozen import tradeoff
+        tradeoff(args.out)

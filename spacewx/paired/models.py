@@ -127,7 +127,11 @@ def issue(task, year="2025", clock="header", depth=0, native=False):
             )
     else:
         check(task == "KP" and clock in ("header", "wmo", "modified"), "Unknown task or clock")
+        frozen = {(r["issue_utc"], r["target_utc"]): float(r["native"])
+                  for r in read("KP", "test")} if clock == "header" else {}
         for date, t, h, p, opts in pack(clock)["cases"]:
+            if clock == "header":
+                p = frozen[date, t]
             if not date.startswith(str(year)):
                 continue
             m, w, tree = fit(clock, h)

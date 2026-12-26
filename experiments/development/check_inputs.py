@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 CORE = "4d4a0ff1c7d8a08c4a4bbb20f7fdbdffdd2ae160ea62df0e364162d94470b9ba"
-PINS = "8215de168a3939ad3d845632984714d75d849a8d8aa77773d3cc9e43de9b2a9f"
+PINS = "61cf6ec9a17c5a73aa08f97282dfc9c45d5848e032f8ab6d415cd860efa22ec9"
 
 
 def verified(path, expected):

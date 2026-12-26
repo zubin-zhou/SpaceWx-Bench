@@ -57,7 +57,16 @@ def inputs(study):
 
 
 def rebuild(study):
-    c, proxy, history = inputs(study)
+    # Observation histories still come from the verified provider study.
+    # Bind the upstream score to the pre-test fit on the same ordered keys.
+    c, _, history = inputs(study)
+    import io
+    sys.path.insert(0, str(ROOT))
+    from frozen import read_member
+    with np.load(io.BytesIO(read_member("calls.npz"))) as fit_data:
+        for key in ("issue", "target", "code"):
+            np.testing.assert_array_equal(getattr(c, key), fit_data[key])
+        proxy = fit_data["nQ"]
     rows = read_csv(study / "walk/data/queries.csv")
     return fit(c, proxy, history, rows)
 

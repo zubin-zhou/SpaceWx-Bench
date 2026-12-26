@@ -12,7 +12,7 @@ Use Python 3.11 and NumPy 2.2.6 from the folder containing wxbench.py. Each outp
 python wxbench.py link --out ../trace
 ~~~
 
-The same ridge fit scores 0.044440 at 24 hours and reaches 21 storms at 744 false hours on retrospective OMNI. Open **../trace/summary.json** for both scores and **../trace/calls_by_path.csv** for the 16 excluded targets and 630 fallbacks. Add **--model analysis/warnings/example.py** with a new output path to test an adapter. The example reaches 23 storms at 894 false hours. For the pair in Table 6 on the historical proxy, run **python wxbench.py coverage**.
+The same ridge fit scores 0.044433 at 24 hours and reaches 21 storms at 744 false hours on retrospective OMNI. Open **../trace/summary.json** for both scores and **../trace/calls_by_path.csv** for the 16 excluded targets and 630 fallbacks. Add **--model analysis/warnings/example.py** with a new output path to test an adapter. The example reaches 22 storms at 834 false hours. For the pair in Table 6 on the historical proxy, run **python wxbench.py coverage**.
 
 ## Choose a comparison
 
@@ -28,7 +28,7 @@ Work from the extracted starter or checkout root with Python 3.11 and NumPy 2.2.
 python analysis/primary/try_forecast.py --replay --out trial
 ~~~
 
-Open **trial/overview.html**. The forecast uses the bulletin and lead time. Its 24-hour Brier loss is 0.044416 across 4,840 verified targets. Fusion, the ridge reference that adds a measurement-based probability, scores 0.044440. Positive gain in the forecast report means your entry reduced loss. Compare with the one-field calibrated bulletin as well. To isolate architecture effects, hold the input set fixed.
+Open **trial/overview.html**. The forecast uses the bulletin and lead time. Its 24-hour Brier loss is 0.044416 across 4,840 verified targets. Fusion, the ridge reference that adds a measurement-based probability, scores 0.044433. Positive gain in the forecast report means your entry reduced loss. Compare with the one-field calibrated bulletin as well. To isolate architecture effects, hold the input set fixed.
 
 ### Why the warning counts change
 

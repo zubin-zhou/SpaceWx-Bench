@@ -105,6 +105,8 @@ def training_grid(family):
 
 
 def view(family, period, clock="header", held=False):
+    if family == "fixed" and period == "year26" and clock == "header":
+        held = True  # Keep the pre-test risk fit for the second window as well.
     # The same targets are present at each lead. Sorting is lead, then UTC target.
     portable = family == "portable"
     validation = VALID[family] == family + "-" + period

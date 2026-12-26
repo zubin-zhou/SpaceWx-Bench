@@ -23,7 +23,7 @@ Open **../trace/summary.json**. The first two rows below isolate the change of t
 
 | Results in summary.json | Calls | Default ridge Brier |
 |---|---:|---:|
-| d7_primary_24h | 4,840 | 0.044440 |
+| d7_primary_24h | 4,840 | 0.044433 |
 | d7_paired_24h | 4,824 | 0.044385 |
 | d7_paired_both | 9,648 | 0.044700 |
 | r1_paired_both | 9,648 | 0.044675 |
@@ -79,7 +79,7 @@ python wxbench.py trial --omni --model analysis/warnings/example.py --out ../war
 | Check | Where to look | What is being compared |
 |---|---|---|
 | D7 forecast | `../forecast/run/primary.csv` | Brier loss on 4,840 targets at 24 h. Submit all 9,664 calls. |
-| R1 warning | `../warning/model/scores.csv` | 4,824 targets with both leads. Check storms covered and false hours together. The example reaches 23 storms at 894 false hours. |
+| R1 warning | `../warning/model/scores.csv` | 4,824 targets with both leads. Check storms covered and false hours together. The example reaches 22 storms at 834 false hours. |
 | R1 replay | `../warning/verified.json` and `../warning/model/changes.csv` | The same predictions must give the same result after reversing CSV order. Inspect the individual storms gained and lost. |
 
 **Python interface.** `candidates(task)` returns a dictionary from candidate names to fitting functions. Each `fit(train)` returns `predict(batch)`. Learn from `train.x` and `train.y`. Read `batch.x` in row order. Labels are hidden at prediction time. For this three-column example the inputs are a measurement probability, Kp in thirds (15 means Kp 5) and lead in hours. Check `batch.columns` before changing features. Return a one-dimensional array with one finite value per row. D4, D5 and D7 require probabilities in [0,1]. D6 requires nonnegative flux. Keep preprocessing inside each fit. The runner uses validation data to choose among candidates.

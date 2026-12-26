@@ -8,7 +8,7 @@ Use the starter or a full checkout with Python 3.11 and NumPy 2.2.6. Run from th
 python analysis/roster/compare.py --out ../comparison
 ~~~
 
-The command recomputes [scores](scores.csv), [leading pairs](summary.csv) and all within-task pairs. It needs only the supplied aggregates. The 87 original task entries are the nonempty model columns in [primary.csv](../primary/results/primary.csv). The retrospective extension adds 33 task entries, including alternatives with worse outcomes. An entry is a forecaster on one task. Each uses the task's train and validation periods, eligible inputs, required outcomes and loss. History length and architecture may differ in the open comparison. Use Table 23's common features to compare learners with the input held fixed.
+The command recomputes [scores](scores.csv), [leading pairs](summary.csv) and all within-task pairs. It needs only the supplied aggregates. The 87 original task entries are the nonempty model columns in [primary.csv](../frozen/primary.csv). The retrospective extension adds 33 task entries, including alternatives with worse outcomes. An entry is a forecaster on one task. Each uses the task's train and validation periods, eligible inputs, required outcomes and loss. History length and architecture may differ in the open comparison. Use Table 23's common features to compare learners with the input held fixed.
 
 | Task | Added entries | Basis |
 |---|---:|---|
@@ -26,7 +26,7 @@ The list excludes partial coverage, validation-only checks, changed training per
 
 D1–D7 CSV files hold sums of losses by block and replicate (@). Strata are target years. Blocks start on 1 January, keep partial blocks and use 14, 28 or 56 days. D3 uses whole orbits (span 0) within each transfer direction. Cells contain squared errors for D1–D3, Brier terms for D4, D5 and D7, and absolute errors for D6. Divide by counts before taking a root. D3 gives each orbit equal weight and averages directional RMSE. Each D6 target date keeps three leads together. All other tasks pool calls. The first draw uses all units once. The following 20,000 use shared multiplicities within each stratum. We average scores over individual fits after computing the metric.
 
-The two rosters use identical draws. The leading pair's ratio is its observed gap divided by the shifted-bootstrap gain detectable at nominal 80% power for that pair. Intervals are pointwise. Each Holm family consists of all pairs within a task, roster and span. Compare D6 Direct27 with Direct81 in pairs.csv in both rosters. The 28-day raw p-value stays at 0.003 as the adjusted value moves from 0.045 to 0.159. The new runner-up is H81_ridge_change. The new gap and detectable gain both change. On the primary blocks the original roster resolves 264 of 585 pairs and the expanded roster resolves 585 of 1,190. The two fractions cover different pairs.
+The two rosters use identical draws. The leading pair's ratio is its observed gap divided by the shifted-bootstrap gain detectable at nominal 80% power for that pair. Intervals are pointwise. Each Holm family consists of all pairs within a task, roster and span. Compare D6 Direct27 with Direct81 in pairs.csv in both rosters. The 28-day raw p-value stays at 0.003 as the adjusted value moves from 0.045 to 0.159. The new runner-up is H81_ridge_change. The new gap and detectable gain both change. On the primary blocks the original roster resolves 263 of 585 pairs and the expanded roster resolves 580 of 1,190. The two fractions cover different pairs.
 
 ## What if more training outlooks were available?
 

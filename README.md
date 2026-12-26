@@ -2,9 +2,13 @@
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
 
-SpaceWx-Bench tests how well models forecast space weather and how those forecasts translate into warnings. It connects **seven forecasting tasks** to **three decision replays** using spacecraft observations and operational bulletins.
+[Forecast and storm replay](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Frozen.zip) · [SUVI and LASCO C2](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) · [Reproduction guide](docs/FROZEN.md)
+
+SpaceWx-Bench tests how well models forecast space weather and how those forecasts translate into warnings. It connects **seven forecasting tasks** to **three decision replays** using spacecraft observations, solar images and operational bulletins.
 
 Models answer the same scheduled requests, including those with missing inputs. Each request specifies a forecast deadline, a target and which reports were available. You can trace a warning to the report that triggered it or remove the same reports from two services to see whether their ranking changes.
+
+The SUVI track evaluates solar image contributions to radio flux and flare forecasts. LASCO C2 is a separate historical storm diagnostic. The D2 and R1 measurement histories use archived Dst. Observation cutoffs do not establish real-time receipt.
 
 ## Try it in one command
 
@@ -14,12 +18,12 @@ Extract the Starter ZIP linked above. Open a terminal in the folder containing `
 python wxbench.py coverage
 ```
 
-This replays saved predictions for 104 geomagnetic storms. Both services use the same validation allowance for false alarms. History adds recent measurements to the bulletin forecast.
+This checks the saved proxy replay for 104 geomagnetic storms. Both services use the same validation allowance for false alarms. History adds recent measurements to the bulletin forecast.
 
 | Service | Timely intervals | Repeat hits | Storms warned | False alarm hours |
 |---|---:|---:|---:|---:|
-| Bulletin | 64 | 35 | 29 | 1,077 |
-| History | 56 | 26 | 30 | 894 |
+| Bulletin | 64 | 35 | 29 | 1,080 |
+| History | 56 | 26 | 30 | 897 |
 
 **Why count storms?** Several forecasts can warn of the same event. History hits eight fewer intervals but warns of one more storm. It catches seven storms that Bulletin misses and misses six that Bulletin catches.
 
@@ -71,8 +75,8 @@ python wxbench.py replay --tasks R1 R2 R3 --out ../example-services
 
 - [Run a predictor or score a CSV](docs/guides/model.md). For outage replay, supply predictions for each eligible report version.
 - [Report a model](docs/RELEASE.md#training-and-pretraining-disclosure) or [check how corrections affect scores](docs/RELEASE.md#version-and-correction-policy).
-- Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 585 of 1,190 and 264 of 585 distinguishable pairs, respectively.
+- Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 580 of 1,190 and 263 of 585 distinguishable pairs, respectively.
 - [Reproduce the paper’s figures and tables](paper/README.md).
 
-Edition `2026.12.26.1`. Cite the exact Git commit and the original data providers. The MIT license covers the code. Review the [data terms](SOURCES.md) before sharing observations.
+Edition `2026.12.26.2`. Cite the exact Git commit and the original data providers. The MIT license covers the code. Review the [data terms](SOURCES.md) before sharing observations.
 

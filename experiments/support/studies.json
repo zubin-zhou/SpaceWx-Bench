@@ -18,109 +18,109 @@
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
     "docs/requirements/scalar.txt": "requirements-scalar.txt"
   },
-  "manifest": "3d90f9a286fef3abad35bf67d6a6480be73454ff794c95d22f6a378467ac7a06",
+  "manifest": "583a4ad8a83049723f4f9cd616718548ae9bde677d27385f0a2c9dfdad7ce5e1",
   "edits": {
     "SOURCES.md": [
       [
-        13607,
-        13664,
+        13796,
+        13853,
         "experiments/reliability/external/sources/nhc.json"
       ],
       [
-        13526,
-        13582,
+        13715,
+        13771,
         "experiments/reliability/external/sources/ny.json"
       ],
       [
-        12794,
-        12835,
+        12983,
+        13024,
         "experiments/reliability/README.md"
       ],
       [
-        12324,
-        12378,
+        12513,
+        12567,
         "experiments/review-intervals/support/README.md"
       ],
       [
-        12211,
-        12276,
+        12400,
+        12465,
         "experiments/time-transfer/parent-archive/README.md"
       ],
       [
-        9540,
-        9590,
+        9729,
+        9779,
         "experiments/time-transfer/README.md"
       ],
       [
-        8693,
-        8737,
+        8882,
+        8926,
         "experiments/continuity/version.json"
       ],
       [
-        8361,
-        8409,
+        8550,
+        8598,
         "experiments/dst-history/lock.json"
       ],
       [
-        7731,
-        7788,
+        7920,
+        7977,
         "experiments/dst-history/decision/lock.json"
       ],
       [
-        7652,
-        7701,
+        7841,
+        7890,
         "experiments/wind-history/README.md"
       ],
       [
-        7582,
-        7631,
+        7771,
+        7820,
         "experiments/wind-history/lock.json"
       ],
       [
-        7101,
-        7160,
+        7290,
+        7349,
         "experiments/coverage-robustness/external/README.md"
       ],
       [
-        6971,
-        7038,
+        7160,
+        7227,
         "experiments/coverage-robustness/external/archive-lock.json"
       ],
       [
-        6559,
-        6599,
+        6748,
+        6788,
         "experiments/inspection/README.md"
       ],
       [
-        6307,
-        6350,
+        6496,
+        6539,
         "experiments/radio/sources.md"
       ],
       [
-        6197,
-        6240,
+        6386,
+        6429,
         "experiments/radio/sources.md"
       ],
       [
-        6032,
-        6070,
+        6221,
+        6259,
         "experiments/refresh/sources.md"
       ],
       [
-        5384,
-        5430,
+        5573,
+        5619,
         "experiments/magnet/RTSW-provenance.md"
       ]
     ],
     "docs/DATA_CARD.md": [
       [
-        3359,
-        3405,
+        3911,
+        3957,
         "../experiments/radio/sources.md"
       ],
       [
-        2634,
-        2675,
+        3186,
+        3227,
         "../experiments/refresh/sources.md"
       ]
     ],
@@ -170,63 +170,63 @@
     ],
     "docs/REPRODUCE.md": [
       [
-        17979,
-        18018,
+        18149,
+        18188,
         "../experiments/access/README.md"
       ],
       [
-        17472,
-        17513,
+        17642,
+        17683,
         "../experiments/alerts/METHODS.md"
       ],
       [
-        16433,
-        16481,
+        16603,
+        16651,
         "../experiments/onsets/summary/bands.csv"
       ],
       [
-        12634,
-        12684,
+        12804,
+        12854,
         "../experiments/stressnet/orders/README.md"
       ],
       [
-        12477,
-        12520,
+        12647,
+        12690,
         "../experiments/stressnet/README.md"
       ],
       [
-        12343,
-        12396,
+        12513,
+        12566,
         "../experiments/stressnet/results/summary.csv"
       ],
       [
-        11912,
-        11960,
+        12082,
+        12130,
         "../experiments/pairs/results/ranges.csv"
       ],
       [
-        11785,
-        11824,
+        11955,
+        11994,
         "../experiments/checks/README.md"
       ],
       [
-        11649,
-        11688,
+        11819,
+        11858,
         "../experiments/pairs/README.md"
       ],
       [
-        5467,
-        5505,
+        5637,
+        5675,
         "../experiments/cost/README.md"
       ],
       [
-        3811,
-        3855,
+        3981,
+        4025,
         "../experiments/reliability/README.md"
       ],
       [
-        2343,
-        2382,
+        2513,
+        2552,
         "../experiments/atlas/README.md"
       ]
     ],
@@ -274,8 +274,8 @@
     ],
     "docs/TASKS.md": [
       [
-        4315,
-        4359,
+        4302,
+        4346,
         "../experiments/reliability/README.md"
       ]
     ],
@@ -2920,18 +2920,18 @@
     ],
     "wxbench.py": [
       [
-        24903,
-        24921,
+        24697,
+        24715,
         "requirements-"
       ],
       [
-        24848,
-        24866,
+        24642,
+        24660,
         "requirements-"
       ],
       [
-        12346,
-        12364,
+        12135,
+        12153,
         "requirements-"
       ]
     ],

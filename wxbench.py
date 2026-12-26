@@ -84,23 +84,20 @@ def check():
             need(ROOT in p.parents and name not in seen, "Invalid kit manifest path")
             need(p.is_file() and digest(p) == expected, f"Kit mismatch: {name}. Extract a clean copy.")
             seen.add(name)
-        need({"wxbench.py", "analysis/audit.py", "analysis/primary/results/panels.csv"} <= seen,
+        need({"wxbench.py", "analysis/audit.py", "analysis/frozen/panels.csv"} <= seen,
              "Incomplete kit manifest")
         print("Verified", len(seen), "starter files.", flush=True)
     else:
         print("No starter manifest. Checking the research tables only.", flush=True)
-    for file in ("analysis/audit.py", "analysis/history/check.py", "analysis/decisions/coverage.py"):
-        call(ROOT / file)
     paper([])
     from importlib.util import find_spec
-    if find_spec("numpy") is None:
-        print("Standard checks complete. To also recompute the matched resampling tests, "
-              "install NumPy 2.2.6 and rerun check.")
+    if find_spec("numpy") is not None:
+        call(ROOT / "analysis/roster/compare.py")
     else:
-        call(ROOT / "analysis/audit.py", "matched")
+        print("Install NumPy 2.2.6 to recompute paired tests.")
     from collections import defaultdict
     groups = defaultdict(list)
-    with (PRIMARY / "results/panels.csv").open(encoding="utf-8", newline="") as f:
+    with (ROOT / "analysis/frozen/panels.csv").open(encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             groups[r["task"]].append(r)
     need(sorted(groups) == list(ALL), "Missing task reference")
@@ -301,7 +298,7 @@ def run(a):
     if not a.model:
         need(all(abs(float(r["ridge_minus_entry"])) < 1e-8 for r in rows), "Reference score mismatch")
     hashes = {p.relative_to(ROOT).as_posix(): digest(p) for p in
-              (Path(__file__).resolve(), PRIMARY/"bench.py", PRIMARY/"results/panels.csv",
+              (Path(__file__).resolve(), PRIMARY/"bench.py", ROOT/"analysis/frozen/panels.csv",
                ROOT/"start.py", ROOT/"spacewx/core.py", ROOT/"spacewx/selection.py",
                ROOT/"experiments/controls/controlled.py", ROOT/"experiments/value/workflow.py",
                ROOT/"spacewx/development.py")}
@@ -553,8 +550,8 @@ def doctor(args):
             seen.add(rel)
             if not file.is_file() or digest(file) != expected:
                 issues.append(dict(file=rel, status="missing or changed starter file"))
-        required = {"wxbench.py", "analysis/decisions/storms.csv",
-                    "analysis/decisions/coverage.py", "analysis/warnings/trial.py"}
+        required = {"wxbench.py", "frozen.py", "kits/SpaceWx-Bench-Frozen.zip",
+                    "analysis/frozen/panels.csv", "analysis/warnings/trial.py"}
         need(required <= seen, "Incomplete starter manifest. Extract a clean copy.")
         inspected = len(seen)
         if issues:
@@ -608,19 +605,25 @@ def doctor(args):
         raise SystemExit(1)
 
 
-def paper(argv):
-    # Scoring and the optional paired tests need no training files.
-    parser = argparse.ArgumentParser(description="Verify paper results from the bundled statistics")
-    parser.add_argument("--resample", action="store_true", help="Recompute paired tests with NumPy 2.2.6")
-    parser.parse_args(argv)
-    call(ROOT / "analysis/paper/check.py", *argv)
+def paper(argv, coverage=False):
+    from frozen import summary, reproduce
+    parser = argparse.ArgumentParser(description="Check the pre-test Frozen release offline")
+    parser.add_argument("--solve" if coverage else "--resample", dest="recompute", action="store_true",
+                        help="Recompute paired tests and storm bounds with NumPy 2.2.6")
+    parser.add_argument("--all-pairs", action="store_true", help="Include 110 OMNI service comparisons")
+    parser.add_argument("--out", type=Path, help="Recompute and retain results in a new folder")
+    a = parser.parse_args(argv)
+    summary()
+    if a.recompute or a.out or a.all_pairs:
+        reproduce(call, a.out, a.all_pairs)
 
 
 def images(argv):
     """Use a separately supplied, verified image kit. No downloads or data transfer."""
     parser = argparse.ArgumentParser(description=images.__doc__)
     parser.add_argument("action", choices=("check", "example", "score", "submit", "train"))
-    parser.add_argument("--kit", type=Path, required=True, help="Local SpaceWx-Images.zip (separate research kit)")
+    parser.add_argument("--kit", type=Path, default=ROOT / "kits/SpaceWx-Bench-Images.zip",
+                        help="Local SpaceWx-Bench-Images.zip or its inner SpaceWx-Images.zip")
     parser.add_argument("--out", type=Path, help="New output folder outside the kit")
     parser.add_argument("--entry", type=Path, help="Image contributions for submit")
     parser.add_argument("--bounds", action="store_true", help="Replay paired outages with g++")
@@ -640,6 +643,9 @@ def images(argv):
     import io
     expected = "1dc762b21057322f1ec9467a171f4e9e21724bc4796e08030270e962a0cb2bdc"
     content = a.kit.read_bytes()
+    if hashlib.sha256(content).hexdigest() == "e48b8d3408ccdffb4f87fef116b39a5f615f1c9398c1d09c8be022603dd51727":
+        with ZipFile(io.BytesIO(content)) as outer:
+            content = outer.read("SpaceWx-Bench-Images/SpaceWx-Images.zip")
     need(hashlib.sha256(content).hexdigest() == expected, "Image kit SHA-256 mismatch")
     with tempfile.TemporaryDirectory() as temp:
         with ZipFile(io.BytesIO(content)) as bundle:
@@ -674,10 +680,7 @@ def main(argv):
     if argv and argv[0] == "tradeoff":
         return call(ROOT / "analysis/warnings/tradeoff.py", *argv[1:])
     if argv and argv[0] == "coverage":
-        call(ROOT / "analysis/decisions/coverage.py", *argv[1:])
-        if not {"-h", "--help"}.intersection(argv):
-            call(ROOT / "analysis/tradeoffs/allocation.py")
-        return
+        return paper(argv[1:], coverage=True)
     if argv and argv[0] == "storm":
         call(PRIMARY / "try_forecast.py", "--replay", *argv[1:])
         return

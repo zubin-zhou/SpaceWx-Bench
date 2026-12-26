@@ -1,5 +1,7 @@
 # SpaceWx-Bench guides
 
+**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
+
 Start at [the walkthrough](../START-HERE.md) to reproduce a result, run a model or verify the local files. All commands use the repository root unless a guide specifies another folder.
 
 | I want to… | Read |

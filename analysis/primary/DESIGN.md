@@ -1,5 +1,7 @@
 # Fixed analysis plan • retrospective V6 supplement
 
+**Scope.** These study-specific records include annual-update controls. Use the [V12 Frozen guide](../../docs/FROZEN.md) for current D7/R1 scores and paired comparisons.
+
 Frozen 2026-12-19 18:38 Shanghai. Existing data only. V6 and past published figures have been viewed. No model or year selected on the new estimates. Reference release 0425566b0d8ec440008810e04f659b345959eb4e. Changes after running will be documented. No manuscript or git changes.
 
 1. Development track. Reuse all 13 representative panels in experiments/findings/matrix.csv and the screened fold registry. D1 and D2 pooled verified RMSE, D3 equal weight to the two directional orbit-balanced RMSEs, D4 and D5 header cycle 2 on GFZ and edited labels, D7 header +24 GFZ, pooled verified Brier for both test periods. D6 equal mean of the three MAEs. Show counts, unique targets and verification support. Keep all seven tasks separate. Score all available complete reference columns. Recompute the common ridge and LightGBM contrast from individual predictions, and CatBoost where possible. Provide a one-command score extractor for full panels. No overall cross-unit winner.

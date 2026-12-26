@@ -1,5 +1,7 @@
 # SpaceWx-Bench | Score a forecast or reproduce a result
 
+**Scope.** These study-specific records include annual-update controls. Use the [V12 Frozen guide](../docs/FROZEN.md) for current D7/R1 scores and paired comparisons.
+
 [Matched-use warnings and Dst controls](decisions/README.md) · Run **python analysis/decisions/check.py** to verify the event counts offline.
 
 [D7 to R1 guide](../docs/REPLAY.md) · [History study](history/README.md) · [D1–D3 access](../docs/ACCESS.md) · [Evidence map](evidence/README.md)

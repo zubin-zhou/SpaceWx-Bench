@@ -17,607 +17,607 @@
   "REPRODUCE.md": {
     "edits": [
       [
-        20796,
-        20835,
+        20966,
+        21005,
         "kits/SpaceWx-Bench-Value.zip"
       ],
       [
-        20724,
-        20766,
+        20894,
+        20936,
         "kits/SpaceWx-Bench-Transfer.zip"
       ],
       [
-        20651,
-        20691,
+        20821,
+        20861,
         "kits/SpaceWx-Bench-Stream.zip"
       ],
       [
-        20579,
-        20620,
+        20749,
+        20790,
         "kits/SpaceWx-Bench-Refresh.zip"
       ],
       [
-        20505,
-        20547,
+        20675,
+        20717,
         "kits/SpaceWx-Bench-Recovery.zip"
       ],
       [
-        20439,
-        20472,
+        20609,
+        20642,
         "kits/SpaceWx-Bench-Records.zip"
       ],
       [
-        20368,
-        20407,
+        20538,
+        20577,
         "kits/SpaceWx-Bench-Radio.zip"
       ],
       [
-        20298,
-        20338,
+        20468,
+        20508,
         "kits/SpaceWx-Bench-Paired.zip"
       ],
       [
-        20227,
-        20267,
+        20397,
+        20437,
         "kits/SpaceWx-Bench-Models.zip"
       ],
       [
-        20156,
-        20196,
+        20326,
+        20366,
         "kits/SpaceWx-Bench-Linked.zip"
       ],
       [
-        20081,
-        20125,
+        20251,
+        20295,
         "kits/SpaceWx-Bench-Lead-Audit.zip"
       ],
       [
-        20007,
-        20046,
+        20177,
+        20216,
         "kits/SpaceWx-Bench-Joint.zip"
       ],
       [
-        19933,
-        19977,
+        20103,
+        20147,
         "kits/SpaceWx-Bench-Inspection.zip"
       ],
       [
-        19854,
-        19898,
+        20024,
+        20068,
         "kits/SpaceWx-Bench-Increments.zip"
       ],
       [
-        19777,
-        19819,
+        19947,
+        19989,
         "kits/SpaceWx-Bench-Horizons.zip"
       ],
       [
-        19701,
-        19744,
+        19871,
+        19914,
         "kits/SpaceWx-Bench-Fractions.zip"
       ],
       [
-        19624,
-        19667,
+        19794,
+        19837,
         "kits/SpaceWx-Bench-Direction.zip"
       ],
       [
-        19555,
-        19590,
+        19725,
+        19760,
         "kits/SpaceWx-Bench-Decisions.zip"
       ],
       [
-        19478,
-        19521,
+        19648,
+        19691,
         "kits/SpaceWx-Bench-Deadlines.zip"
       ],
       [
-        19399,
-        19444,
+        19569,
+        19614,
         "kits/SpaceWx-Bench-Conditional.zip"
       ],
       [
-        19324,
-        19363,
+        19494,
+        19533,
         "kits/SpaceWx-Bench-Audit.zip"
       ],
       [
-        19254,
-        19294,
+        19424,
+        19464,
         "kits/SpaceWx-Bench-Alerts.zip"
       ],
       [
-        19183,
-        19223,
+        19353,
+        19393,
         "kits/SpaceWx-Bench-Action.zip"
       ],
       [
-        19112,
-        19152,
+        19282,
+        19322,
         "kits/SpaceWx-Bench-Access.zip"
       ],
       [
-        18847,
-        18891,
+        19017,
+        19061,
         "reproduce/CALENDAR.md"
       ],
       [
-        18663,
-        18689,
+        18833,
+        18859,
         "kits/calendar-input.zip"
       ],
       [
-        18588,
-        18621,
+        18758,
+        18791,
         "experiments/decisions/START.md"
       ],
       [
-        18201,
-        18244,
+        18371,
+        18414,
         "kits/SpaceWx-Bench-Fractions.zip"
       ],
       [
-        18141,
-        18182,
+        18311,
+        18352,
         "scoring/SCORING.md"
       ],
       [
-        17980,
-        18022,
+        18150,
+        18192,
         "kits/SpaceWx-Bench-Horizons.zip"
       ],
       [
-        17930,
-        17963,
+        18100,
+        18133,
         "kits/SpaceWx-Bench-Records.zip"
       ],
       [
-        17882,
-        17913,
+        18052,
+        18083,
         "experiments/access/README.md"
       ],
       [
-        17740,
-        17780,
+        17910,
+        17950,
         "kits/SpaceWx-Bench-Access.zip"
       ],
       [
-        17512,
-        17552,
+        17682,
+        17722,
         "kits/SpaceWx-Bench-Models.zip"
       ],
       [
-        17384,
-        17416,
+        17554,
+        17586,
         "experiments/alerts/METHODS.md"
       ],
       [
-        17323,
-        17363,
+        17493,
+        17533,
         "kits/SpaceWx-Bench-Alerts.zip"
       ],
       [
-        17156,
-        17190,
+        17326,
+        17360,
         "experiments/decisions/README.md"
       ],
       [
-        17067,
-        17102,
+        17237,
+        17272,
         "kits/SpaceWx-Bench-Decisions.zip"
       ],
       [
-        16840,
-        16871,
+        17010,
+        17041,
         "experiments/linked/README.md"
       ],
       [
-        16742,
-        16773,
+        16912,
+        16943,
         "analysis/tradeoffs/README.md"
       ],
       [
-        16687,
-        16722,
+        16857,
+        16892,
         "experiments/thresholds/README.md"
       ],
       [
-        16603,
-        16654,
+        16773,
+        16824,
         "examples/kp-client/README.md"
       ],
       [
-        16485,
-        16515,
+        16655,
+        16685,
         "experiments/linked/TRAIN.md"
       ],
       [
-        16354,
-        16393,
+        16524,
+        16563,
         "experiments/onsets/summary/bands.csv"
       ],
       [
-        16288,
-        16326,
+        16458,
+        16496,
         "experiments/linked/RESULT-CHECKSUMS"
       ],
       [
-        16177,
-        16200,
+        16347,
+        16370,
         "paper/platforms.json"
       ],
       [
-        15569,
-        15609,
+        15739,
+        15779,
         "kits/SpaceWx-Bench-Linked.zip"
       ],
       [
-        14821,
-        14854,
+        14991,
+        15024,
         "experiments/episodes/README.md"
       ],
       [
-        14509,
-        14551,
+        14679,
+        14721,
         "kits/SpaceWx-Bench-Episodes.zip"
       ],
       [
-        14414,
-        14446,
+        14584,
+        14616,
         "experiments/episodes/GUIDE.md"
       ],
       [
-        14361,
-        14394,
+        14531,
+        14564,
         "kits/Forecast-Runs.zip"
       ],
       [
-        12564,
-        12605,
+        12734,
+        12775,
         "experiments/stressnet/orders/README.md"
       ],
       [
-        12416,
-        12450,
+        12586,
+        12620,
         "experiments/stressnet/README.md"
       ],
       [
-        12291,
-        12335,
+        12461,
+        12505,
         "experiments/stressnet/results/summary.csv"
       ],
       [
-        12138,
-        12169,
+        12308,
+        12339,
         "experiments/neural/README.md"
       ],
       [
-        12040,
-        12054,
+        12210,
+        12224,
         "docs/LEADERBOARD.md"
       ],
       [
-        12015,
-        12026,
+        12185,
+        12196,
         "docs/DATASETS.md"
       ],
       [
-        11869,
-        11908,
+        12039,
+        12078,
         "experiments/pairs/results/ranges.csv"
       ],
       [
-        11750,
-        11781,
+        11920,
+        11951,
         "experiments/checks/README.md"
       ],
       [
-        11623,
-        11653,
+        11793,
+        11823,
         "experiments/pairs/README.md"
       ],
       [
-        10913,
-        10935,
+        11083,
+        11105,
         "paper/Protocols.pdf"
       ],
       [
-        10533,
-        10575,
+        10703,
+        10745,
         "experiments/choice/results/platform.csv"
       ],
       [
-        10467,
-        10509,
+        10637,
+        10679,
         "experiments/development/ridge/README.md"
       ],
       [
-        10390,
-        10442,
+        10560,
+        10612,
         "experiments/choice/README.md#regenerate-the-study"
       ],
       [
-        8380,
-        8407,
+        8550,
+        8577,
         "paper/explorer/README.md"
       ],
       [
-        8017,
-        8075,
+        8187,
+        8245,
         "experiments/choice/README.md#add-one-service-with-a-csv"
       ],
       [
-        7512,
-        7586,
+        7682,
+        7756,
         "experiments/boundary/README.md#rebuild-the-cross-model-and-update-study"
       ],
       [
-        7232,
-        7268,
+        7402,
+        7438,
         "experiments/boundary/results.json"
       ],
       [
-        7161,
-        7194,
+        7331,
+        7364,
         "experiments/boundary/README.md"
       ],
       [
-        6764,
-        6822,
+        6934,
+        6992,
         "experiments/choice/README.md#add-one-service-with-a-csv"
       ],
       [
-        5956,
-        5994,
+        6126,
+        6164,
         "paper/README.md#locate-the-evidence"
       ],
       [
-        5880,
-        5893,
+        6050,
+        6063,
         "SOURCES.md"
       ],
       [
-        5813,
-        5860,
+        5983,
+        6030,
         "examples/tests/README.md"
       ],
       [
-        5762,
-        5786,
+        5932,
+        5956,
         "experiments/README.md"
       ],
       [
-        5700,
-        5743,
+        5870,
+        5913,
         "paper/SpaceWx-Bench-KDD-2027-preview.pdf"
       ],
       [
-        5535,
-        5564,
+        5705,
+        5734,
         "experiments/fair/README.md"
       ],
       [
-        5450,
-        5479,
+        5620,
+        5649,
         "experiments/cost/README.md"
       ],
       [
-        5335,
-        5377,
+        5505,
+        5547,
         "experiments/certify/tables/overview.csv"
       ],
       [
-        5154,
-        5187,
+        5324,
+        5357,
         "experiments/certify/RESULTS.md"
       ],
       [
-        5078,
-        5128,
+        5248,
+        5298,
         "experiments/certify/README.md#reference-results"
       ],
       [
-        4841,
-        4880,
+        5011,
+        5050,
         "experiments/certify/shared/gates.csv"
       ],
       [
-        4772,
-        4811,
+        4942,
+        4981,
         "experiments/certify/shared/README.md"
       ],
       [
-        4536,
-        4576,
+        4706,
+        4746,
         "experiments/certify/options/README.md"
       ],
       [
-        4389,
-        4428,
+        4559,
+        4598,
         "experiments/certify/replay/README.md"
       ],
       [
-        4226,
-        4266,
+        4396,
+        4436,
         "experiments/certify/rosters/README.md"
       ],
       [
-        3802,
-        3838,
+        3972,
+        4008,
         "experiments/reliability/README.md"
       ],
       [
-        3234,
-        3266,
+        3404,
+        3436,
         "experiments/unified/README.md"
       ],
       [
-        3153,
-        3191,
+        3323,
+        3361,
         "paper/README.md#locate-the-evidence"
       ],
       [
-        3090,
-        3127,
+        3260,
+        3297,
         "experiments/unified/time/README.md"
       ],
       [
-        2624,
-        2665,
+        2794,
+        2835,
         "experiments/unified/decision/README.md"
       ],
       [
-        2559,
-        2601,
+        2729,
+        2771,
         "experiments/unified/stability/README.md"
       ],
       [
-        2513,
-        2531,
+        2683,
+        2701,
         "paper/README.md"
       ],
       [
-        2447,
-        2485,
+        2617,
+        2655,
         "experiments/unified/scope/README.md"
       ],
       [
-        2392,
-        2400,
+        2562,
+        2570,
         "docs/TASKS.md"
       ],
       [
-        2343,
-        2373,
+        2513,
+        2543,
         "experiments/atlas/README.md"
       ],
       [
-        2300,
-        2318,
+        2470,
+        2488,
         "paper/README.md"
       ],
       [
-        2256,
-        2266,
+        2426,
+        2436,
         "docs/RELEASE.md"
       ],
       [
-        2200,
-        2229,
+        2370,
+        2399,
         "examples/walkthrough.ipynb"
       ],
       [
-        2168,
-        2184,
+        2338,
+        2354,
         "START-HERE.md"
       ],
       [
-        2131,
-        2147,
+        2301,
+        2317,
         "START-HERE.md"
       ],
       [
-        2072,
-        2105,
+        2242,
+        2275,
         "experiments/findings/README.md"
       ],
       [
-        2019,
-        2039,
+        2189,
+        2209,
         "docs/reports/Explore.html"
       ],
       [
-        1951,
-        1987,
+        2121,
+        2157,
         "experiments/comparisons/README.md"
       ],
       [
-        1871,
-        1916,
+        2041,
+        2086,
         "experiments/comparisons/external/README.md"
       ],
       [
-        1748,
-        1793,
+        1918,
+        1963,
         "experiments/comparisons/external/README.md"
       ],
       [
-        1534,
-        1555,
+        1704,
+        1725,
         "docs/reports/Evidence.html"
       ],
       [
-        1423,
-        1462,
+        1593,
+        1632,
         "experiments/forecast-audit/README.md"
       ],
       [
-        1260,
-        1269,
+        1430,
+        1439,
         "docs/ACCESS.md"
       ],
       [
-        890,
-        911,
+        1060,
+        1081,
         "analysis/README.md"
       ],
       [
-        800,
-        829,
+        970,
+        999,
         "analysis/history/README.md"
       ],
       [
-        747,
-        756,
+        917,
+        926,
         "docs/REPLAY.md"
       ],
       [
-        596,
-        634,
+        766,
+        804,
         "paper/README.md#locate-the-evidence"
       ],
       [
-        544,
-        560,
+        714,
+        730,
         "START-HERE.md"
       ],
       [
-        442,
-        458,
+        612,
+        628,
         "START-HERE.md"
       ],
       [
-        342,
-        389,
+        512,
+        559,
         "experiments/README.md#run-a-supporting-study"
       ],
       [
-        229,
-        264,
+        399,
+        434,
         "docs/TASKS.md#commands-and-compatibility"
       ]
     ],
-    "sha256": "766cdbeb82f609a869e8b4cc1d37e1eaebc2618f9fe0162dfa207ce0660567a4"
+    "sha256": "69ead76fca40be4f0767ad80400b6b968e13ece6ab2eee5c07e3ed0bfdcffc03"
   },
   "SOURCES.md": {
     "edits": [
       [
-        11052,
-        11092,
+        11241,
+        11281,
         "reproduce/STUDIES.md"
       ],
       [
-        10797,
-        10860,
+        10986,
+        11049,
         "reproduce/VERIFY.md#if-an-annual-file-grows"
       ],
       [
-        1164,
-        1201,
+        1353,
+        1390,
         "scoring/RIGHTS.md"
       ]
     ],
-    "sha256": "c1210a25a7b23f05fa6c168a46eb8bfbc5208330575403a1d53a6516b7fde843"
+    "sha256": "424e353e3ef1094ebbc7215594ddd6eeba72b9d963f477303a83c88854f19716"
   },
   "START.md": {
     "edits": [
@@ -2302,32 +2302,32 @@
   "docs/ACCESS.md": {
     "edits": [
       [
-        10630,
-        10670,
+        10800,
+        10840,
         "../scoring/RIGHTS.md"
       ],
       [
-        9032,
-        9040,
+        9202,
+        9210,
         "../START.md"
       ],
       [
-        3269,
-        3329,
+        3439,
+        3499,
         "../companions/horizons-vectors/README.md"
       ]
     ],
-    "sha256": "9f72d0c41acdc096403ba56d816d9e954cf8afe48a6f74f8c37ec8ee0a6f9084"
+    "sha256": "41584615b4c1446762c999592b83d8e754d06fa334cba0b52e317a2d8c424993"
   },
   "docs/DATA_CARD.md": {
     "edits": [
       [
-        2822,
-        2882,
+        3374,
+        3434,
         "../companions/horizons-vectors/README.md"
       ]
     ],
-    "sha256": "9a7168bfadec7db5d6ddbab643b6fa389103f13b74f19c56b1461e7fa08129a5"
+    "sha256": "46f9b62b39abaa67efa92ad1f8915061370c311f8eed32b22f569f20cbb9ce8f"
   },
   "docs/EXPERIMENTS.md": {
     "edits": [
@@ -2417,22 +2417,22 @@
   "docs/README.md": {
     "edits": [
       [
-        2239,
-        2270,
+        2409,
+        2440,
         "../REPRODUCE.md#portable-workspace"
       ],
       [
-        2166,
-        2178,
+        2336,
+        2348,
         "../REPRODUCE.md"
       ],
       [
-        2056,
-        2064,
+        2226,
+        2234,
         "../START.md"
       ]
     ],
-    "sha256": "6229fc78fa353f6b6d247a9ea481d1f3fa99744a05786a44e12bc110bf7ee82e"
+    "sha256": "fb1c70ba2ae57113c0617619790b17dcc2a5664444c0b652550d3f8d0820e089"
   },
   "experiments/development/fetch.py": {
     "edits": [
@@ -2457,12 +2457,12 @@
   "kits/README.md": {
     "edits": [
       [
-        1210,
-        1230,
+        1531,
+        1551,
         "../REPRODUCE.md"
       ]
     ],
-    "sha256": "979dea0ff120774c22f0c284451012c449d024d1e5461325065bf5e4488f8230"
+    "sha256": "3e2989346cb05b6151957b257e578021cbd31c08ec2bda063256f84dd671f12a"
   },
   "start.py": {
     "edits": [
@@ -2477,8 +2477,8 @@
   "wxbench.py": {
     "edits": [
       [
-        26480,
-        26500,
+        26283,
+        26303,
         ""
       ],
       [
@@ -2492,6 +2492,6 @@
         ""
       ]
     ],
-    "sha256": "3a5b25b537f7feb9c948110712e75a642923bd6ba98a7458e88a2c5dc10ff3c2"
+    "sha256": "799fca812d7733e5713298198822bdc4798b3c79ffb6cf7d688968b24c90c3e3"
   }
 }

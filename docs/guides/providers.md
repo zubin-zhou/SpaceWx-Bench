@@ -34,8 +34,8 @@ Open **../proxy/verified.json**. Check that **feed** is **proxy**, then look und
 
 | Service key | Storms warned | False hours |
 |---|---:|---:|
-| Bulletin | 29 | 1,077 |
-| History | 30 | 894 |
+| Bulletin | 29 | 1,080 |
+| History | 30 | 897 |
 | User | 32 | 1,359 |
 
 Use **coverage** for saved forecasts and **trial** to fit and replay the proxy services. See the [outage protocol](../../docs/PROTOCOL.md#what-makes-two-lost-files-consecutive) for the scheduled slots, archive gaps and independent count check.

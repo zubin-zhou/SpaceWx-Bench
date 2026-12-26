@@ -248,7 +248,7 @@ class BenchTest(unittest.TestCase):
         fit = read_rows(self.root / "fit/run/primary.csv")[0]
         replay = read_rows(self.root / "scored/primary.csv")[0]
         self.assertEqual(int(fit["verified"]), 4840)
-        self.assertAlmostEqual(float(fit["score"]), 0.0444398772263, places=9)
+        self.assertAlmostEqual(float(fit["score"]), 0.04443270806688, places=9)
         self.assertAlmostEqual(float(replay["score"]), float(fit["score"]), places=10)
         self.cli("run", "--out", "fit", ok=False)
         lines = (self.root / path).read_bytes().splitlines(keepends=True)

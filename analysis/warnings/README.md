@@ -8,8 +8,8 @@ Choose **one** input source. Use Python 3.11 from the extracted starter or repos
 
 | Input | Command | Reference → example (storms / false hours) |
 |---|---|---|
-| Retrospective OMNI, included with NumPy 2.2.6 installed | python wxbench.py trial --omni --out ../demo | Bulletin 22 / 846 → 23 / 894 |
-| Historical proxy, [108 registered files](../history/REBUILD.md) in ../inputs | python wxbench.py trial --source ../inputs --out ../proxy | History 30 / 894 → 32 / 1359 |
+| Retrospective OMNI, included with NumPy 2.2.6 installed | python wxbench.py trial --omni --out ../demo | Bulletin 22 / 837 → 22 / 834 |
+| Historical proxy, [108 registered files](../history/REBUILD.md) in ../inputs | python wxbench.py trial --source ../inputs --out ../proxy | History 30 / 897 → 30 / 1263 |
 
 For the proxy run, install **python -m pip install -r docs/requirements/proxy.txt** in the checkout or **python -m pip install -r requirements-proxy.txt** in the extracted starter. A missing or revised input stops the run. For a new model, reuse the prepared inputs with **python wxbench.py trial --study ../proxy/study --model my_model.py --out ../mine**. Use only trusted model files.
 
@@ -25,7 +25,7 @@ python wxbench.py matched --omni --model analysis/warnings/example.py --out ../d
 python wxbench.py matched --omni --csv ../demo/options.csv --out ../again --stress
 ~~~
 
-The first run gives Bulletin 22 hits and 846 false hours. Probability has 21 hits and 744 hours. The default predictor reproduces Probability. The example gives 23 hits and 894 hours, illustrating why both quantities matter. The CSV command repeats the example with the same IDs. To prepare a blank submission use **python wxbench.py matched --omni --template --out ../blank_omni**. The first column of the model input is omni_p. Choose Bulletin or Probability as the comparator with --against.
+The first run gives Bulletin 22 hits and 837 false hours. Probability has 21 hits and 756 hours. The default predictor reproduces Probability. The example gives 22 hits and 834 hours, illustrating why both quantities matter. The CSV command repeats the example with the same IDs. To prepare a blank submission use **python wxbench.py matched --omni --template --out ../blank_omni**. The first column of the model input is omni_p. Choose Bulletin or Probability as the comparator with --against.
 
 The **historical proxy** uses different measurements, derived features, fallbacks and cutoffs. Reproduce its published outcomes offline below. To fit your own model against its four references, [prepare the original inputs](#prepare-private-inputs-once). The ID sets for the two feeds are disjoint. Keep results on different feeds separate.
 
@@ -81,10 +81,10 @@ The runner rebuilds only the required ridge and fallback fits. It checks all fou
 
 | Service | Events out of 104 | False hours | Hits at 48 h | Brier |
 |---|---:|---:|---:|---:|
-| Bulletin | 29 | 1,077 | 14 | 0.044680 |
-| Probability | 25 | 1,035 | 11 | 0.044692 |
-| History | 30 | 894 | 12 | 0.045122 |
-| Both | 30 | 894 | 12 | 0.045121 |
+| Bulletin | 29 | 1,080 | 14 | 0.044680 |
+| Probability | 24 | 1,095 | 10 | 0.044691 |
+| History | 30 | 897 | 12 | 0.045122 |
+| Both | 30 | 897 | 12 | 0.045122 |
 
 ## Rebuild the delay and allowance records
 
@@ -123,4 +123,4 @@ The 29,868 IDs include validation and test alternatives. At each deadline the ru
 
 Read scores.csv, thresholds.csv and events.csv together. **changes.csv** shows both notice times on intact dates and under one common file list attaining the minimum event difference. Group by year, left, right and runs. Summing outage gives the corresponding annual minimum in endpoints.csv. In endpoints.csv the difference is right minus left. Files name one shared outage attaining the specified extreme. The solver replays each list against both services. Sum annual endpoints for the same metric and side. Add --stress to compare two runs, four runs and unrestricted runs under the same file budget. Keep manifest.json with your local predictions. Record any use of test outcomes.
 
-The annual measurement classifier uses retrospective OMNI2 Kp up to 4 December of the preceding year. In 2026 this includes past 2025 targets. The common logistic fallback is fitted with 2023 labels and applied to the annual probabilities. The four ridge fits and the 2024 alert calibration stay fixed. The archive establishes target times and version identities, but it cannot verify delivery of all those OMNI editions by historical issue time. Treat this as a historical replay. See the [attribution notes](../../SOURCES.md).
+Both test windows use the risk classifier trained through 4 December 2024 at 18:00 UTC. The common logistic fallback is fitted with 2023 labels and applied to the frozen probabilities. The four ridge fits and the 2024 alert calibration stay fixed. The archive establishes target times and version identities, but it cannot verify delivery of all those OMNI editions by historical issue time. Treat this as a historical replay. See the [attribution notes](../../SOURCES.md).

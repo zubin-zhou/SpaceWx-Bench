@@ -39,7 +39,7 @@ if __name__=='__main__':
     p.add_argument('--out',type=Path)
     a=p.parse_args()
     try:
-        records=evaluate(a.scores,read(Path(__file__).resolve().parent/'results/panels.csv'))
+        records=evaluate(a.scores,read(Path(__file__).resolve().parent/'../frozen/panels.csv'))
         stream=a.out.open('x',encoding='utf-8',newline='') if a.out else sys.stdout
         writer=csv.DictWriter(stream,fieldnames=list(records[0]),lineterminator='\n')
         writer.writeheader();writer.writerows(records)

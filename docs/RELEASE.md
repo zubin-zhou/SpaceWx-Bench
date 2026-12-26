@@ -1,5 +1,7 @@
 # Reproduce and cite a result
 
+**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
+
 [First run](../START-HERE.md) · [Provider inputs](ACCESS.md) · [Data card](DATA_CARD.md) · [Source terms](../SOURCES.md)
 
 ## Verify the files before scoring
@@ -12,9 +14,9 @@
 
 Use Python 3.11. Add `--json` to a doctor command for the full list of unmet prerequisites. If an input differs, preserve the registered digest. Recover the exact edition from an authorized source, or label the evaluation as using another version.
 
-**Edition 2026.12.26.1.** The current CLI follows the paper numbering. Check the [mapping](TASKS.md#commands-and-compatibility) before comparing with earlier results. Match the starter edition to the version in [CITATION.cff](../CITATION.cff). Use the starter linked in that PDF. For an exact copy, compare the ZIP SHA-256 with the entry for **kits/SpaceWx-Bench-Start.zip** in **experiments/support/SHA256SUMS** in the linked checkout. An extracted starter also has its own SHA256SUMS. Keep the ZIP alongside your receipts.
+**Edition 2026.12.26.2.** The current CLI follows the paper numbering. Check the [mapping](TASKS.md#commands-and-compatibility) before comparing with earlier results. Match the starter edition to the version in [CITATION.cff](../CITATION.cff). Use the starter linked in that PDF. For an exact copy, compare the ZIP SHA-256 with the entry for **kits/SpaceWx-Bench-Start.zip** in **experiments/support/SHA256SUMS** in the linked checkout. An extracted starter also has its own SHA256SUMS. Keep the ZIP alongside your receipts.
 
-Run **python wxbench.py paper** from the root. Look for D3 DLinear 97.739 km/s (rounded), 264 of 585 open comparisons and 21 shared LSTM events. With NumPy 2.2.6, **python wxbench.py paper --resample** also reconstructs the 24-hour storm grouping in Table 6C. For the one-fit example, see [D7 to R1](../START-HERE.md#3-bring-a-predictor).
+Run **python wxbench.py paper** to check the proxy event totals and bounds. With NumPy 2.2.6, add **--resample --out ../results** to reproduce the paired tests and storm replay.
 
 ## Report a comparison
 

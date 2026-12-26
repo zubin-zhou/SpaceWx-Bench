@@ -53,7 +53,7 @@ def report_primary(folder):
     spec=importlib.util.spec_from_file_location('primary_scores',here/'primary.py')
     api=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(api)
-    records=api.evaluate(folder/'scores.csv',api.read(here/'results/panels.csv'))
+    records=api.evaluate(folder/'scores.csv',api.read(here/'../frozen/panels.csv'))
     with (folder/'primary.csv').open('x',encoding='utf-8',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator='\n')
         w.writeheader();w.writerows(records)

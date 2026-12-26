@@ -1,4 +1,4 @@
-"""Score a predictor with equal validation use on Table 5 OMNI or proxy inputs."""
+"""Score a predictor with equal validation use on V12 Frozen matched replay OMNI or proxy inputs."""
 
 import argparse
 import hashlib
@@ -318,7 +318,7 @@ def main():
     else:
         source_hash = sha(a.archive or a.study / "hourly.npz")
     meta = {
-        "protocol": "Table 5 " + feed,
+        "protocol": "V12 Frozen matched replay " + feed,
         "source_sha256": source_hash,
         "features": train.columns,
         "numpy": np.__version__,
@@ -364,39 +364,19 @@ def main():
     scores, limits, events, endpoints = evaluate(
         z, panels, options, budgets, a.against, z["fallback"]
     )
+    from frozen import rows as reference
     if not a.omni:
-        stored = {(r["model"], r["onset"]): int(r["notice_h"]) for r in read_csv(DEC / "storms.csv")}
-        require(
-            stored
-            == {
-                (r["model"].lower(), r["onset"]): int(r["notice_h"])
-                for r in events
-                if r["model"] != "User"
-            },
-            "Archived event notices changed",
-        )
-    # The reference arms and their joint false-target usage must match the released evidence.
-    expected = {
-        (r["model"], r["year"]): r
-        for r in read_csv(DEC / "policies.csv")
-        if r["policy"] == "equal" and r["cap"] == "5"
-    }
+        stored = {(r["model"], r["onset"]): int(r["notice_h"]) for r in reference("events.csv")}
+        require(stored == {(r["model"], r["onset"]): int(r["notice_h"])
+                           for r in events if r["model"] != "User"}, "Frozen event notices changed")
+    table = "checks/omni_fixed.csv" if a.omni else "policy.csv"
+    expected = {(r["model"], r["year"]): r for r in reference(table)}
     for r in scores:
         if r["model"] in names:
-            ref = expected[names[r["model"]], r["year"]]
-            require(
-                all(
-                    r[col] == int(ref[k])
-                    for col, k in [
-                        ("H", "hits"),
-                        ("F", "false_h"),
-                        ("H48", "actual48"),
-                        ("U48", "U48"),
-                    ]
-                )
-                and abs(r["brier"] - float(ref["brier"])) < 1e-10,
-                "Reference scores changed",
-            )
+            ref = expected[r["model"], r["year"]]
+            require(all(r[k] == int(ref[k]) for k in ("H", "F", "H48", "U48"))
+                    and abs(r["brier"] - float(ref["brier"])) < 1e-10,
+                    "Frozen reference scores changed")
     a.out.mkdir(parents=True)
     bridge.save_options(a.out / "options.csv", rows, opt)
     meta.update(predictions_sha256=sha(a.out / "options.csv"), stress=a.stress)

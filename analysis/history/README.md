@@ -1,5 +1,7 @@
 # From 24-hour probabilities to timely storm warnings
 
+**Scope.** These study-specific records include annual-update controls. Use the [V12 Frozen guide](../../docs/FROZEN.md) for current D7/R1 scores and paired comparisons.
+
 This study uses strict thresholds under a joint ceiling. For the matched validation comparison, see [the primary replay](../decisions/README.md).
 
 ## Reconstruct the 104 storm warnings
