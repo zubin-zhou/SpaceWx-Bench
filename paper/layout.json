@@ -1,5 +1,5 @@
 {
-  "pdf_sha256": "b9864a1ab61b3fcc2a9cc1440c6551bb23aa0ac9dd7ea0226b828cf494f5da2e",
+  "pdf_sha256": "d707dfc2f4981308405000cc8bf42f079e8fc1acbd58dbe69a3130fcc47963df",
   "pages": 20,
   "references_page": 9,
   "appendix_page": 10,
@@ -23,7 +23,7 @@
     "2A": 3,
     "2B": 3
   },
-  "references": 54,
+  "references": 55,
   "embedded_font_check_count": 39,
   "command_pages": [
     16,

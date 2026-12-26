@@ -74,7 +74,7 @@ def inspect(path, log=None):
             else:
                 need(all((k<=9)==(n<=8) for k,n in found), "table section")
         references = re.findall(r'(?m)^\[(\d+)\]', pages[8] if len(pages)>8 else '')
-        need(list(map(int,references)) == list(range(1,55)), "bibliography")
+        need(list(map(int,references)) == list(range(1,56)), "bibliography")
         extra = [(k,i+1) for i,t in enumerate(pages) for k in re.findall(r'(?m)^Table (S[123]):',t)]
         need(sorted(extra)==[("S1",20),("S2",11),("S3",19)], "supplementary tables")
         compact=normalized(whole).replace('−','-').replace(' ','')
