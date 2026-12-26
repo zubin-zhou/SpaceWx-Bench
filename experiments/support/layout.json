@@ -597,7 +597,7 @@
         "docs/TASKS.md#commands-and-compatibility"
       ]
     ],
-    "sha256": "69ead76fca40be4f0767ad80400b6b968e13ece6ab2eee5c07e3ed0bfdcffc03"
+    "sha256": "0e759bb3d1aa7563b81cddd5119c76b01803fc79bac91c79f2608398b3f32a1d"
   },
   "SOURCES.md": {
     "edits": [
@@ -617,7 +617,7 @@
         "scoring/RIGHTS.md"
       ]
     ],
-    "sha256": "424e353e3ef1094ebbc7215594ddd6eeba72b9d963f477303a83c88854f19716"
+    "sha256": "3d03b643ac0445f336b885db3a70866ce3b7c07131f185a00fd8053523068a6f"
   },
   "START.md": {
     "edits": [
@@ -2327,7 +2327,7 @@
         "../companions/horizons-vectors/README.md"
       ]
     ],
-    "sha256": "46f9b62b39abaa67efa92ad1f8915061370c311f8eed32b22f569f20cbb9ce8f"
+    "sha256": "51b056c4945f1d7fab54c87ea85176b7b4c3654355cf87dc4f7a1fd88bfcafff"
   },
   "docs/EXPERIMENTS.md": {
     "edits": [
@@ -2492,6 +2492,6 @@
         ""
       ]
     ],
-    "sha256": "799fca812d7733e5713298198822bdc4798b3c79ffb6cf7d688968b24c90c3e3"
+    "sha256": "2b02a4723288c08f979f7f045d158677b08dec05b280b3574f1061602bec9992"
   }
 }
