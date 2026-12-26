@@ -1,8 +1,22 @@
 # SpaceWx-Bench
 
-[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
+[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
 
-[Forecast and storm replay](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Frozen.zip) · [SUVI and LASCO C2](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) · [Reproduction guide](docs/FROZEN.md)
+**First visit?** Extract Quickstart ZIP and open a terminal beside Quickstart.ipynb. With Python 3.11 or 3.12 and pip, run
+
+~~~sh
+python start.py
+~~~
+
+This installs NumPy locally if needed, prepares four datasets and trains a small model. Expect **4,840 verified forecasts** and **0.044863 Brier loss**. No GPU or provider download is needed. Open [the notebook](quickstart/Quickstart.ipynb) to change the model, or use the loader in the same folder.
+
+~~~python
+from spacewx_data import load_dataset
+d = load_dataset("D7")
+print(d.train.x.shape)  # (5816, 3)
+~~~
+
+[All seven tasks, image downloads and data access](quickstart/README.md) · [Reproduce the paper](docs/FROZEN.md)
 
 SpaceWx-Bench tests how well models forecast space weather and how those forecasts translate into warnings. It connects **seven forecasting tasks** to **three decision replays** using spacecraft observations, solar images and operational bulletins.
 
@@ -10,9 +24,9 @@ Models answer the same scheduled requests, including those with missing inputs. 
 
 The SUVI track evaluates solar image contributions to radio flux and flare forecasts. LASCO C2 is a separate historical storm diagnostic. The D2 and R1 measurement histories use archived Dst. Observation cutoffs do not establish real-time receipt.
 
-## Try it in one command
+## Check published storm counts without installing packages
 
-Extract the Starter ZIP linked above. Open a terminal in the folder containing `wxbench.py`. The same command works from a full checkout. Use Python 3.11. No extra packages, GPU or network access are needed after download.
+Extract the [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) inside the Quickstart kits folder. Open a terminal in the folder containing `wxbench.py`. The same command works from a full checkout. Use Python 3.11. No extra packages, GPU or network access are needed after download.
 
 ```sh
 python wxbench.py coverage

@@ -1,0 +1,7 @@
+data/
+full/
+.packages/
+observations/
+*.zip*
+.ipynb_checkpoints/
+__pycache__/
