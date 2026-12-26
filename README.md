@@ -18,6 +18,11 @@ d = load_dataset("D7")
 print(d.train.x.shape)  # (5816, 3)
 ~~~
 
+**Data rights.** MIT covers project code only. Keep provider notices with all copies, including nested archives. GFZ Kp is CC BY 4.0. The full build fetches 17 OMNI2 files separately. Kyoto Dst excludes commercial use.
+
+* **Belgian forecasts.** Historical Records tables B01 and B13 (also nested in Quickstart and Offline) contain parsed values from [SIDC, RWC Belgium, Royal Observatory of Belgium](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/). Under the [ROB policy](https://www.astro.oma.be/common/internet/en/data-policy-en.pdf), use these data only for private, educational or scientific purposes. Include the project name and source URL on every copy and publication. Commercial use requires prior express written consent from the Director General of ROB.
+* **Solar Orbiter.** Inputs and Offline include six unchanged [NASA SPDF COHO hourly files](https://omniweb.gsfc.nasa.gov/coho/form/solo.html) (2020–2025). Credit the ESA/NASA Solar Orbiter mission, SWA/PAS and MAG teams, NASA SPDF and HelioWeb. [SPDF policy](https://spdf.gsfc.nasa.gov/data_use_policy.html) has exceptions. ESA’s SWA archive entry (10.5270/esa-ahypgn6) lists [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/). Preserve these credits and use the merged files for noncommercial research unless further rights are confirmed. We make no blanket CC0 claim.
+
 **Need all seven tasks?** Read the [source terms](SOURCES.md), then run `python start.py --all`. To download and verify inputs without training, use `python start.py --check-inputs`. Quickstart fetches one [Inputs ZIP](docs/INPUTS.md) from GitHub (58.8 MB) and up to 17 OMNI2 files from NASA (48.2 MB). No manual file selection. Keep the observations folder private.
 
 [Download offline D3 and R1 refits](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) · [All seven tasks, image downloads and data access](quickstart/README.md) · [Reproduce the paper](docs/FROZEN.md)
