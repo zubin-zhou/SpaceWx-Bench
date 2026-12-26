@@ -12,7 +12,7 @@ Start in the extracted starter or the full checkout. For D4–D7 use Python 3.11
 python analysis/primary/try_forecast.py --out trial
 ~~~
 
-Open **trial/report/evaluation.md**. The example trains on the earlier Kp outlooks and lead only. It selects a ridge penalty and two alert cutoffs on validation, then writes predictions for both test leads. Expect 4,840 verified primary targets and 4,824 targets with both leads. The example's 24-hour Brier loss is about 0.0444162. The default ridge reference includes a measurement-derived probability and scores 0.0444399. The small positive gain describes a change in inputs. A claim about architecture requires matching the input set as well.
+Open **trial/report/evaluation.md**. The example trains on the earlier Kp outlooks and lead only. It selects a ridge penalty and two alert cutoffs on validation, then writes predictions for both test leads. Expect 4,840 verified primary targets and 4,824 targets with both leads. The example's 24-hour Brier loss is about 0.0444162. The default ridge reference includes a measurement-derived probability and scores 0.0444327. The small positive gain describes a change in inputs. A claim about architecture requires matching the input set as well.
 
 For the same fit with older bulletins and missing files, run **python analysis/primary/try_forecast.py --replay --out linked**. Read **linked/overview.html** and [the replay guide](REPLAY.md). The [history study](../analysis/history/README.md) uses separate measurement products and recomputes the fallback and thresholds.
 

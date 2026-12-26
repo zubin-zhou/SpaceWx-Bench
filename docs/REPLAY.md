@@ -12,7 +12,7 @@ Use Python 3.11 and NumPy 2.2.6 from the folder containing wxbench.py. Each outp
 python wxbench.py link --out ../trace
 ~~~
 
-The same ridge fit scores 0.044433 at 24 hours and reaches 21 storms at 744 false hours on retrospective OMNI. Open **../trace/summary.json** for both scores and **../trace/calls_by_path.csv** for the 16 excluded targets and 630 fallbacks. Add **--model analysis/warnings/example.py** with a new output path to test an adapter. The example reaches 22 storms at 834 false hours. For the pair in Table 6 on the historical proxy, run **python wxbench.py coverage**.
+The same ridge fit scores 0.044433 at 24 hours and reaches 21 storms at 756 false hours on retrospective OMNI. Open **../trace/summary.json** for both scores and **../trace/calls_by_path.csv** for the 16 excluded targets and 630 fallbacks. Add **--model analysis/warnings/example.py** with a new output path to test an adapter. The example reaches 22 storms at 834 false hours. For the pair in Table 6 on the historical proxy, run **python wxbench.py coverage**.
 
 ## Choose a comparison
 

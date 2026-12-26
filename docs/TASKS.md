@@ -18,7 +18,7 @@ R1 and R3 share some versions of the same NOAA product. R2 uses a distinct daily
 
 ## Commands and compatibility
 
-Edition 2026.12.26.2 aligns the public commands, adapters and score folders with the paper. For previous results, first check the edition and the forecast target. Do not relabel a file based only on an R number.
+Edition 2026.12.26.3 aligns the public commands, adapters and score folders with the paper. For previous results, first check the edition and the forecast target. Do not relabel a file based only on an R number.
 
 | Target | Current replay | Forecast | Protocol |
 |---|---|---|---|

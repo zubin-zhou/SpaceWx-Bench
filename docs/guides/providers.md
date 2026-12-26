@@ -36,7 +36,7 @@ Open **../proxy/verified.json**. Check that **feed** is **proxy**, then look und
 |---|---:|---:|
 | Bulletin | 29 | 1,080 |
 | History | 30 | 897 |
-| User | 32 | 1,359 |
+| User | 30 | 1,263 |
 
 Use **coverage** for saved forecasts and **trial** to fit and replay the proxy services. See the [outage protocol](../../docs/PROTOCOL.md#what-makes-two-lost-files-consecutive) for the scheduled slots, archive gaps and independent count check.
 

@@ -10,7 +10,7 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 NAME = "SpaceWx-Bench-Start.zip"
-SHA = "57a83bf3fd5f6940f96e5b6f19a426e4ca1ac40d9dbd8c2b13ae46df0300a327"
+SHA = "769e60c37d9e00b787e19098dd8f8ba5292dffc35e75187775da6780af3e3af0"
 
 
 def unpack(folder):

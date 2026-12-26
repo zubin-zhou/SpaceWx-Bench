@@ -78,5 +78,5 @@ python wxbench.py replay --tasks R1 R2 R3 --out ../example-services
 - Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 580 of 1,190 and 263 of 585 distinguishable pairs, respectively.
 - [Reproduce the paper’s figures and tables](paper/README.md).
 
-Edition `2026.12.26.2`. Cite the exact Git commit and the original data providers. The MIT license covers the code. Review the [data terms](SOURCES.md) before sharing observations.
+Edition `2026.12.26.3`. Cite the exact Git commit and the original data providers. The MIT license covers the code. Review the [data terms](SOURCES.md) before sharing observations.
 

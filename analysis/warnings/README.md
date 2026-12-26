@@ -104,7 +104,7 @@ python wxbench.py matched --study ../study --model analysis/warnings/example.py 
 python wxbench.py matched --study ../study --history --out ../with_history
 ~~~
 
-The default ridge uses the measurement probability, forecast Kp in integer thirds and lead in hours. It should recover Probability. With --history it also sees 48 summary columns and should recover Both. To fit History alone, select columns 1 onward with --history. The [example](example.py) uses a smoothed Kp frequency and a fixed blend. It yields 32 hits and 1,359 false hours. It demonstrates the interface and was not selected to improve the score.
+The default ridge uses the measurement probability, forecast Kp in integer thirds and lead in hours. It should recover Probability. With --history it also sees 48 summary columns and should recover Both. To fit History alone, select columns 1 onward with --history. The [example](example.py) uses a smoothed Kp frequency and a fixed blend. It yields 30 hits and 1,263 false hours. It demonstrates the interface and was not selected to improve the score.
 
 Use only trusted model files. Implement candidates("D7") returning a dictionary of training functions. Each receives a partition with x, columns, issue, target, y and weight. Return a function that maps a batch without labels to one finite probability per row. Missing Kp on scheduled calls is NaN. The runner selects by Brier loss on all 5,312 validation calls, then applies the selected predictor to all eligible versions. Use only the current row's available inputs for each prediction. Multiple rows for one target may have different deadlines.
 

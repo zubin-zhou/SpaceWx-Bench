@@ -19,7 +19,7 @@ The first command checks the extracted files. The second should show 29 and 30 s
 
 | Item | Purpose |
 |---|---|
-| [Starter for edition 2026.12.26.2](SpaceWx-Bench-Start.zip) | Verify the download against the SHA-256 below. It includes **link**, **paper --resample** and the offline coverage solver. |
+| [Starter for edition 2026.12.26.3](SpaceWx-Bench-Start.zip) | Verify the download against the SHA-256 below. It includes **link**, **paper --resample** and the offline coverage solver. |
 | [Self-contained ML kit](SpaceWx-Bench-ML.zip) | D7 example, training and local scoring. The verified Starter is inside the ZIP. |
 | [Study packages](studies/) | Standalone analyses named in the [reproduction guide](../docs/REPRODUCE.md). Each has its own inputs and checks. |
 | [Python wheel](spacewx_bench-2026.12.17-py3-none-any.whl) | Install the [spacewx package](../spacewx/README.md) for the module API. The full walkthrough uses the starter. |
@@ -27,7 +27,7 @@ The first command checks the extracted files. The second should show 29 and 30 s
 
 Starter SHA-256 for this checkout
 
-**57a83bf3fd5f6940f96e5b6f19a426e4ca1ac40d9dbd8c2b13ae46df0300a327**
+**769e60c37d9e00b787e19098dd8f8ba5292dffc35e75187775da6780af3e3af0**
 
 Record the Git commit or [file digest](../experiments/support/SHA256SUMS) when sharing results. The [source register](../SOURCES.md) explains data access and redistribution.
 

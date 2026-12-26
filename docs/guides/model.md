@@ -24,15 +24,15 @@ Open **../trace/summary.json**. The first two rows below isolate the change of t
 | Results in summary.json | Calls | Default ridge Brier |
 |---|---:|---:|
 | d7_primary_24h | 4,840 | 0.044433 |
-| d7_paired_24h | 4,824 | 0.044385 |
-| d7_paired_both | 9,648 | 0.044700 |
-| r1_paired_both | 9,648 | 0.044675 |
+| d7_paired_24h | 4,824 | 0.044378 |
+| d7_paired_both | 9,648 | 0.044695 |
+| r1_paired_both | 9,648 | 0.044683 |
 
-Inspect **calls_by_path.csv**. Sixteen 24-hour targets lack a paired lead. Of the remaining calls, 9,018 must agree across the two scorers. The other 630 use the R1 fallback at 48 hours. The default is **Probability on OMNI** in Table 6, with 21 storms and 744 false hours. See **warning/events.csv** for notices and **warning/endpoints.csv** for exact outages. The adapter must give the same probability for an input whether scored alone or with other bulletin editions. The separate CSV test below checks row order.
+Inspect **calls_by_path.csv**. Sixteen 24-hour targets lack a paired lead. Of the remaining calls, 9,018 must agree across the two scorers. The other 630 use the R1 fallback at 48 hours. The default is **Probability on OMNI** in Table 6, with 21 storms and 756 false hours. See **warning/events.csv** for notices and **warning/endpoints.csv** for exact outages. The adapter must give the same probability for an input whether scored alone or with other bulletin editions. The separate CSV test below checks row order.
 
 ## Try your own model
 
-First run the bundled adapter. Expect 23 storms and 894 false hours. Then copy [example.py](../../analysis/warnings/example.py) outside this directory, edit its fitting or prediction function and supply your copy with **--model** and a fresh **--out** path. Only load code you trust.
+First run the bundled adapter. Expect 22 storms and 834 false hours. Then copy [example.py](../../analysis/warnings/example.py) outside this directory, edit its fitting or prediction function and supply your copy with **--model** and a fresh **--out** path. Only load code you trust.
 
 ~~~sh
 python wxbench.py link --model analysis/warnings/example.py --out ../example-trace
