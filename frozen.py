@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 NAME = "SpaceWx-Bench-Frozen"
-SHA = "6b9570db213f9cf7597452466034d433a2f24a4f5e1385ad22980165f5854826"
+SHA = "9cdbc89004e9c0cd592c721a4f6ac1316fea9c461babdaadcd60716981a609c9"
 
 
 @lru_cache(1)

@@ -22,7 +22,7 @@ SpaceWx-Bench tests how well models forecast space weather and how those forecas
 
 Models answer the same scheduled requests, including those with missing inputs. Each request specifies a forecast deadline, a target and which reports were available. You can trace a warning to the report that triggered it or remove the same reports from two services to see whether their ranking changes.
 
-The SUVI track evaluates solar image contributions to radio flux and flare forecasts. LASCO C2 is a separate historical storm diagnostic. The D2 and R1 measurement histories use archived Dst. Observation cutoffs do not establish real-time receipt.
+The SUVI track evaluates solar image contributions to radio flux and flare forecasts. LASCO C2 is a separate historical storm diagnostic. D2 and the primary R1 replay use archived Dst. The [Frozen kit](docs/FROZEN.md) also scores R1 without Dst. Observation cutoffs do not establish real-time receipt.
 
 ## Check published storm counts without installing packages
 

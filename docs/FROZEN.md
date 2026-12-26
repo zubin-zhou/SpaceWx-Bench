@@ -1,6 +1,6 @@
 # V12 Frozen
 
-Both test windows use the upstream risk fit trained before testing. The forecast deadline limits the observation times used in each history. The Kyoto provisional Dst series was processed later. R1 uses archived real-time solar wind in its Proxy arm, with retrospective Dst in both arms. D2 and R1 do not establish real-time availability of every input.
+Both test windows use the upstream risk fit trained before testing. The forecast deadline limits the observation times used in each history. The Kyoto provisional Dst series was processed later. R1 uses archived real-time solar wind in its Proxy arm, with retrospective Dst in both original arms. The additional R1 control removes Dst throughout. D2 and R1 do not establish real-time availability of every input.
 
 ## Choose a starting point
 
@@ -12,6 +12,23 @@ Both test windows use the upstream risk fit trained before testing. The forecast
 | Train a D7 predictor on CPU | SpaceWx-Bench-ML.zip | `python train.py` |
 
 Use a new output folder. Install requirements.txt once for each standalone evaluation. Frozen and ML use Python 3.11. For Images, use Linux and Python 3.10. To refit the five SUVI submissions and recompute outage bounds, install requirements-train.txt and g++ with C++17, then run `python -B run.py --out full --bounds --train`. The inner SUVI archive also accepts custom models. Table 24 and LASCO C2 Table S1 use stored predictions. The C2 comparison is a historical diagnostic. Neither archive includes a raw image archive or raw Kyoto records. See the enclosed sources and terms.
+
+## R1 control without Dst
+
+The default command scores both input sets. Root outputs retain the primary replay with provisional Dst. In r1_no_dst/ read policy.csv (all four services), limits.csv (127 quiet targets per service), events.csv (onsets and notice), paired.csv (exact shared-loss endpoints) and comparison.csv (History minus Bulletin and its change across inputs). The last file is generated at run time using 3,000 paired circular 27-day block resamples within windows. The final contrast subtracts the primary margin from the control margin using identical draws.
+
+Without Dst, Bulletin covers 29 storms at 1,077 false-alarm hours and History covers 26 at 777. The two-run coverage margin ranges from −8 to +3. The primary and control share the same bulletin predictor. Each uses its own refitted fallback, including for Bulletin. Loss bounds describe feasible outages, not sampling intervals. Archived solar wind remains a proxy for receipt at issue time.
+
+### Optional refit from provider files
+
+Run in the Starter or repository root with Python 3.11. For offline scoring use the Frozen ZIP above. To retrain from scratch, point INPUTS at the directory containing the 14 annual OMNI2 files (2011 through 2024) and all 92 SWPC plasma and field gzip files in [the input manifest](../analysis/history/data/input_manifest.csv). The manifest includes URLs, filenames and digests. The script checks decompressed SWPC bytes. Provider revisions can prevent an exact rebuild.
+
+~~~sh
+python -m pip install numpy==2.2.6 pandas==2.3.3 scikit-learn==1.7.2
+python -B analysis/r1_no_dst.py --inputs INPUTS --out wind
+~~~
+
+The refit uses only OMNI2 columns 24, 23, 16 and 8 and the Kp label in column 38 (zero-based). Dst in the provider files is never selected. No separate Kyoto files or primary proxy study are required. The risk model uses 96 wind features, and History uses 42 summaries including wind missingness. Training and validation use historical fits. Both test windows share the fit ending on 4 December 2024. Compare wind/{policy,limits,events,paired}.csv to the corresponding Frozen r1_no_dst records. The four services use the same Kp labels, report editions and deadlines as the primary replay.
 
 ## Expected results
 

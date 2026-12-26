@@ -617,7 +617,7 @@
         "scoring/RIGHTS.md"
       ]
     ],
-    "sha256": "3d03b643ac0445f336b885db3a70866ce3b7c07131f185a00fd8053523068a6f"
+    "sha256": "31aeb908ab5a2049c0a651da7b6aaeb74ec97e552ffe02d2f4c17aa8129dffd4"
   },
   "START.md": {
     "edits": [
@@ -2462,7 +2462,7 @@
         "../REPRODUCE.md"
       ]
     ],
-    "sha256": "2732b2c4ecf1cfbfd8c8125795f0bcd896d325aa2870daac17bd27d607d51dc7"
+    "sha256": "214102efd227e4fb8e68f3d4b29157d2153c1073d449cf522810191faeb530ed"
   },
   "start.py": {
     "edits": [
