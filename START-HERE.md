@@ -38,7 +38,7 @@ For a breakdown by duration, peak Kp and notice on shared storms, run `python an
 |---|---|---|
 | Recompute the two-run bounds (Table 8A) | `python wxbench.py coverage --solve` | On the observed dates the range is −6 to +5 storms. The corresponding utility range is −81 to +429 hours. |
 | Explore validation rules and costs (Figure 5) | `python wxbench.py tradeoff --out ../curve` | Open **../curve/report.html** to compare false hours and coverage. |
-| Score the D7 reference (Table 23) | `python wxbench.py run --tasks D7 --out ../trial` | **../trial/run/primary.csv** reports Brier loss 0.044433 on 4,840 targets at 24 h. |
+| Score the D7 reference (Table 14) | `python wxbench.py run --tasks D7 --out ../trial` | **../trial/run/primary.csv** reports Brier loss 0.044433 on 4,840 targets at 24 h. |
 | Test the R1 model interface on bundled OMNI | `python wxbench.py trial --omni --out ../demo` | **../demo/verified.json** checks model and CSV agreement. The example predicts 22 storms at 834 false hours. |
 
 Use **NumPy 2.2.6** for these four paths. Install it once with `python -m pip install numpy==2.2.6`. Check the exact environment with `python wxbench.py doctor solve` or `python wxbench.py doctor omni`.
@@ -69,7 +69,7 @@ Keep the cache private. For one task or the historical storm comparison, see the
 
 ## Verify the tables
 
-Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 580 of 1,190 and 263 of 585 distinguishable pairs, respectively.
+Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 14 (fixed, 87 entries). The two sets yield 580 of 1,190 and 263 of 585 distinguishable pairs, respectively.
 
 Use **python wxbench.py paper --resample --out ../results** to reconstruct the paired tests and exact proxy outage ranges. Add **--all-pairs** for the OMNI comparisons.
 

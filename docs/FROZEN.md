@@ -1,5 +1,7 @@
 # Reproduce the frozen evaluation
 
+For the two-run [false-alarm endpoints](../paper/table8a/README.md), use the original Frozen ZIP without extracting it.
+
 For Figure 4, the candidate sets in Table 3, magnetic maps and the two product clocks, use the [Physics supplement](PHYSICS.md).
 
 [Choose a download and read the arrays](ML.md) · [Find a paper result](REPLAY-MAP.md)
@@ -31,7 +33,7 @@ After installing dependencies, no provider access is required. To run one task, 
 | Enter a forecast or replay a warning | SpaceWx-Bench-Start.zip | `python wxbench.py doctor` then `python wxbench.py coverage` |
 | Train a D7 predictor on CPU | SpaceWx-Bench-ML.zip | `python train.py` |
 
-Use a new output folder. Install requirements.txt once for each standalone evaluation. Frozen and ML use Python 3.11. For Images, use Linux and Python 3.10. To refit the five SUVI submissions and recompute outage bounds, install requirements-train.txt and g++ with C++17, then run `python -B run.py --out full --bounds --train`. The inner SUVI archive also accepts custom models. Table 24 and LASCO C2 Table S1 use stored predictions. The C2 comparison is a historical diagnostic. Neither archive includes a raw image archive or raw Kyoto records. See the enclosed sources and terms.
+Use a new output folder. Install requirements.txt once for each standalone evaluation. Frozen and ML use Python 3.11. For Images, use Linux and Python 3.10. To refit the five SUVI submissions and recompute outage bounds, install requirements-train.txt and g++ with C++17, then run `python -B run.py --out full --bounds --train`. The inner SUVI archive also accepts custom models. Table 24 and the separate LASCO C2 diagnostic use stored predictions. The C2 comparison is a historical diagnostic. Neither archive includes a raw image archive or raw Kyoto records. See the enclosed sources and terms.
 
 ## R1 control without Dst
 
@@ -39,7 +41,7 @@ The default command scores both input sets. Root outputs retain the primary repl
 
 Without Dst, Bulletin covers 29 storms at 1,077 false-alarm hours and History covers 26 at 777. The two-run coverage margin ranges from −8 to +3. The primary and control share the same bulletin predictor. Each uses its own refitted fallback, including for Bulletin. Loss bounds describe feasible outages, not sampling intervals. Archived solar wind remains a proxy for receipt at issue time.
 
-### Wind cutoffs without Dst (Table 18)
+### Wind cutoffs without Dst (Table 20)
 
 [Download R1 Wind](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-R1-Wind.zip) (0.5 MB). Extract the ZIP, install NumPy with `python -m pip install -r requirements.txt`, then run `python run.py --out results`. This independent supplement uses saved probabilities and needs no provider downloads. For a full refit from processed inputs, place the existing [Offline archive](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) next to run.py, install requirements-refit.txt and run `python refit.py --offline SpaceWx-Offline.zip --out rebuilt`.
 
@@ -58,9 +60,9 @@ The refit uses only OMNI2 columns 24, 23, 16 and 8 and the Kp label in column 38
 
 ## Expected results
 
-* Tables 3 and 23 use the expanded and initial rosters, respectively. At the primary block length, Holm correction separates 580 of 1,190 and 263 of 585 predictor pairs. The initial D7 roster separates one of 21 pairs.
+* Tables 3 and 14 use the expanded and initial rosters, respectively. At the primary block length, Holm correction separates 580 of 1,190 and 263 of 585 predictor pairs. The initial D7 roster separates one of 21 pairs.
 * The proxy replay matches 127 distinct quiet validation targets. Bulletin covers 29 of 104 storms at 1,080 false-alarm hours. History covers 30 at 897. The two-run bounds for History minus Bulletin are [−6, 5] storms and [−81, 429] hours of utility. Read policy.csv, limits.csv, events.csv and paired.csv inside Frozen. In the starter, use `python wxbench.py paper --resample --out ../results` to regenerate the tables. Add `--all-pairs` to check all 110 OMNI service comparisons.
-* For SUVI, see the Images README for the mapping to Figure 6 and Tables 24, 25 and S3. For LASCO C2, the two base services cover 29 and 30 storms. Adding the image features lowers both counts to 16.
+* For SUVI, see the Images README for the mapping to Figure 6 and Table 24. For LASCO C2, the two base services cover 29 and 30 storms. Adding the image features lowers both counts to 16.
 * R1 is storms, R2 is radio flux and R3 is flares. A user's OMNI submission has a different feed and model from the Proxy comparison above. Keep the validation cap, lead times and exposure fixed when comparing services.
 
-The default score panels are analysis/frozen/panels.csv. The annual-update comparator in Table S2 is a sensitivity analysis. Some supporting studies under analysis and experiments use study-specific fits or annual updates. Use the two standalone archives and the commands above for manuscript results. Rebuilding from original records separately requires the permissions and provider inputs described in SOURCES.md.
+The default score panels are analysis/frozen/panels.csv. The annual-update comparator in Table 11 is a sensitivity analysis. Some supporting studies under analysis and experiments use study-specific fits or annual updates. Use the two standalone archives and the commands above for manuscript results. Rebuilding from original records separately requires the permissions and provider inputs described in SOURCES.md.

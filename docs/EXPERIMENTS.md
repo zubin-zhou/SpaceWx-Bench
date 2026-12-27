@@ -10,6 +10,8 @@ Run commands from the repository root unless a section specifies the standalone 
 
 ## Reproduce the storm comparison
 
+Use the [paper index](REPLAY-MAP.md) for the frozen evaluation. The separate studies below use their own fitting dates and thresholds.
+
 Run from the extracted starter or repository with Python 3.11. The first command needs no packages, internet access or provider data.
 
 ~~~sh
@@ -24,7 +26,7 @@ On the historical proxy, Bulletin flags 64 timely intervals covering 29 storms. 
 |---|---|---|
 | Verify the main example from records | python wxbench.py coverage | 29 → 30 events at matched validation use |
 | Recompute paired bounds with NumPy | python wxbench.py coverage --solve | −6 to +5 on the observed dates |
-| Fit the D7 reference with NumPy | python wxbench.py run --out ../trial | 0.044440 Brier loss over 4,840 targets |
+| Fit the D7 reference with NumPy | python wxbench.py run --out ../trial | 0.044433 Brier loss over 4,840 targets |
 | [Explore coverage and false hours](../analysis/warnings/README.md#explore-the-main-result-offline) | python wxbench.py tradeoff --out ../curve | Open report.html for all allowances and delays |
 | [Score your model offline](../analysis/warnings/README.md#try-your-model-offline) | python wxbench.py matched --omni --out ../example_omni | Table 6 retrospective inputs, 22 and 21 events for the references |
 | [Score a model on the historical proxy](../analysis/warnings/README.md) | python wxbench.py matched --study ../study --out ../matched | Prepare the registered proxy inputs once |
@@ -42,7 +44,7 @@ python -m pip install numpy==2.2.6
 python wxbench.py run --out ../trial
 ~~~
 
-Expect **0.044440 Brier loss** in **../trial/run/primary.csv**. [Use your own model or CSV](../START-HERE.md) · [Get D1–D3 inputs](ACCESS.md) · [Understand the seven tasks](DATA_CARD.md)
+Expect **0.044433 Brier loss** in **../trial/run/primary.csv**. [Use your own model or CSV](../START-HERE.md) · [Get D1–D3 inputs](ACCESS.md) · [Understand the seven tasks](DATA_CARD.md)
 
 ## Reproduce the matched warning comparison
 

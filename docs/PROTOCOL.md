@@ -6,7 +6,7 @@ For a first model use the [ML kit](../ml/README.md). For the scored forecast and
 
 ## What may change during testing?
 
-**Frozen evaluation (paper default).** Fit the upstream risk model before testing and reuse it in both test years. Use the [Frozen kit](FROZEN.md) for the main D7 and R1 results, including the R1 control without Dst (Tables 7 and 18). Steps 3–4 below describe only the annual-update comparison (Table S2).
+**Frozen evaluation (paper default).** Fit the upstream risk model before testing and reuse it in both test years. Use the [Frozen kit](FROZEN.md) for the main D7 and R1 results, including the R1 control without Dst (Tables 7 and 20). Steps 3–4 below describe only the annual-update comparison (Table 11).
 
 1. D1 and D2 have four and three annual folds. Fit separately using the supplied training and validation partitions. D3 holds out the destination spacecraft in each direction. D4–D7 each have one chronological split. Keep all scheduled calls, including gaps. Scores use the registered targets with outcomes.
 2. For the fixed D7 comparison, fit on 2023 and select on 2024. Freeze the entrant before the first test prediction. Do not update its parameters, cutoffs or feature transforms from 2025–26 outcomes. All entrants can use the same precomputed classifier score. An entrant trained on later labels needs a separately identified rolling comparison. The open historical scorer checks submissions, not training provenance.
@@ -37,8 +37,8 @@ python tests/test_bench.py BenchTest.test_replay_preparation_from_checkout Bench
 |---|---|---|---|
 | Does adding a history change event coverage? | Proxy (Q) | Matched | Tables 6 and 8A |
 | How does the observation product matter? | Retrospective OMNI (A) | Matched | Table 6 |
-| Does allowing unused slots matter? | Each feed separately | Joint ceiling | Table 19, last four rows |
-| How many orders survive shared loss? | OMNI, extended services | Joint ceiling | Tables 17 and 8B, R1 in Tables 9 and 20 |
+| Does allowing unused slots matter? | Each feed separately | Joint ceiling | Table 21 |
+| How many orders survive shared loss? | OMNI, extended services | Joint ceiling | Tables 19 and 8B, R1 in Tables 9 and 23 |
 
 Matched uses exactly 127 of 2,559 quiet validation targets across leads with deterministic tie handling. Joint ceiling permits unused slots and uses a strict threshold. Both freeze cutoffs on validation. Neither enforces a 5% test false alarm rate. The separate 5% file cap concerns outage size. A timely hit requires at least 12 hours before onset. Report distinct storms H and quiet hours F together. Utility U48 = 48H − F is in hours.
 
@@ -57,7 +57,7 @@ For the OMNI ridge outage frequencies in Appendix E.2, use **Probability** (Fusi
 
 The [extended comparison](../analysis/evidence/strict.csv) identifies learners and services rather than input sets. Its Patch is a different experiment from adding history to the Patch Transformer in Table 7.
 
-| Table 17 service | Code | Description |
+| Table 19 service | Code | Description |
 |---|---|---|
 | Reserve | fallback | Lead-specific logistic calibration of measurement log odds, even on covered calls |
 | Linear | linear | Logistic regression including forecast Kp |

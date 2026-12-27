@@ -11,13 +11,13 @@ python run.py --out results
 
 | Paper | What to inspect | Expected result |
 |---|---|---|
-| Table 3 and Appendix J.1 | `results/roster/sets.csv` | Simultaneous comparisons keep 44 of 120 entries with 28-day or orbit blocks. No leading pair is resolved within the original seven rosters. |
-| Appendix J.1 | `results/d6.json` | Adding two spatial models to the D6 roster gives 25 entries on 1,004 target days. The HMI improvement over Direct27 survives adjustment across 300 pairs. HMI and SUVI both remain. |
-| Figure 4 and Table 26 | `results/radio.json` and `data/solar/panels.json` | On 981 R2 issues with fallback, an HMI location correction reduces mean absolute error from 9.934 to 9.354 sfu. Total unsigned flux alone changes error by −0.003 sfu. |
-| Appendix I | `reference/transfer.json`, `reference/transport.json`, `reference/patch.json` | On 331 separate issues in 2023, the interval against Direct27 includes zero. Keeping yesterday's flux while rotating the regions gives a different control. The pixel experiment uses a single region. |
-| Section 5 and Appendix I | `reference/outages.json` | With up to 49 reports lost in two runs and no magnetic change on a lost report, the worst difference is −0.429 sfu. Recompute it using `--regions` and `--bounds`. |
-| Table 27 and Appendix J.2 | `results/ranges.json`, `results/fixed`, `results/partial` | Under the same fixed wind model, synchronized cutoffs save at least 63 false hours. Different plasma and magnetic cutoffs can reverse this margin. Both solvers agree on 96 endpoints. |
-| Appendix J.3 | `data/flare/flare.csv`, `reference/flare.json` | On 598 days, the vector model warns of 5 of 22 flare days against 3 for ridge, with 17 versus 11 false days. Both difference intervals include zero. Matching the actual validation counts gives the same test counts. |
+| Table 3 | `results/roster/sets.csv` | Simultaneous comparisons keep 44 of 120 entries with 28-day or orbit blocks. No leading pair is resolved within the original seven rosters. |
+| Additional D6 analysis | `results/d6.json` | Adding two spatial models to the D6 roster gives 25 entries on 1,004 target days. The HMI improvement over Direct27 survives adjustment across 300 pairs. HMI and SUVI both remain. |
+| Figure 4 and Table 25 | `results/radio.json` and `data/solar/panels.json` | On 981 R2 issues with fallback, an HMI location correction reduces mean absolute error from 9.934 to 9.354 sfu. Total unsigned flux alone changes error by −0.003 sfu. |
+| Appendix F.3 | `reference/transfer.json`, `reference/transport.json`, `reference/patch.json` | On 331 separate issues in 2023, the interval against Direct27 includes zero. Keeping yesterday's flux while rotating the regions gives a different control. The pixel experiment uses a single region. |
+| Section 5 and Appendix F.3 | `reference/outages.json` | With up to 49 reports lost in two runs and no magnetic change on a lost report, the worst difference is −0.429 sfu. Recompute it using `--regions` and `--bounds`. |
+| Table 22 and Appendix D.4 | `results/ranges.json`, `results/fixed`, `results/partial` | Under the same fixed wind model, synchronized cutoffs save at least 63 false hours. Different plasma and magnetic cutoffs can reverse this margin. Both solvers agree on 96 endpoints. |
+| Additional flare analysis | `data/flare/flare.csv`, `reference/flare.json` | On 598 days, the vector model warns of 5 of 22 flare days against 3 for ridge, with 17 versus 11 false days. Both difference intervals include zero. Matching the actual validation counts gives the same test counts. |
 
 ## What counts as new evidence?
 

@@ -1,8 +1,8 @@
 # Forecast scores on the paper calendars
 
-Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 585 of 1,190 and 264 of 585 distinguishable pairs, respectively.
+Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 14 (fixed, 87 entries). The two sets yield 580 of 1,190 and 263 of 585 distinguishable pairs, respectively.
 
-For the initial set below, run **python wxbench.py paper** or open the [scores for all models](../analysis/primary/results/primary.csv). Lower loss is better. Each row shows the smallest observed loss on its task. The open comparison allows different inputs. See the [paired tests](../analysis/paper/README.md) before interpreting a lead.
+For the initial set below, run **python wxbench.py paper** or open the [scores for all models](../analysis/frozen/primary.csv). Lower loss is better. Each row shows the smallest observed loss on its task. The open comparison allows different inputs. See the [paired tests](../analysis/paper/README.md) before interpreting a lead.
 
 | Task | Verified | Metric | Ridge | Open leader | Loss |
 |---|---:|---|---:|---|---:|
@@ -12,7 +12,7 @@ For the initial set below, run **python wxbench.py paper** or open the [scores f
 | D4 | 4,840 | Brier | 0.044346 | ridge | 0.044346 |
 | D5 | 598 | Brier | 0.034895 | mlp | 0.034748 |
 | D6 | 3,012 | MAE sfu | 11.316 | Direct27 | 10.140 |
-| D7 | 4,840 | Brier | 0.044440 | mlp | 0.043882 |
+| D7 | 4,840 | Brier | 0.044433 | mlp | 0.043769 |
 
 D3 weights orbits equally within each transfer direction, then averages directional RMSE. D7 scores only 24-hour forecasts in this table. [Follow one model into the warning replay](../START-HERE.md#3-bring-a-predictor) for the change in targets and fallback.
 

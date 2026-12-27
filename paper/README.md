@@ -2,7 +2,7 @@
 
 [Read the paper (PDF)](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Run a model](../START-HERE.md#3-bring-a-predictor) · [Verify the edition](../docs/RELEASE.md)
 
-The paper has eight main pages, one reference page and thirteen appendix pages. The [Frozen and Images kits](../docs/FROZEN.md) and [Physics supplement](../docs/PHYSICS.md) can be run independently.
+The paper has eight main pages, two reference pages and eleven appendix pages. The [Frozen and Images kits](../docs/FROZEN.md) and [Physics supplement](../docs/PHYSICS.md) can be run independently.
 
 ## Citation
 
@@ -29,9 +29,9 @@ Inspect notice_h by model and onset in [the proxy event ledger](../analysis/froz
 
 ## R1 without Dst
 
-Use the [Frozen kit](../docs/FROZEN.md#r1-control-without-dst) for Tables 7 and 18. The same run also scores the control. Its own Bulletin fallback yields 29 storms at 1,077 false hours. History covers 26 at 777. The change in coverage margin is −4 storms with a paired 95% interval of [−10, 2].
+Use the [Frozen kit](../docs/FROZEN.md#r1-control-without-dst) for Tables 7 and 20. The same run also scores the control. Its own Bulletin fallback yields 29 storms at 1,077 false hours. History covers 26 at 777. The change in coverage margin is −4 storms with a paired 95% interval of [−10, 2].
 
-For the 2, 4 and 6 hour controls in Table 18, use the [wind replay kit](../kits/SpaceWx-R1-Wind.zip). These retrospective tests impose operational constraints. Validating delivery requires time-stamped receipt logs and prospective online evaluation.
+For the 2, 4 and 6 hour controls in Table 20, use the [wind replay kit](../kits/SpaceWx-R1-Wind.zip). These retrospective tests impose operational constraints. Validating delivery requires time-stamped receipt logs and prospective online evaluation.
 
 ## Run the detailed checks
 
@@ -45,7 +45,7 @@ python wxbench.py tradeoff --out ../curve
 
 To check the *Kept* column of Table 3, run `python run.py --out results` in Physics and inspect `results/roster/sets.csv`.
 
-Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (initial, 87 entries). The primary blocks distinguish 580 of 1,190 and 263 of 585 pairs, respectively.
+Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 14 (initial, 87 entries). The primary blocks distinguish 580 of 1,190 and 263 of 585 pairs, respectively.
 
 Use **--all-pairs** with the paper command to also reconstruct the 110 OMNI service comparisons. The trace example uses OMNI. The proxy comparison includes archived real-time solar wind. Both still use retrospective Dst.
 
@@ -53,9 +53,9 @@ Use **--all-pairs** with the paper command to also reconstruct the 110 OMNI serv
 
 | In the paper | What you can inspect or reproduce |
 |---|---|
-| Tables 1–3, 23 and Figure 3 | [Task definitions](../docs/TASKS.md), [primary scores](../analysis/frozen/primary.csv) and [paired comparisons](../analysis/roster/summary.csv) |
-| Figure 4, Tables 26 and 27, Appendices I and J | [Physics kit](../kits/SpaceWx-Bench-Physics.zip) for candidate sets, solar positions, local vectors and wind observation cutoffs |
-| Figure 7 and Section 4 | [Gains from new inputs](../analysis/history/data/interaction.csv) and [case selection](../analysis/evidence/README.md) |
+| Tables 1–3, 14 and Figure 3 | [Task definitions](../docs/TASKS.md), [primary scores](../analysis/frozen/primary.csv) and [paired comparisons](../analysis/roster/summary.csv) |
+| Figure 4, Tables 22 and 25, Appendices D and F | [Physics kit](../kits/SpaceWx-Bench-Physics.zip) for candidate sets, solar positions, local vectors and wind observation cutoffs |
+| Section 4 and Table 17 | [Gains from new inputs](../analysis/history/data/interaction.csv) and [case selection](../analysis/evidence/README.md) |
 | Table 4 | [Depth and timing on 24 Dst storms](../analysis/decisions/timing.csv) |
 | Figures 1–2 and Table 6 | [Frozen notices](../analysis/frozen/events.csv) and [validation thresholds and service scores](../kits/SpaceWx-Bench-Frozen.zip) |
 | Figure 5 and Table 7 | Run the tradeoff command for 231 validation caps. Check the five families in checks/curves.csv inside Frozen. |
@@ -63,10 +63,12 @@ Use **--all-pairs** with the paper command to also reconstruct the 110 OMNI serv
 | Appendix A | [Data availability and original inputs](../docs/ACCESS.md) |
 | Section 5.4 and Appendix E.2 | [Unmatched archive slots](../experiments/findings/archive.csv) and [hit counts after removing those files](../experiments/findings/gap_models.csv) for the eleven services in Table 8B. [Simulated gap patterns](../analysis/primary/results/gap_design.csv) use the pooled fit. |
 | Appendix E | The historical annual-update sensitivity has its own [interruption checks](../analysis/decisions/README.md). |
-| Appendix G and Table 21 | [Flux training dates, adapted forecasts, recurrent controls and the earlier warning comparison](../analysis/paper/README.md) |
-| Appendix F | [Step-by-step guide](../START-HERE.md) · [Version and checksum checks](../docs/RELEASE.md) |
-| Figure 6 and Tables 24, 25, S3, S1 | [Images kit](../kits/SpaceWx-Bench-Images.zip) for SUVI and historical LASCO C2. Read the included README before running. |
+| Appendix C and Table 18 | [Flux training dates, adapted forecasts, recurrent controls and the earlier warning comparison](../analysis/paper/README.md) |
+| Appendix G | [Step-by-step guide](../START-HERE.md) · [Version and checksum checks](../docs/RELEASE.md) |
+| Figure 6, Table 24 and additional C2 tests | [Images kit](../kits/SpaceWx-Bench-Images.zip) for SUVI and historical LASCO C2. Read the included README before running. |
 
 ## Understand the bounds
+
+[Reproduce the 63 to 264 hours saved](table8a/README.md) under the two-run constraint in Table 8A. The script checks each annual loss pattern against both services.
 
 With NumPy 2.2.6, **python wxbench.py coverage --solve** verifies a shared two-run range of −6 to +5 storms and −81 to +429 utility hours.
