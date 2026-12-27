@@ -1,5 +1,11 @@
 # SpaceWx-Bench data card
 
+## Data scope
+
+The seven development tasks and three service replays use the sources listed below. The [Wind and PSP snapshot](SNAPSHOT.md) contains 227 files. The separate [Inputs archive](INPUTS.md) contains six Solar Orbiter annual files and 92 compressed SWPC monthly responses from ISWA. Obtain OMNI2 directly from the provider. The [source terms](../SOURCES.md) apply to each component. The code license does not cover third-party data.
+
+The [Records study](../experiments/records/RIGHTS.md) includes parsed Belgian forecasts under the ROB use conditions. Copies are nested in other kits, including Start, Quickstart and Offline. These forecasts are outside the seven development tasks. The [offline AIA study](AIA.md) distributes pooled features and frame identifiers. The [HMI controls](PHYSICS.md) provide retrieval code and summary results. Neither kit includes the original FITS files.
+
 For D2 and R1, the archive cutoff concerns observation times. The R1 Proxy comparison uses archived SWPC real-time solar wind and retrospective Kyoto provisional Dst. See the [Kyoto definitions](https://wdc.kugi.kyoto-u.ac.jp/wdc/pdf/AEDst_version_def_v4.pdf). The image archive includes processed SUVI inputs and prediction-level C2 evidence. Read the source notices in each kit.
 
 **Frozen evaluation.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
@@ -57,7 +63,6 @@ D1–D3 require prepared calendars. The [edition guide](ACCESS.md) covers recove
 | SOHO/LASCO C2 | Historical coronagraph diagnostic on D7 and R1. The kit supports rescoring from stored predictions. [Reproduction scope](REPLAY-MAP.md) |
 | SuryaBench calendars and Richardson–Cane ICME catalog | D2 sample selection and overlap checks with fixed forecasts. |
 | IEM wire archive and NOAA NCEI editions | Compare issue, modification and receipt times and examine missing reports. |
-| NASA CCMC DONKI / WSA–ENLIL | R1 sensitivity test using predicted arrivals. The original message archive is outside the release. |
 | E1 · NYISO and E2 · NHC | External tests of the shared-outage method on peak electricity load and eastern Pacific cyclone intensity. |
 
 For separate studies such as MagNet, Helios, Australian Ap forecasts, [Belgian SIDC archive comparisons](../experiments/generalization/transfer/README.md) and [electricity archive checks](../experiments/records/README.md), see the [source inventory](../SOURCES.md). These studies do not add tasks to D1–D7. Historical SEP onset and CME shock-arrival experiments have separate event protocols.

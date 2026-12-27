@@ -24,9 +24,14 @@
     "analysis/tools/frozen.py": "frozen.py",
     "analysis/tools/adapter.py": "start.py"
   },
-  "manifest": "04a1887de82526ec689ae07f5af43c2930cbc14b81654fbddc5e1e13510a316c",
+  "manifest": "b9187839c1715ef9a3616e3c42c07429c3830146d5188e84dbd3d1d0f1d85970",
   "edits": {
     "SOURCES.md": [
+      [
+        5624,
+        6248,
+        "Dependency requirements are shipped as version lists. Install Python libraries from their distributors and retain their license and copyright notices if redistributing a software environment. Check the applicable publisher card when downloading a model or data revision. The core benchmark covers D1, D2 and D3. The SEP and CME extensions have separate packages with NASA CLEAR, NOAA RSGA and NASA DONKI source records. See the [registered release IDs](README.md#datasets) for the historical task names.\n"
+      ],
       [
         13796,
         13853,
@@ -120,6 +125,16 @@
     ],
     "docs/DATA_CARD.md": [
       [
+        8527,
+        8527,
+        "| NASA CCMC DONKI / WSA–ENLIL | R1 sensitivity test using predicted arrivals. The original message archive is outside the release. |\n"
+      ],
+      [
+        26,
+        924,
+        ""
+      ],
+      [
         4847,
         8299,
         ""
@@ -138,6 +153,11 @@
         3186,
         3227,
         "../experiments/refresh/sources.md"
+      ],
+      [
+        27,
+        408,
+        "For D2 and R1, the archive cutoff concerns observation times. The R1 Proxy comparison uses archived SWPC real-time solar wind and retrospective Kyoto provisional Dst. See the [Kyoto definitions](https://wdc.kugi.kyoto-u.ac.jp/wdc/pdf/AEDst_version_def_v2.pdf). The image archive includes processed SUVI inputs and prediction-level C2 evidence. Read the source notices in each kit.\n"
       ]
     ],
     "docs/EXPERIMENTS.md": [
@@ -180,6 +200,66 @@
         11008,
         11056,
         "../experiments/atlas/archive/common.csv"
+      ],
+      [
+        23631,
+        23756,
+        "- [Detection curves and warning costs](../experiments/cost/README.md) show what changes as the outage budget grows.\n"
+      ],
+      [
+        23367,
+        23605,
+        "For bulletin models, [controlled training inputs](../experiments/controls/README.md) screen two archive dates and isolate the clock flag. [Dst history controls](../experiments/episodes/replication/README.md) evaluate the role of the last reading.\n"
+      ],
+      [
+        18982,
+        19138,
+        "[Inspect the archive comparison](../experiments/atlas/archive/common.csv) · [Comparison with prior resources](../experiments/value/COMPARISON.md)\n"
+      ],
+      [
+        18633,
+        18981,
+        "Holding the validation false-alert count fixed while changing the lead allocation preserves 12 of the 28 comparisons under all three settings. At 48 false hours per hit, 18 agree with hit order, nine become unresolved and one reverses. [Matched comparisons](../experiments/findings/matched.csv) · [False alarm tradeoffs](../experiments/findings/costs.csv)\n"
+      ],
+      [
+        17278,
+        17414,
+        ""
+      ],
+      [
+        16888,
+        17150,
+        "Additional studies and diagnostic commands\n\n[Paper guide](../paper/README.md) · [Seven-task results](../experiments/resource/README.md) · [Added baselines and earlier windows](../experiments/atlas/README.md) · [Data card](DATA_CARD.md) · [Metadata](dataset.jsonld)\n\nUse fresh output directories. Extracting tables needs only the standard library.\n\n~~~sh\npython benchmark.py tables --out tables\n"
+      ],
+      [
+        10817,
+        11246,
+        "**Hold the warning rule fixed.** A bulletin-only rule calibrated in 2023 detects 9 of 36 storms in 2024 using NOAA records and 15 with Iowa Environmental Mesonet records. On eligible issue slots shared by both archives, each detects nine storms with 498 false alarm hours. In 2025 some shared values differ. [Yearly contrasts](../experiments/atlas/archive/common.csv) · [Archive methods](../experiments/atlas/archive/README.md)\n"
+      ],
+      [
+        9045,
+        9608,
+        "| Fit the Dst models | Follow the [D2 selection guide](../experiments/comparisons/external/README.md) | Full checkout, verified D2 data, wind series and LightGBM |\n\nThe **start.py** walkthrough uses separate D7 and R1 adapter functions. Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely detections relative to Linear. Use [the linked replay](REPLAY.md) for one shared predictor against Fusion. In 2025 the default example ties on the intact archive. Depending on which files are missing, the difference ranges from −2 to +5 hits.\n"
+      ],
+      [
+        8610,
+        8916,
+        "| Check the primary comparisons | Run python analysis/audit.py | Kit or checkout, standard Python 3.9+ |\n| Check coverage and archive effects | Run python experiments/comparisons/evidence.py | Python 3.9+, included tables |\n| Score a forecast | Run python start.py --out first | Python 3.11, NumPy 2.2.6 |\n"
+      ],
+      [
+        3540,
+        3731,
+        "Expect **0.044440 Brier loss** in **../trial/run/primary.csv**. [Use your own model or CSV](../START-HERE.md) · [Get D1–D3 inputs](ACCESS.md) · [Understand the seven tasks](DATA_CARD.md)\n"
+      ],
+      [
+        1916,
+        2032,
+        "| Fit the D7 reference with NumPy | python wxbench.py run --out ../trial | 0.044440 Brier loss over 4,840 targets |\n"
+      ],
+      [
+        676,
+        812,
+        ""
       ]
     ],
     "docs/LEADERBOARD.md": [
@@ -197,6 +277,26 @@
         1878,
         1921,
         "../experiments/stressnet/README.md"
+      ],
+      [
+        1847,
+        2244,
+        "[Shared outage study](../experiments/stressnet/README.md) · [All paired ranges](../experiments/stressnet/results/ranges.csv) · [Joint counts](../experiments/stressnet/results/joint.csv)\n\n[Neural models, costs and paired comparisons](../experiments/neural/README.md) · [Scores](../experiments/neural/results/scores.csv) · [Validation and training costs](../experiments/neural/results/cost.csv)\n"
+      ],
+      [
+        980,
+        1031,
+        "| D7 | 4,840 | Brier | 0.044440 | mlp | 0.043882 |\n"
+      ],
+      [
+        239,
+        569,
+        "For the initial set below, run **python wxbench.py paper** or open the [scores for all models](../analysis/primary/results/primary.csv). Lower loss is better. Each row shows the smallest observed loss on its task. The open comparison allows different inputs. See the [paired tests](../analysis/paper/README.md) before interpreting a lead.\n"
+      ],
+      [
+        42,
+        238,
+        "Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 23 (fixed, 87 entries). The two sets yield 585 of 1,190 and 264 of 585 distinguishable pairs, respectively.\n"
       ]
     ],
     "docs/REPRODUCE.md": [
@@ -277,6 +377,26 @@
       ]
     ],
     "docs/START.md": [
+      [
+        28796,
+        29150,
+        "**Troubleshooting.** Run `python -m spacewx list` at the extracted root. For an existing output choose another directory. A provider error affects only that local task. Official paper comparisons, annual D2 validation and sensitivity intervals have their own [reproduction guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/REPRODUCE.md).\n"
+      ],
+      [
+        24934,
+        25161,
+        "| Further checks | [Full comparison study](https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/pairs) includes alternative clocks, strong episodes, conditional bands and fixed historical scoring cases. |\n"
+      ],
+      [
+        18249,
+        19048,
+        "Run **prepare** once. It can retrieve the specified historical files and rejects different versions. For offline use append `--source PATH` pointing to a wind directory named wind, an OMNI2 directory or a spacecraft directory containing both annual files and receipts. Reuse a verified calendar with `--calendar`. A digest failure can mean the provider changed a file. Keep an exact local copy if allowed. Never relax a pin to obtain the same score. D2 requires original OMNI2 bytes. If unavailable use the packaged KP inputs or the [published storm summaries](https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/checks). We cannot guarantee retrieval of past editions. Keep raw files, predictions derived from restricted observations, local folds and coverage tables private.\n"
+      ],
+      [
+        10756,
+        11431,
+        "Use the exact edition specified in the source manifests and follow [source-specific terms](../SOURCES.md). D1–D3 keep observations local. If a provider replaces Wind, OMNI2, COHO or ephemeris files, use a verified local copy or the [published comparisons](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/REPRODUCE.md). A published summary cannot grade a new prediction. For an immediately trainable example use the KP training split or the D4/D5 alternative. For a continuous target try D6. These are different tasks and must retain their own labels. D4–D6 and KP include the eligible historical views and held-out verification needed for the listed examples.\n"
+      ],
       [
         3792,
         4315,
@@ -383,6 +503,11 @@
       ]
     ],
     "docs/UPDATES.md": [
+      [
+        477,
+        759,
+        "[Source acknowledgements and terms](UPDATE-SOURCES.md) · [Template manifest](../experiments/support/benchmark/update-tasks.json) · [Output schema and hashes](../experiments/support/benchmark/update-results.json) · [Source repository](https://github.com/ZubinZhou/SpaceWx-Bench)\n"
+      ],
       [
         32573,
         33030,
@@ -875,6 +1000,11 @@
     ],
     "experiments/action/README.md": [
       [
+        141,
+        487,
+        "One forecast file can serve several lead times. A delivery failure at one receiver affects **all uses at that decision**. A table of lead-specific errors loses that fact unless it preserves the mapping back to the file. This study adds executable action tests and two time periods to [SpaceWx-Bench](https://github.com/ZubinZhou/SpaceWx-Bench).\n"
+      ],
+      [
         1411,
         1832,
         "Use this tool on your own loss differences with any number of leads. Put one file per row. `exposed=1` allows that file to miss. An empty lead is unscheduled. A zero gain is a scheduled tie and counts in the denominator. The gain must drop to zero on a miss. Multiple files per decision, multiple fallback steps or shared verification values need a richer action ledger. See the [multi-file scorer](../audit).\n"
@@ -1308,6 +1438,11 @@
     ],
     "experiments/cost/README.md": [
       [
+        5770,
+        6259,
+        "| [D6 errors](tables/radio.csv) · [daily calendar](tables/radio_calendar.json) | Mean absolute error in sfu on 981 complete issues, three leads each. Each entry with a second model minimizes or maximizes the same-list error difference. Loss of the current report invokes 100 sfu. Loss of the prior alone turns trend into midpoint. Only in-calendar files can disappear. See [original protocol](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/experiments/pairs/DESIGN.md). |\n"
+      ],
+      [
         6251,
         6548,
         "In the paired and severity tables the endpoints can use different lists. Use each row's own witness. Reported times are UTC. Historical availability and validation cutoffs do not determine delivery to a user or the false-positive rate on a later panel. See [source terms](../choice/CREDIT.md).\n"
@@ -1393,6 +1528,11 @@
       ]
     ],
     "experiments/decisions/START.md": [
+      [
+        46,
+        418,
+        "For the first model run [download the starter kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/studies/SpaceWx-Start.zip) and see the [task guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/START.md). Use **python -m spacewx demo D5 --out trial** in the extracted starter folder. The detailed study below retains its own commands.\n"
+      ],
       [
         2775,
         3047,
@@ -3550,6 +3690,113 @@
         163,
         294,
         "[Frozen zip](SpaceWx-Bench-Frozen.zip) · [Images zip](SpaceWx-Bench-Images.zip) · [V12 instructions](../docs/FROZEN.md)\n"
+      ],
+      [
+        1261,
+        1416,
+        "## Other downloads\n"
+      ],
+      [
+        1157,
+        1260,
+        "The first command checks the extracted files. The second should show 29 and 30 storms covered from 64 and 56 timely intervals respectively. See [the walkthrough](../START-HERE.md) for model submission, outage replay and data requirements.\n"
+      ],
+      [
+        325,
+        456,
+        "[Frozen zip](SpaceWx-Bench-Frozen.zip) · [Images zip](SpaceWx-Bench-Images.zip) · [V12 instructions](../docs/FROZEN.md)\n"
+      ],
+      [
+        13,
+        324,
+        "[Start with Quickstart](SpaceWx-Quickstart.zip) · [Inputs](SpaceWx-Inputs.zip) (automatic for --all) · [Download options and terms](../docs/ML.md)\n"
+      ]
+    ],
+    "analysis/decisions/README.md": [
+      [
+        6126,
+        6848,
+        "- A and Q denote the retrospective product and the SWPC wind proxy with provisional Dst. B is the outlook with lead, R adds measurement history, S adds a measurement probability and SR adds both. The unqualified fits use ridge. LightGBM, TCN and Patch carry their own prefixes. Dst, LastDst, SW, Drive, Mask, Rec27 and CME denote input controls. **alerts.csv** counts timely warnings. **masking.csv** and **shifts.csv** summarize feature replacements and circular shifts. The timing feature comes from issued [NASA CCMC notifications](https://ccmc.gsfc.nasa.gov/tools/DONKI/). The analysis tests message timing alone.\n"
+      ]
+    ],
+    "docs/INPUTS.md": [
+      [
+        2411,
+        3240,
+        "The D3 folder contains the same six 2020-2025 COHOWeb hourly products and receipts as SpaceWx-Offline.zip. Credit Solar Orbiter, ESA/NASA, the SWA/PAS team, NASA SPDF and HelioWeb. [Product](https://omniweb.gsfc.nasa.gov/coho/form/solo.html) / [SPDF policy and exceptions](https://hdrl.gsfc.nasa.gov/data_use_policy.html). See the receipts for source details. Provider terms apply separately from the MIT code license.\n"
+      ]
+    ],
+    "docs/PHYSICS.md": [
+      [
+        4290,
+        6107,
+        ""
+      ]
+    ],
+    "docs/SNAPSHOT.md": [
+      [
+        3654,
+        3833,
+        ""
+      ]
+    ],
+    "experiments/choice/README.md": [
+      [
+        10783,
+        11446,
+        "For a fresh CPU fit install PyTorch, scikit-learn and threadpoolctl alongside NumPy. Run `python src/train.py new_bank` or `python reproduce.py --out refitted --refit --jobs 3`. See [environment](bank/runtime.json), [fit costs](bank/cost.csv), [search costs](results/scan_cost.csv) and [platform comparison](results/platform.csv). Exact rankings refer to the fixed forecast bytes. Small differences in refitting can change near-tie counts. The kit starts at the archived native probability. Rebuilding the upstream solar wind classifier requires provider inputs and the [parent protocols](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/REPRODUCE.md).\n"
+      ]
+    ],
+    "experiments/episodes/CREDIT.md": [
+      [
+        1335,
+        1917,
+        "Acknowledge NOAA SWPC, NCEI and the Iowa Environmental Mesonet, SIDC / RWC Belgium at the Royal Observatory of Belgium, Natural Resources Canada, NRC Canada and DRAO, GFZ and the data contributors. Retain the source notes, licenses and acknowledgments inside the unmodified Decisions input file. The kit includes the original task manifests, the input schedules and the nested solar study. See the [update notices](https://github.com/ZubinZhou/SpaceWx-Bench/blob/main/docs/UPDATE-SOURCES.md) and [source register](https://github.com/ZubinZhou/SpaceWx-Bench/blob/main/SOURCES.md).\n"
+      ]
+    ],
+    "experiments/episodes/README.md": [
+      [
+        1351,
+        1878,
+        "For an offline copy download [the small tool](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/kits/studies/Forecast-Runs.zip) or [the research package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/kits/studies/SpaceWx-Bench-Episodes.zip). The research package includes the historical inputs needed for the distributed comparisons. Extract it and run the next command in `experiments/episodes`. The same layout works in the repository. No GPU, account, remote service or new data is required.\n"
+      ]
+    ],
+    "experiments/linked/CREDIT.md": [
+      [
+        1335,
+        1917,
+        "Acknowledge NOAA SWPC, NCEI and the Iowa Environmental Mesonet, SIDC / RWC Belgium at the Royal Observatory of Belgium, Natural Resources Canada, NRC Canada and DRAO, GFZ and the data contributors. Retain the source notes, licenses and acknowledgments inside the unmodified Decisions input file. The kit includes the original task manifests, the input schedules and the nested solar study. See the [update notices](https://github.com/ZubinZhou/SpaceWx-Bench/blob/main/docs/UPDATE-SOURCES.md) and [source register](https://github.com/ZubinZhou/SpaceWx-Bench/blob/main/SOURCES.md).\n"
+      ]
+    ],
+    "experiments/linked/README.md": [
+      [
+        7703,
+        8290,
+        "The [six-task guide](https://github.com/ZubinZhou/SpaceWx-Bench/blob/main/experiments/decisions/START.md) distinguishes scoring a new submission, recomputing aggregate comparisons and rebuilding from sources. The [PyTorch path](https://github.com/ZubinZhou/SpaceWx-Bench/tree/main/experiments/access) uses local OMNI2 files. The [trajectory study](https://github.com/ZubinZhou/SpaceWx-Bench/tree/main/experiments/alerts) explains D3 and warning burdens. These routes are task-specific. The new paired tables cannot grade arbitrary D2 or D3 predictions by themselves.\n"
+      ],
+      [
+        478,
+        900,
+        "Use CPython 3.11. In the repository, work in `experiments/linked`. The [self-contained kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/kits/studies/SpaceWx-Bench-Linked.zip) has the same layout. Extract to a short path and work in `experiments/linked` there. The input is `../../kits/SpaceWx-Bench-Decisions.zip`. Leave this inner archive intact. The following commands use only the standard library.\n"
+      ],
+      [
+        65,
+        449,
+        "Start with two historical choices. Then try a different prediction function or bring a new set of reports. The [paper](https://github.com/ZubinZhou/SpaceWx-Bench/tree/main/paper), [results](RESULTS.md), [method](METHOD.md), [training guide](TRAIN.md) and [credits](CREDIT.md) describe the experiment. The data concern already inspected dates. All receipt scenarios are hypothetical.\n"
+      ]
+    ],
+    "experiments/linked/TRAIN.md": [
+      [
+        1068,
+        1900,
+        "Use [source instructions](https://github.com/ZubinZhou/SpaceWx-Bench/blob/main/experiments/refresh/raw.md), [provider terms](https://github.com/ZubinZhou/SpaceWx-Bench/blob/main/experiments/refresh/sources.md) and [annual digests](years.json). Use the files named `omni2_YYYY.dat` in a local directory called `raw` below. No download occurs in these programs. Do not redistribute observations or substitute a later revision and call it the same run. In the absence of matching bytes use the aggregate path. The calendar digest file covers related experiments as well. This study reads only 1993–96 and 2022–25 folds and their training history. D3 has a different geometry and outcome protocol. See the [task access matrix](https://github.com/ZubinZhou/SpaceWx-Bench/blob/main/experiments/decisions/START.md).\n"
+      ]
+    ],
+    "experiments/thresholds/README.md": [
+      [
+        41,
+        547,
+        "[Download the offline page](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/paper/Outages.html) and open the saved HTML file in a modern browser. No account, network request or installation is needed to use it. The controls show 4,344 Kp budget points and 480 solar radio flux points. Different methods evaluate the same scheduled forecasts. A shared outage uses a single set of missing versions. The page compares exact integer ratios with the entered decimal before rounding for display.\n"
       ]
     ]
   }

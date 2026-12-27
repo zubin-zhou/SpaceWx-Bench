@@ -48,6 +48,8 @@ The manifest gives original URLs and SHA-256 values. Hashes refer to the unchang
 
 ## Other inputs
 
+The exclusions here apply to the Wind and PSP ZIP alone. See [Inputs](INPUTS.md) for the separate Solar Orbiter and SWPC files and [Access](ACCESS.md) for the combined workflow.
+
 The [routing manifest](snapshot.csv) covers 357 external roles and 342 distinct files. Fifteen OMNI2 files serve both D2 and the proxy. The two bundled JPL vector tables are outside this count. The 227-file archive is optional. With it, D1 requires zero additional observations, D2 needs 16 OMNI2 files and D3 needs six Solar Orbiter files. The proxy still uses 108 inputs, 93 additional after D2. This leaves 115 distinct provider files across both paths. A hash mismatch is a failure, not a license to update the benchmark.
 
 | Product | Decision for this snapshot |
