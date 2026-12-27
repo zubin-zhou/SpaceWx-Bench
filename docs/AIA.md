@@ -2,6 +2,17 @@
 
 [Section 4.3 and Appendix F.4](../paper/SpaceWx-Bench-KDD-2027-preview.pdf#page=5) ask whether using only one channel of a frozen solar encoder hides useful information. We used definitive [SDO/AIA synoptic images](https://jsoc1.stanford.edu/data/aia/synoptic/README.html). Every selected file was processed after the forecast deadline. The comparison measures sensitivity to channel choice on a historical sample. It does not measure performance at issue time.
 
+## Run the offline comparison
+
+Download the [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip), extract it and enter the AIA directory. Use Python 3.11 and a fresh output directory.
+
+~~~sh
+python -m pip install -r requirements.txt
+python run.py results
+~~~
+
+The CPU runner verifies the input hashes, frame records and processing dates before fitting. It selects ridge penalties on validation data, recomputes the predictions and checks the main contrasts against reference values. Look for `results/verified.txt`. The folders `separate`, `joint` and `fixed` contain the selected penalties, forecasts and scores. In each scores.json, change is the comparator MAE minus nine-band MAE. A positive change favors nine bands. For the error increases reported in Appendix F.4, negate the change and reverse and negate the interval endpoints.
+
 ## Which dates enter the comparison?
 
 We used the D6 dates in the [Images kit](../kits/SpaceWx-Bench-Images.zip) to define the search calendar. SUVI pixel values play no role in this comparison. Starting at 22:02 UTC, we tried two-minute slots through 22:40 in order. We required all nine bands at the same nominal slot. The first slot supplied 1,987 sets and subsequent checks recovered another 21, including retries at the initial slot.
@@ -42,4 +53,4 @@ Two exploratory checks used shared penalties. With the sum of the three validati
 
 ## Verification scope
 
-This page reports the protocol and aggregate checks. A separate refit from the frozen features reproduced the forecast arrays, selected penalties and score file byte for byte. The Checks ZIP covers the SUVI comparison in Table 26. It does not include these offline AIA frames, embeddings or individual forecasts.
+The AIA kit starts with frozen patch averages, scalar histories, Direct27 residuals and the evaluation calendar. The manifest records each frame name and SHA-256. The kit does not redistribute FITS images or model weights and does not rerun encoder inference. Table 26 uses a separate single-band SUVI experiment in the [Checks kit](../kits/SpaceWx-Bench-Checks.zip).

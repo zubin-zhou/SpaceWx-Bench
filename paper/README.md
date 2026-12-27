@@ -65,7 +65,7 @@ Use **--all-pairs** with the paper command to also reconstruct the 110 OMNI serv
 | Appendix E | The historical annual-update sensitivity has its own [interruption checks](../analysis/decisions/README.md). |
 | Appendix C and Table 18 | [Flux training dates, adapted forecasts, recurrent controls and the earlier warning comparison](../analysis/paper/README.md) |
 | Table 26 and four supplementary analyses | [Checks](../docs/REPLAY-MAP.md#supplementary-results) |
-| Section 4.3 and Appendix F.4, offline only | [AIA channel protocol and aggregate checks](../docs/AIA.md) on 939 common dates |
+| Section 4.3 and Appendix F.4, offline only | [AIA channel refit](../docs/AIA.md) on 939 common dates |
 | Appendix G | [Step-by-step guide](../START-HERE.md) · [Version and checksum checks](../docs/RELEASE.md) |
 | Figure 6, Table 24 and additional C2 tests | [Images kit](../kits/SpaceWx-Bench-Images.zip) for SUVI and historical LASCO C2. Read the included README before running. |
 
