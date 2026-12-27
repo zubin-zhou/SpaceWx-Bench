@@ -1,5 +1,32 @@
 # Paper results at a glance
 
+## Reproduce the paper
+
+Extract each ZIP separately. Use Python 3.11 and run the commands in the extracted folder. For Physics, Frozen and Checks, install dependencies with `python -m pip install -r requirements.txt`. Use a fresh output directory for each run.
+
+| Question | Download and command | Expected result |
+|---|---|---|
+| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |
+| Does magnetic position improve radio flux forecasts? | [Physics](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Physics.zip) · `python run.py --out results` | MAE falls from 9.934 to 9.354 sfu across 981 forecasts (5.8%). The 2023 interval includes zero. |
+| Which storms receive timely warnings? | [Frozen](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Frozen.zip) · `python run.py --out results --all-pairs` | Without Dst, History saves 300 false-alarm hours and covers three fewer storms. With provisional Dst it saves 183 hours and covers one more. |
+| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |
+| Do frozen solar encoders improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Checks.zip) · `python verify_results.py results` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |
+
+### Supplementary results
+
+The Checks runner validates input hashes and compares seven output files with the original calculations. A successful run writes `results/verified.txt`.
+
+| Analysis | Outputs | Starting point |
+|---|---|---|
+| Frozen SUVI probes, Table 26 | selection.json and scores.json | Refit ridge readouts from pooled features. Frame keys are in frames.csv. Feature extraction and model pretraining are outside the offline run. |
+| HMI by lead and year | radio.json | Paired daily loss differences for the main and 2023 calendars. Positive gain means lower error. Use Physics for the underlying correction. |
+| Strong storms and observation ages | fixed.json and bounds.json | Recount alerts by storm and solve for variable ages. The no-Dst replay covers eight versus six strong storms at the matched 5% budget. |
+| 24 versus 72 hours of history | out.json and histout.json | Resample squared errors by calendar block or orbit for the primary fit and roster sensitivity. |
+
+The public kits contain derived records. Raw magnetograms, provider archives and pretrained weights remain with their providers. See [source terms](../SOURCES.md) and [Physics](PHYSICS.md) for reconstruction requirements. Compare ZIP hashes with [the distribution manifest](../experiments/support/SHA256SUMS).
+
+### Other tables and figures
+
 [Choose a ZIP and install dependencies](ML.md). Run each command from its own extracted folder with a fresh output directory. Paths below are relative to that folder. Linked tables are stored evidence in the repository.
 
 | Paper | Run or inspect | Where to check |

@@ -10,7 +10,7 @@ See the [citation instructions](../README.md#citation) and [software metadata](.
 
 ## Verify the main comparison
 
-Use [edition 2026.12.26.3](https://github.com/zubin-zhou/SpaceWx-Bench/tree/5caf0ab2cb59b592a3cd5638f9dd05d48aafbc3b) of the checkout or starter with Python 3.11. Run these commands in the root without installing dependencies.
+Use the [paper reproduction guide](../docs/REPLAY-MAP.md) and its pinned starter with Python 3.11. Run these commands in the root without installing dependencies.
 
 ~~~sh
 python wxbench.py doctor
@@ -64,6 +64,7 @@ Use **--all-pairs** with the paper command to also reconstruct the 110 OMNI serv
 | Section 5.4 and Appendix E.2 | [Unmatched archive slots](../experiments/findings/archive.csv) and [hit counts after removing those files](../experiments/findings/gap_models.csv) for the eleven services in Table 8B. [Simulated gap patterns](../analysis/primary/results/gap_design.csv) use the pooled fit. |
 | Appendix E | The historical annual-update sensitivity has its own [interruption checks](../analysis/decisions/README.md). |
 | Appendix C and Table 18 | [Flux training dates, adapted forecasts, recurrent controls and the earlier warning comparison](../analysis/paper/README.md) |
+| Table 26 and supplementary analyses | [Checks](../docs/REPLAY-MAP.md#supplementary-results) |
 | Appendix G | [Step-by-step guide](../START-HERE.md) · [Version and checksum checks](../docs/RELEASE.md) |
 | Figure 6, Table 24 and additional C2 tests | [Images kit](../kits/SpaceWx-Bench-Images.zip) for SUVI and historical LASCO C2. Read the included README before running. |
 
