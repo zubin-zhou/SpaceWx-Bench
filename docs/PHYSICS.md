@@ -31,6 +31,29 @@ Offline checks start from grouped loss totals, paired bootstrap distributions an
 
 Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams. See [SDO rules](https://sdo.gsfc.nasa.gov/data/rules.php). HMI source records, daily magnetic features and individual HMI forecasts are omitted. Retain [benchmark credits](../SOURCES.md), including GFZ's CC BY 4.0 attribution for Kp, the Canadian solar radio flux program and NOAA GOES-R, SWPC and NCEI. Provider terms remain in effect.
 
+## Optional JSOC recovery when HTTPS fails
+
+The offline checks above do not contact JSOC. For a source rebuild, try HTTPS first as described in the ZIP's README. If the TLS handshake fails and your network permits plain HTTP, the following commands start requests over HTTP. Use the original Physics ZIP and its checksum list from a trusted HTTPS download. HTTP does not authenticate the server or encrypt requests.
+
+From the extracted Physics directory, recover the active-region catalog and verify it again without network access.
+
+~~~sh
+python -m pip install -r requirements-extra.txt
+python src/catalog_io.py regions --fetch --http
+python src/catalog_io.py regions
+~~~
+
+Only the pixel analysis needs the coordinate catalog and FITS files. The following commands request the **full** patch set and can take hours. They reuse verified files in the same directories.
+
+~~~sh
+python src/catalog_io.py regions --wcs --fetch --http
+python src/patch_sources.py --catalog regions --out patches --fetch --http
+~~~
+
+A request can redirect to HTTPS. If a connection fails, retry with the same paths. If a digest differs, stop and recover the exact record from a trusted archive. Do not change a hash, substitute another date, or disable TLS verification.
+
+**Verification scope.** All 108 active-region and 108 coordinate responses matched the pinned hashes of the sorted scientific fields. We sampled the first, middle and last eligible dates in each year for line-of-sight patches (2014–2026) and separately for complete vector patches (2022–2026). Including the matching line-of-sight files on vector dates, 50 line-of-sight files and 15 sets of three components (`Br`, `Bt`, `Bp`) passed SHA-256 and FITS read checks. Dimensions agreed within each set. This sample does not establish availability of all 6,620 files.
+
 ## Integrity
 
 [Paper-pinned ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/120a1f46d3a1243df90ab3b622c8349d46b982d5/kits/SpaceWx-Bench-Physics.zip) · SHA-256 `1aa707684350a6aefc0fb9dc2241b5d3279c29557a1dbd83d07e6899616ef760`
