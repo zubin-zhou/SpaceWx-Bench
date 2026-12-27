@@ -24,7 +24,7 @@
     "analysis/tools/frozen.py": "frozen.py",
     "analysis/tools/adapter.py": "start.py"
   },
-  "manifest": "e1b1f682017807b251a7587a904ae8a690d882efbee3962198cba93929b2e77f",
+  "manifest": "be17ef2a671e992d36f3ed03bbea8301adfde0deb4c1ec52646ba308ebfd49c7",
   "edits": {
     "SOURCES.md": [
       [
