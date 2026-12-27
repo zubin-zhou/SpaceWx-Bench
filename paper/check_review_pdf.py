@@ -62,7 +62,7 @@ def inspect(path, log=None):
         need('??' not in whole and '\ufffd' not in whole, "unresolved or invalid text")
         need(not any(ch in whole for ch in ('\u2014','\u2015')), "prose dash")
         captions = {}
-        for name, count in [('Figure',6),('Table',25)]:
+        for name, count in [('Figure',6),('Table',26)]:
             found = [(int(k),i+1) for i,txt in enumerate([t.replace('Table 2A:', 'Table 2:') for t in pages])
                      for k in re.findall(r'(?m)^' + name + r' (\d+):',txt)]
             captions[name] = found
@@ -91,9 +91,9 @@ def inspect(path, log=None):
             cmd_pages.extend(matches)
         need(sum(normalized(line)=='python run.py --out results' for line in pages[20].splitlines()) == 1, 'standalone replay command')
         need(cmd_pages==sorted(cmd_pages), "command order")
-        need(toc.get('G Reproduction Guide')==20,'reproduction guide')
+        need(toc.get('G Reproduction Guide')==21,'reproduction guide')
         need(toc.get('F Solar Images at the Forecast Deadline')==18,'solar appendix')
-        need(captions['Table'][23:]==[(24,19),(25,20)], 'image evaluation tables')
+        need(captions['Table'][23:]==[(24,19),(25,20),(26,21)], 'image evaluation tables')
         fonts=set()
         links=[]
         for n,p in enumerate(doc,1):
@@ -118,16 +118,16 @@ def inspect(path, log=None):
                                ('/snapshot.py','app'), ('/docs/ACCESS.md','app')]:
             need(any((n<=8 if section=='main' else n>=11) and u.endswith(needle)
                      for n,u in links), 'link '+needle+' in '+section)
-        need(any(n==21 and u.endswith('/tree/5caf0ab2cb59b592a3cd5638f9dd05d48aafbc3b') for n,u in links), 'community release')
-        need(all('/5caf0ab2cb59b592a3cd5638f9dd05d48aafbc3b/' in u for n,u in links if 'raw.githubusercontent.com/zubin-zhou/' in u and u.endswith('.zip') and not u.endswith('/kits/SpaceWx-Bench-Physics.zip')), 'paper reproduction pin')
+        need({n for n,u in links if u.endswith('/blob/66b486c03e9e1ab2719a54b23eb0d8811c51cf7e/docs/REPLAY-MAP.md')}=={1,21}, 'community release')
+        need(all('/66b486c03e9e1ab2719a54b23eb0d8811c51cf7e/' in u for n,u in links if 'raw.githubusercontent.com/zubin-zhou/' in u and u.endswith('.zip')), 'paper reproduction pin')
         kit_links=[(n,u) for n,u in links if u.endswith('/kits/SpaceWx-Bench-Physics.zip')]
         need(len(kit_links)==1 and kit_links[0][0]==21 and re.fullmatch(r'https://raw\.githubusercontent\.com/zubin-zhou/SpaceWx-Bench/(?!0{40})[a-f0-9]{40}/kits/SpaceWx-Bench-Physics\.zip',kit_links[0][1]),'pinned physics supplement')
         need('python run.py --out results' in normalized(pages[20]),'physics replay command')
         for page, suffix in ((7, '/paper/table8a/README.md'), (8, '/AEDst_version_def_v4.pdf'),
-                             (21, '/kits/SpaceWx-Quickstart.zip'), (21, 'jsoc.stanford.edu/'),
+                             (21, '/kits/SpaceWx-Bench-Checks.zip'), (21, '/kits/SpaceWx-Quickstart.zip'), (21, 'jsoc.stanford.edu/'),
                              (11, '/docs/DATA_CARD.md'), (16, '/kits/SpaceWx-R1-Wind.zip')):
             need(any(n == page and u.endswith(suffix) for n,u in links), 'source link '+suffix)
-        need(any('b99bb0e9e0ce697c9ed93e26d37a0cae77edb1db/kits/SpaceWx-R1-Wind.zip' in u for n,u in links), 'wind pin')
+        need(any('66b486c03e9e1ab2719a54b23eb0d8811c51cf7e/kits/SpaceWx-R1-Wind.zip' in u for n,u in links), 'wind pin')
         for num, n in captions['Figure']:
             txt = normalized(pages[n-1])
             labels={1:['104'], 2:['SUVI','28 Oct','No warning'],
