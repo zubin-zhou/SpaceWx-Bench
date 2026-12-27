@@ -1,6 +1,6 @@
 # Where can a forecast decision change?
 
-[Download the offline page](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/paper/Outages.html) and open the saved HTML file in a modern browser. No account, network request or installation is needed to use it. The controls show 4,344 Kp budget points and 480 solar radio flux points. Different methods evaluate the same scheduled forecasts. A shared outage uses a single set of missing versions. The page compares exact integer ratios with the entered decimal before rounding for display.
+[Download the offline page](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Outages.html) and open the saved HTML file in a modern browser. No account, network request or installation is needed to use it. The controls show 4,344 Kp budget points and 480 solar radio flux points. Different methods evaluate the same scheduled forecasts. A shared outage uses a single set of missing versions. The page compares exact integer ratios with the entered decimal before rounding for display.
 
 Choose **Kp · Three-way effects**. Eleven reports can be lost. A calculation that retains all interactions through triples suggests a minimum gain of 0.1363. Exact replay gives 0.0844. A user requiring more than 0.1 would make the wrong choice using triples. Expand the worst case and save the decision. Change the allowable gap to 0 to see the two tests agree. The 0.1 example is retrospective. Its role is to exhibit an interval of disagreement.
 

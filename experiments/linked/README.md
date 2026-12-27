@@ -1,10 +1,10 @@
 # Does a forecast update still help if a bulletin goes missing?
 
-Start with two historical choices. Then try a different prediction function or bring a new set of reports. The [paper](https://github.com/ZubinZhou/SpaceWx-Bench/tree/main/paper), [results](RESULTS.md), [method](METHOD.md), [training guide](TRAIN.md) and [credits](CREDIT.md) describe the experiment. The data concern already inspected dates. All receipt scenarios are hypothetical.
+Start with two historical choices. Then try a different prediction function or bring a new set of reports. The [paper](https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/paper), [results](RESULTS.md), [method](METHOD.md), [training guide](TRAIN.md) and [credits](CREDIT.md) describe the experiment. The data concern already inspected dates. All receipt scenarios are hypothetical.
 
 ## Two minutes with Python
 
-Use CPython 3.11. In the repository, work in `experiments/linked`. The [self-contained kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/kits/studies/SpaceWx-Bench-Linked.zip) has the same layout. Extract to a short path and work in `experiments/linked` there. The input is `../../kits/SpaceWx-Bench-Decisions.zip`. Leave this inner archive intact. The following commands use only the standard library.
+Use CPython 3.11. In the repository, work in `experiments/linked`. The [self-contained kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/studies/SpaceWx-Bench-Linked.zip) has the same layout. Extract to a short path and work in `experiments/linked` there. The input is `../../kits/SpaceWx-Bench-Decisions.zip`. Leave this inner archive intact. The following commands use only the standard library.
 
 ~~~sh
 python -IBS quick.py
@@ -61,4 +61,4 @@ The gain is 3/20 with no loss, 1/10 with A alone missing, and −1/20 with A and
 
 ## Other routes
 
-The [six-task guide](https://github.com/ZubinZhou/SpaceWx-Bench/blob/main/experiments/decisions/START.md) distinguishes scoring a new submission, recomputing aggregate comparisons and rebuilding from sources. The [PyTorch path](https://github.com/ZubinZhou/SpaceWx-Bench/tree/main/experiments/access) uses local OMNI2 files. The [trajectory study](https://github.com/ZubinZhou/SpaceWx-Bench/tree/main/experiments/alerts) explains D3 and warning burdens. These routes are task-specific. The new paired tables cannot grade arbitrary D2 or D3 predictions by themselves.
+The [six-task guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/experiments/decisions/START.md) distinguishes scoring a new submission, recomputing aggregate comparisons and rebuilding from sources. The [PyTorch path](https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/ranking/access) uses local OMNI2 files. The [trajectory study](https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/warnings/alerts) explains D3 and warning burdens. These routes are task-specific. The new paired tables cannot grade arbitrary D2 or D3 predictions by themselves.

@@ -8,7 +8,7 @@ Credit NASA GSFC Space Physics Data Facility, OMNIWeb, the [OMNI compilation](ht
 
 ## Bulletins
 
-Acknowledge NOAA SWPC, NCEI and the Iowa Environmental Mesonet, SIDC / RWC Belgium at the Royal Observatory of Belgium, Natural Resources Canada, NRC Canada and DRAO, GFZ and the data contributors. Retain the source notes, licenses and acknowledgments inside the unmodified Decisions input file. The kit includes the original task manifests, the input schedules and the nested solar study. See the [update notices](https://github.com/ZubinZhou/SpaceWx-Bench/blob/main/docs/UPDATE-SOURCES.md) and [source register](https://github.com/ZubinZhou/SpaceWx-Bench/blob/main/SOURCES.md).
+Acknowledge NOAA SWPC, NCEI and the Iowa Environmental Mesonet, SIDC / RWC Belgium at the Royal Observatory of Belgium, Natural Resources Canada, NRC Canada and DRAO, GFZ and the data contributors. Retain the source notes, licenses and acknowledgments inside the unmodified Decisions input file. The kit includes the original task manifests, the input schedules and the nested solar study. See the [update notices](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/docs/UPDATE-SOURCES.md) and [source register](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md).
 
 ## Intellectual contribution and intended use
 

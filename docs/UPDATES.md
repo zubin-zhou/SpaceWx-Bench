@@ -2,7 +2,7 @@
 
 A scheduled update can be missing even when an older forecast for exactly the same target is available. This collection lets you compare the older forecast with a current fallback, then test how the conclusion depends on the archive. All data are historical. The unit of evaluation is one decision for a variable, location and target interval. Never add the rows of different tasks as though they were independent cases.
 
-[Source acknowledgements and terms](UPDATE-SOURCES.md) · [Template manifest](../experiments/support/benchmark/update-tasks.json) · [Output schema and hashes](../experiments/support/benchmark/update-results.json) · [Source repository](https://github.com/ZubinZhou/SpaceWx-Bench)
+[Source acknowledgements and terms](UPDATE-SOURCES.md) · [Template manifest](../experiments/support/benchmark/update-tasks.json) · [Output schema and hashes](../experiments/support/benchmark/update-results.json) · [Source repository](https://github.com/zubin-zhou/SpaceWx-Bench)
 
 ## Time and scoring rules
 
