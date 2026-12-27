@@ -14,6 +14,8 @@ Extract each ZIP separately. Use Python 3.11 and run the commands in the extract
 
 ### Supplementary results
 
+The [offline AIA channel comparison](AIA.md) uses 939 dates and images processed after the deadline. Its protocol and aggregate results are separate from the SUVI replay in Table 26.
+
 The Checks runner validates input hashes and compares seven output files with the original calculations. A successful run writes `results/verified.txt`.
 
 | Analysis | Outputs | Starting point |
