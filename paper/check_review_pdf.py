@@ -52,7 +52,7 @@ def inspect(path, log=None):
         need(normalized(doc.metadata.get('title') or '') == TITLE, "title")
         need(len(pages) == 21, "expected 21 pages in this edition")
         need(toc.get('References') == 9, "references should start on page 9")
-        need(toc.get('6 Discussion and Conclusion') == 8 and [toc.get(k) for k in ('3 Evaluation Methods','4 Forecast Comparisons','5 Warnings and Shared Outages')] == [3,4,6] and toc.get("Acknowledgments") == 8, "main text")
+        need(toc.get('6 Discussion and Conclusion') == 8 and [toc.get(k) for k in ('3 Evaluation Methods','4 Forecast Comparisons','5 Warnings and Shared Outages')] == [3,4,5] and toc.get("Acknowledgments") == 8, "main text")
         need([x[1] for x in doc.get_toc() if x[0]==1 and re.match(r'^\d+ ',x[1])] == ['1 Introduction','2 The SpaceWx-Bench Protocol','3 Evaluation Methods','4 Forecast Comparisons','5 Warnings and Shared Outages','6 Discussion and Conclusion'], "six sections")
         need([2, '6.4 Conclusion', 8] in doc.get_toc(),'conclusion')
         need(toc.get('A Forecast Calendars and Data Access') == 11, "appendix start")
@@ -131,12 +131,14 @@ def inspect(path, log=None):
         for num, n in captions['Figure']:
             txt = normalized(pages[n-1])
             labels={1:['104'], 2:['SUVI','28 Oct','No warning'],
-                    3:['87 entries','120 entries','1.06','0.154','0.497'],
+                    3:['87 entries','120 entries','1.06'],
                     4:['Observed minus Direct27','SUVI ConvNeXt-T','HMI flux only','−0.580','−0.216','+0.013','893 issues','981 issues'],
                     5:['231','1,080','Ridge','LSTM'],
                     6:['Radio-flux error','Flare days warned','SUVI','22']}
             for label in labels.get(num,[]):
                 need(label in txt,f'figure {num} text: {label}')
+        for value in ('0.154', '0.497'):
+            need(value in normalized(pages[3]), 'Section 4 text: '+value)
         font_count=len(fonts)
     if log:
         text=log.read_text(encoding='utf8',errors='replace')
