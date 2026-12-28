@@ -1,5 +1,7 @@
 # Research code by question
 
+For historical ZIPs containing .provider entries, [restore the selected inputs](../PROVIDERS.md#retrieve-a-single-study) before running the study. Use full restoration for studies without a separate command.
+
 ## Find a study
 
 For the paper's main result, use [the offline walkthrough](../START-HERE.md). For earlier studies, choose a question below. Their calendars and alert rules can differ from the paper's.

@@ -344,8 +344,9 @@ def main():
     parser.add_argument(
         "--download",
         action="store_true",
-        help="retrieve all optional historical inputs from providers",
+        help="retrieve selected historical inputs from providers",
     )
+    parser.add_argument("--study", choices=("all", "transfer", "decade", "electricity", "records"), default="all")
     args = parser.parse_args()
     cache, dest = args.cache.resolve(), args.output.resolve()
     if dest.exists() or any(p.is_relative_to(ROOT) for p in (dest, cache)):
@@ -353,14 +354,36 @@ def main():
     cache.mkdir(exist_ok=True, parents=True)
     manifest = "experiments/support/SHA256SUMS"
     spec = json.loads((ROOT / "provider-plan.json").read_bytes())
-    parts = historical(
-        cache, ROOT / "kits/studies/SpaceWx-Bench-Transfer.zip", args.download
-    )
-    parts.update(electricity(cache / "bmrs", args.download))
+    study = args.study
+    parts = {}
+    if study in ("all", "transfer", "records"):
+        parts.update(historical(cache, ROOT / "kits/studies/SpaceWx-Bench-Transfer.zip", args.download))
+    if study in ("all", "electricity", "records"):
+        parts.update(electricity(cache / "bmrs", args.download))
     expected = json.loads((RECORDS / "inputs.json").read_bytes())
     for name in NAMES | {"N96-base.csv", "N15-base.csv", "N24-base.csv", "target.csv"}:
-        check(sha(parts[name]) == expected[name], name)
-    parts.update(earlier(cache, args.download))
+        if study == "all" or name in parts:
+            check(sha(parts[name]) == expected[name], name)
+    if study in ("all", "decade"):
+        parts.update(earlier(cache, args.download))
+    if study == "electricity":
+        dest.mkdir(parents=True)
+        for name in ("INDO.csv", "NDFD.csv"):
+            (dest / name).write_bytes(parts[name])
+        print("Verified BMRS tables:", dest)
+        return
+    selected = {
+        "transfer": {"Transfer"},
+        "decade": {"Alerts", "Deadlines", "Fractions", "Value"},
+        "records": {"Records"},
+    }
+    wanted = set()
+    if study != "all":
+        wanted = {name for name in spec["files"]
+                  if Path(name).stem.removeprefix("SpaceWx-Bench-") in selected[study]}
+        check(len(wanted) == len(selected[study]), study)
+        if study == "decade":
+            wanted.update(spec["standalone"])
     print(
         "Checked cross-archive tables. Validating each historical file against its digest.",
         flush=True,
@@ -369,7 +392,7 @@ def main():
     listing = []
     for row in (ROOT / manifest).read_text(encoding="utf8").splitlines():
         digest, name = row.split("  ", 1)
-        if name in spec["added"]:
+        if name in spec["added"] or (wanted and name not in wanted):
             continue
         src, target = (ROOT / name).resolve(), (dest / name).resolve()
         check(src.is_relative_to(ROOT) and target.is_relative_to(dest), name)
@@ -385,6 +408,10 @@ def main():
             data = data[:start] + text.encode() + data[stop:]
         target.write_bytes(data)
         listing.append(sha(data) + "  " + name + "\n")
+    if wanted:
+        check(len(listing) == len(wanted), "missing study files")
+        print("Verified selected inputs:", dest)
+        return
     lock = "".join(listing).encode()
     check(sha(lock) == spec["lock"], "complete private file manifest")
     (dest / manifest).write_bytes(lock)

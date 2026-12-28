@@ -9,7 +9,7 @@ Extract each ZIP separately. Use Python 3.11 and run the commands in the extract
 | Question | Download and command | Expected result |
 |---|---|---|
 | Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |
-| Does magnetic position improve radio flux forecasts? | [Physics](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Physics.zip) · `python run.py --out results` | MAE falls from 9.934 to 9.354 sfu across 981 forecasts (5.8%). The 2023 interval includes zero. |
+| Does magnetic position improve radio flux forecasts? | [Physics](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Physics.zip) · `python run.py --out results` | MAE falls from 9.934 to 9.354 sfu across 981 forecasts (5.8%). The 2023 interval includes zero. |
 | Which storms receive timely warnings? | [Frozen](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Frozen.zip) · `python run.py --out results --all-pairs` | Without Dst, History saves 300 false-alarm hours and covers three fewer storms. With provisional Dst it saves 183 hours and covers one more. |
 | What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |
 | Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Checks.zip) · Generate features locally as described in the ZIP, then run `python verify_results.py results --encoders` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |
@@ -46,6 +46,6 @@ The public kits contain derived records. Raw magnetograms, provider archives and
 | Tables 17 and 4 | Inspect [input gains](../analysis/history/data/interaction.csv) and [timing](../analysis/decisions/timing.csv) | Historical studies |
 | Figure 5 and Table 7 | Starter `python wxbench.py tradeoff --out ../curve` | Compare with Frozen checks/curves.csv |
 | Figure 6, Table 24 | Images `python run.py --out results` | results/table24-replay.log and results/score/scores.json. For SUVI refits and bounds see [additional requirements](FROZEN.md) |
-| Additional C2 diagnostic | Same Images run | results/c2/scores.json. Historical C2 diagnostic from fixed features, no raw frame reconstruction |
+| Additional C2 diagnostic | Same Images run | Stored forecast scores in c2/scores.json. See [C2 refitting instructions](../PROVIDERS.md#supplementary-images) |
 
 Frozen checks saved predictions. Offline refits the Dst-free control from hourly data. The original R1 and D2 retain retrospective Dst. [Source reconstruction](ACCESS.md) · [Further appendix checks](../paper/README.md)

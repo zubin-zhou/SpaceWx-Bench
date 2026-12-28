@@ -54,6 +54,18 @@ A request can redirect to HTTPS. If a connection fails, retry with the same path
 
 **Verification scope.** All 108 active-region and 108 coordinate responses matched the pinned hashes of the sorted scientific fields. We sampled the first, middle and last eligible dates in each year for line-of-sight patches (2014–2026) and separately for complete vector patches (2022–2026). Including the matching line-of-sight files on vector dates, 50 line-of-sight files and 15 sets of three components (`Br`, `Bt`, `Bp`) passed SHA-256 and FITS read checks. Dimensions agreed within each set. This sample does not establish availability of all 6,620 files.
 
+## Refit the 2023 comparison
+
+In the extracted Physics folder install requirements-extra.txt and place the current [Images ZIP](../kits/SpaceWx-Bench-Images.zip) in kits. Set RADIO to the [core report directory](../experiments/generalization/radio/data) in your checkout. After preparing regions as above, run
+
+~~~sh
+RADIO=/path/to/SpaceWx-Bench/experiments/generalization/radio/data
+python src/suvi_files.py --raw raw-transfer --fetch --transfer rebuild.npz
+python run.py --out catalog-fit --only-extra --kits kits --regions regions --transfer rebuild.npz --report-data "$RADIO" --bounds
+~~~
+
+The first command checks 1,976 NOAA files and computes the features locally. Omit --fetch for a complete cache. The second verifies the feature hashes and reconstructs the 331 report records and 993 targets locally. Use the same input flags for the patch run. The offline score check needs neither download.
+
 ## Integrity
 
-[Paper-pinned ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/120a1f46d3a1243df90ab3b622c8349d46b982d5/kits/SpaceWx-Bench-Physics.zip) · SHA-256 `1aa707684350a6aefc0fb9dc2241b5d3279c29557a1dbd83d07e6899616ef760`
+[Current Physics ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Physics.zip) · SHA-256 `680cd0e4b59a9c086d6a0530b32ed05fba17471159a50eca8c65bcdca9f4dc56`

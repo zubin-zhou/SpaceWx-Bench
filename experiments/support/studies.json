@@ -31,7 +31,7 @@
     "analysis/tools/frozen.py": "frozen.py",
     "analysis/tools/adapter.py": "start.py"
   },
-  "manifest": "9784a00dce9574a1fac7df80d009c2d4615f8b760a12147875b56d89d755c189",
+  "manifest": "9d8f82b89b5566f4c5a75f920dd2f58d4ce813820f86e1b9e8eeaa31fa84a869",
   "edits": {
     "SOURCES.md": [
       [
@@ -605,284 +605,109 @@
     ],
     "experiments/README.md": [
       [
-        3345,
-        3853,
+        10806,
+        11862,
+        "| [radio](radio/README.md) | D6 · Observed 10.7 cm radio flux |\n| [flare](flare/curation.md) | Catalog conventions for D5 |\n| [outlook](outlook/README.md) | Three full days before the UTC day begins |\n| [fractions](fractions/README.md) | How much of a forecast update should count? |\n| [learning](learning/protocol.md) | Does the revision history add information beyond the latest forecast? |\n| [inspection](inspection/README.md) | What would you check first? |\n| [decade](decade/curation.md) | Historical DAYTDF selection |\n| [dispatch](dispatch/curation.md) | Resolving calendar and archive questions |\n| [evening](evening/curation.md) | Two WMO headings and one unexpected omission |\n| [seven](seven/curation.md) | Matching a later issue and its targets |\n| [continuity](continuity/audit.md) | Offline statistics for checking coverage |\n| [epochs](epochs/blend.md) | Does the old prediction help in a mixture? |\n"
+      ],
+      [
+        9829,
+        10729,
+        "| [wind-history](wind-history/README.md) | Wind at +72 hours across two periods |\n| [c5-input-gaps](c5-input-gaps/README.md) | D3 input gaps |\n| [c5-missing-truth](c5-missing-truth/README.md) | D3 missing verification |\n| [calendar-selection](calendar-selection/README.md) | What changes when input requirements exclude forecast dates? |\n| [training-coverage](training-coverage/README.md) | Can training on incomplete inputs help on those dates? |\n| [coverage-masks](coverage-masks/README.md) | Historical forecast gaps in SpaceWx-Bench |\n| [coverage-robustness](coverage-robustness/README.md) | How sensitive is a forecast ranking to the fallback? |\n| [streams](streams/diagnostics.md) | Diagnosing the matched solar wind comparison |\n| [direction](direction/README.md) | What did continued updating buy? |\n"
+      ],
+      [
+        9674,
+        9758,
+        "| [increment](increment/README.md) | Measuring conditional forecast value |\n"
+      ],
+      [
+        8861,
+        9576,
+        "| [refresh](refresh/README.md) | D2 · Which observation should a forecaster update? |\n| [models](models/README.md) | D2 · Is the more accurate forecast worth more as an update? |\n| [onsets](onsets/README.md) | Are more onsets detected early at the same false alert burden? |\n| [alerts](alerts/README.md) | Day-level warning costs and spacecraft coverage |\n| [entry](entry/protocol.md) | Distinct events behind repeated positive windows |\n| [dst-history](dst-history/README.md) | Dst at +24 hours across two periods |\n| [magnet](magnet/README.md) | Independent MagNet coverage replay |\n| [ap](ap/README.md) | Next-day Ap forecasts |\n"
+      ],
+      [
+        8575,
+        8789,
+        "| [review-intervals](review-intervals/README.md) | Which single measurement could decide first place? |\n| [scalar-fallback](scalar-fallback/README.md) | Scoring all issues with a scalar fallback |\n"
+      ],
+      [
+        8093,
+        8488,
+        "| [vintages](vintages/README.md) | Which copy was eligible? |\n| [time-transfer](time-transfer/README.md) | Can a ranking survive a change of service? |\n| [transfer](transfer/README.md) | Does a forecast update survive a change of archive? |\n| [archive-transfer](archive-transfer/README.md) | Transferring archived forecasts to the calendar |\n"
+      ],
+      [
+        7742,
+        8027,
+        "| [arrival](arrival/README.md) | What remains of an update when different files can arrive late? |\n| [action](action/README.md) | Does the service still improve if a bulletin is late? |\n| [audit](audit/README.md) | Can one late report change all the scores? |\n"
+      ],
+      [
+        7572,
+        7663,
+        "| [joint](joint/README.md) | Can one delivery history overturn several results? |\n"
+      ],
+      [
+        7220,
+        7313,
+        "| [access](access/README.md) | From one missed update to a scored PyTorch forecast |\n"
+      ],
+      [
+        6886,
+        7132,
+        "| [stressnet](stressnet/README.md) | Shared outages and model selection |\n| [pairs](pairs/README.md) | Comparing models on one shared list of missing reports |\n| [checks](checks/README.md) | Task protocols, Appendix O |\n"
+      ],
+      [
+        5514,
+        6109,
+        "For the paper, start with [boundary](boundary/README.md) for shared losses across services and policies, [choice](choice/README.md#add-one-service-with-a-csv) for entering a service or **development/ridge** for the five rosters. The **pairs** study supports the separate [task protocols](../paper/Protocols.pdf). For comparisons on explicit train, validation and test partitions start with **development**, then **neural**. **stressnet** evaluates selected models on the same missing files. Its [order study](stressnet/orders/README.md) changes which candidates enter validation first.\n"
+      ],
+      [
+        5061,
+        5178,
+        "[Explore detection curves, false coverage and outage-aware training](cost/README.md) on the same calendars.\n"
+      ],
+      [
+        4765,
+        5060,
+        "[Paper evidence and 240 Kp minimum differences](certify/shared/README.md) · [Shortlist by objective](certify/shared/gates.csv). In the full checkout run `python experiments/certify/shared/verify.py`. The base kit covers the original calendars and model interface.\n"
+      ],
+      [
+        4096,
+        4546,
+        "[Ranking reliability, additional services, event definitions and external tasks](reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. Use the full repository for the protocol sweep and annual decision tests.\n"
+      ],
+      [
+        3554,
+        4062,
         "**Start with the [three-task evaluator](unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python benchmark.py matrix --out core` to check the separate 48-pair development comparison with the broader D5 fit. The checkout and current comparison kit use joint KP calibration. KP demo and compare accept --per-lead for separate caps.\n"
       ],
       [
-        3087,
-        3141,
+        3407,
+        3553,
+        "[Time blocks, omissions and fixed actions](unified/time/README.md) · [Figures and tables](../paper/README.md#locate-the-evidence)\n"
+      ],
+      [
+        3296,
+        3350,
         "python benchmark.py study --out scores\n"
       ],
       [
-        2736,
-        3080,
+        2945,
+        3289,
         "Use the numbered tasks T1 (Kp), T2 (X1+ flare days) and T3 (F10.7) with python benchmark.py core --out numbered. T2 uses training rows matched to entrants. The core is a small example with six T1 services. Rebuild the paper's eleven-service study and the paired time analysis from the repository root in an x64 MSVC tools shell.\n"
       ],
       [
-        11514,
-        11544,
-        "epochs/blend.md"
+        2765,
+        2944,
+        "[Paper and figure guide](../paper/README.md) · [Protocol sensitivity](unified/stability/README.md) · [Later decisions](unified/decision/README.md)\n"
       ],
       [
-        11428,
-        11456,
-        "continuity/audit.md"
+        2645,
+        2764,
+        "[Task registry](../docs/TASKS.md) · [Scores, outages and physical references](unified/scope/README.md)\n"
       ],
       [
-        11336,
-        11368,
-        "seven/curation.md"
-      ],
-      [
-        11248,
-        11275,
-        "evening/curation.md"
-      ],
-      [
-        11160,
-        11189,
-        "dispatch/curation.md"
-      ],
-      [
-        11080,
-        11113,
-        "decade/curation.md"
-      ],
-      [
-        11007,
-        11035,
-        "inspection/README.md"
-      ],
-      [
-        10888,
-        10916,
-        "learning/protocol.md"
-      ],
-      [
-        10798,
-        10825,
-        "fractions/README.md"
-      ],
-      [
-        10704,
-        10736,
-        "outlook/README.md"
-      ],
-      [
-        10627,
-        10659,
-        "flare/curation.md"
-      ],
-      [
-        10547,
-        10577,
-        "radio/README.md"
-      ],
-      [
-        10394,
-        10421,
-        "direction/README.md"
-      ],
-      [
-        10292,
-        10329,
-        "streams/diagnostics.md"
-      ],
-      [
-        10183,
-        10221,
-        "coverage-robustness/README.md"
-      ],
-      [
-        10078,
-        10111,
-        "coverage-masks/README.md"
-      ],
-      [
-        9962,
-        9998,
-        "training-coverage/README.md"
-      ],
-      [
-        9836,
-        9873,
-        "calendar-selection/README.md"
-      ],
-      [
-        9748,
-        9783,
-        "c5-missing-truth/README.md"
-      ],
-      [
-        9675,
-        9707,
-        "c5-input-gaps/README.md"
-      ],
-      [
-        9577,
-        9614,
-        "wind-history/README.md"
-      ],
-      [
-        9419,
-        9446,
-        "increment/README.md"
-      ],
-      [
-        9252,
-        9279,
-        "ap/README.md"
-      ],
-      [
-        9179,
-        9204,
-        "magnet/README.md"
-      ],
-      [
-        9090,
-        9126,
-        "dst-history/README.md"
-      ],
-      [
-        8994,
-        9019,
-        "entry/protocol.md"
-      ],
-      [
-        8905,
-        8930,
-        "alerts/README.md"
-      ],
-      [
-        8800,
-        8825,
-        "onsets/README.md"
-      ],
-      [
-        8698,
-        8722,
-        "models/README.md"
-      ],
-      [
-        8604,
-        8629,
-        "refresh/README.md"
-      ],
-      [
-        8438,
-        8472,
-        "scalar-fallback/README.md"
-      ],
-      [
-        8327,
-        8361,
-        "review-intervals/README.md"
-      ],
-      [
-        8124,
-        8165,
-        "archive-transfer/README.md"
-      ],
-      [
-        8012,
-        8045,
-        "transfer/README.md"
-      ],
-      [
-        7912,
-        7950,
-        "time-transfer/README.md"
-      ],
-      [
-        7837,
-        7863,
-        "vintages/README.md"
-      ],
-      [
-        7686,
-        7709,
-        "audit/README.md"
-      ],
-      [
-        7591,
-        7616,
-        "action/README.md"
-      ],
-      [
-        7485,
-        7510,
-        "arrival/README.md"
-      ],
-      [
-        7313,
-        7337,
-        "joint/README.md"
-      ],
-      [
-        6962,
-        6986,
-        "access/README.md"
-      ],
-      [
-        6806,
-        6830,
-        "checks/README.md"
-      ],
-      [
-        6710,
-        6734,
-        "pairs/README.md"
-      ],
-      [
-        6631,
-        6659,
-        "stressnet/README.md"
-      ],
-      [
-        5754,
-        5789,
-        "stressnet/orders/README.md"
-      ],
-      [
-        4861,
-        4884,
-        "cost/README.md"
-      ],
-      [
-        4613,
-        4652,
-        "certify/shared/gates.csv"
-      ],
-      [
-        4544,
-        4583,
-        "certify/shared/README.md"
-      ],
-      [
-        3908,
-        3937,
-        "reliability/README.md"
-      ],
-      [
-        3211,
-        3248,
-        "unified/time/README.md"
-      ],
-      [
-        2692,
-        2733,
-        "unified/decision/README.md"
-      ],
-      [
-        2627,
-        2669,
-        "unified/stability/README.md"
-      ],
-      [
-        2515,
-        2553,
-        "unified/scope/README.md"
+        28,
+        237,
+        ""
       ]
     ],
     "experiments/access/DESIGN.md": [
@@ -2969,6 +2794,11 @@
     ],
     "experiments/transfer/README.md": [
       [
+        1581,
+        1962,
+        "Download SpaceWx-Bench-Transfer.zip and extract it. Work in the resulting `transfer` directory. A code-only checkout also works after copying both ZIPs from the scientific inputs next to `run.py`. Preserve line endings. See the study release for fixed versions. All output paths must be new.\n"
+      ],
+      [
         54,
         138,
         ""
@@ -3672,34 +3502,34 @@
     ],
     "README.md": [
       [
-        9052,
-        9160,
+        9016,
+        9124,
         "| D5 | X1 (benchmark.py) on a UTC day | NOAA outlooks and flare catalogs | Third update · Brier | 598 |\n"
       ],
       [
-        7389,
-        7764,
+        7353,
+        7728,
         "| Refit D3 and the wind-only R1 control | [Offline · 59 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) | 3.11 | `python run.py` |\n| Check storm counts without dependencies | [Starter · 57 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) | 3.11 | `python wxbench.py coverage` |\n"
       ],
       [
-        6612,
-        6996,
-        "| Train a PyTorch model on CPU | [ML · 58 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip) | 3.11 | `python train.py` |\n| Evaluate SUVI and LASCO C2 | [Images · 42 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) | 3.10 on Linux | `python run.py --out results` |\n"
+        6576,
+        7168,
+        "| Train a PyTorch model on CPU | [ML · 58 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip) | 3.11 | `python train.py` |\n| Evaluate SUVI and LASCO C2 | [Images · 42 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) | 3.10 on Linux | `python run.py --out results` |\n| Check model selection, HMI and wind data ages | [Physics · 5.37 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Physics.zip) | 3.11 | `python run.py --out results` |\n"
       ],
       [
-        4187,
-        4974,
+        4151,
+        4938,
         ""
       ],
       [
-        2380,
-        3474,
+        2344,
+        3438,
         "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n| Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Checks.zip) · `python verify_results.py results` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |\n| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](docs/AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\n"
       ],
       [
         1390,
-        1676,
-        "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n"
+        1972,
+        "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n| Does magnetic position improve radio flux forecasts? | [Physics](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Physics.zip) · `python run.py --out results` | MAE falls from 9.934 to 9.354 sfu across 981 forecasts (5.8%). The 2023 interval includes zero. |\n"
       ],
       [
         1084,
@@ -3714,23 +3544,23 @@
     ],
     "kits/README.md": [
       [
-        2888,
-        2957,
+        3097,
+        3166,
         "**698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac**\n"
       ],
       [
-        1644,
-        1916,
+        1853,
+        2125,
         ""
       ],
       [
-        552,
-        683,
+        761,
+        892,
         "[Frozen zip](SpaceWx-Bench-Frozen.zip) · [Images zip](SpaceWx-Bench-Images.zip) · [V12 instructions](../docs/FROZEN.md)\n"
       ],
       [
         12,
-        401,
+        610,
         ""
       ]
     ],
@@ -3750,8 +3580,13 @@
     ],
     "docs/PHYSICS.md": [
       [
+        7024,
+        7220,
+        "[Paper-pinned ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/120a1f46d3a1243df90ab3b622c8349d46b982d5/kits/SpaceWx-Bench-Physics.zip) · SHA-256 `1aa707684350a6aefc0fb9dc2241b5d3279c29557a1dbd83d07e6899616ef760`\n"
+      ],
+      [
         4290,
-        6107,
+        7010,
         ""
       ]
     ],
@@ -3830,24 +3665,29 @@
     ],
     "docs/REPLAY-MAP.md": [
       [
-        2929,
-        3253,
+        6389,
+        6550,
+        "| Additional C2 diagnostic | Same Images run | results/c2/scores.json. Historical C2 diagnostic from fixed features, no raw frame reconstruction |\n"
+      ],
+      [
+        2893,
+        3217,
         "The Checks runner validates input hashes and compares seven output files with the original calculations. A successful run writes `results/verified.txt`.\n"
       ],
       [
-        2684,
-        2928,
+        2648,
+        2892,
         "The [offline AIA channel comparison](AIA.md) uses 939 dates and images processed after the deadline. Run the separate AIA kit from frozen features. Table 26 and the Checks kit retain the original SUVI replay.\n"
       ],
       [
-        1567,
-        2656,
+        1531,
+        2620,
         "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n| Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Checks.zip) · `python verify_results.py results` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |\n| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\n"
       ],
       [
         577,
-        863,
-        "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n"
+        1159,
+        "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n| Does magnetic position improve radio flux forecasts? | [Physics](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Physics.zip) · `python run.py --out results` | MAE falls from 9.934 to 9.354 sfu across 981 forecasts (5.8%). The 2023 interval includes zero. |\n"
       ],
       [
         271,

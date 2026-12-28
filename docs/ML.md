@@ -8,7 +8,7 @@ Start with one ZIP. Extract to a short writable path and open a terminal in the 
 | Check paper rankings and R1 | [Frozen](../kits/SpaceWx-Bench-Frozen.zip) 7.79 | 3.11*, stored forecasts | `python run.py --out results --all-pairs` | 29 vs 30 storms, control 29 vs 26 |
 | Refit D3 and wind-only R1 | [Offline](../kits/SpaceWx-Offline.zip) 57.02 | 3.11*, included inputs | `python run.py` | D3 RMSE 101.140010 km/s |
 | Check SUVI and C2 | [Images](../kits/SpaceWx-Bench-Images.zip) 42.08 | Linux 3.10*, processed data | `python run.py --out results` | R3 verifies 598 days |
-| [Model sets, HMI and wind ages](PHYSICS.md) | [Physics](../kits/SpaceWx-Bench-Physics.zip) 5.37 | 3.11*, grouped scores and probabilities | `python run.py --out results` | 44 of 120 retained, R2 −0.580 sfu |
+| [Model sets, HMI and wind ages](PHYSICS.md) | [Physics](../kits/SpaceWx-Bench-Physics.zip) 5.27 | 3.11*, grouped scores and probabilities | `python run.py --out results` | 44 of 120 retained, R2 −0.580 sfu |
 | Train a neural model | [ML](../kits/SpaceWx-Bench-ML.zip) 55.63 | 3.11*, PyTorch | `python train.py` | D7 scores and R1 example |
 | Audit inputs or submit | [Starter](../kits/SpaceWx-Bench-Start.zip) 54.51 | 3.11, standard library for doctor | `python wxbench.py doctor` | local installation check |
 | Build all arrays and proxy | Quickstart above | 3.11/3.12, pip and provider access | `python start.py --all` | full/arrays/D1 through D7 |

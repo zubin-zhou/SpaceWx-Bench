@@ -14,7 +14,7 @@ These are fixed historical stress tests. The clocks differ across centers, targe
 
 ## Start in a fresh directory
 
-Download SpaceWx-Bench-Transfer.zip and extract it. Work in the resulting `transfer` directory. A code-only checkout also works after copying both ZIPs from the scientific inputs next to `run.py`. Preserve line endings. See the study release for fixed versions. All output paths must be new.
+Follow the [provider guide](../../../PROVIDERS.md#retrieve-a-single-study) for transfer and extract the restored SpaceWx-Bench-Transfer.zip. Work in the resulting `transfer` directory. A code-only checkout also works after copying both ZIPs from the scientific inputs next to `run.py`. Preserve line endings. See the study release for fixed versions. All output paths must be new.
 
 **First check** with CPython 3.11 and no dependencies or network. This issues the rules, evaluates every whole-file budget and verifies four output identities. The printed numbers are the first counts that can erase a gain, so a larger count means greater tolerance.
 

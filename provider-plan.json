@@ -573,7 +573,7 @@
       }
     }
   },
-  "lock": "d56edbf07f953eeeefb6a7b2a8defa846b5071248b23a2ea12d77e870f565954",
+  "lock": "71a0f2ecf6e18382d70e5c085d21ccd9b42ff0cb3f0d65139933c6783267b4e8",
   "added": [
     "provider_inputs.py",
     "PROVIDERS.md",
@@ -582,13 +582,13 @@
   "undo": {
     "README.md": [
       [
-        4717,
-        4974,
+        4681,
+        4938,
         "D1–D3 require local calendars. D4–D7 load offline. The loader preserves missing rows and withholds test labels. Use `python -m spacewx.index_example D5 --suvi` to check image coverage. Auxiliary studies require separate provider inputs.\n"
       ],
       [
-        2380,
-        2653,
+        2344,
+        2617,
         "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n"
       ],
       [
@@ -604,8 +604,8 @@
     ],
     "docs/REPLAY-MAP.md": [
       [
-        1567,
-        1840,
+        1531,
+        1804,
         "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n"
       ],
       [
@@ -621,13 +621,13 @@
     ],
     "kits/README.md": [
       [
-        2888,
-        2957,
+        3097,
+        3166,
         "**698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac**\n"
       ],
       [
-        12,
-        230,
+        221,
+        439,
         ""
       ]
     ],
@@ -682,59 +682,64 @@
     ],
     "experiments/support/studies.json": [
       [
-        188607,
-        191092,
+        192190,
+        195213,
         ""
       ],
       [
-        181314,
-        181327,
-        "        183,\n"
+        184611,
+        184624,
+        "        392,\n"
       ],
       [
-        181125,
-        181151,
-        "        334,\n        465,\n"
+        184422,
+        184448,
+        "        543,\n        674,\n"
       ],
       [
-        180943,
-        181097,
-        "        1426,\n        1698,\n"
+        184240,
+        184394,
+        "        1635,\n        1907,\n"
       ],
       [
-        180843,
-        180896,
+        184140,
+        184193,
         ""
       ],
       [
-        180182,
-        180589,
+        183858,
+        183886,
         "        869,\n        1106,\n"
       ],
       [
-        179097,
-        180165,
-        "        2510,\n        3331,\n        \"| Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Checks.zip) · `python verify_results.py results` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |\\n| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](docs/AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\\n\"\n"
+        183146,
+        183841,
+        "        1497,\n        1793,\n        \"| Does magnetic position improve radio flux forecasts? | [Physics](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Physics.zip) · `python run.py --out results` | MAE falls from 9.934 to 9.354 sfu across 981 forecasts (5.8%). The 2023 interval includes zero. |\\n\"\n"
       ],
       [
-        179041,
-        179069,
-        "        4044,\n        4815,\n"
+        182061,
+        183129,
+        "        2474,\n        3295,\n        \"| Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Checks.zip) · `python verify_results.py results` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |\\n| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](docs/AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\\n\"\n"
       ],
       [
-        178622,
-        178650,
-        "        6453,\n        6837,\n"
+        182005,
+        182033,
+        "        4008,\n        4779,\n"
       ],
       [
-        178189,
-        178217,
-        "        7230,\n        7605,\n"
+        181377,
+        181405,
+        "        6417,\n        7009,\n"
       ],
       [
-        178027,
-        178055,
-        "        8893,\n        9001,\n"
+        180944,
+        180972,
+        "        7194,\n        7569,\n"
+      ],
+      [
+        180782,
+        180810,
+        "        8857,\n        8965,\n"
       ],
       [
         11985,
@@ -744,7 +749,7 @@
       [
         916,
         998,
-        "  \"manifest\": \"8bea1f9271a5cd5a1df9a00efeabe0f2fa3d8f49c07161b2b52dae222a2ae139\",\n"
+        "  \"manifest\": \"a680ba02d5668a3e4791fec8fb7174d9e73adc2e5a44132d55a83dbf71b25c7c\",\n"
       ],
       [
         444,

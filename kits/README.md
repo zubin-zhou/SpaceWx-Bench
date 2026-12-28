@@ -1,5 +1,7 @@
 # Downloads
 
+For historical ZIPs containing .provider entries, [restore the selected inputs](../PROVIDERS.md#retrieve-a-single-study) before running the study. Use full restoration for studies without a separate command.
+
 [Provider downloads](../PROVIDERS.md) are required for the optional historical extensions (early DAYTDF, cross-archive F10.7 and British electricity). Restore those inputs locally before running the affected studies.
 
 [Paper results and commands](../docs/REPLAY-MAP.md) · [Checks](SpaceWx-Bench-Checks.zip) · [Offline AIA](SpaceWx-Bench-AIA.zip) · [Physics](SpaceWx-Bench-Physics.zip)
