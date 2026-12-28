@@ -573,7 +573,7 @@
       }
     }
   },
-  "lock": "4d714539a06cb2561e1319ffa2b751091d91835e00fe07d2b1b06e63f44fb561",
+  "lock": "d56edbf07f953eeeefb6a7b2a8defa846b5071248b23a2ea12d77e870f565954",
   "added": [
     "provider_inputs.py",
     "PROVIDERS.md",
@@ -581,6 +581,11 @@
   ],
   "undo": {
     "README.md": [
+      [
+        4717,
+        4974,
+        "D1–D3 require local calendars. D4–D7 load offline. The loader preserves missing rows and withholds test labels. Use `python -m spacewx.index_example D5 --suvi` to check image coverage. Auxiliary studies require separate provider inputs.\n"
+      ],
       [
         2380,
         2653,
@@ -677,69 +682,74 @@
     ],
     "experiments/support/studies.json": [
       [
-        188276,
-        190761,
+        188607,
+        191092,
         ""
       ],
       [
-        180990,
-        181003,
+        181314,
+        181327,
         "        183,\n"
       ],
       [
-        180801,
-        180827,
+        181125,
+        181151,
         "        334,\n        465,\n"
       ],
       [
-        180619,
-        180773,
+        180943,
+        181097,
         "        1426,\n        1698,\n"
       ],
       [
-        180519,
-        180572,
+        180843,
+        180896,
         ""
       ],
       [
-        179858,
-        180265,
+        180182,
+        180589,
         "        869,\n        1106,\n"
       ],
       [
-        178773,
-        179841,
+        179097,
+        180165,
         "        2510,\n        3331,\n        \"| Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Checks.zip) · `python verify_results.py results` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |\\n| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](docs/AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\\n\"\n"
       ],
       [
-        178354,
-        178382,
-        "        5682,\n        6066,\n"
+        179041,
+        179069,
+        "        4044,\n        4815,\n"
       ],
       [
-        177921,
-        177949,
-        "        6459,\n        6834,\n"
+        178622,
+        178650,
+        "        6453,\n        6837,\n"
       ],
       [
-        177759,
-        177787,
-        "        8122,\n        8230,\n"
+        178189,
+        178217,
+        "        7230,\n        7605,\n"
       ],
       [
-        11873,
-        12268,
+        178027,
+        178055,
+        "        8893,\n        9001,\n"
+      ],
+      [
+        11985,
+        12380,
         ""
       ],
       [
-        804,
-        886,
+        916,
+        998,
         "  \"manifest\": \"8bea1f9271a5cd5a1df9a00efeabe0f2fa3d8f49c07161b2b52dae222a2ae139\",\n"
       ],
       [
-        412,
-        515,
-        "    \"analysis/tools/README.md\"\n"
+        444,
+        516,
+        ""
       ]
     ]
   },

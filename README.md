@@ -29,6 +29,24 @@ Extract each ZIP separately. Use Python 3.11 and run the commands in the extract
 
 Retrospective scores measure forecast skill on archived data. Replays add operational deadlines, fallbacks and shared outages. The main storm comparison uses provisional Kyoto Dst and archived NOAA wind (**Proxy**). [Compare OMNI and the wind-only controls](docs/FROZEN.md). Neither feed establishes live receipt times.
 
+## Load train, validation and test data
+
+In a current checkout with Python 3.11 and NumPy, run the following from the repository root.
+
+```python
+import spacewx
+
+ds = spacewx.open_task("D7")
+print(ds.train.x.shape, ds.val.x.shape, ds.test.x.shape)
+# (5816, 3) (5312, 3) (9664, 3)
+flare = spacewx.open_task("D5", modalities=("base", "suvi"))
+print(flare.test.suvi_mask.sum())  # 591 eligible tiles
+```
+
+[All seven tasks and 13 folds](docs/UNIFIED.md) · [Runnable example](spacewx/index_example.py) · [Source terms](SOURCES.md)
+
+D1–D3 require local calendars. D4–D7 load offline. The loader preserves missing rows and withholds test labels. Use `python -m spacewx.index_example D5 --suvi` to check image coverage. Auxiliary studies require [separate provider inputs](PROVIDERS.md).
+
 ## Run your first forecast
 
 [Preview the Quickstart notebook](quickstart/Quickstart.ipynb)

@@ -18,7 +18,11 @@
     "analysis/tools/README.md",
     "provider_inputs.py",
     "PROVIDERS.md",
-    "provider-plan.json"
+    "provider-plan.json",
+    "docs/UNIFIED.md",
+    "spacewx/unified.py",
+    "spacewx/test_unified.py",
+    "spacewx/index_example.py"
   ],
   "renames": {
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
@@ -3296,9 +3300,14 @@
     ],
     "docs/DATASETS.md": [
       [
-        283,
-        299,
-        "TASKS.md"
+        337,
+        456,
+        "[Task registry](TASKS.md) · [Scores, outages and physical references](../experiments/unified/scope/README.md)\n"
+      ],
+      [
+        27,
+        97,
+        ""
       ]
     ],
     "docs/PROTOCOL.md": [
@@ -3663,19 +3672,24 @@
     ],
     "README.md": [
       [
-        8265,
-        8373,
+        9052,
+        9160,
         "| D5 | X1 (benchmark.py) on a UTC day | NOAA outlooks and flare catalogs | Third update · Brier | 598 |\n"
       ],
       [
-        6602,
-        6977,
+        7389,
+        7764,
         "| Refit D3 and the wind-only R1 control | [Offline · 59 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) | 3.11 | `python run.py` |\n| Check storm counts without dependencies | [Starter · 57 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) | 3.11 | `python wxbench.py coverage` |\n"
       ],
       [
-        5825,
-        6209,
+        6612,
+        6996,
         "| Train a PyTorch model on CPU | [ML · 58 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip) | 3.11 | `python train.py` |\n| Evaluate SUVI and LASCO C2 | [Images · 42 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) | 3.10 on Linux | `python run.py --out results` |\n"
+      ],
+      [
+        4187,
+        4974,
+        ""
       ],
       [
         2380,
@@ -3843,6 +3857,18 @@
       [
         28,
         246,
+        ""
+      ]
+    ],
+    "spacewx/__init__.py": [
+      [
+        708,
+        1432,
+        ""
+      ],
+      [
+        158,
+        349,
         ""
       ]
     ]
