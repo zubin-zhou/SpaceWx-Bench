@@ -573,7 +573,7 @@
       }
     }
   },
-  "lock": "c4792165e49a74699f0111d5090d54f159e1c8d7d690e22339f8f587b596f337",
+  "lock": "eae80ffc1e3f332cc8f9592b51d34d9dfb643b22a0f5bb0051fc4ed2ddebd8b2",
   "added": [
     "provider_inputs.py",
     "PROVIDERS.md",
@@ -682,63 +682,63 @@
     ],
     "experiments/support/studies.json": [
       [
-        192190,
-        195213,
+        192246,
+        195269,
         ""
       ],
       [
-        184611,
-        184624,
+        184667,
+        184680,
         "        392,\n"
       ],
       [
-        184422,
-        184448,
+        184478,
+        184504,
         "        543,\n        674,\n"
       ],
       [
-        184240,
-        184394,
+        184296,
+        184450,
         "        1635,\n        1907,\n"
       ],
       [
-        184140,
-        184193,
+        184196,
+        184249,
         ""
       ],
       [
-        183858,
-        183886,
+        183914,
+        183942,
         "        869,\n        1106,\n"
       ],
       [
-        183146,
-        183841,
+        183202,
+        183897,
         "        1497,\n        1793,\n        \"| Does magnetic position improve radio flux forecasts? | [Physics](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Physics.zip) · `python run.py --out results` | MAE falls from 9.934 to 9.354 sfu across 981 forecasts (5.8%). The 2023 interval includes zero. |\\n\"\n"
       ],
       [
-        182061,
-        183129,
+        182117,
+        183185,
         "        2474,\n        3295,\n        \"| Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Checks.zip) · `python verify_results.py results` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |\\n| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](docs/AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\\n\"\n"
       ],
       [
-        182005,
-        182033,
+        182061,
+        182089,
         "        4008,\n        4779,\n"
       ],
       [
-        181377,
-        181405,
+        181433,
+        181461,
         "        6417,\n        7009,\n"
       ],
       [
-        180944,
-        180972,
+        181000,
+        181028,
         "        7194,\n        7569,\n"
       ],
       [
-        180782,
-        180810,
+        180838,
+        180866,
         "        8857,\n        8965,\n"
       ],
       [
@@ -749,7 +749,7 @@
       [
         916,
         998,
-        "  \"manifest\": \"045e4eedcf791faaf45c8ebfac4b8fe21aeb2a323f56e6e4b1af4d1a99febdad\",\n"
+        "  \"manifest\": \"aeb0af2ae7317ce37d506cc7f198b79d89917de07a416fe7567e0a33b956c2de\",\n"
       ],
       [
         444,

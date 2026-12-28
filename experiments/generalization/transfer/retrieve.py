@@ -11,7 +11,37 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from archive_id import HERE, logical_id, match, sha
 
 
+ZENODO_API = "https://zenodo.org/api/records/16620803/files/data.zip/content"
+ZENODO_WEB = "https://zenodo.org/records/16620803/files/data.zip?download=1"
+
+
+def transient(error):
+    import requests
+    from urllib3.exceptions import ReadTimeoutError
+
+    if isinstance(error, requests.HTTPError):
+        return error.response is not None and error.response.status_code in (502, 503, 504)
+    # requests wraps a timeout during iter_content in ConnectionError.
+    return isinstance(error, requests.Timeout) or (
+        isinstance(error, requests.ConnectionError)
+        and any(isinstance(arg, ReadTimeoutError) for arg in error.args)
+    )
+
+
 def fetch(url, limit, interval=None):
+    import requests
+
+    try:
+        return fetch_once(url, limit, interval)
+    except requests.RequestException as error:
+        if url not in (ZENODO_API, ZENODO_WEB) or not transient(error):
+            raise
+        alternate = ZENODO_WEB if url == ZENODO_API else ZENODO_API
+        print("Retrying the same Zenodo file via", alternate, interval, flush=True)
+        return fetch_once(alternate, limit, interval)
+
+
+def fetch_once(url, limit, interval=None):
     import requests
 
     hosts = {
@@ -51,12 +81,8 @@ def chunked(url, limit, interval):
 
     try:
         return fetch(url, limit, interval)
-    except (requests.Timeout, requests.HTTPError) as error:
-        if isinstance(error, requests.HTTPError) and error.response.status_code not in {
-            502,
-            503,
-            504,
-        }:
+    except requests.RequestException as error:
+        if not transient(error):
             raise
         if not interval or interval[1] - interval[0] < 600000:
             raise

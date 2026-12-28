@@ -31,7 +31,7 @@
     "analysis/tools/frozen.py": "frozen.py",
     "analysis/tools/adapter.py": "start.py"
   },
-  "manifest": "711eadb5a0b97a8a5d0b6b4132c87498df890faab59d616be2c3b1d5f8cfa09b",
+  "manifest": "d82edc0c1a7eb2a4458de922f4e68006a42c60fe232e71461b57a350e834c7bc",
   "edits": {
     "SOURCES.md": [
       [
@@ -2793,6 +2793,11 @@
       ]
     ],
     "experiments/transfer/README.md": [
+      [
+        3627,
+        4552,
+        ""
+      ],
       [
         1581,
         1962,

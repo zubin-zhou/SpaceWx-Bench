@@ -48,6 +48,12 @@ Use the restored checkout for any command that reads the Belgian, US cross-archi
 
 The check covers the regenerated tables, each nested archive and the complete private file manifest. It does not depend on a prior Git commit or a mirror of the omitted tables.
 
+### Zenodo access for the 1996–2012 NOAA reports
+
+The [Camporeale record](https://doi.org/10.5281/zenodo.16620803) is public. The [API](https://zenodo.org/api/records/16620803/files/data.zip/content) and [download button](https://zenodo.org/records/16620803/files/data.zip?download=1) serve the same data.zip. No login is needed.
+
+In a current main checkout, provider_inputs.py with --study transfer --download uses experiments/generalization/transfer/retrieve.py. The default request for this file uses five byte ranges (about 9.1 MB). On a timeout or HTTP 502, 503 or 504, the script retries the same range at the other endpoint before trying smaller ranges. Both endpoints use Zenodo, so a service outage can affect both. The same switch applies to the optional --whole-zenodo request. If both endpoints fail, rerun with the same cache. Keep the registered checksums unchanged. A failed integrity check stops recovery.
+
 ## Other sources
 
 Use the [core file register](docs/snapshot.csv) for OMNI2, Solar Orbiter and NOAA solar wind via ISWA. OMNI2 stays at source. For the last year use the registered January–September prefix, and for ISWA verify the uncompressed response. Follow the [snapshot instructions](docs/SNAPSHOT.md). Core input bundles remain distinct from the optional study downloads.

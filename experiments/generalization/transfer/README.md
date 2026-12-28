@@ -35,6 +35,12 @@ python -IB run.py replay
 
 **Your own model** can be run in a separate process using [the CSV guide](ADAPTER.md). The [results and limits](RESULTS.md) include the weak and negative cases. [Methods and file map](METHODS.md) explain every panel and denominator.
 
+### Zenodo access for the 1996–2012 NOAA reports
+
+The [Camporeale record](https://doi.org/10.5281/zenodo.16620803) is public. The [API](https://zenodo.org/api/records/16620803/files/data.zip/content) and [download button](https://zenodo.org/records/16620803/files/data.zip?download=1) serve the same data.zip. No login is needed.
+
+In a current main checkout, provider_inputs.py with --study transfer --download uses experiments/generalization/transfer/retrieve.py. The default request for this file uses five byte ranges (about 9.1 MB). On a timeout or HTTP 502, 503 or 504, the script retries the same range at the other endpoint before trying smaller ranges. Both endpoints use Zenodo, so a service outage can affect both. The same switch applies to the optional --whole-zenodo request. If both endpoints fail, rerun with the same cache. Keep the registered checksums unchanged. A failed integrity check stops recovery.
+
 ## Optional reconstruction from providers
 
 This step tests archive recoverability. It is separate from the offline numerical replay. Use [the data terms](SOURCES.md) and a new local directory, without signing in. The original download environment used requests 2.32.3 and beautifulsoup4 4.14.2. Use a separate environment with compatible versions. Leave certificate verification enabled.
