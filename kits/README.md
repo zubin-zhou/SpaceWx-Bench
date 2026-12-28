@@ -1,5 +1,7 @@
 # Downloads
 
+[Provider downloads](../PROVIDERS.md) are required for the optional Belgian and British record studies. Restore those inputs locally before running the affected studies.
+
 [Paper results and commands](../docs/REPLAY-MAP.md) · [Checks](SpaceWx-Bench-Checks.zip) · [Offline AIA](SpaceWx-Bench-AIA.zip) · [Physics](SpaceWx-Bench-Physics.zip)
 
 [Start with Quickstart](SpaceWx-Quickstart.zip) · [Inputs](SpaceWx-Inputs.zip) (automatic for --all) · [Download options and terms](../docs/ML.md)
@@ -35,7 +37,7 @@ Use Physics for the 120-entry candidate sets, magnetic position controls and the
 
 Starter SHA-256 for this checkout
 
-**698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac**
+**043e47cbd58504792ed0c1037e48de768838d82902785a3e050ef6f360d595fb**
 
 Record the Git commit or [file digest](../experiments/support/SHA256SUMS) when sharing results. The [source register](../SOURCES.md) explains data access and redistribution.
 

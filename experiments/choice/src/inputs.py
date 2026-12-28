@@ -19,7 +19,7 @@ KIT = ROOT / "kits/SpaceWx-Bench-Decisions.zip"
 @lru_cache(None)
 def kit():
     need(
-        sha(KIT) == "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+        sha(KIT) == "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070",
         "input archive",
     )
     return zipfile.ZipFile(KIT)

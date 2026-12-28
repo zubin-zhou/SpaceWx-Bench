@@ -1,0 +1,613 @@
+{
+  "files": {
+    "kits/SpaceWx-Bench-Records.zip": "5c4018b213646c0011c63088b0386ce2c108213bb1b572584221cf88b8448056",
+    "kits/studies/SpaceWx-Bench-Transfer.zip": "e1c6411cf9923fb6f094cb72324426ebcc5547ed85b433a8f984bfa53f5b7e42",
+    "kits/SpaceWx-Bench-Decisions.zip": "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070",
+    "kits/studies/SpaceWx-Bench-Horizons.zip": "5024b254d7ebf6ae1628d67f48f80bacfae361496d5c1d7559f3c813910aa808",
+    "kits/studies/SpaceWx-Bench-Lead-Audit.zip": "efa014f3680db245daf520dc9d575ca610907a7f498fff6f840fd32fe7bfb065",
+    "kits/SpaceWx-Bench-Compare.zip": "f9ca1e84cda5180dc7924e8735831ed6298bc417cb0d57750e57b613fe729a7b",
+    "kits/SpaceWx-Bench-Start.zip": "043e47cbd58504792ed0c1037e48de768838d82902785a3e050ef6f360d595fb",
+    "kits/studies/SpaceWx-Bench-Choice.zip": "a7b4c42e26c828f1d40cb9515cb17d543b39ce0279dc41b4c66ddc3a1e15ebd8",
+    "kits/studies/SpaceWx-Bench-Episodes.zip": "de8569486ffd843753316e1314cbf6ee921480587549980572d75a9248f3869b",
+    "kits/studies/SpaceWx-Bench-Linked.zip": "d06e62148573ea4bfa786d43bd3e159806c85d835a54bdb756afe9c2b4921cd0",
+    "kits/SpaceWx-Bench-ML.zip": "1d7018603bcfb09d9ddd95e0b52e3208d0acff01edf3e097956cb8564ac9b4c4",
+    "kits/SpaceWx-Offline.zip": "ae436c01aa9c72ff52bf637fd0c1dd23a5e10e9aa72fbe0d30a03b7b6410263c",
+    "kits/SpaceWx-Quickstart.zip": "da51fee84ef95e5b675ce4bafce5acc4e1e7aee62e4b5209772828d55fa8c2e4"
+  },
+  "plan": {
+    "1632ecdd1095fa53b81ded42065cec29fb971dede863efff70bac99e66e52093": {
+      "original": "3bf94cce9338ba0988837a30cea69e15716ed48dea04ec05cd2eb008e79abcee",
+      "members": {
+        "B01-base.csv.provider": 9,
+        "B13-base.csv.provider": 9,
+        "INDO.csv.provider": 9,
+        "NDFD.csv.provider": 9
+      },
+      "name": "inputs.zip",
+      "pins": {}
+    },
+    "5c4018b213646c0011c63088b0386ce2c108213bb1b572584221cf88b8448056": {
+      "original": "caae96368b06266abff10c6b421e4a7b508e170b20a700dbab0b82d39de03ecb",
+      "members": {
+        "inputs.zip": 9,
+        "SHA256SUMS": 9
+      },
+      "name": "kits/SpaceWx-Bench-Records.zip",
+      "pins": {
+        "SHA256SUMS": [
+          [
+            "3bf94cce9338ba0988837a30cea69e15716ed48dea04ec05cd2eb008e79abcee",
+            "1632ecdd1095fa53b81ded42065cec29fb971dede863efff70bac99e66e52093"
+          ]
+        ]
+      }
+    },
+    "e8a6b2ac80abe9bafc2217a8cf112bb38318082653650dac95c45558d337d16e": {
+      "original": "fa504d9be4264fdab09995185bd7d6b8072fdcafda52458fc9f4545fe70494c4",
+      "members": {
+        "events.csv.provider": 9
+      },
+      "name": "transfer/inputs.zip",
+      "pins": {}
+    },
+    "e1c6411cf9923fb6f094cb72324426ebcc5547ed85b433a8f984bfa53f5b7e42": {
+      "original": "7bf9ef6263d9b26c83a1bbad9423673c5539b22b2e1849d261b309790db2c5d0",
+      "members": {
+        "transfer/inputs.zip": 9,
+        "transfer/SHA256SUMS": 9
+      },
+      "name": "kits/studies/SpaceWx-Bench-Transfer.zip",
+      "pins": {
+        "transfer/SHA256SUMS": [
+          [
+            "fa504d9be4264fdab09995185bd7d6b8072fdcafda52458fc9f4545fe70494c4",
+            "e8a6b2ac80abe9bafc2217a8cf112bb38318082653650dac95c45558d337d16e"
+          ]
+        ]
+      }
+    },
+    "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070": {
+      "original": "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+      "members": {
+        "horizon/SpaceWx-Bench-Records.zip": 7,
+        "horizon/lock.json": 9,
+        "horizon/protocol.py": 9,
+        "SHA256SUMS": 7
+      },
+      "name": "kits/SpaceWx-Bench-Decisions.zip",
+      "pins": {
+        "horizon/lock.json": [
+          [
+            "caae96368b06266abff10c6b421e4a7b508e170b20a700dbab0b82d39de03ecb",
+            "5c4018b213646c0011c63088b0386ce2c108213bb1b572584221cf88b8448056"
+          ]
+        ],
+        "horizon/protocol.py": [
+          [
+            "267aaf77d1a79b3696568ce7e76a681b2fe7b81f1ccb0652ac570e29a82b296b",
+            "7cfddd047a46662c7e5976a943dbdf314ae751b70c7b20c42951fe7a47ffd08f"
+          ]
+        ],
+        "SHA256SUMS": [
+          [
+            "caae96368b06266abff10c6b421e4a7b508e170b20a700dbab0b82d39de03ecb",
+            "5c4018b213646c0011c63088b0386ce2c108213bb1b572584221cf88b8448056"
+          ],
+          [
+            "267aaf77d1a79b3696568ce7e76a681b2fe7b81f1ccb0652ac570e29a82b296b",
+            "7cfddd047a46662c7e5976a943dbdf314ae751b70c7b20c42951fe7a47ffd08f"
+          ],
+          [
+            "ac0d4bfdac052386652a691b98e933ad53a283199f3c945649a6df89f95f9f76",
+            "f72f3ed9dd72d9a619ad0dc89487a66a91648219ee514cc5f6bfec2f7ac2d310"
+          ]
+        ]
+      }
+    },
+    "5024b254d7ebf6ae1628d67f48f80bacfae361496d5c1d7559f3c813910aa808": {
+      "original": "124f04dc6562bafea60a5c5d8a050b111df64ba8e9645095b84e8595dcb42e58",
+      "members": {
+        "SpaceWx-Bench-Records.zip": 9,
+        "choices.json": 9,
+        "examples/attach.py": 9,
+        "lock.json": 9,
+        "protocol.py": 9,
+        "sealed.py": 9,
+        "SHA256SUMS": 9
+      },
+      "name": "kits/studies/SpaceWx-Bench-Horizons.zip",
+      "pins": {
+        "choices.json": [
+          [
+            "267aaf77d1a79b3696568ce7e76a681b2fe7b81f1ccb0652ac570e29a82b296b",
+            "7cfddd047a46662c7e5976a943dbdf314ae751b70c7b20c42951fe7a47ffd08f"
+          ],
+          [
+            "ac0d4bfdac052386652a691b98e933ad53a283199f3c945649a6df89f95f9f76",
+            "f72f3ed9dd72d9a619ad0dc89487a66a91648219ee514cc5f6bfec2f7ac2d310"
+          ]
+        ],
+        "examples/attach.py": [
+          [
+            "caae96368b06266abff10c6b421e4a7b508e170b20a700dbab0b82d39de03ecb",
+            "5c4018b213646c0011c63088b0386ce2c108213bb1b572584221cf88b8448056"
+          ]
+        ],
+        "lock.json": [
+          [
+            "caae96368b06266abff10c6b421e4a7b508e170b20a700dbab0b82d39de03ecb",
+            "5c4018b213646c0011c63088b0386ce2c108213bb1b572584221cf88b8448056"
+          ]
+        ],
+        "protocol.py": [
+          [
+            "267aaf77d1a79b3696568ce7e76a681b2fe7b81f1ccb0652ac570e29a82b296b",
+            "7cfddd047a46662c7e5976a943dbdf314ae751b70c7b20c42951fe7a47ffd08f"
+          ]
+        ],
+        "sealed.py": [
+          [
+            "c683675a94802391cc6895cdebb13b78c8101adfa9ea3293f4999dc5ec31cecb",
+            "c582ba3503e95712aa06d3b5d4b2c8142c581701daa4f618b340343315c58610"
+          ]
+        ],
+        "SHA256SUMS": [
+          [
+            "caae96368b06266abff10c6b421e4a7b508e170b20a700dbab0b82d39de03ecb",
+            "5c4018b213646c0011c63088b0386ce2c108213bb1b572584221cf88b8448056"
+          ],
+          [
+            "267aaf77d1a79b3696568ce7e76a681b2fe7b81f1ccb0652ac570e29a82b296b",
+            "7cfddd047a46662c7e5976a943dbdf314ae751b70c7b20c42951fe7a47ffd08f"
+          ],
+          [
+            "ac0d4bfdac052386652a691b98e933ad53a283199f3c945649a6df89f95f9f76",
+            "f72f3ed9dd72d9a619ad0dc89487a66a91648219ee514cc5f6bfec2f7ac2d310"
+          ],
+          [
+            "c683675a94802391cc6895cdebb13b78c8101adfa9ea3293f4999dc5ec31cecb",
+            "c582ba3503e95712aa06d3b5d4b2c8142c581701daa4f618b340343315c58610"
+          ],
+          [
+            "f238527da5f71e4752ef8e1cfd6f8d8a3a8f0c2fb60338cdd4c244ad2a43cd07",
+            "69fdf88a2e0a0c634d2377e6cec5fab8d47dd9daddb30c41dd35367ad2a28f51"
+          ],
+          [
+            "1d4f8f4b03fd7089fe5a55e5020a6dc78fd4b15690d8d92f8b8cdade39e1fdd0",
+            "f8f6e4b508172120c83d631dcbb0c961302dc6356db2decd8df5eba66b2dfcbd"
+          ]
+        ]
+      }
+    },
+    "efa014f3680db245daf520dc9d575ca610907a7f498fff6f840fd32fe7bfb065": {
+      "original": "be4d425ed8aacc529d130a7d94385eaba373608fc2f116c67017357b813b87ff",
+      "members": {
+        "SpaceWx-Bench-Records.zip": 9,
+        "checks/full.json": 9,
+        "checks/quick.json": 9,
+        "records_io.py": 9,
+        "SHA256SUMS": 9
+      },
+      "name": "kits/studies/SpaceWx-Bench-Lead-Audit.zip",
+      "pins": {
+        "checks/full.json": [
+          [
+            "caae96368b06266abff10c6b421e4a7b508e170b20a700dbab0b82d39de03ecb",
+            "5c4018b213646c0011c63088b0386ce2c108213bb1b572584221cf88b8448056"
+          ]
+        ],
+        "checks/quick.json": [
+          [
+            "caae96368b06266abff10c6b421e4a7b508e170b20a700dbab0b82d39de03ecb",
+            "5c4018b213646c0011c63088b0386ce2c108213bb1b572584221cf88b8448056"
+          ]
+        ],
+        "records_io.py": [
+          [
+            "caae96368b06266abff10c6b421e4a7b508e170b20a700dbab0b82d39de03ecb",
+            "5c4018b213646c0011c63088b0386ce2c108213bb1b572584221cf88b8448056"
+          ]
+        ],
+        "SHA256SUMS": [
+          [
+            "a037e64c95d73b070ebc653bab7895cac844c4c4856b80a850104ab6f3c25717",
+            "564aa20b4530d9bc7b15c51db1e0772077ae2e3c8a0e8a3157b2e4365a1e42a7"
+          ],
+          [
+            "485ac9cea9d536622cd5b58786f2524376360564e91d3b1ed6474975ef1810db",
+            "7330b41b60f3a7ca89dbb681518080182554d240356c57b8c1f7350783e2d33e"
+          ],
+          [
+            "61967833a88c3bfff563c9f067693a31b0dbd66ccd9c9c570066282779d253e1",
+            "395f22dd3ef7a2c3f01939f7ddecaaa0de8f4db14e8bde22c3fa0a0b48151d55"
+          ]
+        ]
+      }
+    },
+    "f9ca1e84cda5180dc7924e8735831ed6298bc417cb0d57750e57b613fe729a7b": {
+      "original": "d326e420f0ab448f9bcaad13b977c165f4301819c64e91ee89f46f6bff6c6ebd",
+      "members": {
+        "kits/SpaceWx-Bench-Decisions.zip": 6,
+        "experiments/choice/src/inputs.py": 6,
+        "SHA256SUMS": 6
+      },
+      "name": "kits/SpaceWx-Bench-Compare.zip",
+      "pins": {
+        "experiments/choice/src/inputs.py": [
+          [
+            "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+            "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070"
+          ]
+        ],
+        "SHA256SUMS": [
+          [
+            "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+            "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070"
+          ],
+          [
+            "7563e11fe59beb9cb758d1e5aca5e17f2474373c10ed4acc6481880b9fed150c",
+            "8ccd7de9ed579e18a3c559af77f376db66a535d59b131c7a7ad4da9e28443563"
+          ]
+        ]
+      }
+    },
+    "043e47cbd58504792ed0c1037e48de768838d82902785a3e050ef6f360d595fb": {
+      "original": "698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac",
+      "members": {
+        "kits/SpaceWx-Bench-Decisions.zip": 6,
+        "experiments/choice/src/inputs.py": 6,
+        "SHA256SUMS": 6
+      },
+      "name": "kits/SpaceWx-Bench-Start.zip",
+      "pins": {
+        "experiments/choice/src/inputs.py": [
+          [
+            "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+            "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070"
+          ]
+        ],
+        "SHA256SUMS": [
+          [
+            "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+            "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070"
+          ],
+          [
+            "df749bc81da785975d96d5d54234bcf429436186c11e3bda5c8d3b9db4395a71",
+            "3129cd3ec4f6a1b29c04a61924e3a6d3743db5ec0a46e579c7b40a0295021669"
+          ]
+        ]
+      }
+    },
+    "a7b4c42e26c828f1d40cb9515cb17d543b39ce0279dc41b4c66ddc3a1e15ebd8": {
+      "original": "f6de887af3be09ea989e4d685433bacdbe7697da338d771581904426b2a48b5a",
+      "members": {
+        "kits/SpaceWx-Bench-Decisions.zip": 9,
+        "experiments/choice/src/inputs.py": 9,
+        "SHA256SUMS": 9
+      },
+      "name": "kits/studies/SpaceWx-Bench-Choice.zip",
+      "pins": {
+        "experiments/choice/src/inputs.py": [
+          [
+            "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+            "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070"
+          ]
+        ],
+        "SHA256SUMS": [
+          [
+            "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+            "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070"
+          ],
+          [
+            "7563e11fe59beb9cb758d1e5aca5e17f2474373c10ed4acc6481880b9fed150c",
+            "8ccd7de9ed579e18a3c559af77f376db66a535d59b131c7a7ad4da9e28443563"
+          ]
+        ]
+      }
+    },
+    "de8569486ffd843753316e1314cbf6ee921480587549980572d75a9248f3869b": {
+      "original": "9802e69a6c4a7e77f24611ac37d4bc16bfca8392f505fde562a7276e36d200ac",
+      "members": {
+        "kits/SpaceWx-Bench-Decisions.zip": 6,
+        "experiments/episodes/domains.py": 6,
+        "experiments/linked/feeds.py": 6,
+        "SHA256SUMS": 6
+      },
+      "name": "kits/studies/SpaceWx-Bench-Episodes.zip",
+      "pins": {
+        "experiments/episodes/domains.py": [
+          [
+            "caae96368b06266abff10c6b421e4a7b508e170b20a700dbab0b82d39de03ecb",
+            "5c4018b213646c0011c63088b0386ce2c108213bb1b572584221cf88b8448056"
+          ]
+        ],
+        "experiments/linked/feeds.py": [
+          [
+            "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+            "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070"
+          ]
+        ],
+        "SHA256SUMS": [
+          [
+            "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+            "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070"
+          ],
+          [
+            "27124b9699251231d7d4f46066d3d6de0fe979ab4151e37f62218555af2f3803",
+            "9db76a32b980e3a6531c40094877aec734807492c4363167aadb680e67b814f8"
+          ],
+          [
+            "008ea9d27f82aef1ea97690457c1693211d66ce9a1dd3ae4c2b7c72516de9f56",
+            "fc6999a2442105274511d5a4537e6a413a48e961d3ee85f66ed447203cf4134f"
+          ]
+        ]
+      }
+    },
+    "d06e62148573ea4bfa786d43bd3e159806c85d835a54bdb756afe9c2b4921cd0": {
+      "original": "b5a3090f3fd6c7857225e55a99d113175a316e1e39ddf470f8eee9579526c42f",
+      "members": {
+        "kits/SpaceWx-Bench-Decisions.zip": 6,
+        "experiments/linked/feeds.py": 6,
+        "experiments/linked/quick.py": 6,
+        "SHA256SUMS": 6
+      },
+      "name": "kits/studies/SpaceWx-Bench-Linked.zip",
+      "pins": {
+        "experiments/linked/feeds.py": [
+          [
+            "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+            "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070"
+          ]
+        ],
+        "experiments/linked/quick.py": [
+          [
+            "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+            "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070"
+          ]
+        ],
+        "SHA256SUMS": [
+          [
+            "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+            "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070"
+          ],
+          [
+            "008ea9d27f82aef1ea97690457c1693211d66ce9a1dd3ae4c2b7c72516de9f56",
+            "fc6999a2442105274511d5a4537e6a413a48e961d3ee85f66ed447203cf4134f"
+          ],
+          [
+            "9d5f232e47cf3fc2c601ec3d84db7031d921187aebf36d95e6c429baf6b546c2",
+            "c54c6de978324ac29c69f88d6f65732197b7ef93af86d69950df32c16f079fcc"
+          ]
+        ]
+      }
+    },
+    "1d7018603bcfb09d9ddd95e0b52e3208d0acff01edf3e097956cb8564ac9b4c4": {
+      "original": "486e4aeff791592c4123ab85af82d3d0e57c6defa87ad12718bf84002ceafda5",
+      "members": {
+        "SpaceWx-Bench-Start.zip": 6,
+        "train.py": 6,
+        "SHA256SUMS": 9
+      },
+      "name": "kits/SpaceWx-Bench-ML.zip",
+      "pins": {
+        "train.py": [
+          [
+            "698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac",
+            "043e47cbd58504792ed0c1037e48de768838d82902785a3e050ef6f360d595fb"
+          ]
+        ],
+        "SHA256SUMS": [
+          [
+            "698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac",
+            "043e47cbd58504792ed0c1037e48de768838d82902785a3e050ef6f360d595fb"
+          ],
+          [
+            "704f326ad0b75fe0cb24bbd5aabff78f415d1cbccada7077971175b7aeac1b8a",
+            "26d31f62958b7d943c084e8a5279d32449af43c3a7588a42936c8be70bcb7be2"
+          ]
+        ]
+      }
+    },
+    "44265471b33c82dd312a52a7e28dbb63a4ec8841a7fbe178690cc348137a48a8": {
+      "original": "aec8a11730114a8d32d80dbf9ae00944debae4c1e39aa3edcbe1ef4a748c94a8",
+      "members": {
+        "kits/SpaceWx-Bench-Decisions.zip": 5,
+        "experiments/choice/src/inputs.py": 5,
+        "SHA256SUMS": 5
+      },
+      "name": "SpaceWx-Offline/SpaceWx-Bench-Start.zip",
+      "pins": {
+        "experiments/choice/src/inputs.py": [
+          [
+            "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+            "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070"
+          ]
+        ],
+        "SHA256SUMS": [
+          [
+            "dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10",
+            "b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070"
+          ],
+          [
+            "df749bc81da785975d96d5d54234bcf429436186c11e3bda5c8d3b9db4395a71",
+            "3129cd3ec4f6a1b29c04a61924e3a6d3743db5ec0a46e579c7b40a0295021669"
+          ]
+        ]
+      }
+    },
+    "ae436c01aa9c72ff52bf637fd0c1dd23a5e10e9aa72fbe0d30a03b7b6410263c": {
+      "original": "2af1c3f34f68cb99b6100f155043a5d597b7119f97fbc1f902815ceb956dd3bb",
+      "members": {
+        "SpaceWx-Offline/SpaceWx-Bench-Start.zip": 6,
+        "SpaceWx-Offline/SHA256SUMS": 9
+      },
+      "name": "kits/SpaceWx-Offline.zip",
+      "pins": {
+        "SpaceWx-Offline/SHA256SUMS": [
+          [
+            "aec8a11730114a8d32d80dbf9ae00944debae4c1e39aa3edcbe1ef4a748c94a8",
+            "44265471b33c82dd312a52a7e28dbb63a4ec8841a7fbe178690cc348137a48a8"
+          ]
+        ]
+      }
+    },
+    "da51fee84ef95e5b675ce4bafce5acc4e1e7aee62e4b5209772828d55fa8c2e4": {
+      "original": "1faaed48a5536df56d0eb123f4120c8a72707d9bb83b180252f07936daa68c99",
+      "members": {
+        "SpaceWx-Quickstart/kits/SpaceWx-Bench-Start.zip": 6,
+        "SpaceWx-Quickstart/ml/train.py": 6,
+        "SpaceWx-Quickstart/spacewx_data.py": 6
+      },
+      "name": "kits/SpaceWx-Quickstart.zip",
+      "pins": {
+        "SpaceWx-Quickstart/ml/train.py": [
+          [
+            "698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac",
+            "043e47cbd58504792ed0c1037e48de768838d82902785a3e050ef6f360d595fb"
+          ]
+        ],
+        "SpaceWx-Quickstart/spacewx_data.py": [
+          [
+            "2af1c3f34f68cb99b6100f155043a5d597b7119f97fbc1f902815ceb956dd3bb",
+            "ae436c01aa9c72ff52bf637fd0c1dd23a5e10e9aa72fbe0d30a03b7b6410263c"
+          ]
+        ]
+      }
+    }
+  },
+  "lock": "838d9b3e2437efee071133b1dceec30b8f7262e9217c874f30a07d4f7f0bb477",
+  "added": [
+    "provider_inputs.py",
+    "PROVIDERS.md",
+    "provider-plan.json"
+  ],
+  "undo": {
+    "README.md": [
+      [
+        2338,
+        2611,
+        "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n"
+      ],
+      [
+        1348,
+        1634,
+        "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n"
+      ],
+      [
+        38,
+        206,
+        ""
+      ]
+    ],
+    "docs/REPLAY-MAP.md": [
+      [
+        1525,
+        1798,
+        "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n"
+      ],
+      [
+        535,
+        821,
+        "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n"
+      ],
+      [
+        28,
+        199,
+        ""
+      ]
+    ],
+    "kits/README.md": [
+      [
+        2841,
+        2910,
+        "**698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac**\n"
+      ],
+      [
+        12,
+        183,
+        ""
+      ]
+    ],
+    "ml/train.py": [
+      [
+        266,
+        339,
+        "SHA = \"698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac\"\n"
+      ]
+    ],
+    "quickstart/spacewx_data.py": [
+      [
+        1402,
+        1483,
+        "OFFLINE_SHA = \"2af1c3f34f68cb99b6100f155043a5d597b7119f97fbc1f902815ceb956dd3bb\"\n"
+      ]
+    ],
+    "experiments/choice/src/inputs.py": [
+      [
+        527,
+        615,
+        "        sha(KIT) == \"dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10\",\n"
+      ]
+    ],
+    "experiments/linked/quick.py": [
+      [
+        311,
+        388,
+        "ARCHIVE = 'dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10'\n"
+      ]
+    ],
+    "experiments/linked/feeds.py": [
+      [
+        340,
+        413,
+        "ZIP = 'dfa2e784c7f0e8159a456201cf639d88fcb2bd4a70d1b611d8038a3557065c10'\n"
+      ]
+    ],
+    "docs/OFFLINE.md": [
+      [
+        2542,
+        2622,
+        "ZIP SHA-256: `2af1c3f34f68cb99b6100f155043a5d597b7119f97fbc1f902815ceb956dd3bb`\n"
+      ]
+    ],
+    "docs/REPRODUCE.md": [
+      [
+        15820,
+        16156,
+        "For a smaller download, take the [standalone kit](../kits/studies/SpaceWx-Bench-Linked.zip), extract once and keep its inner ZIP intact. Its SHA-256 is `b5a3090f3fd6c7857225e55a99d113175a316e1e39ddf470f8eee9579526c42f`. The same commands work from the repository root. Use a fresh CPython 3.11 environment and leave assertions enabled.\n"
+      ]
+    ],
+    "experiments/support/studies.json": [
+      [
+        185160,
+        186158,
+        ""
+      ],
+      [
+        176743,
+        176922,
+        ""
+      ],
+      [
+        175853,
+        176651,
+        ""
+      ],
+      [
+        10830,
+        11225,
+        ""
+      ],
+      [
+        804,
+        886,
+        "  \"manifest\": \"b9187839c1715ef9a3616e3c42c07429c3830146d5188e84dbd3d1d0f1d85970\",\n"
+      ],
+      [
+        412,
+        515,
+        "    \"analysis/tools/README.md\"\n"
+      ]
+    ]
+  }
+}

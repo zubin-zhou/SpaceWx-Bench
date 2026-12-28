@@ -15,7 +15,10 @@
     "experiments/generalization/README.md",
     "analysis/tools/__init__.py",
     "analysis/__init__.py",
-    "analysis/tools/README.md"
+    "analysis/tools/README.md",
+    "provider_inputs.py",
+    "PROVIDERS.md",
+    "provider-plan.json"
   ],
   "renames": {
     "docs/requirements/proxy.txt": "requirements-proxy.txt",
@@ -24,7 +27,7 @@
     "analysis/tools/frozen.py": "frozen.py",
     "analysis/tools/adapter.py": "start.py"
   },
-  "manifest": "b9187839c1715ef9a3616e3c42c07429c3830146d5188e84dbd3d1d0f1d85970",
+  "manifest": "fa3c20e17ed4623481786c74bd261dbb6093e698fa36dc46a72dbbe2abd038f5",
   "edits": {
     "SOURCES.md": [
       [
@@ -300,6 +303,11 @@
       ]
     ],
     "docs/REPRODUCE.md": [
+      [
+        15820,
+        16156,
+        "For a smaller download, take the [standalone kit](../kits/studies/SpaceWx-Bench-Linked.zip), extract once and keep its inner ZIP intact. Its SHA-256 is `b5a3090f3fd6c7857225e55a99d113175a316e1e39ddf470f8eee9579526c42f`. The same commands work from the repository root. Use a fresh CPython 3.11 environment and leave assertions enabled.\n"
+      ],
       [
         47,
         223,
@@ -3675,12 +3683,37 @@
     ],
     "README.md": [
       [
+        2338,
+        2611,
+        "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n"
+      ],
+      [
+        1348,
+        1634,
+        "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n"
+      ],
+      [
+        38,
+        206,
+        ""
+      ],
+      [
         8010,
         8027,
         "(benchmark.py)"
       ]
     ],
     "kits/README.md": [
+      [
+        2841,
+        2910,
+        "**698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac**\n"
+      ],
+      [
+        12,
+        183,
+        ""
+      ],
       [
         1255,
         1527,
@@ -3797,6 +3830,30 @@
         41,
         547,
         "[Download the offline page](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/paper/Outages.html) and open the saved HTML file in a modern browser. No account, network request or installation is needed to use it. The controls show 4,344 Kp budget points and 480 solar radio flux points. Different methods evaluate the same scheduled forecasts. A shared outage uses a single set of missing versions. The page compares exact integer ratios with the entered decimal before rounding for display.\n"
+      ]
+    ],
+    "docs/OFFLINE.md": [
+      [
+        2542,
+        2622,
+        "ZIP SHA-256: `2af1c3f34f68cb99b6100f155043a5d597b7119f97fbc1f902815ceb956dd3bb`\n"
+      ]
+    ],
+    "docs/REPLAY-MAP.md": [
+      [
+        1525,
+        1798,
+        "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n"
+      ],
+      [
+        535,
+        821,
+        "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n"
+      ],
+      [
+        28,
+        199,
+        ""
       ]
     ]
   }
