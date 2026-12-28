@@ -4,6 +4,8 @@
 
 The paper has eight main pages, two reference pages and eleven appendix pages. The [Frozen and Images kits](../docs/FROZEN.md) and [Physics supplement](../docs/PHYSICS.md) can be run independently.
 
+For the exact inputs and commands cited in Appendix G, use the [paper snapshot](https://github.com/zubin-zhou/SpaceWx-Bench/tree/717c1f1979f293c4c5f6098743a232cee3f1e42f). The [provider guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/717c1f1979f293c4c5f6098743a232cee3f1e42f/PROVIDERS.md) distinguishes offline scoring from refits that require local data.
+
 ## Citation
 
 See the [citation instructions](../README.md#citation) and [software metadata](../CITATION.cff).

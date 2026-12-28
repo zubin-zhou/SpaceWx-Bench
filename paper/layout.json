@@ -1,5 +1,5 @@
 {
-  "pdf_sha256": "6a18c435aa86000ec2ebc777404c56dbb5eb60ec92520a98c7c7f38ba011ebc8",
+  "pdf_sha256": "691ce65473a9280cd8df3cd4b94019c798d77649ccf372e1e6f9ea494a4e3649",
   "pages": 21,
   "references_page": 9,
   "appendix_page": 11,
@@ -30,7 +30,7 @@
   "physics_links": [
     [
       21,
-      "https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/66b486c03e9e1ab2719a54b23eb0d8811c51cf7e/kits/SpaceWx-Bench-Physics.zip"
+      "https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/717c1f1979f293c4c5f6098743a232cee3f1e42f/kits/SpaceWx-Bench-Physics.zip"
     ]
   ],
   "checked_log": true,

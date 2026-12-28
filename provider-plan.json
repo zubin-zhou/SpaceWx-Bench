@@ -573,7 +573,7 @@
       }
     }
   },
-  "lock": "71a0f2ecf6e18382d70e5c085d21ccd9b42ff0cb3f0d65139933c6783267b4e8",
+  "lock": "c4792165e49a74699f0111d5090d54f159e1c8d7d690e22339f8f587b596f337",
   "added": [
     "provider_inputs.py",
     "PROVIDERS.md",
@@ -749,7 +749,7 @@
       [
         916,
         998,
-        "  \"manifest\": \"a680ba02d5668a3e4791fec8fb7174d9e73adc2e5a44132d55a83dbf71b25c7c\",\n"
+        "  \"manifest\": \"045e4eedcf791faaf45c8ebfac4b8fe21aeb2a323f56e6e4b1af4d1a99febdad\",\n"
       ],
       [
         444,
