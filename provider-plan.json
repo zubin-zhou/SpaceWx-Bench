@@ -475,7 +475,7 @@
       }
     }
   },
-  "lock": "838d9b3e2437efee071133b1dceec30b8f7262e9217c874f30a07d4f7f0bb477",
+  "lock": "dd9df8b819367509b4069bfd78e2ed1a12c72018a30a12c1ce9873a9ec8bc8c6",
   "added": [
     "provider_inputs.py",
     "PROVIDERS.md",
@@ -484,13 +484,13 @@
   "undo": {
     "README.md": [
       [
-        2338,
-        2611,
+        2333,
+        2606,
         "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n"
       ],
       [
-        1348,
-        1634,
+        1343,
+        1629,
         "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n"
       ],
       [
@@ -501,13 +501,13 @@
     ],
     "docs/REPLAY-MAP.md": [
       [
-        1525,
-        1798,
+        1520,
+        1793,
         "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n"
       ],
       [
-        535,
-        821,
+        530,
+        816,
         "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n"
       ],
       [
@@ -579,19 +579,34 @@
     ],
     "experiments/support/studies.json": [
       [
-        185160,
-        186158,
+        185977,
+        187959,
         ""
       ],
       [
-        176743,
-        176922,
+        177560,
+        177739,
         ""
+      ],
+      [
+        177468,
+        177521,
+        ""
+      ],
+      [
+        176441,
+        177214,
+        "        869,\n        1106,\n"
+      ],
+      [
+        176015,
+        176043,
+        "        2858,\n        3296,\n"
       ],
       [
         175853,
-        176651,
-        ""
+        175881,
+        "        8064,\n        8172,\n"
       ],
       [
         10830,
@@ -601,7 +616,7 @@
       [
         804,
         886,
-        "  \"manifest\": \"b9187839c1715ef9a3616e3c42c07429c3830146d5188e84dbd3d1d0f1d85970\",\n"
+        "  \"manifest\": \"e6ed3718c428670f1230f358f7eccac7d7cd1e38ab0944cf7e866a66c5b20927\",\n"
       ],
       [
         412,

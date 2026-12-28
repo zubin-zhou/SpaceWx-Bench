@@ -4,12 +4,21 @@
 
 ## Run the offline comparison
 
-Download the [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip), extract it and enter the AIA directory. Use Python 3.11 and a fresh output directory.
+Download the [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip), extract it and enter AIA/. Run `python audit.py` for a standard-library check of the manifest and the reported arithmetic. This does not rerun the experiment.
+
+For a full refit, use Python 3.10 or 3.11 and one GPU. Budget about 110 GB of private storage. Read the [SDO rules](https://sdo.gsfc.nasa.gov/data/rules.php) and [model terms](https://huggingface.co/joseph-gallego/SDOFMv2). Install the appropriate PyTorch and torchvision build for your GPU. Save the [base checkpoint](https://huggingface.co/joseph-gallego/SDOFMv2/resolve/3fddfbb1f4aa921b563ee79e97e1d5ba5b7a808b/sdofmv2-mae-aia-base.ckpt) as `weights/aia.ckpt`.
 
 ~~~sh
-python -m pip install -r requirements.txt
-python run.py results
+python -m pip install -r requirements-source.txt
+python download.py
+python preprocess.py
+python encode.py weights
+python run.py results --cuda
 ~~~
+
+The download reads 18,072 FITS files from JSOC. It verifies SHA-256 for every file, including files already in raw/. Rerun the same command to resume a partial download. Preprocessing and feature extraction use the frozen list of accepted frames. They do not repeat the search over missing or rejected slots. Keep the generated files private. Use clean tile and feature directories for an independent run.
+
+Use --cuda for the A10 reference or omit it for the original Hygon K100_AI reference. Each uses rtol 1e-7 and atol 1e-8. All selected penalties must match. We also require agreement with the paper within 0.0001 sfu, the same decisions at 0.05 and identical raw and Holm probabilities for nine versus one band at the 28-day block length. On the A10, two secondary raw probabilities under fixed penalties differed from the Hygon results by two bootstrap steps (2/4,001). The runner reports these differences. Other devices may fail strict numerical checks.
 
 The CPU runner verifies the input hashes, frame records and processing dates before fitting. It selects ridge penalties on validation data, recomputes the predictions and checks the main contrasts against reference values. Look for `results/verified.txt`. The folders `separate`, `joint` and `fixed` contain the selected penalties, forecasts and scores. In each scores.json, change is the comparator MAE minus nine-band MAE. A positive change favors nine bands. For the error increases reported in Appendix F.4, negate the change and reverse and negate the interval endpoints.
 
@@ -53,4 +62,4 @@ Two exploratory checks used shared penalties. With the sum of the three validati
 
 ## Verification scope
 
-The AIA kit starts with frozen patch averages, scalar histories, Direct27 residuals and the evaluation calendar. The manifest records each frame name and SHA-256. The kit does not redistribute FITS images or model weights and does not rerun encoder inference. Table 26 uses a separate single-band SUVI experiment in the [Checks kit](../kits/SpaceWx-Bench-Checks.zip).
+The kit supplies the scalar histories, Direct27 residuals, evaluation dates and frame hashes. Generate all image summaries and embeddings locally. Table 26 uses a separate single-band SUVI experiment in the [Checks kit](../kits/SpaceWx-Bench-Checks.zip).

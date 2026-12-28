@@ -27,7 +27,7 @@
     "analysis/tools/frozen.py": "frozen.py",
     "analysis/tools/adapter.py": "start.py"
   },
-  "manifest": "fa3c20e17ed4623481786c74bd261dbb6093e698fa36dc46a72dbbe2abd038f5",
+  "manifest": "54658abd426462892ed27784acff9a294e38cdf0488456ef32dedb7cb3f8f080",
   "edits": {
     "SOURCES.md": [
       [
@@ -3683,24 +3683,34 @@
     ],
     "README.md": [
       [
-        2338,
-        2611,
+        8160,
+        8268,
+        "| D5 | X1 (benchmark.py) on a UTC day | NOAA outlooks and flare catalogs | Third update · Brier | 598 |\n"
+      ],
+      [
+        2954,
+        3392,
+        "| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](docs/AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\n"
+      ],
+      [
+        2333,
+        2606,
         "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n"
       ],
       [
-        1348,
-        1634,
+        1343,
+        1629,
         "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n"
+      ],
+      [
+        1037,
+        1274,
+        "Extract each ZIP separately. Use Python 3.11 and run the commands in the extracted folder. For Physics, Frozen, Checks and AIA, install dependencies with `python -m pip install -r requirements.txt`. Use a fresh output directory for each run.\n"
       ],
       [
         38,
         206,
         ""
-      ],
-      [
-        8010,
-        8027,
-        "(benchmark.py)"
       ]
     ],
     "kits/README.md": [
@@ -3841,14 +3851,29 @@
     ],
     "docs/REPLAY-MAP.md": [
       [
-        1525,
-        1798,
+        2602,
+        2846,
+        "The [offline AIA channel comparison](AIA.md) uses 939 dates and images processed after the deadline. Run the separate AIA kit from frozen features. Table 26 and the Checks kit retain the original SUVI replay.\n"
+      ],
+      [
+        2141,
+        2574,
+        "| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\n"
+      ],
+      [
+        1520,
+        1793,
         "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n"
       ],
       [
-        535,
-        821,
+        530,
+        816,
         "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n"
+      ],
+      [
+        224,
+        461,
+        "Extract each ZIP separately. Use Python 3.11 and run the commands in the extracted folder. For Physics, Frozen, Checks and AIA, install dependencies with `python -m pip install -r requirements.txt`. Use a fresh output directory for each run.\n"
       ],
       [
         28,

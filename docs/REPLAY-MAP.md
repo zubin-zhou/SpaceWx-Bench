@@ -4,7 +4,7 @@
 
 ## Reproduce the paper
 
-Extract each ZIP separately. Use Python 3.11 and run the commands in the extracted folder. For Physics, Frozen, Checks and AIA, install dependencies with `python -m pip install -r requirements.txt`. Use a fresh output directory for each run.
+Extract each ZIP separately. Use Python 3.11 and run the commands in the extracted folder. For Physics, Frozen and Checks, install dependencies with `python -m pip install -r requirements.txt`. Use a fresh output directory for each run.
 
 | Question | Download and command | Expected result |
 |---|---|---|
@@ -13,11 +13,11 @@ Extract each ZIP separately. Use Python 3.11 and run the commands in the extract
 | Which storms receive timely warnings? | [Frozen](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Frozen.zip) · `python run.py --out results --all-pairs` | Without Dst, History saves 300 false-alarm hours and covers three fewer storms. With provisional Dst it saves 183 hours and covers one more. |
 | What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |
 | Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Checks.zip) · `python verify_results.py results` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |
-| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |
+| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python audit.py` checks the published summary. Follow the linked protocol for a full refit. | [Section 4.3 and F.4](AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |
 
 ### Supplementary results
 
-The [offline AIA channel comparison](AIA.md) uses 939 dates and images processed after the deadline. Run the separate AIA kit from frozen features. Table 26 and the Checks kit retain the original SUVI replay.
+The [offline AIA channel comparison](AIA.md) uses 939 dates and images processed after the deadline. Download the FITS files and generate all image features locally before refitting. Table 26 and the Checks kit retain the original SUVI replay.
 
 The Checks runner validates input hashes and compares seven output files with the original calculations. A successful run writes `results/verified.txt`.
 
