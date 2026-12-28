@@ -27,7 +27,7 @@
     "analysis/tools/frozen.py": "frozen.py",
     "analysis/tools/adapter.py": "start.py"
   },
-  "manifest": "54658abd426462892ed27784acff9a294e38cdf0488456ef32dedb7cb3f8f080",
+  "manifest": "9784a00dce9574a1fac7df80d009c2d4615f8b760a12147875b56d89d755c189",
   "edits": {
     "SOURCES.md": [
       [
@@ -304,84 +304,64 @@
     ],
     "docs/REPRODUCE.md": [
       [
+        18048,
+        18245,
+        "| [Access](../kits/studies/SpaceWx-Bench-Access.zip) | Run python -IBS experiments/access/start.py for a real-data example. [Training and model adapter](../experiments/access/README.md). |\n"
+      ],
+      [
+        17622,
+        17820,
+        "| [Alerts](../kits/studies/SpaceWx-Bench-Alerts.zip) | Follow [METHODS](../experiments/alerts/METHODS.md) to install the locked dependencies and run the matched warning and orbit checks. |\n"
+      ],
+      [
+        16376,
+        16882,
+        "The first two commands use the standard library. The full run uses NumPy 2.2.6. The [platform checks](../paper/platforms.json) record results from fresh Windows and Linux environments. Verify [30 numerical files](../experiments/linked/RESULT-CHECKSUMS) and the [onset intervals](../experiments/onsets/summary/bands.csv). The D2 replay starts at aggregate statistics. [Hourly prediction and refit instructions](../experiments/linked/TRAIN.md) identify the separate provider inputs needed for each.\n"
+      ],
+      [
         15820,
         16156,
         "For a smaller download, take the [standalone kit](../kits/studies/SpaceWx-Bench-Linked.zip), extract once and keep its inner ZIP intact. Its SHA-256 is `b5a3090f3fd6c7857225e55a99d113175a316e1e39ddf470f8eee9579526c42f`. The same commands work from the repository root. Use a fresh CPython 3.11 environment and leave assertions enabled.\n"
       ],
       [
-        47,
-        223,
-        "**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.\n"
+        12447,
+        12910,
+        "| Three shared reversals | `python experiments/stressnet/replay.py --period 2026 --out joint-demo` | [Seed contrasts](../experiments/stressnet/results/summary.csv) |\n| Paired bounds | `python experiments/stressnet/check.py` | [Endpoint lists](../experiments/stressnet/README.md) |\n| Candidate order | `python experiments/stressnet/orders/run_orders.py --out order-check` | [Menu comparison](../experiments/stressnet/orders/README.md) |\n"
       ],
       [
-        3388,
-        3911,
+        11734,
+        12186,
+        "| Protocol manual, Figure 1 and Table 5 | `python -m spacewx paper --out study` then `python -m spacewx replay study` | [Shared reports](../experiments/pairs/README.md) |\n| Appendix O, full checkout | `python -B experiments/checks/verify.py` | [Inputs and checks](../experiments/checks/README.md) |\n| Appendix P, full checkout | `python -B experiments/pairs/verify.py` | [All pairs](../experiments/pairs/results/ranges.csv) |\n"
+      ],
+      [
+        5620,
+        5752,
+        "[Explore detection curves, false coverage and outage-aware training](../experiments/cost/README.md) on the same calendars.\n"
+      ],
+      [
+        3952,
+        4417,
+        "[Ranking reliability, additional services, event definitions and external tasks](../experiments/reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. Use the full repository for the protocol sweep and annual decision tests.\n"
+      ],
+      [
+        3395,
+        3918,
         "**Start with the [three-task evaluator](../experiments/unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python benchmark.py matrix --out core` to check the separate 48-pair development comparison with the broader D5 fit. The checkout and current comparison kit use joint KP calibration. KP demo and compare accept --per-lead for separate caps.\n"
       ],
       [
-        3130,
-        3184,
+        3137,
+        3191,
         "python benchmark.py study --out scores\n"
       ],
       [
-        18149,
-        18188,
-        "../experiments/access/README.md"
+        2327,
+        2561,
+        "[Run the starter](../START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Versions and credit](RELEASE.md) · [Paper and reproduction map](../paper/README.md) · [Historical checks](../experiments/atlas/README.md)\n"
       ],
       [
-        17642,
-        17683,
-        "../experiments/alerts/METHODS.md"
-      ],
-      [
-        16603,
-        16651,
-        "../experiments/onsets/summary/bands.csv"
-      ],
-      [
-        12804,
-        12854,
-        "../experiments/stressnet/orders/README.md"
-      ],
-      [
-        12647,
-        12690,
-        "../experiments/stressnet/README.md"
-      ],
-      [
-        12513,
-        12566,
-        "../experiments/stressnet/results/summary.csv"
-      ],
-      [
-        12082,
-        12130,
-        "../experiments/pairs/results/ranges.csv"
-      ],
-      [
-        11955,
-        11994,
-        "../experiments/checks/README.md"
-      ],
-      [
-        11819,
-        11858,
-        "../experiments/pairs/README.md"
-      ],
-      [
-        5637,
-        5675,
-        "../experiments/cost/README.md"
-      ],
-      [
-        3981,
-        4025,
-        "../experiments/reliability/README.md"
-      ],
-      [
-        2513,
-        2552,
-        "../experiments/atlas/README.md"
+        47,
+        223,
+        "**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.\n"
       ]
     ],
     "docs/START.md": [
@@ -3683,76 +3663,61 @@
     ],
     "README.md": [
       [
-        8160,
-        8268,
+        8265,
+        8373,
         "| D5 | X1 (benchmark.py) on a UTC day | NOAA outlooks and flare catalogs | Third update · Brier | 598 |\n"
       ],
       [
-        2954,
-        3392,
-        "| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](docs/AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\n"
+        6602,
+        6977,
+        "| Refit D3 and the wind-only R1 control | [Offline · 59 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) | 3.11 | `python run.py` |\n| Check storm counts without dependencies | [Starter · 57 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) | 3.11 | `python wxbench.py coverage` |\n"
       ],
       [
-        2333,
-        2606,
-        "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n"
+        5825,
+        6209,
+        "| Train a PyTorch model on CPU | [ML · 58 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip) | 3.11 | `python train.py` |\n| Evaluate SUVI and LASCO C2 | [Images · 42 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) | 3.10 on Linux | `python run.py --out results` |\n"
       ],
       [
-        1343,
-        1629,
+        2380,
+        3474,
+        "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n| Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Checks.zip) · `python verify_results.py results` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |\n| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](docs/AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\n"
+      ],
+      [
+        1390,
+        1676,
         "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n"
       ],
       [
-        1037,
-        1274,
+        1084,
+        1321,
         "Extract each ZIP separately. Use Python 3.11 and run the commands in the extracted folder. For Physics, Frozen, Checks and AIA, install dependencies with `python -m pip install -r requirements.txt`. Use a fresh output directory for each run.\n"
       ],
       [
         38,
-        206,
+        253,
         ""
       ]
     ],
     "kits/README.md": [
       [
-        2841,
-        2910,
+        2888,
+        2957,
         "**698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac**\n"
       ],
       [
+        1644,
+        1916,
+        ""
+      ],
+      [
+        552,
+        683,
+        "[Frozen zip](SpaceWx-Bench-Frozen.zip) · [Images zip](SpaceWx-Bench-Images.zip) · [V12 instructions](../docs/FROZEN.md)\n"
+      ],
+      [
         12,
-        183,
+        401,
         ""
-      ],
-      [
-        1255,
-        1527,
-        ""
-      ],
-      [
-        163,
-        294,
-        "[Frozen zip](SpaceWx-Bench-Frozen.zip) · [Images zip](SpaceWx-Bench-Images.zip) · [V12 instructions](../docs/FROZEN.md)\n"
-      ],
-      [
-        1261,
-        1416,
-        "## Other downloads\n"
-      ],
-      [
-        1157,
-        1260,
-        "The first command checks the extracted files. The second should show 29 and 30 storms covered from 64 and 56 timely intervals respectively. See [the walkthrough](../START-HERE.md) for model submission, outage replay and data requirements.\n"
-      ],
-      [
-        325,
-        456,
-        "[Frozen zip](SpaceWx-Bench-Frozen.zip) · [Images zip](SpaceWx-Bench-Images.zip) · [V12 instructions](../docs/FROZEN.md)\n"
-      ],
-      [
-        13,
-        324,
-        "[Start with Quickstart](SpaceWx-Quickstart.zip) · [Inputs](SpaceWx-Inputs.zip) (automatic for --all) · [Download options and terms](../docs/ML.md)\n"
       ]
     ],
     "analysis/decisions/README.md": [
@@ -3851,33 +3816,33 @@
     ],
     "docs/REPLAY-MAP.md": [
       [
-        2602,
-        2846,
+        2929,
+        3253,
+        "The Checks runner validates input hashes and compares seven output files with the original calculations. A successful run writes `results/verified.txt`.\n"
+      ],
+      [
+        2684,
+        2928,
         "The [offline AIA channel comparison](AIA.md) uses 939 dates and images processed after the deadline. Run the separate AIA kit from frozen features. Table 26 and the Checks kit retain the original SUVI replay.\n"
       ],
       [
-        2141,
-        2574,
-        "| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\n"
+        1567,
+        2656,
+        "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n| Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Checks.zip) · `python verify_results.py results` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |\n| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\n"
       ],
       [
-        1520,
-        1793,
-        "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n"
-      ],
-      [
-        530,
-        816,
+        577,
+        863,
         "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n"
       ],
       [
-        224,
-        461,
+        271,
+        508,
         "Extract each ZIP separately. Use Python 3.11 and run the commands in the extracted folder. For Physics, Frozen, Checks and AIA, install dependencies with `python -m pip install -r requirements.txt`. Use a fresh output directory for each run.\n"
       ],
       [
         28,
-        199,
+        246,
         ""
       ]
     ]

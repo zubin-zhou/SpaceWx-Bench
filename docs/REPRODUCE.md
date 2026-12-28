@@ -173,7 +173,7 @@ See the [study guide](../experiments/episodes/README.md) for the two CSV convers
 
 At the repository root, `python -IBS replay.py linked` verifies the manifest, recomputes the Kp examples from archived forecasts, checks the reported study contrasts, tests all 4,824 threshold profiles and inspects two exported decisions. The last steps check a distributed result. To obtain a new minimum directly from the input files use the full numerical procedure below.
 
-For a smaller download, take the [standalone kit](../kits/studies/SpaceWx-Bench-Linked.zip), extract once and keep its inner ZIP intact. Its SHA-256 is `d06e62148573ea4bfa786d43bd3e159806c85d835a54bdb756afe9c2b4921cd0`. The same commands work from the repository root. Use a fresh CPython 3.11 environment and leave assertions enabled.
+For a smaller download, take the [standalone kit](../kits/studies/SpaceWx-Bench-Linked.zip), extract once and keep its inner ZIP intact. Its SHA-256 is `826c1c81b86913ada4d19d574c461c034cfe05add518a2b22e03f82764370659`. The same commands work from the repository root. Use a fresh CPython 3.11 environment and leave assertions enabled.
 
 ~~~sh
 cd experiments/linked

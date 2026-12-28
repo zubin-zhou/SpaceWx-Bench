@@ -11,7 +11,7 @@ import math
 from pathlib import Path
 from zipfile import ZipFile
 
-ARCHIVE = 'b40e35048ff7540a596c7c532d3c6279e35b4286626c51a6539240de4037f070'
+ARCHIVE = '986b096ad28b01b54437318cc5986b2c3b501ca74d167d5842af439b11aa8761'
 STAMP = '%Y-%m-%dT%H:%M:%SZ'
 HERE = Path(__file__).resolve().parent
 

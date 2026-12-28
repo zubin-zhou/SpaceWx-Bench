@@ -37,7 +37,7 @@ def call(*args, cwd=ROOT, compact=False):
 
 
 OFFLINE = "SpaceWx-Offline.zip"
-OFFLINE_SHA = "ae436c01aa9c72ff52bf637fd0c1dd23a5e10e9aa72fbe0d30a03b7b6410263c"
+OFFLINE_SHA = "9689b8abc6d7a4ce8710d819a516419c93fd044e8a6bb53a9c3e79c3c572f4f1"
 
 
 INPUTS = "SpaceWx-Inputs.zip"

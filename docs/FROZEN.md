@@ -12,7 +12,7 @@ For all seven arrays and the original proxy use [Quickstart](../quickstart/READM
 
 ## One download for offline training
 
-[Download offline D3 and R1 refits](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) (59 MB, Python 3.11). Extract to a short path. From the folder containing run.py:
+[Download offline D3 and R1 refits](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) (57 MB, Python 3.11). Extract to a short path. From the folder containing run.py:
 
 ~~~sh
 python -m pip install -r requirements.txt
@@ -33,7 +33,7 @@ After installing dependencies, no provider access is required. To run one task, 
 | Enter a forecast or replay a warning | SpaceWx-Bench-Start.zip | `python wxbench.py doctor` then `python wxbench.py coverage` |
 | Train a D7 predictor on CPU | SpaceWx-Bench-ML.zip | `python train.py` |
 
-Use a new output folder. Install requirements.txt once for each standalone evaluation. Frozen and ML use Python 3.11. For Images, use Linux and Python 3.10. To refit the five SUVI submissions and recompute outage bounds, install requirements-train.txt and g++ with C++17, then run `python -B run.py --out full --bounds --train`. The inner SUVI archive also accepts custom models. Table 24 and the separate LASCO C2 diagnostic use stored predictions. The C2 comparison is a historical diagnostic. Neither archive includes a raw image archive or raw Kyoto records. See the enclosed sources and terms.
+Use a new output folder. Install requirements.txt once for each standalone evaluation. Frozen and ML use Python 3.11. For Images, use Linux and Python 3.10. To refit the five SUVI submissions and recompute outage bounds, install requirements-train.txt and g++ with C++17, then run `python -B run.py --out full --bounds --train`. The inner SUVI archive also accepts custom models. Table 24 and the separate LASCO C2 diagnostic use stored predictions. For a C2 refit, run `python c2/check_frames.py frames --fetch` and then `python run.py --out full-c2 --frames frames` in Images. The C2 comparison is a historical diagnostic. Neither archive includes a raw image archive or raw Kyoto records. See the enclosed sources and terms.
 
 ## R1 control without Dst
 
