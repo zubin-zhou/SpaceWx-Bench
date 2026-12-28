@@ -6,6 +6,10 @@ The paper has eight main pages, two reference pages and eleven appendix pages. T
 
 For the exact inputs and commands cited in Appendix G, use the [paper snapshot](https://github.com/zubin-zhou/SpaceWx-Bench/tree/717c1f1979f293c4c5f6098743a232cee3f1e42f). The [provider guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/717c1f1979f293c4c5f6098743a232cee3f1e42f/PROVIDERS.md) distinguishes offline scoring from refits that require local data.
 
+## Operational constraints
+
+Section 2 introduces four constraints. In the storm replay (R1), Sections 5.1 and 5.2 match the false-alarm budget on validation data and count storms warned at least 12 hours before onset. Section 5.3 varies the age of inputs at the forecast deadline. Section 5.4 tests whether rankings hold when both services lose the same files in R1, R2 and R3.
+
 ## Citation
 
 See the [citation instructions](../README.md#citation) and [software metadata](../CITATION.cff).
