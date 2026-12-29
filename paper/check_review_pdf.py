@@ -118,8 +118,8 @@ def inspect(path, log=None):
                                ('/snapshot.py','app'), ('/docs/ACCESS.md','app')]:
             need(any((n<=8 if section=='main' else n>=11) and u.endswith(needle)
                      for n,u in links), 'link '+needle+' in '+section)
-        need({n for n,u in links if u.endswith('/blob/b23e1f8497f61cf03937e452454188f868239338/docs/REPLAY-MAP.md')}=={1,21}, 'community release')
-        need(all('/b23e1f8497f61cf03937e452454188f868239338/' in u for n,u in links if 'raw.githubusercontent.com/zubin-zhou/' in u and u.endswith('.zip')), 'paper reproduction pin')
+        need({n for n,u in links if u.endswith('/blob/4420cbe11aee3bd8bdb9044dcf0995dc2df3b320/docs/REPLAY-MAP.md')}=={1,21}, 'community release')
+        need(all('/4420cbe11aee3bd8bdb9044dcf0995dc2df3b320/' in u for n,u in links if 'raw.githubusercontent.com/zubin-zhou/' in u and u.endswith('.zip')), 'paper reproduction pin')
         kit_links=[(n,u) for n,u in links if u.endswith('/kits/SpaceWx-Bench-Physics.zip')]
         need(len(kit_links)==1 and kit_links[0][0]==21 and re.fullmatch(r'https://raw\.githubusercontent\.com/zubin-zhou/SpaceWx-Bench/(?!0{40})[a-f0-9]{40}/kits/SpaceWx-Bench-Physics\.zip',kit_links[0][1]),'pinned physics supplement')
         need('python run.py --out results' in normalized(pages[20]),'physics replay command')
@@ -127,7 +127,7 @@ def inspect(path, log=None):
                              (21, '/kits/SpaceWx-Bench-Checks.zip'), (21, '/kits/SpaceWx-Quickstart.zip'), (21, '/docs/PHYSICS.md'), (11, '/PROVIDERS.md'), (21, '/docs/AIA.md'),
                              (11, '/docs/DATA_CARD.md'), (16, '/kits/SpaceWx-R1-Wind.zip')):
             need(any(n == page and u.endswith(suffix) for n,u in links), 'source link '+suffix)
-        need(any('b23e1f8497f61cf03937e452454188f868239338/kits/SpaceWx-R1-Wind.zip' in u for n,u in links), 'wind pin')
+        need(any('4420cbe11aee3bd8bdb9044dcf0995dc2df3b320/kits/SpaceWx-R1-Wind.zip' in u for n,u in links), 'wind pin')
         for num, n in captions['Figure']:
             txt = normalized(pages[n-1])
             labels={1:['104'], 2:['SUVI','28 Oct','No warning'],
