@@ -68,4 +68,4 @@ The first command checks 1,976 NOAA files and computes the features locally. Omi
 
 ## Integrity
 
-[Current Physics ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Physics.zip) · SHA-256 `d7ad57fbf54bd97229fdf2d44a3f9cbcc752df35a618f2debdfa06697b055540`
+[Current Physics ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Physics.zip) · SHA-256 `d49d04ce4cd9005673d6024a1622ad91d7c2aeff1abed1b1624e414ff3f263f0`

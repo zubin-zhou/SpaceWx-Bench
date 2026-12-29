@@ -2,7 +2,7 @@
 
 ## Data scope
 
-The seven development tasks and three service replays use the sources listed below. The [Wind and PSP snapshot](SNAPSHOT.md) contains 227 files. The separate [Inputs archive](INPUTS.md) contains six Solar Orbiter annual files and 92 compressed SWPC monthly responses from ISWA. Obtain OMNI2 directly from the provider. The [source terms](../SOURCES.md) apply to each component. The code license does not cover third-party data.
+The seven development tasks and three service replays use the sources listed below. The [Wind and PSP snapshot](SNAPSHOT.md) contains 227 files. The separate [Inputs archive](INPUTS.md) contains six Solar Orbiter annual files and a register of 92 SWPC monthly responses. Obtain these responses and OMNI2 directly from NASA. See [SPDF data citations](../SOURCES.md#spdf-data-citations). The [source terms](../SOURCES.md) apply to each component. The code license does not cover third-party data.
 
 The [Records study](../experiments/records/RIGHTS.md) includes parsed Belgian forecasts under the ROB use conditions. Copies are nested in other kits, including Start, Quickstart and Offline. These forecasts are outside the seven development tasks. The [offline AIA study](AIA.md) distributes pooled features and frame identifiers. The [HMI controls](PHYSICS.md) provide retrieval code and summary results. Neither kit includes the original FITS files.
 

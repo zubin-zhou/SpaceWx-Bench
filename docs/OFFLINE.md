@@ -20,4 +20,12 @@ Check D3/run/primary.csv for 101.140010 km/s and R1/policy.csv for 29 versus 26 
 * For raw regeneration use the bundled Starter analysis/r1_no_dst.py with the provider files listed in analysis/history/data/input_manifest.csv. The arrays correspond to wind and data immediately after np.vstack(parts). Compare the four result CSVs. The original edition, attributions and third-party terms in Starter/SOURCES.md still apply. The code license does not relicense provider material.
 
 
-ZIP SHA-256: `9530e726184b3f2638268b94eda020c805954d5a7803e11f39e37d03e37e277d`
+## Data credits
+
+NASA GSFC's Space Physics Data Facility (SPDF) provides the hourly [COHO compilation](https://doi.org/10.48322/6ffx-3441) through COHOWeb. The six 2020–2025 Solar Orbiter files are unchanged SPDF products. Credit the Solar Orbiter mission and instrument teams, ESA, NASA, C. Owen (SWA/PAS) and T. Horbury (MAG), and HelioWeb for trajectory data. Instrument identifiers are SWA 10.5270/esa-ahypgn6 and MAG 10.5270/esa-ux7y320. The [product description](https://spdf.gsfc.nasa.gov/pub/data/solar-orbiter/coho1hr_magplasma/ascii/aareadme_solo) identifies the two Level 2 inputs.
+
+These files are shared for noncommercial research. Preserve the credits and source notices. The [ESA archive terms](https://www.cosmos.esa.int/web/esdc/terms-and-conditions) specify [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/) for ESA archive data and require prior authorization for commercial use. The code license does not apply to the observations. See the [citation register](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md) for access dates and other sources.
+
+D1 credits Wind MFI (A. Szabo) and SWE. The [MFI composite](https://doi.org/10.48322/av38-wn55) is the source series for the hourly ASCII data. D3 also credits Parker Solar Probe FIELDS and SWEAP/SPC (J. Kasper) for the [PSP hourly product](https://doi.org/10.48322/19ed-kz70) and JPL Horizons for the orbit tables. For D2 and R1 cite [OMNI hourly](https://doi.org/10.48322/1shr-ht18) and [Dst](https://doi.org/10.17593/14515-74000). Credit WDC for Geomagnetism, Kyoto and its contributing observatories.
+
+ZIP SHA-256: `a328ce39b3928f4c23c6e5c1b7be2dae23aa892f616286e2f09751f6e3340de3`

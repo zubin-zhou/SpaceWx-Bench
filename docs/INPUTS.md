@@ -2,7 +2,7 @@
 
 This unofficial research snapshot contains a source register for 92 monthly SWPC responses and six Solar Orbiter hourly files. No OMNI2 or Kyoto Dst observations are included. The snapshot preserves historical records and does not establish when each value was available operationally.
 
-[Download SpaceWx-Inputs.zip](../kits/SpaceWx-Inputs.zip) (1.53 MB). SHA-256 `b8064c034c6871737022b3a0bd731d26c44ea704ef46eca7ca5d6b9c5c37335d`.
+[Download SpaceWx-Inputs.zip](../kits/SpaceWx-Inputs.zip) (1.53 MB). SHA-256 `5b6e0388b48fb66f3e71d14e943642c3a07f19e094ed1470f354af6d18c03451`.
 
 Keep SpaceWx-Inputs.zip beside Quickstart start.py and run `python start.py --check-inputs` to verify and fetch remaining inputs or `python start.py --all` to build the arrays. Both commands can download this archive automatically. Read the terms for [OMNI2 and Kyoto Dst](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html) first. For a manual Starter cache, copy the D3 folder into a new private cache. Do not replace existing files without verifying their edition.
 
@@ -14,6 +14,8 @@ Credit [NOAA/NWS Space Weather Prediction Center](https://www.swpc.noaa.gov/prod
 
 Under the [NWS notice](https://www.weather.gov/disclaimer), public-domain NWS information is not subject to US copyright. Preserve attribution and any third-party terms. Do not claim authorship of government data, imply endorsement, or present modified data as official. This archive is independently assembled. No agency endorsement or separate ISWA redistribution license is claimed. Please acknowledge CCMC and report publications as requested in its [publication policy](https://ccmc.gsfc.nasa.gov/publication-policy/).
 
-## Solar Orbiter
+## Data credits
 
-The D3 folder contains the same six 2020-2025 COHOWeb hourly products and receipts as SpaceWx-Offline.zip. Credit Solar Orbiter, ESA/NASA, the SWA/PAS and MAG teams, NASA SPDF and HelioWeb. The [ESA SWA record](https://esdcdoi.esac.esa.int/doi/html/data/heliophysics/SolarOrbiter/SWA.html) lists DOI 10.5270/esa-ahypgn6 and [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/). This notice concerns the SWA source and does not establish a single license for the merged files. Keep the credits and limit reuse to noncommercial research unless further rights are confirmed. [Product](https://omniweb.gsfc.nasa.gov/coho/form/solo.html) / [SPDF policy and exceptions](https://hdrl.gsfc.nasa.gov/data_use_policy.html). See the receipts for source details. Provider terms apply separately from the MIT code license.
+NASA GSFC's Space Physics Data Facility (SPDF) provides the hourly [COHO compilation](https://doi.org/10.48322/6ffx-3441) through COHOWeb. The six 2020–2025 Solar Orbiter files are unchanged SPDF products. Credit the Solar Orbiter mission and instrument teams, ESA, NASA, C. Owen (SWA/PAS) and T. Horbury (MAG), and HelioWeb for trajectory data. Instrument identifiers are SWA 10.5270/esa-ahypgn6 and MAG 10.5270/esa-ux7y320. The [product description](https://spdf.gsfc.nasa.gov/pub/data/solar-orbiter/coho1hr_magplasma/ascii/aareadme_solo) identifies the two Level 2 inputs.
+
+These files are shared for noncommercial research. Preserve the credits and source notices. The [ESA archive terms](https://www.cosmos.esa.int/web/esdc/terms-and-conditions) specify [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/) for ESA archive data and require prior authorization for commercial use. The code license does not apply to the observations. See the [citation register](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md) for access dates and other sources.

@@ -1,5 +1,7 @@
 # Your first space weather forecast
 
+[SPDF data citations and instrument credits](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md#spdf-data-citations)
+
 Use Python 3.11 or 3.12 with pip. Extract the [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) to a writable folder. Open a terminal next to this guide. In a repository checkout, first enter the quickstart folder.
 
 ~~~sh

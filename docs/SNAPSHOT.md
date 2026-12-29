@@ -1,5 +1,7 @@
 # Frozen Wind and Parker Solar Probe inputs
 
+[SPDF data citations and instrument credits](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md#spdf-data-citations)
+
 ## Build all seven tasks
 
 From a full checkout in a fresh Python 3.12 environment, read the source terms below and install dependencies once. The second command prepares the cache, builds the training arrays and checks a model, CSV and proxy replay.

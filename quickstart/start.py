@@ -79,7 +79,7 @@ def main():
     if args.providers and not (args.all or args.check_inputs):
         ap.error("--providers requires --all or --check-inputs")
     if args.offline:
-        print("Verified Offline ZIP:", download(OFFLINE, OFFLINE_SHA, 55471057))
+        print("Verified Offline ZIP:", download(OFFLINE, OFFLINE_SHA, 55471724))
         return
     if args.images or args.frozen:
         name, digest, size = ("Images", "f9b109ca1b8cec2c0d37f39b22c2f3b4dfcf48b9651a42bb59278a731b53d573", 42078840) if args.images else ("Frozen", "9cdbc89004e9c0cd592c721a4f6ac1316fea9c461babdaadcd60716981a609c9", 7794839)
@@ -95,7 +95,7 @@ def main():
             archive = next((d / INPUTS for d in folders if (d / INPUTS).is_file()), None)
             if archive is None:
                 print("Downloading SpaceWx-Inputs.zip (1.53 MB) from GitHub...", flush=True)
-                archive = download(INPUTS, INPUTS_SHA, 1532561)
+                archive = download(INPUTS, INPUTS_SHA, 1533143)
             install_inputs(archive, ROOT / "observations")
         if args.check_inputs:
             check_inputs()
