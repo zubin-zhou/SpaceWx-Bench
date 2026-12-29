@@ -643,7 +643,7 @@ def images(argv):
     import io
     expected = "1dc762b21057322f1ec9467a171f4e9e21724bc4796e08030270e962a0cb2bdc"
     content = a.kit.read_bytes()
-    if hashlib.sha256(content).hexdigest() == "e48b8d3408ccdffb4f87fef116b39a5f615f1c9398c1d09c8be022603dd51727":
+    if hashlib.sha256(content).hexdigest() == "f9b109ca1b8cec2c0d37f39b22c2f3b4dfcf48b9651a42bb59278a731b53d573":
         with ZipFile(io.BytesIO(content)) as outer:
             content = outer.read("SpaceWx-Bench-Images/SpaceWx-Images.zip")
     need(hashlib.sha256(content).hexdigest() == expected, "Image kit SHA-256 mismatch")

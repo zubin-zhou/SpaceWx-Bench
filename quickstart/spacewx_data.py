@@ -37,11 +37,11 @@ def call(*args, cwd=ROOT, compact=False):
 
 
 OFFLINE = "SpaceWx-Offline.zip"
-OFFLINE_SHA = "9689b8abc6d7a4ce8710d819a516419c93fd044e8a6bb53a9c3e79c3c572f4f1"
+OFFLINE_SHA = "9530e726184b3f2638268b94eda020c805954d5a7803e11f39e37d03e37e277d"
 
 
 INPUTS = "SpaceWx-Inputs.zip"
-INPUTS_SHA = "48c0b75ddad7fd49bba374391c746cee73b0fdd245638ebceb97908a2a9b48d0"
+INPUTS_SHA = "b8064c034c6871737022b3a0bd731d26c44ea704ef46eca7ca5d6b9c5c37335d"
 
 
 def install_inputs(archive, cache):
@@ -54,7 +54,7 @@ def install_inputs(archive, cache):
         pending = []
         for entry in z.namelist():
             _, group, name = entry.split("/", 2) if entry.count("/") == 2 else ("", "", "")
-            if group not in ("D3", "proxy") or Path(name).name != name:
+            if group != "D3" or Path(name).name != name:
                 continue
             path = cache / group / name
             data = z.read(entry)
@@ -71,7 +71,7 @@ def install_inputs(archive, cache):
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open("xb") as target:
                 target.write(staged.read_bytes())
-    print("Verified 92 SWPC and 6 Solar Orbiter files. Up to 17 OMNI2 files remain.", flush=True)
+    print("D3 installed. Checking 92 SWPC and 17 OMNI2 files from NASA.", flush=True)
 
 
 def check_inputs():

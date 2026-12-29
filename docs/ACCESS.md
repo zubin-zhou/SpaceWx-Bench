@@ -4,7 +4,7 @@
 
 ## Quickstart download
 
-From the [current Quickstart](../quickstart/README.md), run `python start.py --check-inputs` for inputs only or `python start.py --all` for the arrays. Review [terms](../SOURCES.md) first. The [Inputs ZIP](INPUTS.md) supplies 92 SWPC and six Solar Orbiter files. Only 17 OMNI2 files come from NASA (16 for D2 plus the January–September 2026 prefix for R1). The stored proxy still verifies all 108 files. For a separate checkout or Starter, copy the D3 and proxy directories from the Inputs ZIP into a new cache before running the commands below.
+From the [current Quickstart](../quickstart/README.md), run `python start.py --check-inputs` for inputs only or `python start.py --all` for the arrays. Review [terms](../SOURCES.md) first. The [Inputs ZIP](INPUTS.md) supplies six Solar Orbiter files. Quickstart retrieves 92 SWPC files from NASA CCMC/ISWA and 17 OMNI2 files from NASA SPDF (16 for D2 plus the January–September 2026 prefix for R1). The stored proxy still verifies all 108 files. For a separate checkout or Starter, copy the D3 directory from the Inputs ZIP into a new cache before running the commands below.
 
 ## Prepare the supplied files offline
 

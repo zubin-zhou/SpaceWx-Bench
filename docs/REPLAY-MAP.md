@@ -48,4 +48,4 @@ The public kits contain derived records. Raw magnetograms, provider archives and
 | Figure 6, Table 24 | Images `python run.py --out results` | results/table24-replay.log and results/score/scores.json. For SUVI refits and bounds see [additional requirements](FROZEN.md) |
 | Additional C2 diagnostic | Same Images run | Stored forecast scores in c2/scores.json. See [C2 refitting instructions](../PROVIDERS.md#supplementary-images) |
 
-Frozen checks saved predictions. Offline refits the Dst-free control from hourly data. The original R1 and D2 retain retrospective Dst. [Source reconstruction](ACCESS.md) · [Further appendix checks](../paper/README.md)
+Frozen checks saved predictions. Offline rebuilds hourly data locally from [NASA downloads](OFFLINE.md) before refitting the Dst-free control. The original R1 and D2 retain retrospective Dst. [Source reconstruction](ACCESS.md) · [Further appendix checks](../paper/README.md)

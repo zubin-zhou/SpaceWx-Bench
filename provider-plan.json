@@ -15,8 +15,8 @@
     "kits/studies/SpaceWx-Bench-Episodes.zip": "3b769d830cb52989a6d57d88a67d22be2dc0b472ad6b4102e22308d39892a24d",
     "kits/studies/SpaceWx-Bench-Linked.zip": "826c1c81b86913ada4d19d574c461c034cfe05add518a2b22e03f82764370659",
     "kits/SpaceWx-Bench-ML.zip": "f31131242edf48ae5d1e499830b32d399d97f2ae29def8cde6e86922e0b6667e",
-    "kits/SpaceWx-Offline.zip": "9689b8abc6d7a4ce8710d819a516419c93fd044e8a6bb53a9c3e79c3c572f4f1",
-    "kits/SpaceWx-Quickstart.zip": "5f75056f10e866883f0579eaaa0d11c8e22b1be8f1319b7e4f07de69f03b97d6"
+    "kits/SpaceWx-Offline.zip": "9530e726184b3f2638268b94eda020c805954d5a7803e11f39e37d03e37e277d",
+    "kits/SpaceWx-Quickstart.zip": "3ee937b19c44a6c5792b7cc5de98ba1d5bbf77df23041248588d573605a80b77"
   },
   "plan": {
     "41ed8ab82fa19574d44ad4456945d4ac76d15abc50724ed4841307962f57ad02": {
@@ -516,45 +516,6 @@
         ]
       }
     },
-    "9689b8abc6d7a4ce8710d819a516419c93fd044e8a6bb53a9c3e79c3c572f4f1": {
-      "original": "2af1c3f34f68cb99b6100f155043a5d597b7119f97fbc1f902815ceb956dd3bb",
-      "members": {
-        "SpaceWx-Offline/SpaceWx-Bench-Start.zip": 6,
-        "SpaceWx-Offline/SHA256SUMS": 9
-      },
-      "name": "kits/SpaceWx-Offline.zip",
-      "pins": {
-        "SpaceWx-Offline/SHA256SUMS": [
-          [
-            "aec8a11730114a8d32d80dbf9ae00944debae4c1e39aa3edcbe1ef4a748c94a8",
-            "fc072a647a716f16da8fa2c12f3dc4e18aa8ede343c37aaf8b4dbdb3cf21b517"
-          ]
-        ]
-      }
-    },
-    "5f75056f10e866883f0579eaaa0d11c8e22b1be8f1319b7e4f07de69f03b97d6": {
-      "original": "1faaed48a5536df56d0eb123f4120c8a72707d9bb83b180252f07936daa68c99",
-      "members": {
-        "SpaceWx-Quickstart/kits/SpaceWx-Bench-Start.zip": 6,
-        "SpaceWx-Quickstart/ml/train.py": 6,
-        "SpaceWx-Quickstart/spacewx_data.py": 6
-      },
-      "name": "kits/SpaceWx-Quickstart.zip",
-      "pins": {
-        "SpaceWx-Quickstart/ml/train.py": [
-          [
-            "698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac",
-            "9f9fa9347eced3b1fc540b1eca2e7963a14803eaa7b7043719ae4a8590ec74b6"
-          ]
-        ],
-        "SpaceWx-Quickstart/spacewx_data.py": [
-          [
-            "2af1c3f34f68cb99b6100f155043a5d597b7119f97fbc1f902815ceb956dd3bb",
-            "9689b8abc6d7a4ce8710d819a516419c93fd044e8a6bb53a9c3e79c3c572f4f1"
-          ]
-        ]
-      }
-    },
     "9092dc90ed8c8d8d46e6c4dd80206c0aee5469178e2ec579652d10319bbbdf43": {
       "original": "7bf9ef6263d9b26c83a1bbad9423673c5539b22b2e1849d261b309790db2c5d0",
       "members": {
@@ -571,9 +532,48 @@
           ]
         ]
       }
+    },
+    "9530e726184b3f2638268b94eda020c805954d5a7803e11f39e37d03e37e277d": {
+      "original": "a19d1b5df94c5bfd0f7958809756925bd052d624836e991e885d298f0e26b10f",
+      "members": {
+        "SpaceWx-Offline/SpaceWx-Bench-Start.zip": 6,
+        "SpaceWx-Offline/SHA256SUMS": 9
+      },
+      "name": "kits/SpaceWx-Offline.zip",
+      "pins": {
+        "SpaceWx-Offline/SHA256SUMS": [
+          [
+            "aec8a11730114a8d32d80dbf9ae00944debae4c1e39aa3edcbe1ef4a748c94a8",
+            "fc072a647a716f16da8fa2c12f3dc4e18aa8ede343c37aaf8b4dbdb3cf21b517"
+          ]
+        ]
+      }
+    },
+    "3ee937b19c44a6c5792b7cc5de98ba1d5bbf77df23041248588d573605a80b77": {
+      "original": "9f7781af0b428735c443b7b503f6450269e48d2bd2d6e26ea696d0f214f8928e",
+      "members": {
+        "SpaceWx-Quickstart/kits/SpaceWx-Bench-Start.zip": 6,
+        "SpaceWx-Quickstart/ml/train.py": 6,
+        "SpaceWx-Quickstart/spacewx_data.py": 6
+      },
+      "name": "kits/SpaceWx-Quickstart.zip",
+      "pins": {
+        "SpaceWx-Quickstart/ml/train.py": [
+          [
+            "698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac",
+            "9f9fa9347eced3b1fc540b1eca2e7963a14803eaa7b7043719ae4a8590ec74b6"
+          ]
+        ],
+        "SpaceWx-Quickstart/spacewx_data.py": [
+          [
+            "a19d1b5df94c5bfd0f7958809756925bd052d624836e991e885d298f0e26b10f",
+            "9530e726184b3f2638268b94eda020c805954d5a7803e11f39e37d03e37e277d"
+          ]
+        ]
+      }
     }
   },
-  "lock": "513849065acc6c9e26ee58c9d9521e44874ddbc5b6a94f4e5b29ae7d2f7b6a3e",
+  "lock": "dfe4695d439f2cce241a1140c68bc7b8b456a39c93b1fbd05c3fccbd533a6c27",
   "added": [
     "provider_inputs.py",
     "PROVIDERS.md",
@@ -642,7 +642,7 @@
       [
         1402,
         1483,
-        "OFFLINE_SHA = \"2af1c3f34f68cb99b6100f155043a5d597b7119f97fbc1f902815ceb956dd3bb\"\n"
+        "OFFLINE_SHA = \"a19d1b5df94c5bfd0f7958809756925bd052d624836e991e885d298f0e26b10f\"\n"
       ]
     ],
     "experiments/choice/src/inputs.py": [
@@ -668,9 +668,9 @@
     ],
     "docs/OFFLINE.md": [
       [
-        2542,
-        2622,
-        "ZIP SHA-256: `2af1c3f34f68cb99b6100f155043a5d597b7119f97fbc1f902815ceb956dd3bb`\n"
+        3224,
+        3304,
+        "ZIP SHA-256: `a19d1b5df94c5bfd0f7958809756925bd052d624836e991e885d298f0e26b10f`\n"
       ]
     ],
     "docs/REPRODUCE.md": [
@@ -682,64 +682,64 @@
     ],
     "experiments/support/studies.json": [
       [
-        192246,
-        195269,
+        190123,
+        193005,
         ""
       ],
       [
-        184667,
-        184680,
+        183370,
+        183383,
         "        392,\n"
       ],
       [
-        184478,
-        184504,
+        183181,
+        183207,
         "        543,\n        674,\n"
       ],
       [
-        184296,
-        184450,
+        182999,
+        183153,
         "        1635,\n        1907,\n"
       ],
       [
-        184196,
-        184249,
+        182899,
+        182952,
         ""
       ],
       [
-        183914,
-        183942,
+        182617,
+        182645,
         "        869,\n        1106,\n"
       ],
       [
-        183202,
-        183897,
+        181905,
+        182600,
         "        1497,\n        1793,\n        \"| Does magnetic position improve radio flux forecasts? | [Physics](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Physics.zip) · `python run.py --out results` | MAE falls from 9.934 to 9.354 sfu across 981 forecasts (5.8%). The 2023 interval includes zero. |\\n\"\n"
       ],
       [
-        182117,
-        183185,
+        180820,
+        181888,
         "        2474,\n        3295,\n        \"| Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Checks.zip) · `python verify_results.py results` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |\\n| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](docs/AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\\n\"\n"
       ],
       [
-        182061,
-        182089,
+        180764,
+        180792,
         "        4008,\n        4779,\n"
       ],
       [
-        181433,
-        181461,
+        180136,
+        180164,
         "        6417,\n        7009,\n"
       ],
       [
-        181000,
-        181028,
-        "        7194,\n        7569,\n"
+        179689,
+        179717,
+        "        7194,\n        7594,\n"
       ],
       [
-        180838,
-        180866,
-        "        8857,\n        8965,\n"
+        179527,
+        179555,
+        "        8940,\n        9048,\n"
       ],
       [
         11985,
@@ -749,7 +749,7 @@
       [
         916,
         998,
-        "  \"manifest\": \"ac89b62710031873c6715cc5ae498bd387112cfc2db397b8cebc8c686c269312\",\n"
+        "  \"manifest\": \"960037c2883dc9f4a0efa3c6f9693d393112c631cfc332808a7cc17d8c88523e\",\n"
       ],
       [
         444,

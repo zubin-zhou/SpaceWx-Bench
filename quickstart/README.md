@@ -24,7 +24,7 @@ Each split has x, mask, columns, issue and target. Use train for fitting and val
 | Goal | Command | Contents |
 |---|---|---|
 | Data only | `python start.py --data-only` | D4 storm outlook updates, D5 flare days, D6 radio flux and D7 storm risk |
-| Download offline refits | `python start.py --offline` | Extract for standalone D3 and wind-only R1. Independent of the full build. |
+| Download refit code | `python start.py --offline` | Extract for standalone D3 and wind-only R1. R1 retrieves its inputs from NASA. |
 | Verify all inputs without training | `python start.py --check-inputs` | Download, check and cache the seven tasks and proxy inputs. No ML libraries needed. |
 | Add external measurements | `python start.py --all` | D1 magnetic field, D2 storm index, D3 solar wind transfer, D4–D7 and the proxy warning example |
 | Recompute rankings and both R1 replays | `python start.py --frozen` | Downloads the independent Frozen ZIP. Extract it and follow its README. |
@@ -32,7 +32,7 @@ Each split has x, mask, columns, issue and target. Use train for fitting and val
 
 [Task and array guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/docs/ML.md) · [Paper results](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/docs/REPLAY-MAP.md)
 
-Before --check-inputs or --all read the [source terms](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md). Both commands automatically download [SpaceWx-Inputs.zip](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b50f642161e482db51318057ada492858cd6d747/kits/SpaceWx-Inputs.zip) (58.8 MB, 92 SWPC monthly files and six Solar Orbiter files) and up to 17 version-matched NASA OMNI2 files (48.2 MB). These include Kyoto Dst for scientific use only. The full build installs extra dependencies locally. No registration or manual file selection is needed for these downloads.
+Before --check-inputs or --all read the [source terms](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md). Both commands automatically download [SpaceWx-Inputs.zip](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Inputs.zip) (1.53 MB, six Solar Orbiter files), then retrieve 92 monthly NOAA/SWPC files from NASA CCMC/ISWA and up to 17 version-matched NASA OMNI2 files (48.2 MB). These include Kyoto Dst for scientific use only. The full build installs extra dependencies locally. No registration or manual file selection is needed for these downloads.
 
 If GitHub is unavailable, copy the verified ZIP beside start.py or one folder above it. Either folder's kits subdirectory also works. To use the original provider route instead, add `--providers` (up to 115 files, or 109 if you have SpaceWx-Offline.zip). A conflicting file stops import. Keep observations and full private. Repeat the command after interruptions. Verified files are reused. An interrupted provider file may restart. The optional ZIP downloads resume within a file if the host supports ranges. A changed provider file fails verification. Keep it separate and use the [recovery guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/docs/ACCESS.md). The four local tasks remain usable.
 

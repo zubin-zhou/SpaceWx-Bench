@@ -95,10 +95,10 @@ Download just the kit you need. Extract each kit into its own folder. For Frozen
 | Evaluate SUVI and score stored LASCO C2 forecasts | [Images · 42 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) | 3.10 on Linux | `python run.py --out results` |
 | Check model selection, HMI and wind data ages | [Physics · 5.27 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Physics.zip) | 3.11 | `python run.py --out results` |
 | Test wind cutoffs without Dst | [R1 Wind · 0.5 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-R1-Wind.zip) | 3.11 | `python run.py --out results` |
-| Refit D3 and the wind-only R1 control | [Offline · 57 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) | 3.11 | `python run.py` |
+| Refit D3 and the wind-only R1 control (NASA access for R1) | [D3 and R1 · 55.5 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) | 3.11 | `python run.py` |
 | Check storm counts without dependencies | [Starter · 55 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) | 3.11 | `python wxbench.py coverage` |
 
-**Need all seven tasks?** Read the provider terms below, then run `python start.py --all` inside Quickstart. It fetches the [Inputs archive](docs/INPUTS.md) (59 MB) and up to 17 version-matched NASA OMNI2 files (48 MB). Use `python start.py --check-inputs` to fetch and verify inputs without training. Keep the observation cache private.
+**Need all seven tasks?** Read the provider terms below, then run `python start.py --all` inside Quickstart. It fetches the [Inputs archive](docs/INPUTS.md) (1.53 MB, D3), 92 monthly SWPC files directly from NASA CCMC/ISWA and up to 17 version-matched NASA OMNI2 files (48 MB). Use `python start.py --check-inputs` to fetch and verify inputs without training. Keep the observation cache private.
 
 [All downloads and requirements](docs/ML.md) · [Use your own model](docs/guides/model.md) · [Find a figure or table](paper/README.md) · [Verify the 63 to 264 hours saved](paper/table8a/README.md)
 
@@ -164,9 +164,9 @@ Use **Cite this repository** on GitHub to copy a BibTeX or APA citation from [CI
 
 ## Data and licensing
 
-**Data rights.** The [MIT License](LICENSE) covers project code only. Keep provider notices with all copies, including nested archives. GFZ Kp is CC BY 4.0. The full build fetches 17 OMNI2 files separately. Kyoto Dst excludes commercial use.
+**Data rights.** The [MIT License](LICENSE) covers project code only. Keep provider notices with all copies, including nested archives. GFZ Kp is CC BY 4.0. The full build retrieves 92 SWPC and 17 OMNI2 files at source. [R1 refits](docs/OFFLINE.md) rebuild the hourly arrays locally. Keep these inputs private. Kyoto Dst excludes commercial use.
 
-* **Belgian forecasts.** Historical Records tables B01 and B13 (also nested in Quickstart and Offline) contain parsed values from [SIDC, RWC Belgium, Royal Observatory of Belgium](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/). Under the [ROB policy](https://www.astro.oma.be/common/internet/en/data-policy-en.pdf), use these data only for private, educational or scientific purposes. Include the project name and source URL on every copy and publication. Commercial use requires prior express written consent from the Director General of ROB.
+* **Belgian forecasts.** Locally restored Records tables B01 and B13 contain parsed values from [SIDC, RWC Belgium, Royal Observatory of Belgium](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/). Under the [ROB policy](https://www.astro.oma.be/common/internet/en/data-policy-en.pdf), use these data only for private, educational or scientific purposes. Include the project name and source URL on every copy and publication. Commercial use requires prior express written consent from the Director General of ROB.
 * **Solar Orbiter.** Inputs and Offline include six unchanged [NASA SPDF COHO hourly files](https://omniweb.gsfc.nasa.gov/coho/form/solo.html) (2020–2025). Credit the ESA/NASA Solar Orbiter mission, SWA/PAS and MAG teams, NASA SPDF and HelioWeb. [SPDF policy](https://spdf.gsfc.nasa.gov/data_use_policy.html) has exceptions. ESA’s SWA archive entry (10.5270/esa-ahypgn6) lists [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/). Preserve these credits and use the merged files for noncommercial research unless further rights are confirmed. We make no blanket CC0 claim.
 
 [Full source credits](SOURCES.md) · [Code license](LICENSE) · [Report a correction](docs/RELEASE.md)

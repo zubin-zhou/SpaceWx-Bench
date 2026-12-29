@@ -56,6 +56,6 @@ In a current main checkout, provider_inputs.py with --study transfer --download 
 
 ## Other sources
 
-Use the [core file register](docs/snapshot.csv) for OMNI2, Solar Orbiter and NOAA solar wind via ISWA. OMNI2 stays at source. For the last year use the registered January–September prefix, and for ISWA verify the uncompressed response. Follow the [snapshot instructions](docs/SNAPSHOT.md). Core input bundles remain distinct from the optional study downloads.
+Use the [core file register](docs/snapshot.csv) for OMNI2, Solar Orbiter and NOAA solar wind via ISWA. OMNI2 and all 92 ISWA monthly responses stay at source. See [R1 retrieval and hourly reconstruction](docs/OFFLINE.md). For the last year use the registered January–September prefix, and for ISWA verify the uncompressed response. Follow the [snapshot instructions](docs/SNAPSHOT.md). Core input bundles remain distinct from the optional study downloads.
 
 For SDO use the [AIA protocol](docs/AIA.md) and [HMI retrieval and fallback](docs/PHYSICS.md). Obtain FITS images at source. The AIA kit provides a download manifest and code to generate image features locally. For other historical checks follow the [source register](SOURCES.md). DONKI is not required by V15. Historical CME score rows are research outputs and are outside the paper results. Original provider terms apply separately from the software license.

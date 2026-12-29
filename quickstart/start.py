@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 from spacewx_data import INPUTS, INPUTS_SHA, check_inputs, install_inputs, reuse_offline
 from spacewx_data import ROOT, ML, LOCAL, call, prepare, OFFLINE, OFFLINE_SHA
 
-URL = "https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b50f642161e482db51318057ada492858cd6d747/kits/"
+URL = "https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/"
 
 
 def download(name, expected, size):
@@ -71,7 +71,7 @@ def main():
     modes.add_argument("--all", action="store_true", help="Fetch provider data for D1-D7 and the proxy after reading README.md")
     modes.add_argument("--check-inputs", action="store_true", help="Download and check inputs without training")
     ap.add_argument("--providers", action="store_true", help="Use original provider route instead of Inputs ZIP")
-    modes.add_argument("--offline", action="store_true", help="Download the D3 and wind-only R1 kit for offline use")
+    modes.add_argument("--offline", action="store_true", help="Download the D3 and wind-only R1 kit for local use")
     modes.add_argument("--images", action="store_true", help="Download the verified Linux image evaluation kit")
     modes.add_argument("--frozen", action="store_true", help="Download the standalone ranking and warning replay")
     modes.add_argument("--data-only", action="store_true", help="Prepare D4-D7 without fitting")
@@ -79,10 +79,10 @@ def main():
     if args.providers and not (args.all or args.check_inputs):
         ap.error("--providers requires --all or --check-inputs")
     if args.offline:
-        print("Verified Offline ZIP:", download(OFFLINE, OFFLINE_SHA, 59223012))
+        print("Verified Offline ZIP:", download(OFFLINE, OFFLINE_SHA, 55471057))
         return
     if args.images or args.frozen:
-        name, digest, size = ("Images", "e48b8d3408ccdffb4f87fef116b39a5f615f1c9398c1d09c8be022603dd51727", 42419989) if args.images else ("Frozen", "9cdbc89004e9c0cd592c721a4f6ac1316fea9c461babdaadcd60716981a609c9", 7794839)
+        name, digest, size = ("Images", "f9b109ca1b8cec2c0d37f39b22c2f3b4dfcf48b9651a42bb59278a731b53d573", 42078840) if args.images else ("Frozen", "9cdbc89004e9c0cd592c721a4f6ac1316fea9c461babdaadcd60716981a609c9", 7794839)
         print("Verified. Extract and follow the enclosed README:", download("SpaceWx-Bench-" + name + ".zip", digest, size))
         return
     if sys.version_info[:2] not in [(3, 11), (3, 12)]:
@@ -94,8 +94,8 @@ def main():
             folders = (ROOT, ROOT.parent, ROOT / "kits", ROOT.parent / "kits")
             archive = next((d / INPUTS for d in folders if (d / INPUTS).is_file()), None)
             if archive is None:
-                print("Downloading SpaceWx-Inputs.zip (58.8 MB) from GitHub...", flush=True)
-                archive = download(INPUTS, INPUTS_SHA, 58775347)
+                print("Downloading SpaceWx-Inputs.zip (1.53 MB) from GitHub...", flush=True)
+                archive = download(INPUTS, INPUTS_SHA, 1532561)
             install_inputs(archive, ROOT / "observations")
         if args.check_inputs:
             check_inputs()

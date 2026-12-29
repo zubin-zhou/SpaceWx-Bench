@@ -27,7 +27,7 @@ The [R1 Wind kit](FROZEN.md#r1-control-without-dst) refits at different cutoffs.
 
 ## What the ZIP contains
 
-Offline checks start from grouped loss totals, paired bootstrap distributions and service probabilities. The `reference` directory contains the additional model and schedule summaries. The runner can also refit from the pinned [Start](../kits/SpaceWx-Bench-Start.zip), [Offline](../kits/SpaceWx-Offline.zip) and [Images](../kits/SpaceWx-Bench-Images.zip) packages. Use the ZIP's README, DESIGN, IMAGES and SOURCES documents for step-by-step recovery, methods and terms. A raw rebuild needs authorized upstream access and the exact historical bytes. It can stop if an archive changes.
+Offline checks start from grouped loss totals, paired bootstrap distributions and service probabilities. The `reference` directory contains the additional model and schedule summaries. The runner can also refit from the pinned [Start](../kits/SpaceWx-Bench-Start.zip), [Offline](../kits/SpaceWx-Offline.zip) and [Images](../kits/SpaceWx-Bench-Images.zip) packages. Wind refits download 92 SWPC and 14 OMNI2 files from NASA. See [cache instructions](OFFLINE.md). Use the ZIP's README, DESIGN, IMAGES and SOURCES documents for step-by-step recovery, methods and terms. A raw rebuild needs authorized upstream access and the exact historical bytes. It can stop if an archive changes.
 
 Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams. See [SDO rules](https://sdo.gsfc.nasa.gov/data/rules.php). HMI source records, daily magnetic features and individual HMI forecasts are omitted. Retain [benchmark credits](../SOURCES.md), including GFZ's CC BY 4.0 attribution for Kp, the Canadian solar radio flux program and NOAA GOES-R, SWPC and NCEI. Provider terms remain in effect.
 
@@ -68,4 +68,4 @@ The first command checks 1,976 NOAA files and computes the features locally. Omi
 
 ## Integrity
 
-[Current Physics ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Physics.zip) · SHA-256 `680cd0e4b59a9c086d6a0530b32ed05fba17471159a50eca8c65bcdca9f4dc56`
+[Current Physics ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Physics.zip) · SHA-256 `d7ad57fbf54bd97229fdf2d44a3f9cbcc752df35a618f2debdfa06697b055540`

@@ -10,19 +10,19 @@ Both test windows use the upstream risk fit trained before testing. The forecast
 
 For all seven arrays and the original proxy use [Quickstart](../quickstart/README.md). Its [Inputs archive](INPUTS.md) leaves 17 external OMNI2 files. The pinned paper kits remain unchanged.
 
-## One download for offline training
+## D3 and R1 training
 
-[Download offline D3 and R1 refits](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) (57 MB, Python 3.11). Extract to a short path. From the folder containing run.py:
+[Download D3 and R1 refits](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) (55.5 MB, Python 3.11). Extract to a short path. From the folder containing run.py:
 
 ~~~sh
 python -m pip install -r requirements.txt
 python run.py
 ~~~
 
-After installing dependencies, no provider access is required. To run one task, use `python run.py --task R1 --out wind` or `python run.py --task D3 --out transfer`. Choose a new output folder. The ZIP includes the pinned Starter, six NASA COHO files with receipts, and two arrays for the wind-only control. The model inputs add about 2.4 MB compressed to the Starter. See the [data and rights notes](OFFLINE.md).
+D3 runs offline. R1 downloads 92 SWPC and 14 OMNI2 files from NASA and regenerates the hourly arrays. Read the [provider terms and cache instructions](OFFLINE.md) first. Use --task D3 or --task R1 to select one task. Use --offline with a complete cache.
 
 * D3 uses the original 14 spacecraft files and two trajectory tables. Check results/D3/run/primary.csv for 101.140010 km/s.
-* R1 retrains from four hourly solar wind fields and Kp labels. Check results/R1/policy.csv for 29 versus 26 storms at 1,077 versus 777 false hours. This replaces 106 provider downloads for this control. For minute-level reprocessing and the primary R1 service use the original provider route. D2 remains unchanged.
+* R1 retrains from four hourly solar wind fields and Kp labels. Check results/R1/policy.csv for 29 versus 26 storms at 1,077 versus 777 false hours. For minute-level reprocessing and the primary R1 service use the original provider route. D2 remains unchanged.
 
 ## Choose a starting point
 

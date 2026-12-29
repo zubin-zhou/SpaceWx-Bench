@@ -31,7 +31,7 @@
     "analysis/tools/frozen.py": "frozen.py",
     "analysis/tools/adapter.py": "start.py"
   },
-  "manifest": "ef72b3d5646e0fc89124305ddd1713fad5e2f7310bd5b113fd9a356d35c493f1",
+  "manifest": "886d3929e63bb9eb5e680c501a644e64772bf2b04c01295e24043e5041e561c0",
   "edits": {
     "SOURCES.md": [
       [
@@ -3033,24 +3033,19 @@
         "    from frozen import summary, reproduce\n"
       ],
       [
+        24644,
+        24744,
+        "        req = \"requirements-proxy.txt\" if route == \"proxy\" else \"requirements-scalar.txt\"\n"
+      ],
+      [
         13338,
         13440,
         "               ROOT/\"start.py\", ROOT/\"spacewx/core.py\", ROOT/\"spacewx/selection.py\",\n"
       ],
       [
-        24697,
-        24715,
-        "requirements-"
-      ],
-      [
-        24642,
-        24660,
-        "requirements-"
-      ],
-      [
-        12135,
-        12153,
-        "requirements-"
+        12043,
+        12165,
+        "            raise ValueError(\"Install the scalar dependencies with python -m pip install -r requirements-scalar.txt\"\n"
       ]
     ],
     "replay.py": [
@@ -3305,38 +3300,7 @@
         "ROOT = Path(__file__).resolve().parent\n"
       ]
     ],
-    "docs/ACCESS.md": [
-      [
-        46,
-        222,
-        "**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.\n"
-      ],
-      [
-        12856,
-        12966,
-        "python benchmark.py study --out scores\npython benchmark.py time --out resampled\n"
-      ],
-      [
-        12206,
-        12378,
-        "python benchmark.py inputs --tasks D1 --d1 PATH --local-only --prepare new-local\npython benchmark.py inputs --tasks D2 --prepare new-provider\n"
-      ],
-      [
-        9973,
-        10119,
-        "python benchmark.py catalog\npython benchmark.py core --out example\npython benchmark.py inputs --json\n"
-      ],
-      [
-        9538,
-        9832,
-        "Run `python benchmark.py inputs --json` without network access. The optional `python benchmark.py fetch --tasks D2 --out private` retrieves pinned historical files into a fresh private directory, writes audit.csv and returns a nonzero status on incomplete access.\n"
-      ],
-      [
-        8769,
-        9107,
-        "- **JPL table**. The digest covers the vector section between the Horizons markers. Each receipt also binds the local response bytes. The default route uses the two credited tables supplied in the kit. A separate live-provider check is available with **python benchmark.py fetch --tasks D3 --provider-only --out ../live**.\n"
-      ]
-    ],
+    "docs/ACCESS.md": [],
     "docs/README.md": [
       [
         1294,
@@ -3507,14 +3471,14 @@
     ],
     "README.md": [
       [
-        9016,
-        9124,
+        9099,
+        9207,
         "| D5 | X1 (benchmark.py) on a UTC day | NOAA outlooks and flare catalogs | Third update · Brier | 598 |\n"
       ],
       [
         7353,
-        7728,
-        "| Refit D3 and the wind-only R1 control | [Offline · 59 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) | 3.11 | `python run.py` |\n| Check storm counts without dependencies | [Starter · 57 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) | 3.11 | `python wxbench.py coverage` |\n"
+        7753,
+        "| Refit D3 and the wind-only R1 control (NASA access for R1) | [D3 and R1](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) | 3.11 | `python run.py` |\n| Check storm counts without dependencies | [Starter · 57 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) | 3.11 | `python wxbench.py coverage` |\n"
       ],
       [
         6576,
@@ -3576,25 +3540,8 @@
         "- A and Q denote the retrospective product and the SWPC wind proxy with provisional Dst. B is the outlook with lead, R adds measurement history, S adds a measurement probability and SR adds both. The unqualified fits use ridge. LightGBM, TCN and Patch carry their own prefixes. Dst, LastDst, SW, Drive, Mask, Rec27 and CME denote input controls. **alerts.csv** counts timely warnings. **masking.csv** and **shifts.csv** summarize feature replacements and circular shifts. The timing feature comes from issued [NASA CCMC notifications](https://ccmc.gsfc.nasa.gov/tools/DONKI/). The analysis tests message timing alone.\n"
       ]
     ],
-    "docs/INPUTS.md": [
-      [
-        2411,
-        3240,
-        "The D3 folder contains the same six 2020-2025 COHOWeb hourly products and receipts as SpaceWx-Offline.zip. Credit Solar Orbiter, ESA/NASA, the SWA/PAS team, NASA SPDF and HelioWeb. [Product](https://omniweb.gsfc.nasa.gov/coho/form/solo.html) / [SPDF policy and exceptions](https://hdrl.gsfc.nasa.gov/data_use_policy.html). See the receipts for source details. Provider terms apply separately from the MIT code license.\n"
-      ]
-    ],
-    "docs/PHYSICS.md": [
-      [
-        7024,
-        7220,
-        "[Paper-pinned ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/120a1f46d3a1243df90ab3b622c8349d46b982d5/kits/SpaceWx-Bench-Physics.zip) · SHA-256 `1aa707684350a6aefc0fb9dc2241b5d3279c29557a1dbd83d07e6899616ef760`\n"
-      ],
-      [
-        4290,
-        7010,
-        ""
-      ]
-    ],
+    "docs/INPUTS.md": [],
+    "docs/PHYSICS.md": [],
     "docs/SNAPSHOT.md": [
       [
         3654,
@@ -3661,13 +3608,7 @@
         "[Download the offline page](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/paper/Outages.html) and open the saved HTML file in a modern browser. No account, network request or installation is needed to use it. The controls show 4,344 Kp budget points and 480 solar radio flux points. Different methods evaluate the same scheduled forecasts. A shared outage uses a single set of missing versions. The page compares exact integer ratios with the entered decimal before rounding for display.\n"
       ]
     ],
-    "docs/OFFLINE.md": [
-      [
-        2542,
-        2622,
-        "ZIP SHA-256: `2af1c3f34f68cb99b6100f155043a5d597b7119f97fbc1f902815ceb956dd3bb`\n"
-      ]
-    ],
+    "docs/OFFLINE.md": [],
     "docs/REPLAY-MAP.md": [
       [
         6389,
