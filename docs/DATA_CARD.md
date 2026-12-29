@@ -1,5 +1,9 @@
 # SpaceWx-Bench data card
 
+[Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench) · [Zenodo v1.4.1](https://zenodo.org/records/25744709) · [DOI 10.5281/zenodo.25744709](https://doi.org/10.5281/zenodo.25744709)
+
+The 1.4.1 wheel loads six forecast tasks and all three replay query sets offline. It includes SUVI images for D5 and D6 and 92 SWPC files for R1. D2 and optional R1 input reconstruction fetch OMNI2 from NASA SPDF on first use and verify the files before caching. Kyoto Dst observations are not redistributed. Keep the cache private. Auxiliary studies use separate provider downloads. The GitHub kits below use their original acquisition workflows.
+
 ## Data scope
 
 The seven development tasks and three service replays use the sources listed below. The [Wind and PSP snapshot](SNAPSHOT.md) contains 227 files. The separate [Inputs archive](INPUTS.md) contains six Solar Orbiter annual files and a register of 92 SWPC monthly responses. Obtain these responses and OMNI2 directly from NASA. See [SPDF data citations](../SOURCES.md#spdf-data-citations). The [source terms](../SOURCES.md) apply to each component. The code license does not cover third-party data.

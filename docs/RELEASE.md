@@ -1,5 +1,11 @@
 # Reproduce and cite a result
 
+[Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench) · [Zenodo v1.4.1](https://zenodo.org/records/25744709) · [DOI 10.5281/zenodo.25744709](https://doi.org/10.5281/zenodo.25744709)
+
+The 1.4.1 wheel loads six forecast tasks and all three replay query sets offline. It includes SUVI images for D5 and D6 and 92 SWPC files for R1. D2 and optional R1 input reconstruction fetch OMNI2 from NASA SPDF on first use and verify the files before caching. Kyoto Dst observations are not redistributed. Keep the cache private. Auxiliary studies use separate provider downloads. The GitHub kits below use their original acquisition workflows.
+
+Cite Zhou, Z., Fu, Y., Li, Y., and Zou, Z. (2026). SpaceWx-Bench: A Multimodal Benchmark for Space Weather Forecasting and Warning under Operational Constraints. Version 1.4.1. Zenodo. Cite the input providers separately.
+
 **Frozen evaluation.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
 
 [First run](../START-HERE.md) · [Provider inputs](ACCESS.md) · [Data card](DATA_CARD.md) · [Source terms](../SOURCES.md)

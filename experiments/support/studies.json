@@ -31,7 +31,7 @@
     "analysis/tools/frozen.py": "frozen.py",
     "analysis/tools/adapter.py": "start.py"
   },
-  "manifest": "e7692218cf2912cf20a3843b4aba087c9614a2dd36383800fcd8bdd0c151a5ae",
+  "manifest": "7a6e344784a235f6f6ab489c5915c20ae054b7269284099b90f2b90cec0dbad5",
   "edits": {
     "SOURCES.md": [
       [
@@ -112,28 +112,28 @@
     ],
     "docs/DATA_CARD.md": [
       [
-        5812,
-        9129,
+        6465,
+        9782,
         ""
       ],
       [
-        4808,
-        4954,
+        5461,
+        5607,
         "| D6 | SWPC F10.7 reports, observed daily flux | Packaged, [radio sources](../experiments/radio/sources.md) | MAE in sfu by lead |\n"
       ],
       [
-        4084,
-        4233,
+        4737,
+        4886,
         "| D2 | OMNI2 and Kyoto Dst at 24 h | 16 pinned annual files, [D2 sources](../experiments/refresh/sources.md) | Scheduled issue, RMSE in nT |\n"
       ],
       [
-        42,
-        1550,
+        231,
+        2203,
         "**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.\n"
       ],
       [
         27,
-        41,
+        230,
         "For D2 and R1, the archive cutoff concerns observation times. The R1 Proxy comparison uses archived SWPC real-time solar wind and retrospective Kyoto provisional Dst. See the [Kyoto definitions](https://wdc.kugi.kyoto-u.ac.jp/wdc/pdf/AEDst_version_def_v2.pdf). The image archive includes processed SUVI inputs and prediction-level C2 evidence. Read the source notices in each kit.\n"
       ]
     ],
@@ -3300,19 +3300,19 @@
     ],
     "docs/RELEASE.md": [
       [
-        332,
-        459,
+        4056,
+        4575,
+        "Record the latest training and validation examples by timestamp, every external source and its version, the model revision, the preprocessing fit window, compute and the trials used for selection. For pretrained models give a documented data cutoff or mark it unknown. Record any known overlap with the test window. Use **--note** with start.py or save these details alongside run.json for the linked replay. The scorer checks keys, coverage and values. It cannot verify an entrant's training history.\n"
+      ],
+      [
+        1208,
+        1335,
         ""
       ],
       [
         31,
-        207,
+        1083,
         "**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.\n"
-      ],
-      [
-        3046,
-        3565,
-        "Record the latest training and validation examples by timestamp, every external source and its version, the model revision, the preprocessing fit window, compute and the trials used for selection. For pretrained models give a documented data cutoff or mark it unknown. Record any known overlap with the test window. Use **--note** with start.py or save these details alongside run.json for the linked replay. The scorer checks keys, coverage and values. It cannot verify an entrant's training history.\n"
       ]
     ],
     "docs/REPLAY.md": [
@@ -3441,38 +3441,38 @@
     ],
     "README.md": [
       [
-        9099,
-        9207,
+        10325,
+        10433,
         "| D5 | X1 (benchmark.py) on a UTC day | NOAA outlooks and flare catalogs | Third update · Brier | 598 |\n"
       ],
       [
-        7353,
-        7753,
+        8579,
+        8979,
         "| Refit D3 and the wind-only R1 control (NASA access for R1) | [D3 and R1](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) | 3.11 | `python run.py` |\n| Check storm counts without dependencies | [Starter · 57 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) | 3.11 | `python wxbench.py coverage` |\n"
       ],
       [
-        6576,
-        7168,
+        7802,
+        8394,
         "| Train a PyTorch model on CPU | [ML · 58 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip) | 3.11 | `python train.py` |\n| Evaluate SUVI and LASCO C2 | [Images · 42 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) | 3.10 on Linux | `python run.py --out results` |\n| Check model selection, HMI and wind data ages | [Physics · 5.37 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Physics.zip) | 3.11 | `python run.py --out results` |\n"
       ],
       [
-        4151,
-        4938,
+        5377,
+        6164,
         ""
       ],
       [
-        2344,
-        3438,
+        3570,
+        4664,
         "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n| Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Checks.zip) · `python verify_results.py results` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |\n| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](docs/AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\n"
       ],
       [
-        1390,
-        1972,
+        2616,
+        3198,
         "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n| Does magnetic position improve radio flux forecasts? | [Physics](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Physics.zip) · `python run.py --out results` | MAE falls from 9.934 to 9.354 sfu across 981 forecasts (5.8%). The 2023 interval includes zero. |\n"
       ],
       [
-        1084,
-        1321,
+        2310,
+        2547,
         "Extract each ZIP separately. Use Python 3.11 and run the commands in the extracted folder. For Physics, Frozen, Checks and AIA, install dependencies with `python -m pip install -r requirements.txt`. Use a fresh output directory for each run.\n"
       ],
       [

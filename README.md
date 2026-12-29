@@ -2,6 +2,8 @@
 
 [Provider downloads](PROVIDERS.md) are required for the optional historical extensions (early DAYTDF, cross-archive F10.7 and British electricity). Restore those inputs locally before running the affected studies.
 
+[Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench) · [Zenodo v1.4.1](https://zenodo.org/records/25744709) · [DOI 10.5281/zenodo.25744709](https://doi.org/10.5281/zenodo.25744709)
+
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
 
 <p align="center"><strong>Multimodal space weather forecasting and warnings under operational constraints</strong></p>
@@ -9,6 +11,26 @@
 <p align="center">7 forecast tasks &nbsp;·&nbsp; 3 service replays &nbsp;·&nbsp; 120 model entries &nbsp;·&nbsp; 104 storms</p>
 
 **Which forecasts improve, which storms get timely warnings, and do service rankings survive missing reports?** SpaceWx-Bench aligns measurements, solar images and bulletins at each forecast deadline. It separates model gains from changes in inputs or scoring dates, then tests competing services under the same outages.
+
+## Load the dataset
+
+The 1.4.1 wheel loads six forecast tasks and all three replay query sets offline. It includes SUVI images for D5 and D6 and 92 SWPC files for R1. D2 and optional R1 input reconstruction fetch OMNI2 from NASA SPDF on first use and verify the files before caching. Kyoto Dst observations are not redistributed. Keep the cache private. Auxiliary studies use separate provider downloads.
+
+Download the wheel from Zenodo or Hugging Face. With Python 3.11 or 3.12, run the following command in the download directory.
+
+~~~sh
+python -m pip install ./spacewx_bench-2026.12.29.post2-py3-none-any.whl
+~~~
+
+~~~python
+from spacewx_bench import load_dataset, load_replay
+d = load_dataset("D5", suvi=True)
+print(len(d.train), len(d.val), len(d.test))
+r = load_replay("R1")
+print(r["entry"])
+~~~
+
+For an annual fold use `load_dataset("D2", fold=2025)`. To prepare observations for the R1 refit use `load_replay("R1", inputs=True)["observations"]`. The pinned GitHub kits below retain their original download steps.
 
 ## Reproduce the paper
 
@@ -151,7 +173,9 @@ python wxbench.py coverage
 |---|---|
 | [Walkthrough](START-HERE.md) · [Quickstart](quickstart/) | First run, scoring and examples |
 | [Adapters](examples/) · [Python API](spacewx/) | Build a model or submit predictions |
-| [Paper](paper/) · [Analysis](analysis/) · [Studies](experiments/) | Results, evidence and supporting experiments |
+| [Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench) · [Zenodo v1.4.1](https://zenodo.org/records/25744709) · [DOI 10.5281/zenodo.25744709](https://doi.org/10.5281/zenodo.25744709)
+
+[Paper](paper/) · [Analysis](analysis/) · [Studies](experiments/) | Results, evidence and supporting experiments |
 | [Kits](kits/) · [Research tools](analysis/tools/) · [Tests](tests/) | Standalone packages, advanced commands and checks |
 
 See the [task guide](docs/TASKS.md#commands-and-compatibility) for replay IDs and compatible commands.
@@ -164,7 +188,7 @@ Use **Cite this repository** on GitHub to copy a BibTeX or APA citation from [CI
 
 ## Data and licensing
 
-**Data rights.** The [MIT License](LICENSE) covers project code only. Keep provider notices with all copies, including nested archives. GFZ Kp is CC BY 4.0. The full build retrieves 92 SWPC and 17 OMNI2 files at source. [R1 refits](docs/OFFLINE.md) rebuild the hourly arrays locally. Keep these inputs private. Kyoto Dst excludes commercial use.
+**Data rights.** The [MIT License](LICENSE) covers project code only. Keep provider notices with all copies, including nested archives. GFZ Kp is CC BY 4.0. The GitHub Quickstart full build retrieves 92 SWPC and 17 OMNI2 files at source. [R1 refits](docs/OFFLINE.md) rebuild the hourly arrays locally. Keep these inputs private. Kyoto Dst excludes commercial use.
 
 * **Belgian forecasts.** Locally restored Records tables B01 and B13 contain parsed values from [SIDC, RWC Belgium, Royal Observatory of Belgium](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/). Under the [ROB policy](https://www.astro.oma.be/common/internet/en/data-policy-en.pdf), use these data only for private, educational or scientific purposes. Include the project name and source URL on every copy and publication. Commercial use requires prior express written consent from the Director General of ROB.
 * **Solar Orbiter.** Inputs and Offline include six unchanged [NASA SPDF COHO hourly files](https://omniweb.gsfc.nasa.gov/coho/form/solo.html) (2020–2025). Credit the ESA/NASA Solar Orbiter mission, SWA/PAS and MAG teams, NASA SPDF and HelioWeb. [SPDF policy](https://spdf.gsfc.nasa.gov/data_use_policy.html) has exceptions. See the [instrument credits and DOIs](SOURCES.md#spdf-data-citations) and [ESA terms](https://www.cosmos.esa.int/web/esdc/terms-and-conditions). Preserve attribution and use these files for noncommercial research.

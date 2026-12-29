@@ -573,7 +573,7 @@
       }
     }
   },
-  "lock": "333ca500ba1d9391a26436d0a30d79359e363d031ab1bebf68010607beb6424a",
+  "lock": "f07ec1b2c94507e0a981b3c0769aa1c29959f5f226e59176228f0b80704966db",
   "added": [
     "provider_inputs.py",
     "PROVIDERS.md",
@@ -582,18 +582,18 @@
   "undo": {
     "README.md": [
       [
-        4681,
-        4938,
+        5907,
+        6164,
         "D1–D3 require local calendars. D4–D7 load offline. The loader preserves missing rows and withholds test labels. Use `python -m spacewx.index_example D5 --suvi` to check image coverage. Auxiliary studies require separate provider inputs.\n"
       ],
       [
-        2344,
-        2617,
+        3570,
+        3843,
         "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n"
       ],
       [
-        1390,
-        1676,
+        2616,
+        2902,
         "| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n"
       ],
       [
@@ -682,79 +682,74 @@
     ],
     "experiments/support/studies.json": [
       [
-        196172,
-        199054,
+        196179,
+        199061,
         ""
       ],
       [
-        189366,
-        189379,
+        189373,
+        189386,
         "        524,\n"
       ],
       [
-        189176,
-        189203,
+        189183,
+        189210,
         "        675,\n        806,\n"
       ],
       [
-        189120,
-        189148,
+        189127,
+        189155,
         "        3011,\n        3080,\n        \"**9f9fa9347eced3b1fc540b1eca2e7963a14803eaa7b7043719ae4a8590ec74b6**\\n\"\n      ],\n      [\n        1767,\n        2039,\n"
       ],
       [
-        188994,
-        189103,
+        189001,
+        189110,
         "        3081,\n        3255,\n        \"Record the Git commit or [file digest](../experiments/support/**698aacdcb5b3c9f3bdeeca86471de83cffd701b58a72d34efa258f9a905f6dac**\\n) explains data access and redistribution.\\n\"\n"
       ],
       [
-        188894,
-        188947,
+        188901,
+        188954,
         ""
       ],
       [
-        188612,
-        188640,
-        "        869,\n        1106,\n"
+        187907,
+        188647,
+        "        2095,\n        2332,\n"
       ],
       [
-        187900,
-        188595,
-        "        1497,\n        1793,\n        \"| Does magnetic position improve radio flux forecasts? | [Physics](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Physics.zip) · `python run.py --out results` | MAE falls from 9.934 to 9.354 sfu across 981 forecasts (5.8%). The 2023 interval includes zero. |\\n\"\n"
+        186822,
+        187890,
+        "        2401,\n        6005,\n        \"| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\\n| Does magnetic position improve rad| Does magnetic position improve radio flux forecasts? | [Physics](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Physics.zip) · `python run.py --out results` | MAE falls from 9.934 to 9.354 sfu across 981 forecasts (5.8%). The 2023 interval includes zero. |\\ngs? | [Frozen](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Frozen.zip) · `python run.py --out results --all-pairs` | Without Dst, History saves 300 false-alarm hours and covers three fewer storms. With provisional Dst it saves 183 hours and covers one more. |\\n| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. || Can we separate the leading forecasts? | [Start](https://raw.githubuser| Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Checks.zip) · `python verify_results.py results` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |\\n| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](docs/AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\\naset-map) · [Reproduce a result](docs/REPLAY-MAP.md) · [Citation](#citation) · [Terms](#data-| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\\ne scores measure forecast skill on archived data. Replays add operational deadlines, fallbacks and shared outages. The main storm comparison uses provisional Kyoto Dst and archived NOAA wind (**Proxy**). [Compare OMNI and the wind-only controls](docs/FROZEN.md). Neither feed establishes live receipt times.\\n(PROVIDERS.md).\\n\"\n"
       ],
       [
-        186815,
-        187883,
-        "        2474,\n        3295,\n        \"| Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Checks.zip) · `python verify_results.py results` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |\\n| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python run.py results` | [Section 4.3 and F.4](docs/AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\\n\"\n"
+        186766,
+        186805,
+        "        6935,\n        7352,\n        \"Each row is a forecast request. Fit on D1–D3 require local calendars. D4–D7 load offline. The loader preserves missing rows and withholds test labels. Use `python -m spacewx.index_example D5 --suvi` to check image coverage. Auxiliary studies require separate provider inputs.\\nes, Physics and Offline, install dependencies with `python -m pip install -r requirements.txt` inside that folder first.\\n\"\n"
       ],
       [
-        186759,
-        186787,
-        "        4008,\n        4779,\n"
+        186138,
+        186166,
+        "        7643,\n        8235,\n"
       ],
       [
-        186131,
-        186159,
-        "        6417,\n        7009,\n"
+        185691,
+        185719,
+        "        8420,\n        8820,\n"
       ],
       [
-        185684,
-        185712,
-        "        7194,\n        7594,\n"
+        185527,
+        185557,
+        "        10166,\n        10274,\n"
       ],
       [
-        185522,
-        185550,
-        "        8940,\n        9048,\n"
-      ],
-      [
-        17980,
-        18375,
+        17982,
+        18377,
         ""
       ],
       [
         916,
         998,
-        "  \"manifest\": \"61c973ddb713c61c26157508e500ad3c5380d311a4d5ede0b739c14d8e24cbad\",\n"
+        "  \"manifest\": \"05632026340ec487dbee236cbf5372e1d9a54f75b1f042d4fc4b5d30495e37ef\",\n"
       ],
       [
         444,
