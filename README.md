@@ -106,6 +106,20 @@ Each row is a forecast request. Fit on `train`, tune on `val` and preserve `test
 
 </details>
 
+## Diagnose your model
+
+[Download diagnose.py](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/tools/diagnose.py) · [Use your own adapter or CSV](docs/DIAGNOSTICS.md)
+
+With Python 3.11, run these commands in the folder containing the script. The first run downloads and checks the frozen Starter ZIP (55 MB). The second reuses it offline. No GPU or provider account is needed.
+
+```sh
+python -m pip install numpy==2.2.6
+python diagnose.py D7 --fetch --out storms
+python diagnose.py D6 --out flux
+```
+
+Open **storms/report.html** to compare warnings at equal validation budgets, inspect gained and lost storms and replay the same missing files. Open **flux/report.html** to compare errors inside and outside the training range. In a checkout, use `python tools/diagnose.py` and omit `--fetch`.
+
 ## Choose a workflow
 
 Download just the kit you need. Extract each kit into its own folder. For Frozen, R1 Wind, ML, Images, Physics and Offline, install dependencies with `python -m pip install -r requirements.txt` inside that folder first.

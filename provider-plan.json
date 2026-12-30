@@ -577,10 +577,18 @@
   "added": [
     "provider_inputs.py",
     "PROVIDERS.md",
-    "provider-plan.json"
+    "provider-plan.json",
+    "docs/DIAGNOSTICS.md",
+    "tests/test_diagnostics.py",
+    "tools/diagnose.py"
   ],
   "undo": {
     "README.md": [
+      [
+        7269,
+        8079,
+        ""
+      ],
       [
         5907,
         6164,
