@@ -8,6 +8,8 @@ For historical ZIPs containing .provider entries, [restore the selected inputs](
 
 [Storm depth and shared warnings](SpaceWx-Warnings.zip) · [Run the CPU replay](../docs/WARNINGS.md)
 
+[Historical D6 and D2 panels and R1 tie check](SpaceWx-Historical.zip) · [Commands](../docs/REPLAY-MAP.md)
+
 [Paper results and commands](../docs/REPLAY-MAP.md) · [Checks](SpaceWx-Bench-Checks.zip) · [Offline AIA](SpaceWx-Bench-AIA.zip) · [Physics](SpaceWx-Bench-Physics.zip)
 
 [Start with Quickstart](SpaceWx-Quickstart.zip) · [Inputs](SpaceWx-Inputs.zip) (automatic for --all) · [Download options and terms](../docs/ML.md)

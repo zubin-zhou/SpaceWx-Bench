@@ -589,10 +589,41 @@
     "tools/warnings/prepare.py",
     "tools/warnings/replay.py",
     "tools/warnings/run.py",
-    "tools/warnings/services.py"
+    "tools/warnings/services.py",
+    "kits/SpaceWx-Historical.zip"
   ],
   "undo": {
     "README.md": [
+      [
+        13717,
+        13874,
+        "D2 and the primary R1 replay use retrospective Dst. Archive timestamps cannot establish real-time receipt. [Check the control without Dst](docs/FROZEN.md)."
+      ],
+      [
+        13099,
+        13202,
+        "adding observations yields eight fewer timely hits but nine fewer repeats."
+      ],
+      [
+        12999,
+        13098,
+        "One storm can trigger several correct forecasts. With the same validation budget,"
+      ],
+      [
+        6001,
+        6209,
+        "The main storm comparison uses provisional Kyoto Dst and archived NOAA wind (**Proxy**). [Compare OMNI and the wind-only controls](docs/FROZEN.md)."
+      ],
+      [
+        1781,
+        2100,
+        "## Load the dataset"
+      ],
+      [
+        458,
+        519,
+        "[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf)"
+      ],
       [
         1264,
         1769,
@@ -626,6 +657,11 @@
     ],
     "docs/REPLAY-MAP.md": [
       [
+        206,
+        1221,
+        "The numbered entries below follow the original benchmark preview."
+      ],
+      [
         29,
         273,
         ""
@@ -647,6 +683,11 @@
       ]
     ],
     "kits/README.md": [
+      [
+        674,
+        811,
+        "[Paper results and commands]"
+      ],
       [
         572,
         674,
@@ -794,6 +835,55 @@
         470,
         585,
         ""
+      ]
+    ],
+    "docs/FROZEN.md": [
+      [
+        4210,
+        4228,
+        "The primary and control share"
+      ],
+      [
+        3961,
+        4060,
+        "The final contrast subtracts the primary margin from the control margin using identical draws."
+      ],
+      [
+        3549,
+        3631,
+        "Root outputs retain the primary replay with provisional Dst. In r1_no_dst/ read"
+      ],
+      [
+        2073,
+        2096,
+        "the primary R1 service"
+      ],
+      [
+        890,
+        958,
+        "The additional R1 control removes Dst throughout."
+      ],
+      [
+        156,
+        503,
+        "For Figure 4, the candidate sets in Table 3, magnetic maps and the two product clocks, use the [Physics supplement](PHYSICS.md)."
+      ]
+    ],
+    "docs/DATA_CARD.md": [
+      [
+        8346,
+        8478,
+        "The [Dst-free control](FROZEN.md) refits the Proxy services without Dst. The main comparison"
+      ],
+      [
+        8177,
+        8200,
+        "The primary Proxy uses"
+      ],
+      [
+        1707,
+        1851,
+        "The R1 Proxy comparison uses archived SWPC real-time solar wind and retrospective Kyoto provisional Dst."
       ]
     ]
   },

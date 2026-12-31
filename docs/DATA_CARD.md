@@ -10,7 +10,7 @@ The seven development tasks and three service replays use the sources listed bel
 
 The [Records study](../experiments/records/RIGHTS.md) includes parsed Belgian forecasts under the ROB use conditions. Copies are nested in other kits, including Start, Quickstart and Offline. These forecasts are outside the seven development tasks. The [offline AIA study](AIA.md) distributes pooled features and frame identifiers. The [HMI controls](PHYSICS.md) provide retrieval code and summary results. Neither kit includes the original FITS files.
 
-For D2 and R1, the archive cutoff concerns observation times. The R1 Proxy comparison uses archived SWPC real-time solar wind and retrospective Kyoto provisional Dst. See the [Kyoto definitions](https://wdc.kugi.kyoto-u.ac.jp/wdc/pdf/AEDst_version_def_v4.pdf). The image archive includes processed SUVI inputs and prediction-level C2 evidence. Read the source notices in each kit.
+For D2 and R1, the archive cutoff concerns observation times. The original R1 Proxy comparison uses archived SWPC solar wind and retrospective Kyoto provisional Dst. The warning study refits R1 without Dst. See the [Kyoto definitions](https://wdc.kugi.kyoto-u.ac.jp/wdc/pdf/AEDst_version_def_v4.pdf). The image archive includes processed SUVI inputs and prediction-level C2 evidence. Read the source notices in each kit.
 
 **Frozen evaluation.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
 
@@ -58,7 +58,7 @@ D1–D3 require prepared calendars. The [edition guide](ACCESS.md) covers recove
 | D6 · Radio flux | SWPC observations and forecasts, optional GOES SUVI images | Canadian F10.7 measurements. R2 uses one daily report across three leads. [Flux series and archive checks](../experiments/generalization/radio/sources.md) |
 | D7 · Storm risk | SWPC Kp outlooks and a frozen OMNI2 risk model | GFZ Kp. R1 pairs two leads and counts the first timely warning per storm. [Kp and bulletin sources](../experiments/choice/CREDIT.md) |
 
-**R1 feeds.** The primary Proxy uses archived SWPC solar wind from NASA CCMC/ISWA. The alternative uses retrospective OMNI solar wind. Both include Kyoto provisional Dst from OMNI2. The [Dst-free control](FROZEN.md) refits the Proxy services without Dst. The main comparison matches 127 false alarms on 2,559 quiet validation targets per service. The joint ceiling allows fewer.
+**R1 feeds.** The original Proxy uses archived SWPC solar wind from NASA CCMC/ISWA. The alternative uses retrospective OMNI solar wind. Both include Kyoto provisional Dst from OMNI2. The [warning study](FROZEN.md) refits the Proxy services without Dst, including the fallback. The Bulletin versus History comparison matches 127 false alarms on 2,559 quiet validation targets per service. The joint ceiling allows fewer.
 
 | Additional data | Role in the study |
 |---|---|

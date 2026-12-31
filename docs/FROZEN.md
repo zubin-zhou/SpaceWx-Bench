@@ -2,11 +2,11 @@
 
 For the two-run [false-alarm endpoints](../paper/table8a/README.md), use the original Frozen ZIP without extracting it.
 
-For Figure 4, the candidate sets in Table 3, magnetic maps and the two product clocks, use the [Physics supplement](PHYSICS.md).
+For the warning study, use the [storm depth and shared warning kit](WARNINGS.md) for Figure 4 and Tables 9–10. For the historical panels and tie check, see the [replay map](REPLAY-MAP.md). The [Physics supplement](PHYSICS.md) covers Figure 4 and the Table 3 candidates in the original benchmark preview, magnetic maps and the two product clocks.
 
 [Choose a download and read the arrays](ML.md) · [Find a paper result](REPLAY-MAP.md)
 
-Both test windows use the upstream risk fit trained before testing. The forecast deadline limits the observation times used in each history. The Kyoto provisional Dst series was processed later. R1 uses archived real-time solar wind in its Proxy arm, with retrospective Dst in both original arms. The additional R1 control removes Dst throughout. D2 and R1 do not establish real-time availability of every input.
+Both test windows use the upstream risk fit trained before testing. The forecast deadline limits the observation times used in each history. The Kyoto provisional Dst series was processed later. R1 uses archived real-time solar wind in its Proxy arm, with retrospective Dst in both original arms. The warning study removes Dst throughout R1, including the fallback. D2 and R1 do not establish real-time availability of every input.
 
 For all seven arrays and the original proxy use [Quickstart](../quickstart/README.md). Its [Inputs archive](INPUTS.md) leaves 17 external OMNI2 files. The pinned paper kits remain unchanged.
 
@@ -22,7 +22,7 @@ python run.py
 D3 runs offline. R1 downloads 92 SWPC and 14 OMNI2 files from NASA and regenerates the hourly arrays. Read the [provider terms and cache instructions](OFFLINE.md) first. Use --task D3 or --task R1 to select one task. Use --offline with a complete cache.
 
 * D3 uses the original 14 spacecraft files and two trajectory tables. Check results/D3/run/primary.csv for 101.140010 km/s.
-* R1 retrains from four hourly solar wind fields and Kp labels. Check results/R1/policy.csv for 29 versus 26 storms at 1,077 versus 777 false hours. For minute-level reprocessing and the primary R1 service use the original provider route. D2 remains unchanged.
+* R1 retrains from four hourly solar wind fields and Kp labels. Check results/R1/policy.csv for 29 versus 26 storms at 1,077 versus 777 false hours. For minute-level reprocessing and the R1 service with Dst use the original provider route. D2 remains unchanged.
 
 ## Choose a starting point
 
@@ -37,9 +37,9 @@ Use a new output folder. Install requirements.txt once for each standalone evalu
 
 ## R1 control without Dst
 
-The default command scores both input sets. Root outputs retain the primary replay with provisional Dst. In r1_no_dst/ read policy.csv (all four services), limits.csv (127 quiet targets per service), events.csv (onsets and notice), paired.csv (exact shared-loss endpoints) and comparison.csv (History minus Bulletin and its change across inputs). The last file is generated at run time using 3,000 paired circular 27-day block resamples within windows. The final contrast subtracts the primary margin from the control margin using identical draws.
+The default command scores both input sets. Root outputs retain the original replay with provisional Dst. In `r1_no_dst/` read policy.csv (all four services), limits.csv (127 quiet targets per service), events.csv (onsets and notice), paired.csv (exact shared-loss endpoints) and comparison.csv (History minus Bulletin and its change across inputs). The last file is generated at run time using 3,000 paired circular 27-day block resamples within windows. The final contrast subtracts the margin with Dst from the margin without Dst using identical draws.
 
-Without Dst, Bulletin covers 29 storms at 1,077 false-alarm hours and History covers 26 at 777. The two-run coverage margin ranges from −8 to +3. The primary and control share the same bulletin predictor. Each uses its own refitted fallback, including for Bulletin. Loss bounds describe feasible outages, not sampling intervals. Archived solar wind remains a proxy for receipt at issue time.
+Without Dst, Bulletin covers 29 storms at 1,077 false-alarm hours and History covers 26 at 777. The two-run coverage margin ranges from −8 to +3. The two fits share the same bulletin predictor. Each uses its own refitted fallback, including for Bulletin. Loss bounds describe feasible outages, not sampling intervals. Archived solar wind remains a proxy for receipt at issue time.
 
 ### Wind cutoffs without Dst (Table 20)
 

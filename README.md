@@ -4,7 +4,7 @@
 
 [Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench) · [Zenodo v1.4.1](https://zenodo.org/records/25744709) · [DOI 10.5281/zenodo.25744709](https://doi.org/10.5281/zenodo.25744709)
 
-[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
+[Benchmark preview](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
 
 <p align="center"><strong>Multimodal space weather forecasting and warnings under operational constraints</strong></p>
 
@@ -13,6 +13,8 @@
 **Which forecasts improve, which storms get timely warnings, and do service rankings survive missing reports?** SpaceWx-Bench aligns measurements, solar images and bulletins at each forecast deadline. It separates model gains from changes in inputs or scoring dates, then tests competing services under the same outages.
 
 **[Storm depth and shared warnings](docs/WARNINGS.md)** · [CPU replay ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Warnings.zip). In the extracted folder install NumPy with `python -m pip install -r requirements.txt` and run `python run.py --full`. Recompute the 22-storm comparison, choose between services and replay 10,000 calendars per outage design. The offline run uses event scores for storm depth. The guide also shows how to rescore with NASA observations.
+
+[Historical D6 and D2 panels](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Historical.zip) · [Match a result to its command](docs/REPLAY-MAP.md). The warning study uses archived wind without Dst for R1. The benchmark preview also reports a fit with provisional Dst.
 
 ## Load the dataset
 
@@ -51,7 +53,7 @@ Extract each ZIP separately. Use Python 3.11 and run the commands in the extract
 
 [![In situ data, bulletins and GOES SUVI images feed seven forecast tasks. D7, D6 and D5 lead to storm, flux and flare replays under the same missing files.](paper/illustrations/replay-map.png)](paper/SpaceWx-Bench-KDD-2027-preview.pdf#page=2)
 
-Retrospective scores measure forecast skill on archived data. Replays add operational deadlines, fallbacks and shared outages. The main storm comparison uses provisional Kyoto Dst and archived NOAA wind (**Proxy**). [Compare OMNI and the wind-only controls](docs/FROZEN.md). Neither feed establishes live receipt times.
+Retrospective scores measure forecast skill on archived data. Replays add operational deadlines, fallbacks and shared outages. The [Frozen kit](docs/FROZEN.md) scores both versions of the archived NOAA wind replay (**Proxy**). Read `r1_no_dst/` for the warning study and the output root for the original fit with provisional Kyoto Dst. Neither feed establishes live receipt times.
 
 ## Load train, validation and test data
 
@@ -164,7 +166,7 @@ The [solar and wind comparisons](docs/PHYSICS.md) test what location adds beyond
 
 ### Why count storms?
 
-One storm can trigger several correct forecasts. With the same validation budget, adding observations yields eight fewer timely hits but nine fewer repeats.
+One storm can trigger several correct forecasts. In the benchmark preview **with provisional Dst**, adding observations at a fixed validation budget yields eight fewer timely hits but nine fewer repeats.
 
 <p align="center"><img src="paper/illustrations/storm-overlap.png" width="515" alt="Of 104 storms, both services warn of 23 and neither warns of 68. History gains seven storms and loses six relative to Bulletin, a net gain of one."></p>
 
@@ -173,7 +175,7 @@ One storm can trigger several correct forecasts. With the same validation budget
 | Bulletin | 64 | 35 | 29 | 1,080 |
 | History | 56 | 26 | 30 | 897 |
 
-**Seven gains and six losses** give a net change of one storm (paired 95% interval, −7 to +10). D2 and the primary R1 replay use retrospective Dst. Archive timestamps cannot establish real-time receipt. [Check the control without Dst](docs/FROZEN.md).
+**Seven gains and six losses** give a net change of one storm (paired 95% interval, −7 to +10). In the [R1 replay without Dst](docs/FROZEN.md), History covers 26 storms to Bulletin’s 29 and saves 300 false-alarm hours. D2 still uses retrospective Dst.
 
 ## Work from a checkout
 
