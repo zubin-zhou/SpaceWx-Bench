@@ -12,6 +12,8 @@
 
 **Which forecasts improve, which storms get timely warnings, and do service rankings survive missing reports?** SpaceWx-Bench aligns measurements, solar images and bulletins at each forecast deadline. It separates model gains from changes in inputs or scoring dates, then tests competing services under the same outages.
 
+**[Storm depth and shared warnings](docs/WARNINGS.md)** · [CPU replay ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Warnings.zip). In the extracted folder install NumPy with `python -m pip install -r requirements.txt` and run `python run.py --full`. Recompute the 22-storm comparison, choose between services and replay 10,000 calendars per outage design. The offline run uses event scores for storm depth. The guide also shows how to rescore with NASA observations.
+
 ## Load the dataset
 
 The 1.4.1 wheel loads six forecast tasks and all three replay query sets offline. It includes SUVI images for D5 and D6 and 92 SWPC files for R1. D2 and optional R1 input reconstruction fetch OMNI2 from NASA SPDF on first use and verify the files before caching. Kyoto Dst observations are not redistributed. Keep the cache private. Auxiliary studies use separate provider downloads.

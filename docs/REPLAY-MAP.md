@@ -1,5 +1,7 @@
 # Paper results at a glance
 
+**Storm depth and shared warnings.** [Run the warning study](WARNINGS.md) for the rolling versus pre-onset comparison, the event definition and the choice of a shared bulletin. The numbered entries below follow the original benchmark preview.
+
 [Provider downloads](../PROVIDERS.md) are required for the optional historical extensions (early DAYTDF, cross-archive F10.7 and British electricity). Restore those inputs locally before running the affected studies.
 
 ## Reproduce the paper

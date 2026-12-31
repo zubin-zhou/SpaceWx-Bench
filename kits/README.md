@@ -6,6 +6,8 @@ For historical ZIPs containing .provider entries, [restore the selected inputs](
 
 [Provider downloads](../PROVIDERS.md) are required for the optional historical extensions (early DAYTDF, cross-archive F10.7 and British electricity). Restore those inputs locally before running the affected studies.
 
+[Storm depth and shared warnings](SpaceWx-Warnings.zip) · [Run the CPU replay](../docs/WARNINGS.md)
+
 [Paper results and commands](../docs/REPLAY-MAP.md) · [Checks](SpaceWx-Bench-Checks.zip) · [Offline AIA](SpaceWx-Bench-AIA.zip) · [Physics](SpaceWx-Bench-Physics.zip)
 
 [Start with Quickstart](SpaceWx-Quickstart.zip) · [Inputs](SpaceWx-Inputs.zip) (automatic for --all) · [Download options and terms](../docs/ML.md)

@@ -580,10 +580,24 @@
     "provider-plan.json",
     "docs/DIAGNOSTICS.md",
     "tests/test_diagnostics.py",
-    "tools/diagnose.py"
+    "tools/diagnose.py",
+    "kits/SpaceWx-Warnings.zip",
+    "tests/test_warning_kit.py",
+    "docs/WARNINGS.md",
+    "tools/warnings/depth.py",
+    "tools/warnings/outages.py",
+    "tools/warnings/prepare.py",
+    "tools/warnings/replay.py",
+    "tools/warnings/run.py",
+    "tools/warnings/services.py"
   ],
   "undo": {
     "README.md": [
+      [
+        1264,
+        1769,
+        ""
+      ],
       [
         7269,
         8079,
@@ -612,6 +626,11 @@
     ],
     "docs/REPLAY-MAP.md": [
       [
+        29,
+        273,
+        ""
+      ],
+      [
         1531,
         1804,
         "| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n"
@@ -628,6 +647,11 @@
       ]
     ],
     "kits/README.md": [
+      [
+        572,
+        674,
+        ""
+      ],
       [
         3229,
         3298,
@@ -762,6 +786,13 @@
       [
         444,
         516,
+        ""
+      ]
+    ],
+    "docs/README.md": [
+      [
+        470,
+        585,
         ""
       ]
     ]

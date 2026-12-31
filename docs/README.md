@@ -6,6 +6,7 @@ For a first model, [download Quickstart](ML.md). Start at [the walkthrough](../S
 
 | I want to… | Read |
 |---|---|
+| Reproduce storm depth, model choice and missing bulletins | [CPU replay and optional OMNI2 check](WARNINGS.md) |
 | Choose a forecast target | [Seven tasks and three replays](TASKS.md) · [Reference scores](LEADERBOARD.md) |
 | Understand the clock, labels and splits | [Data card](DATA_CARD.md) · [Training and evaluation](DATASETS.md) |
 | Get the required observations | [D1–D3 access](ACCESS.md) · [Proxy inputs](../analysis/history/REBUILD.md) · [Provider terms](../SOURCES.md) |
