@@ -590,10 +590,17 @@
     "tools/warnings/replay.py",
     "tools/warnings/run.py",
     "tools/warnings/services.py",
-    "kits/SpaceWx-Historical.zip"
+    "kits/SpaceWx-Historical.zip",
+    "docs/AUDIT.md",
+    "kits/SpaceWx-Audit.zip"
   ],
   "undo": {
     "README.md": [
+      [
+        1276,
+        1621,
+        ""
+      ],
       [
         13717,
         13874,
@@ -656,6 +663,11 @@
       ]
     ],
     "docs/REPLAY-MAP.md": [
+      [
+        29,
+        369,
+        ""
+      ],
       [
         206,
         1221,

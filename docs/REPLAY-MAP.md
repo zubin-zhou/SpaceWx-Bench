@@ -1,5 +1,7 @@
 # Paper results at a glance
 
+**[Four offline comparisons](AUDIT.md)** · [Download the CPU kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Audit.zip). Recompute pair robustness (Table 8), solar flux errors (Figure 3), storm alerts (Table 4) and 35 matched costs (Table 7B) with one command. Use experiment names for earlier previews.
+
 **Storm depth and shared warnings.** [Run the warning study](WARNINGS.md) for the rolling versus pre-onset comparison, the event definition and the choice of a shared bulletin. For Figure 4 and Tables 9–10 of the warning study run `python run.py --full --out replay` in the warning kit. For Tables 6–7 use the Frozen results in `r1_no_dst/`. The Frozen output root uses provisional Dst.
 
 **Historical comparisons and ties.** Extract the [historical kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Historical.zip) for Figure 9 of the warning study. From its directory install `numpy==2.2.6` and `matplotlib==3.10.8` on Python 3.11 and run `python historical.py draw`. Expect a 2.05 sfu reduction for D6 and D2 ranks of 83.3% and 52.2% for the direct tree in 2023–2025. The bundled README explains how to refit from provider files. To check the 100 tie orders run `python ties.py SpaceWx-Bench-Frozen.zip` with the unopened [Frozen ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/9fb55450dabac3818c31fe871b017a276c7aba9c/kits/SpaceWx-Bench-Frozen.zip) in the same folder.
