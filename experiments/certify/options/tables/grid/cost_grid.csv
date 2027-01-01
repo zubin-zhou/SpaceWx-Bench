@@ -1,8 +1,0 @@
-c,ind25,shared25,ind26,shared26
-24,fallback mlp residual tree,fallback residual tree,fallback hinge linear mlp residual tree,fallback hinge linear mlp residual tree
-36,fallback mlp residual,fallback residual,hinge linear mlp residual tree,hinge linear mlp residual
-42,fallback mlp residual,fallback residual,hinge linear mlp residual tree,hinge linear residual
-48,fallback mlp residual,fallback residual,hinge linear mlp residual tree,hinge residual
-54,fallback mlp residual,fallback mlp residual,hinge linear mlp residual tree,hinge residual
-72,fallback linear mlp residual,fallback mlp residual,hinge linear mlp residual tree,hinge residual
-96,fallback linear mlp residual,fallback mlp residual,hinge linear mlp residual tree,hinge residual

@@ -1,1 +1,0 @@
-"""SpaceWx-Bench research analyses."""

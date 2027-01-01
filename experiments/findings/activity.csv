@@ -1,5 +1,0 @@
-year,period,total,verified,active,missing,verified_missing,active_missing,shifts,min,median,max,at_least_observed
-2025,previous24,662,662,113,27,27,0,280,0,4.5,16,280
-2025,following48,662,662,174,27,27,5,280,0,7.0,19,215
-2026,previous24,542,542,76,5,5,1,266,0,0.0,4,132
-2026,following48,542,540,127,5,5,2,262,0,1.0,4,92

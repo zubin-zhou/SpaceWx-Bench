@@ -1,2 +1,0 @@
-task,period,a,b,metric,intact,best,low,high,status
-D6,test,other,entry,negative_MAE_sfu,0.03643017183146449,-0.1392654498470948,-0.12580483469249065,0.2065604466530751,both_signs

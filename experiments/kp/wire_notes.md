@@ -1,7 +1,0 @@
-# IEM selection notes
-
-These decisions were written after inspecting the raw inventory and some headers, before comparing the copies and before computing scores. Product identifiers are the ZIP member name (DAYTDF and UTC date and time) and WMO bulletin heading (FXXX10 KWNP day, hour and minute). Container creation time is irrelevant. The archive response is locked by its multiset of member names and payload digests. WMO time may trail the internal issue time, including by several hours.
-
-The matrix must start on the printed issue date. A dateline conflict leaves the message unassignable. If a different message passes all date checks for that slot, retain the earliest valid one. A later malformed transmission cannot disqualify an earlier correct one. A separately dated printed header outside the two six-hour windows is not rolled into the next day. Do not combine rows across messages. In all cases require both times before the target date. Do not delete the other scheduled dates of a bulletin merely because one is outside the evaluation period.
-
-The WMO clock is a second product timestamp, with minute precision. It does not establish user receipt. The header rule ignores this extra evidence and is an optimistic historical comparison, as is the header-based restoration of missing archive cells. For the restoration, compare cumulative sums against the exact counterfactual bounds only under the full-domain delayed model. The radius-1 and radius-2 stress models make additional assumptions that need not hold.

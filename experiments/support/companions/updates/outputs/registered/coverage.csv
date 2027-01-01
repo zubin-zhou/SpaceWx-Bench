@@ -1,9 +1,0 @@
-task,scope,n,observed,absent,from48,from72,verified48,verified72,unresolved,cross_year
-Dst,aligned,8744,8744,705,474,159,474,159,72,0
-Dst,all,8760,8760,705,474,159,474,159,72,0
-Wind,aligned,691,670,192,0,43,0,39,149,1
-Wind,all,692,671,192,0,43,0,39,149,1
-psp,aligned,774,329,521,47,38,23,18,436,0
-psp,all,818,349,550,50,38,25,18,462,0
-solo,aligned,498,398,78,30,9,22,4,39,0
-solo,all,522,419,79,31,9,23,4,39,0

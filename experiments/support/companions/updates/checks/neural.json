@@ -1,9 +1,0 @@
-{
-  "status": "passed",
-  "fits": 624,
-  "targets": 683361,
-  "forecasts": 16400664,
-  "verified_scores": true,
-  "numeric_checks": 33630,
-  "scope": "Raw histories, masks, fitted moments, joint embargo, forecast arrays. Optional point scores and aligned contrasts with intervals."
-}

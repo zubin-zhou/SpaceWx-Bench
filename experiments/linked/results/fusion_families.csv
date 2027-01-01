@@ -1,7 +1,0 @@
-family,span,size,draws,complete,critical
-native-to-tuned,28,12,10000,10000,2.61274661
-native-to-tuned,56,12,10000,10000,2.49391395
-tuned-to-joint,28,12,10000,10000,2.55174127
-tuned-to-joint,56,12,10000,10000,2.54061978
-matched-to-joint,28,12,10000,10000,2.52522670
-matched-to-joint,56,12,10000,10000,2.48626791

@@ -1,8 +1,0 @@
-{
-  "status": "passed",
-  "edges": 16384,
-  "simultaneous": 2886,
-  "no_new": 7920,
-  "mutations": 32768,
-  "decimals_rejected": 47
-}

@@ -1,3 +1,0 @@
-use,task,cutoff,target,reference,reference_at,reserve,reserve_at
-q1,example,2020-01-01T12:00:00Z,2020-01-04T12:00:00Z,3,2019-12-31T12:00:00Z,4,2019-12-31T12:00:00Z
-q2,example,2020-01-02T12:00:00Z,2020-01-04T12:00:00Z,3,2019-12-31T12:00:00Z,4,2019-12-31T12:00:00Z

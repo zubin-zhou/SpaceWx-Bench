@@ -1,4 +1,0 @@
-split,n,leading_mean,current_missing,all_missing,last_issue,last_target
-train,6576,327,90,0,2020-12-30T23:00:00Z,2020-12-31T20:00:00Z
-validation,2082,111,26,0,2022-12-28T23:00:00Z,2022-12-29T20:00:00Z
-test,3012,294,63,0,2026-09-29T23:00:00Z,2026-09-30T20:00:00Z

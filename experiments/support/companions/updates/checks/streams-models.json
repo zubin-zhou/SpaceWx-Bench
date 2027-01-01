@@ -1,9 +1,0 @@
-{
-  "status": "passed",
-  "fits": 24,
-  "stages": 1920,
-  "go_no_go": 530631,
-  "predictions": 1061262,
-  "max_abs": 0.0,
-  "paired_routes": 1589949
-}

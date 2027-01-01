@@ -1,3 +1,0 @@
-# Development checks and exclusions
-
-Before any usable score was produced, the initial local validation run matched no labels. Its lookup used a date string against date objects. All candidate objectives were zero on **zero scores**, so a tie-break always selected the first option. This output fails calendar coverage, has no scientific meaning and was never used for evaluation. The invalid manifest is preserved in void-choices.json. Fixed the key type in the join, added a separate string-based coverage check and reject an empty scored calendar. The original data, sealed candidate records, decision rules, embargo and plan are unchanged. Only choices.json identifies the choices scored in this release.

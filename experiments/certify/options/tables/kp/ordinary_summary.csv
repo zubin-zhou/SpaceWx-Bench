@@ -1,5 +1,0 @@
-period,key,independent,shared
-2025,H,entry fallback linear mlp other residual,entry fallback linear mlp other residual
-2025,U,fallback mlp residual,fallback residual
-2026,H,hinge mlp other residual tree,hinge residual
-2026,U,entry hinge linear mlp other residual tree,hinge other residual

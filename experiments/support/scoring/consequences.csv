@@ -1,9 +1,0 @@
-panel,scope,lead_h,percent,missing,selection,later_uses,larger_error,smaller_error,unchanged,net_error_increase_half_sfu,verified_uses,T_same_sfu,P_same_sfu,pooled_P_same_sfu
-B13,triples,31,5,228,largest positive singleton damages,130,104,16,10,651,4574,0.14385658,0.07269348,0.13908322
-B13,triples,55,5,228,largest positive singleton damages,160,123,25,12,770,4574,0.13729777,0.05312637,0.12392508
-B13,calendar,31,5,229,largest positive singleton damages,131,105,16,10,656,5021,0.13005377,0.06472814,0.12470955
-B13,calendar,55,5,229,largest positive singleton damages,160,123,25,12,770,5021,0.12487552,0.04819757,0.11571400
-N24,triples,45,10,98,P minimum,92,75,10,7,645,981,0.27064220,-0.05810398,0.18960245
-N24,triples,69,10,98,largest positive singleton damages,72,58,9,5,471,981,0.38990826,0.14984709,0.18824329
-N24,calendar,45,10,100,P minimum,94,77,10,7,653,1004,0.25249004,-0.07270916,0.17214475
-N24,calendar,69,10,100,largest positive singleton damages,74,60,9,5,502,1004,0.37599602,0.12599602,0.17679283

@@ -1,6 +1,0 @@
-Contains BMRS data © Elexon Limited copyright and database right 2026.
-https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/
-Retain this attribution and require the same on further distribution. No endorsement.
-
-SpaceWx-Bench, scientific use. Belgian fields from SIDC, RWC Belgium, Royal Observatory of Belgium, https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/ and https://vo-tap.oma.be/tableinfo/sidc_f107_forecast.epn_core. See solar/SOURCES.md for rights.
-Study and data source terms are separate. See RIGHTS.md and solar/SOURCES.md. Retain the source and attribution records.

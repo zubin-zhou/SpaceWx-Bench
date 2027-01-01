@@ -1,9 +1,0 @@
-{
-  "status": "passed",
-  "raw": true,
-  "target_bins": 8768,
-  "schedule": 35072,
-  "delayed_bulletins": 33,
-  "point_checks": 104,
-  "raw_sources": 1637
-}

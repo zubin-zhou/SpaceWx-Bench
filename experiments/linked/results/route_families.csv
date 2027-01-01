@@ -1,9 +1,0 @@
-family,span,size,draws,complete,critical
-route-TCN-marginal,28,18,10000,10000,2.84646266
-route-TCN-marginal,56,18,10000,10000,2.83585962
-hours-TCN-marginal,28,12,10000,10000,2.70844685
-hours-TCN-marginal,56,12,10000,10000,2.66263379
-hours-tree-marginal,28,12,10000,10000,2.77811272
-hours-tree-marginal,56,12,10000,10000,2.73362723
-route-TCN-conditional,28,36,10000,10000,3.14493542
-route-TCN-conditional,56,36,10000,10000,3.10741080

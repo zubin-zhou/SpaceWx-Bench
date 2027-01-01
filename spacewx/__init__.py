@@ -1,64 +1,45 @@
-"""Local forecasts on the pinned SpaceWx-Bench calendars. Public API."""
-
-from .core import TASKS, baseline, evaluate, export, load_dataset, predict, prepare
-
-__all__ = [
-    "TASKS",
-    "baseline",
-    "evaluate",
-    "export",
-    "run_forecast",
-    "iter_folds",
-    "load_dataset",
-    "load_split",
-    "open_task",
-    "predict",
-    "prepare",
-    "sample",
-]
+from .physical import TASKS, prepare, evaluate, replay, joint, reproduce
+from . import physical
 
 
-def run_forecast(task, out, **kwargs):
-    """Select on validation and score, or rescore a prediction directory."""
-    from .forecast import run_forecast as run
-
-    return run(task, out, **kwargs)
-
-
-def sample(task):
-    """Tiny artificial D1–D3 arrays for testing code. They cannot be scored."""
-    from .practice import artificial
-
-    return artificial(task.upper())
+def _loader():
+    try:
+        import spacewx_physical
+    except ModuleNotFoundError as exc:
+        if exc.name != 'spacewx_physical':
+            raise
+        raise ImportError('Install the data wheel from https://doi.org/10.5281/zenodo.25865498 with python -m pip install <wheel-file>') from exc
+    return spacewx_physical
 
 
-def load_split(task, calendar=None, *, fold=None):
-    """Load one development fold. Specify the fold when there are several."""
-    return load_dataset(task, calendar).split(fold)
+def iter_folds(task, *, calendar=None, suvi=False, assets=None, wheel=None):
+    from ._runtime.spacewx import physical as runtime
+    if wheel is None:
+        wheel = calendar is None and assets is None and (task in ('D3','D4','D5') or suvi)
+    if not isinstance(wheel,bool):
+        raise ValueError('Use paper IDs only')
+    if wheel:
+        _loader()
+    yield from runtime.iter_folds(task,calendar=calendar,suvi=suvi,assets=assets,wheel=wheel)
 
 
-def open_task(
-    task, *, fold=None, calendar=None, modalities=("base",), assets=None, download=False
-):
-    """Return one indexed Train/Val/Test split without contacting providers."""
-    from .unified import open_task as load
-
-    return load(
-        task,
-        fold=fold,
-        calendar=calendar,
-        modalities=modalities,
-        assets=assets,
-        download=download,
-    )
+def load_dataset(task='D7', *, fold=None, **kwargs):
+    if task in ('D3','D4','D5') and fold is None:
+        raise ValueError('Specify fold or use iter_folds')
+    for part in iter_folds(task,**kwargs):
+        if fold is None or part.fold==str(fold):
+            return part
+    raise ValueError('Unknown fold')
 
 
-def iter_folds(
-    task, *, calendar=None, modalities=("base",), assets=None, download=False
-):
-    """Iterate indexed Train/Val/Test splits in the official order."""
-    from .unified import iter_folds as load
+def load_replay(task,*,inputs=False):
+    result=_loader().load_replay(task,inputs=inputs)
+    result['identity']={k:result['identity'][k] for k in ('task','scheme','key')}
+    return result
 
-    return load(
-        task, calendar=calendar, modalities=modalities, assets=assets, download=download
-    )
+
+open_task=load_dataset
+run_forecast=evaluate
+physical.open_task=open_task
+physical.iter_folds=iter_folds
+physical.load_replay=load_replay

@@ -1,9 +1,0 @@
-{
-  "status": "passed",
-  "rows": 480,
-  "decisions": 1182816,
-  "fields": 9120,
-  "anchors": 450,
-  "old_contrasts": 90,
-  "maximum_absolute_difference": 4.957145804951324e-12
-}

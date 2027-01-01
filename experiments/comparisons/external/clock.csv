@@ -1,2 +1,0 @@
-train_calls,test_rows,test_calls,row_pairs,wrong_lag,max_lag
-69935,39975,39926,39949,5046,104

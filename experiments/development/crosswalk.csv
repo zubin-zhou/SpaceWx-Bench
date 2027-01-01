@@ -1,7 +1,0 @@
-split,lead_h,development,fixed,extra,extra_utc_dates,max_native_delta,unrestricted_vs_development,unrestricted_vs_fixed,different_slot,development_slot_after_lock,different_kp_or_coverage,development_absent,fixed_absent
-train,24,2912,2904,8,2023-01-02,0.0,4,12,8,8,1,1144,1145
-train,48,2904,2904,0,,0.0,4,11,7,7,7,1368,1375
-val,24,2656,2656,0,,0.0,0,0,0,0,0,783,783
-val,48,2656,2656,0,,0.0,0,0,0,0,0,1040,1040
-test,24,4840,4824,16,2025-02-02 2026-01-02,0.0,0,0,0,0,0,0,0
-test,48,4824,4824,0,,0.0,0,0,0,0,0,630,630

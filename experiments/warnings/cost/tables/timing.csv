@@ -1,9 +1,0 @@
-family,model,seconds,options
-fixed,linear,0.009521,38462
-fixed,burst,0.014592,38462
-fixed,isolated,0.014446,38462
-fixed,mild,0.02822,38462
-rolling,linear,0.012638,20441
-rolling,burst,0.022132,20441
-rolling,isolated,0.019903,20441
-rolling,mild,0.043675,20441

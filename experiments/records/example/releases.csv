@@ -1,4 +1,0 @@
-release,issued,at_risk,task,target,forecast
-A,2020-01-01T09:00:00Z,1,example,2020-01-04T12:00:00Z,1
-B,2020-01-02T09:00:00Z,1,example,2020-01-04T12:00:00Z,0
-C,2020-01-03T09:00:00Z,1,example,2020-01-04T12:00:00Z,9

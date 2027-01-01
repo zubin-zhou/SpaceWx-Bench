@@ -1,5 +1,0 @@
-rule,backups,independent,shared,ind_names,shared_names,lower_open,negative,offset18,worst
-any,0,-126,-21,hinge linear mlp residual,hinge residual,69,1,-21,18
-any,1,-75,18,hinge residual,residual,39,0,27,11
-first,0,-126,-21,fallback hinge linear mlp residual tree,fallback hinge mlp residual,69,1,-21,18
-first,1,-138,18,fallback hinge linear mlp residual tree,fallback mlp residual,39,0,27,11

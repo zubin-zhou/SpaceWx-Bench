@@ -1,8 +1,0 @@
-# Choices locked before new losses were scored
-D1 and D2: compact adaptation of the third-place MagNet feature/ensemble design to this horizon. 3/6/12/24 hour mean, spread, range, gradient and missingness, D2 solar wind coupling, one LightGBM and two MLP fits. Equal prediction weights. Train-only statistics. The native competition targets t and t+1, here the input is 24 hourly bins ending at issue -2 h. This is not a replication of competition metrics. Add a fixed CatBoost control on all 13 splits (one fixed 120-tree fit at depth 6, chronological order). D6 direct linear forecasts from 81 daily inputs following doi:10.1002/2017SW001637 and 27-day sensitivity, using each split's available issues only, no retrospective interpolation. Last observed value within each history is carried forward through gaps, leading missing positions filled with first available value. Separate from matched two-value controls. No additional search. Prior scores and historical diagnostics known. Model selection does not use test labels.
-https://github.com/drivendataorg/magnet-geomagnetic-field
-https://github.com/yuqinie98/PatchTST
-https://github.com/thuml/iTransformer
-https://github.com/cure-lab/LTSF-Linear
-https://huggingface.co/google/timesfm-2.5-200m-pytorch/tree/1d952420fba87f3c6dee4f240de0f1a0fbc790e3
-After inspecting out-of-range predictions, the initial MagNetAdapt scaling was invalidated. Training-constant availability features had been divided by 1e-6. Force all training-constant coordinates to zero in every split, apply uniformly, repeat the same seven fits, verify validation trajectories and store invalid outputs separately. No retuning.

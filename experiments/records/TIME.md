@@ -1,7 +1,0 @@
-# Temporal and missing-peak sensitivity of the mechanism checks
-
-Post hoc stability audit of the mechanism tables. The cap of two consecutive failures is the shortest run allowing an interaction. In the pooled results this cap separates the two signs at 10% even on leads +2 to +12, where at least one forecast survives. This is a diagnostic budget, not an estimate of an operational failure rate.
-
-Before computing these time splits, retain **all** original cap and lead settings for the four individual complete years and four leave-one-year-out schedules. Use the earlier convention protecting omitted dates. Count runs on the sequence of evaluated releases, including across a protected gap, a conservative restriction on the two adjacent retained segments. Report a safety interval allowing unknown peaks, bounding the loss difference by the largest reachable distance to the earlier prediction on each unverified use. Verify the two-loss-run witness at 10% by direct replay of a *common* shock for T and P on both +2 to +13 and +2 to +12, for every schedule. Keep zero, tied and adverse answers. No new policies or observations. These partitions overlap and are not independent.
-
-Contains BMRS data © Elexon Limited copyright and database right 2026. [Licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/). Retain this attribution and require it on further distribution.

@@ -1,8 +1,0 @@
-{
-  "status": "passed",
-  "decisions": 15063,
-  "rejections": 39,
-  "reference_scores": 36,
-  "decisions_sha256": "18b641ee15e118f8760a382e7e5122190397087df1994d5ae4ad3c825b9baaf1",
-  "scores_sha256": "0988ea3c76c2beb404c9a22e6ea731c4a2b0ec57005dec5a0ccb2a73765c885a"
-}

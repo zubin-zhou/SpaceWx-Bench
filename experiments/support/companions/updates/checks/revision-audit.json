@@ -1,7 +1,0 @@
-{
-  "status": "passed",
-  "folds": 27,
-  "forecasts": 32319,
-  "numeric_checks": 1944,
-  "scope": "Independent raw readings and histories, all horizon point scores, total service scores, primary intervals and D3 squared-loss ranges."
-}

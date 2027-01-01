@@ -1,9 +1,0 @@
-# Python 3.11.14 reference environment. Offline scoring uses only NumPy.
-numpy==2.2.6
-# Optional refits
-scipy==1.15.3
-scikit-learn==1.7.2
-joblib==1.5.3
-threadpoolctl==3.6.0
-# Optional retrieval
-requests==2.34.2

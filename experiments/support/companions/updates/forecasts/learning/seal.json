@@ -1,9 +1,0 @@
-{
-  "protocol": "7da984933cbc7de17c8d32f6efd03882807f7dec659f22bd1b64789b9068d55d",
-  "features": "81d0bec7b4760dc68ed6983c7062272c42bf098c06af5829e9352edeb7d7c494",
-  "rows": 43560,
-  "files": {
-    "models.json": "30fff531f90f707de49102a669e4842e310e919a2d185ed4552e25f9111eed5e",
-    "probabilities.csv": "d4bfc3d8ac9e49cbad616854d94062eb71883cae06810cc9d4608a039261262a"
-  }
-}

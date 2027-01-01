@@ -1,9 +1,0 @@
-{
-  "status": "passed",
-  "train": 52488,
-  "test": 43416,
-  "files": 18,
-  "groups": 36,
-  "invalid": 14,
-  "views": "ef75c6ae2142569b56c02ddb2c31be2a75ec700617a2845e1974de77051c6b0a"
-}

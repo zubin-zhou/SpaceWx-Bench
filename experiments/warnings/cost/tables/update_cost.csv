@@ -1,6 +1,0 @@
-panel,other_panel,first,second,variable,fixed_bonus,status,threshold,hits,strong,hours,ids
-fixed-later,rolling-later,linear,linear,strong_bonus,,tie,2,2,-1,387,24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 94 95 96 97
-fixed-later,rolling-later,linear,linear,cost_per_24h,0,tie,4/63,1,0,378,24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 244 245
-fixed-later,rolling-later,linear,linear,cost_per_24h,1/4,tie,4/63,1,0,378,24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 244 245
-fixed-later,rolling-later,linear,linear,cost_per_24h,1/2,tie,4/63,1,0,378,24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 244 245
-fixed-later,rolling-later,linear,linear,cost_per_24h,1,tie,8/129,2,-1,387,24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 94 95 96 97

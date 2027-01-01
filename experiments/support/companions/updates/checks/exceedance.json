@@ -1,9 +1,0 @@
-{
-  "status": "passed",
-  "annual_rows": 26256,
-  "combined_rows": 23904,
-  "logistic_optima": 36,
-  "max_normalized_gradient": 5.797497455983764e-09,
-  "numeric_checks": 4471,
-  "scope": "Separate raw features, labels, clocks, model receipts, calibration predictions, losses, cost counts and intervals"
-}

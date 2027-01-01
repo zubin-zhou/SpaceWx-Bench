@@ -1,4 +1,0 @@
-lead,mode,model,option,seed,val_mae,seconds,parameters,batch,digest,chosen
-21,level,ridge,0.001,0,4.297645482513327,0.003,82,fixed,e85a593fc9dc06c30137896a18cbc842b8ab7a8fa7a255e61c6078e66a62d5d4,1
-21,level,ridge,0.1,0,5.299507720593387,0.003,82,fixed,cbbb3a58343bd7780cfce0c82c88b145fe456aaeb780f6e8c6bd349d4901ac5f,0
-21,level,ridge,1.0,0,8.096445509990742,0.003,82,fixed,682aeddc8a52acfd9822e447b334ce30f3793b135f2f3dd64135e3a25ff5577d,0

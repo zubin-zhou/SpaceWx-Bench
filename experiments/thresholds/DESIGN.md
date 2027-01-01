@@ -1,8 +1,0 @@
-# What would a user with a different minimum improvement decide?
-
-A deterministic follow-up to the fixed comparison grids, on the same records. We inspected the grids before deriving this calculation, including the two Kp cases in which the third-order decision differs once other thresholds are allowed. We retain the three original thresholds and all original scores. There are no new observations or prospectively chosen costs.
-
-1. Use every released Kp budget point through 10%, and the six released D6 budgets only. Evaluate all weights, references and availability policies. Never pool different units.
-2. For a fixed budget compare all nonnegative thresholds. A strict decision on a score x changes at its positive part. The two decisions differ precisely on the half-open interval between the two positive parts. Report each direction, including identical decisions despite different scores.
-3. Propagate valid lower and upper bounds across caps using monotonicity alone. Compare single and balanced allocations, with and without propagation, keeping direct model fallback and next-day recovery as controls. Use all integer caps for Kp and only the displayed caps for D6. Show how many comparisons are settled for every nonnegative threshold and the remaining ambiguity. This study considers all thresholds. Its cost does not enter the timed fixed-grid experiment.
-4. Store one optimizing feasible set at every displayed cap. Re-evaluate these sets on raw Kp alternatives and the original D6 records. Check strict equality, ties, monotonicity and every threshold boundary with independent arithmetic. Reproduce the calendar, menu and scores offline. Do not represent the budgets as measured probabilities.
