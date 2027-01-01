@@ -26,7 +26,32 @@ cd SpaceWx-Bench
 python -m pip install numpy==2.2.6
 ```
 
+<details>
+<summary>Limited bandwidth? Download just the files for the CLI examples below (about 80 MiB).</summary>
+
+Use this instead of the full clone above with a recent Git in PowerShell or Bash. Keep the quoted patterns on one line.
+
+```sh
+git clone --depth 1 --filter=blob:none --no-checkout https://github.com/zubin-zhou/SpaceWx-Bench.git SpaceWx-lite
+cd SpaceWx-lite
+git sparse-checkout set --no-cone '/analysis/' '/spacewx/' '/examples/' '/docs/' '/*.py' '/README.md' '/LICENSE*' '/SOURCES.md' '/experiments/' '!/experiments/support/' '/experiments/support/benchmark/' '!/experiments/generalization/' '!/experiments/updates/' '/tools/' '/kits/SpaceWx-Bench-Decisions.zip' '/kits/SpaceWx-Audit.zip' '/kits/SpaceWx-Warnings.zip' '/kits/SpaceWx-Bench-Frozen.zip'
+git checkout
+python -m pip install numpy==2.2.6
+```
+
+This covers the D7 example, both warning services, joint replay and the three standard reproduction studies. To fetch the remaining files for other studies, run `git sparse-checkout disable`.
+
+</details>
+
 ## Load the dataset
+
+**Already cloned the repository?** From its root, [open a forecast split](docs/UNIFIED.md) without installing the data wheel or Hugging Face Datasets.
+
+```python
+import spacewx
+d = spacewx.open_task("D7")
+print(len(d.train), len(d.val), len(d.test))  # 5816 5312 9664
+```
 
 **Hugging Face Datasets.** Install `datasets` in your data environment, then select a configuration from the [dataset card](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench).
 
@@ -65,9 +90,16 @@ python -m spacewx evaluate D7 --submission run/predictions --out check
 
 For D7, read `run/scores/scores.csv` for held-out scores and `run/selection.json` for validation results. Replace the [example](examples/example.py) with your own Python file or [submit predictions](docs/FORECAST.md). D4–D7 work offline. D1–D3 require local calendars. The GitHub CLI uses `spacewx`. The 1.4.1 data loader uses `spacewx_bench`.
 
-**[Evaluate storm and flare warnings](docs/WARNING-API.md)** with `python -m spacewx warning both --out demo_warnings`. Open `demo_warnings/warnings.csv` for hits, gains, losses and false alarms. Use `--model my_model.py` to run a trusted adapter.
+**[Evaluate storm and flare warnings](docs/WARNING-API.md)** and **[replay a shared outage](docs/JOINT.md)** with the same predictions.
 
-**[Replay a shared outage](docs/JOINT.md)** with `python -m spacewx joint --out first`. Compare single-edition repairs in `first/joint.csv`. Supply either or both models, or reuse previous warning runs.
+```sh
+python -m spacewx warning both --model examples/example.py --out demo_warnings
+python -m spacewx joint --storm demo_warnings --flare demo_warnings --out shared
+```
+
+For your own model, copy the example to a trusted file and pass its path to `--model`. Forecast scoring calls `candidates(task)`. Warning evaluation calls `fit(service, train, validation)` for each service. A D7 prediction file alone cannot score the replacement bulletins needed during outages.
+
+Open `demo_warnings/warnings.csv` for hits, gains, losses and false alarms. Compare the intact archive, outage and single-edition repairs in `shared/joint.csv`. Check `shared/scenario.json` for the models used. Omitting both `--storm` and `--flare` selects the reference services (linear and latest).
 
 ## Reproduce the paper
 
