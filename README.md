@@ -1,42 +1,39 @@
 <h1 align="center">SpaceWx-Bench</h1>
 
-[Provider downloads](PROVIDERS.md) are required for the optional historical extensions (early DAYTDF, cross-archive F10.7 and British electricity). Restore those inputs locally before running the affected studies.
-
-[Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench) · [Zenodo v1.4.1](https://zenodo.org/records/25744709) · [DOI 10.5281/zenodo.25744709](https://doi.org/10.5281/zenodo.25744709)
-
-[Benchmark preview](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
-
 <p align="center"><strong>Multimodal space weather forecasting and warnings under operational constraints</strong></p>
 
 <p align="center">7 forecast tasks &nbsp;·&nbsp; 3 service replays &nbsp;·&nbsp; 120 model entries &nbsp;·&nbsp; 104 storms</p>
 
 **Which forecasts improve, which storms get timely warnings, and do service rankings survive missing reports?** SpaceWx-Bench aligns measurements, solar images and bulletins at each forecast deadline. It separates model gains from changes in inputs or scoring dates, then tests competing services under the same outages.
 
-## Evaluate your model
+[Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench) · [Zenodo v1.4.1](https://zenodo.org/records/25744709) · [DOI 10.5281/zenodo.25744709](https://doi.org/10.5281/zenodo.25744709)
 
-From the [GitHub checkout](https://github.com/zubin-zhou/SpaceWx-Bench) with Python 3.11 and NumPy 2.2.6, run these commands in the repository root. Use a fresh output path each time.
+[Benchmark preview](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
+
+| Start here | What you get |
+|---|---|
+| [Load the dataset](#load-the-dataset) | Use Hugging Face Datasets or the versioned Python loader for benchmark splits. |
+| [Evaluate your model](#evaluate-your-model) | Score predictions, inspect event warnings and replay a shared outage. |
+| [Reproduce the paper](#reproduce-the-paper) | Check published comparisons offline with one CPU command. |
+
+For the CLI, use a full checkout and Python 3.11. The published data wheel is a separate interface.
 
 ```sh
-python -m spacewx list
-python -m spacewx evaluate D7 --model examples/example.py --out run
-python -m spacewx evaluate D7 --submission run/predictions --out check
+git clone https://github.com/zubin-zhou/SpaceWx-Bench.git
+cd SpaceWx-Bench
+python -m pip install numpy==2.2.6
 ```
-
-For D7, read `run/scores/scores.csv` for held-out scores and `run/selection.json` for validation results. Replace the [example](examples/example.py) with your own Python file or [submit predictions](docs/FORECAST.md). D4–D7 work offline. D1–D3 require local calendars. The GitHub CLI is separate from the published 1.4.1 data loader.
-
-**[Evaluate storm and flare warnings](docs/WARNING-API.md)** with python -m spacewx warning both --out demo_warnings. Open warnings.csv for hits, gains, losses and false alarms. Use --model my_model.py to run a trusted adapter.
-
-**[Replay a shared outage](docs/JOINT.md)** with python -m spacewx joint --out first. Compare single-edition repairs in irst/joint.csv. Supply either or both models, or reuse previous warning runs.
-
-**[Four offline comparisons](docs/AUDIT.md)** · [Download the CPU kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Audit.zip). Recompute pair robustness (Table 8), solar flux errors (Figure 3), storm alerts (Table 4) and 35 matched costs (Table 7B) with one command. Use experiment names for earlier previews.
-
-**[Storm depth and shared warnings](docs/WARNINGS.md)** · [CPU replay ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Warnings.zip). In the extracted folder install NumPy with `python -m pip install -r requirements.txt` and run `python run.py --full`. Recompute the 22-storm comparison, choose between services and replay 10,000 calendars per outage design. The offline run uses event scores for storm depth. The guide also shows how to rescore with NASA observations.
-
-[Historical D6 and D2 panels](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Historical.zip) · [Match a result to its command](docs/REPLAY-MAP.md). The warning study uses archived wind without Dst for R1. The benchmark preview also reports a fit with provisional Dst.
 
 ## Load the dataset
 
-The 1.4.1 wheel loads six forecast tasks and all three replay query sets offline. It includes SUVI images for D5 and D6 and 92 SWPC files for R1. D2 and optional R1 input reconstruction fetch OMNI2 from NASA SPDF on first use and verify the files before caching. Kyoto Dst observations are not redistributed. Keep the cache private. Auxiliary studies use separate provider downloads.
+**Hugging Face Datasets.** Install `datasets` in your data environment, then select a configuration from the [dataset card](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench).
+
+```python
+from datasets import load_dataset
+data = load_dataset("Zubin-Zhou/SpaceWx-Bench", "D5")
+```
+
+**Python loader.** The 1.4.1 wheel loads six forecast tasks and all three replay query sets offline. It includes SUVI images for D5 and D6 and 92 SWPC files for R1. D2 and optional R1 input reconstruction fetch OMNI2 from NASA SPDF on first use and verify the files before caching. Kyoto Dst observations are not redistributed. Keep the cache private. Auxiliary studies use separate provider downloads.
 
 Download the wheel from Zenodo or Hugging Face. With Python 3.11 or 3.12, run the following command in the download directory.
 
@@ -54,7 +51,51 @@ print(r["entry"])
 
 For an annual fold use `load_dataset("D2", fold=2025)`. To prepare observations for the R1 refit use `load_replay("R1", inputs=True)["observations"]`. The pinned GitHub kits below retain their original download steps.
 
+## Evaluate your model
+
+Run from the repository root. Use a fresh output path each time.
+
+```sh
+python -m spacewx list
+python -m spacewx evaluate D7 --model examples/example.py --out run
+python -m spacewx evaluate D7 --submission run/predictions --out check
+```
+
+For D7, read `run/scores/scores.csv` for held-out scores and `run/selection.json` for validation results. Replace the [example](examples/example.py) with your own Python file or [submit predictions](docs/FORECAST.md). D4–D7 work offline. D1–D3 require local calendars. The GitHub CLI is separate from the published 1.4.1 data loader.
+
+**[Evaluate storm and flare warnings](docs/WARNING-API.md)** with `python -m spacewx warning both --out demo_warnings`. Open `warnings.csv` for hits, gains, losses and false alarms. Use `--model my_model.py` to run a trusted adapter.
+
+**[Replay a shared outage](docs/JOINT.md)** with `python -m spacewx joint --out first`. Compare single-edition repairs in `first/joint.csv`. Supply either or both models, or reuse previous warning runs.
+
 ## Reproduce the paper
+
+From the checkout root, run the three standard CPU checks offline. Choose a new output folder.
+
+```sh
+python -m spacewx reproduce --list
+python -m spacewx reproduce all --out results
+```
+
+| Run individually instead of `all` | Open first under `results/` |
+|---|---|
+| [audit](docs/AUDIT.md) | `audit/table7b.csv` for coverage at matched false-alarm costs |
+| [frozen](docs/FROZEN.md) | `frozen/r1_no_dst/policy.csv` for storm coverage and false hours |
+| [warnings](docs/WARNINGS.md) | `warnings/table9.csv` for model choice and `warnings.log` for the Brier interval |
+
+For example, run `python -m spacewx reproduce audit --out check`. Each run verifies the bundled ZIPs, extracts them temporarily and writes a log per study. A completed run writes `run.json` with versions, checksums and commands. The original ZIPs stay unchanged.
+
+`all` covers these three standard studies. For extended checks run `warnings --full` (four sets of 10,000 outage calendars) or `frozen --full` (110 annual service pairs) in place of `all`. Use [the reproduction map](docs/REPLAY-MAP.md) for refits and other studies. Match by experiment name across paper versions.
+
+<details>
+<summary>Standalone ZIPs, original commands and additional studies</summary>
+
+[Provider downloads](PROVIDERS.md) are required for the optional historical extensions (early DAYTDF, cross-archive F10.7 and British electricity). Restore those inputs locally before running the affected studies.
+
+**[Four offline comparisons](docs/AUDIT.md)** · [Download the CPU kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Audit.zip). Recompute pair robustness (Table 8), solar flux errors (Figure 3), storm alerts (Table 4) and 35 matched costs (Table 7B) with one command. Use experiment names for earlier previews.
+
+**[Storm depth and shared warnings](docs/WARNINGS.md)** · [CPU replay ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Warnings.zip). In the extracted folder install NumPy with `python -m pip install -r requirements.txt` and run `python run.py --full`. Recompute the 22-storm comparison, choose between services and replay 10,000 calendars per outage design. The offline run uses event scores for storm depth. The guide also shows how to rescore with NASA observations.
+
+[Historical D6 and D2 panels](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Historical.zip) · [Match a result to its command](docs/REPLAY-MAP.md). The warning study uses archived wind without Dst for R1. The benchmark preview also reports a fit with provisional Dst.
 
 Extract each ZIP separately. Use Python 3.11 and run the commands in the extracted folder. For Physics, Frozen and Checks, install dependencies with `python -m pip install -r requirements.txt`. Use a fresh output directory for each run.
 
@@ -67,11 +108,16 @@ Extract each ZIP separately. Use Python 3.11 and run the commands in the extract
 | Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Checks.zip) · Generate features locally as described in the ZIP, then run `python verify_results.py results --encoders` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |
 | Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python audit.py` checks the published summary. Follow the linked protocol for a full refit. | [Section 4.3 and F.4](docs/AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |
 
+</details>
+
 [Dataset map](docs/DATA_CARD.md#dataset-map) · [Reproduce a result](docs/REPLAY-MAP.md) · [Citation](#citation) · [Terms](#data-and-licensing)
 
 [![In situ data, bulletins and GOES SUVI images feed seven forecast tasks. D7, D6 and D5 lead to storm, flux and flare replays under the same missing files.](paper/illustrations/replay-map.png)](paper/SpaceWx-Bench-KDD-2027-preview.pdf#page=2)
 
 Retrospective scores measure forecast skill on archived data. Replays add operational deadlines, fallbacks and shared outages. The [Frozen kit](docs/FROZEN.md) scores both versions of the archived NOAA wind replay (**Proxy**). Read `r1_no_dst/` for the warning study and the output root for the original fit with provisional Kyoto Dst. Neither feed establishes live receipt times.
+
+<details>
+<summary>More examples, diagnostics and specialist kits</summary>
 
 ## Load train, validation and test data
 
@@ -159,6 +205,7 @@ Download just the kit you need. Extract each kit into its own folder. For Frozen
 **Need all seven tasks?** Read the provider terms below, then run `python start.py --all` inside Quickstart. It fetches the [Inputs archive](docs/INPUTS.md) (1.53 MB, D3), 92 monthly SWPC files directly from NASA CCMC/ISWA and up to 17 version-matched NASA OMNI2 files (48 MB). Use `python start.py --check-inputs` to fetch and verify inputs without training. Keep the observation cache private.
 
 [All downloads and requirements](docs/ML.md) · [Use your own model](docs/guides/model.md) · [Find a figure or table](paper/README.md) · [Verify the 63 to 264 hours saved](paper/table8a/README.md)
+</details>
 
 ## What the benchmark measures
 
