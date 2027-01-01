@@ -1,5 +1,7 @@
 # Run SpaceWx-Bench
 
+[Load data](README.md#load-the-dataset) · [Evaluate a model](README.md#evaluate-your-model) · [Reproduce results](README.md#reproduce-the-paper) · [Extended workflows](docs/WORKFLOWS.md)
+
 [Forecast and storm replay](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Frozen.zip) · [SUVI and LASCO C2](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) · [Reproduction guide](docs/FROZEN.md)
 
 Use Python 3.11 from the repository root. Choose a new output folder for each run. The standalone starter includes its own walkthrough.
@@ -72,4 +74,3 @@ Keep the cache private. For one task or the historical storm comparison, see the
 Run **python analysis/roster/compare.py** for Table 3 (expanded, 120 entries) and Table 14 (fixed, 87 entries). The two sets yield 580 of 1,190 and 263 of 585 distinguishable pairs, respectively.
 
 Use **python wxbench.py paper --resample --out ../results** to reconstruct the paired tests and exact proxy outage ranges. Add **--all-pairs** for the OMNI comparisons.
-

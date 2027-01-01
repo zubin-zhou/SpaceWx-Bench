@@ -1,5 +1,7 @@
 # SpaceWx-Bench guides
 
+[Load data](../README.md#load-the-dataset) · [Evaluate a model](../README.md#evaluate-your-model) · [Reproduce results](../README.md#reproduce-the-paper) · [Extended workflows](../docs/WORKFLOWS.md)
+
 **Frozen evaluation.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
 
 For a first model, [download Quickstart](ML.md). Start at [the walkthrough](../START-HERE.md) to reproduce a result, run a model or verify the local files. All commands use the repository root unless a guide specifies another folder.
@@ -36,4 +38,3 @@ The research scripts `analysis/tools/adapter.py` and `analysis/tools/benchmark.p
 ## Supporting research
 
 The [CLI reference](START.md), [experiment index](EXPERIMENTS.md), [protocols](technical/README.md) and [full reproduction guide](REPRODUCE.md) cover additional comparisons. Use the [portable workspace](REPRODUCE.md#portable-workspace) for scripts that expect the original study layout. For routine use, the [starter](../kits/README.md) is sufficient.
-
