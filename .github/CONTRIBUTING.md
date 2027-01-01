@@ -1,16 +1,16 @@
 # Contribute a check, model or correction
 
-For a first contribution try [the training notebook](../experiments/support/examples/notebooks/Develop.ipynb). To report a problem use the [issue tracker](https://github.com/zubin-zhou/SpaceWx-Bench/issues). Provide your OS, Python and package versions, commit or archive checksum, exact command, task and fold, expected result and the first relevant error. Remove account names and private paths. For changed files report only the provider, edition and expected and observed checksums. Keep all restricted files, derived arrays, row-level forecasts and secrets local.
+Start with the [model adapter](../examples/physical.py) and the [evaluation guide](../docs/PHYSICAL.md). Include the commit, task and fold, command, expected result and observed result in a reproduction report. Include your OS and dependency versions. Keep private paths, restricted data and row-level predictions in your local environment.
 
-For a model proposal include a small runnable factory, dependency versions, seed, run command, score panels and verification counts. List the inputs available at decision time, missing-input rule, validation criterion and any prior test exposure. Freeze choices before evaluation. Compare on the same calendar, disclose abstentions and keep all periods and both transfer directions. An aggregate score alone is insufficient for review. See [reference results](../docs/LEADERBOARD.md).
+For a model contribution, provide a runnable adapter and describe when each input is available, how missing values are handled and how validation selects the model. Report scores and coverage on the same calendar. Include both directions for D4.
 
-Start with the [offline checks](../experiments/support/examples/tests/README.md) and the [package map](../spacewx/README.md). For a patch add a regression case. Run these from a clean extracted root with CPython 3.11 and NumPy 2.2.6.
+Run the following from the repository root with CPython 3.11 and NumPy 2.2.6. Use fresh output directories.
 
 ~~~sh
-python -m spacewx.selftest --stress
-python -m spacewx.paired.test
-python -m spacewx.test_splits
-python experiments/development/board.py --offline --out check-board
+python -m unittest discover -s tests -v
+python -m spacewx reproduce all --out results
+python -m spacewx reproduce warnings --full --out extended
+python tests/verify_results.py results extended
 ~~~
 
-Use **python -m spacewx.test_splits --parquet** with PyArrow installed. If you change local-source logic, rerun the affected task with pinned inputs and include only shareable aggregate checks. Keep the original calendars intact or identify the change as a new experiment. Retain [credits and terms](../SOURCES.md). Cite the exact commit, the relevant providers and the protocol used. Contributor rights must cover the code or data you propose.
+For changes to local-source preparation, rerun the relevant tasks with matching source hashes. Keep the [source credits and data terms](../SOURCES.md) with any redistributed assets.
