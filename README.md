@@ -4,7 +4,7 @@
 
 <p align="center">7 forecast tasks &nbsp;·&nbsp; 3 service replays &nbsp;·&nbsp; 120 model entries &nbsp;·&nbsp; 104 storms</p>
 
-[Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench-Physical) · [Zenodo 2.0.0](https://doi.org/10.5281/zenodo.25865498)
+[Paper (PDF)](paper/SpaceWx-Bench-Final.pdf) · [Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench-Physical) · [Zenodo 2.0.0](https://doi.org/10.5281/zenodo.25865498)
 
 
 ## Do more accurate forecasts give people more time to prepare?
