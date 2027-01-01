@@ -118,8 +118,10 @@ def kp(files=(), rate=5, join=0, first=False, joint=False):
                 v |= ev.alert[i, rank]
             units.append(unit(keys, v, label))
 
-        def direct(ids, ev=ev):
+        def direct(ids, ev=ev, *, raw=False):
             r = ev.replay(tuple(ids))
+            if raw:
+                return r
             return {k: (v["all"], v["false"], set(v["leads"])) for k, v in r.items()}
 
         c = ev.cal
@@ -175,8 +177,10 @@ def days(files=(), matched=False):
             ]
             units.append(unit(keys, v, date))
 
-        def direct(ids, st=st):
+        def direct(ids, st=st, *, raw=False):
             r = st.replay(list(ids))
+            if raw:
+                return r
             return {
                 k: (v["hits"], v["false"], set(v["event_leads"])) for k, v in r.items()
             }

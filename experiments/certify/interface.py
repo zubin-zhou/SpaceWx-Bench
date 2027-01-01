@@ -221,6 +221,7 @@ def report(task, paths, out, reference=None, quiet=False, joint=False, matched=F
     )
     rows = []
     brief = []
+    events = []
     need(not matched or task == "D5", "matched fits are for T2")
     kwargs = {"matched": True} if matched else {"joint": True} if joint else {}
     for t in load[task](paths, **kwargs):
@@ -240,6 +241,14 @@ def report(task, paths, out, reference=None, quiet=False, joint=False, matched=F
         )
         r = solve(t, names)[0]
         rows.append(r)
+        if paths and (joint or matched):
+            raw = t.direct([], raw=True)
+            key = "leads" if joint else "event_leads"
+            left, right = (raw[n][key] for n in names)
+            for u in t.units:
+                events.append(dict(period=t.period, event=u.label,
+                                   entry_h=left.get(u.label, ""),
+                                   reference_h=right.get(u.label, "")))
         a, b = r["a"], r["b"]
         rec = dict(
             a=a,
@@ -278,6 +287,8 @@ def report(task, paths, out, reference=None, quiet=False, joint=False, matched=F
     for p, n in zip(paths, ["entry", "other"]):
         (out / (n + ".csv")).write_bytes(p.read_bytes())
     save(out / "witnesses.json", meta)
+    if events:
+        write(out / "events.csv", events)
     write(out / "pairs.csv", rows)
     write(out / "summary.csv", brief)
     if not quiet:

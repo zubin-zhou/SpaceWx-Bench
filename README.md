@@ -24,6 +24,8 @@ python -m spacewx evaluate D7 --submission run/predictions --out check
 
 For D7, read `run/scores/scores.csv` for held-out scores and `run/selection.json` for validation results. Replace the [example](examples/example.py) with your own Python file or [submit predictions](docs/FORECAST.md). D4–D7 work offline. D1–D3 require local calendars. The GitHub CLI is separate from the published 1.4.1 data loader.
 
+**[Evaluate storm and flare warnings](docs/WARNING-API.md)** with python -m spacewx warning both --out demo_warnings. Open warnings.csv for hits, gains, losses and false alarms. Use --model my_model.py to run a trusted adapter.
+
 **[Four offline comparisons](docs/AUDIT.md)** · [Download the CPU kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Audit.zip). Recompute pair robustness (Table 8), solar flux errors (Figure 3), storm alerts (Table 4) and 35 matched costs (Table 7B) with one command. Use experiment names for earlier previews.
 
 **[Storm depth and shared warnings](docs/WARNINGS.md)** · [CPU replay ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Warnings.zip). In the extracted folder install NumPy with `python -m pip install -r requirements.txt` and run `python run.py --full`. Recompute the 22-storm comparison, choose between services and replay 10,000 calendars per outage design. The offline run uses event scores for storm depth. The guide also shows how to rescore with NASA observations.
