@@ -16,10 +16,12 @@
 | [Evaluate your model](#evaluate-your-model) | Score predictions, inspect event warnings and replay a shared outage. |
 | [Reproduce the paper](#reproduce-the-paper) | Check published comparisons offline with one CPU command. |
 
-For the CLI, use a full checkout and Python 3.11. The published data wheel is a separate interface.
+**Data only?** Skip the clone and use either loader below. For just the four offline comparisons, download [Audit (0.6 MB)](docs/AUDIT.md).
+
+**CLI users** need Python 3.11 and a checkout (about 1 GB to download, including the original kits). Run these commands in a fresh environment. The data wheel is optional for the CLI.
 
 ```sh
-git clone https://github.com/zubin-zhou/SpaceWx-Bench.git
+git clone --depth 1 https://github.com/zubin-zhou/SpaceWx-Bench.git
 cd SpaceWx-Bench
 python -m pip install numpy==2.2.6
 ```
@@ -35,7 +37,7 @@ data = load_dataset("Zubin-Zhou/SpaceWx-Bench", "D5")
 
 **Python loader.** The 1.4.1 wheel loads six forecast tasks and all three replay query sets offline. It includes SUVI images for D5 and D6 and 92 SWPC files for R1. D2 and optional R1 input reconstruction fetch OMNI2 from NASA SPDF on first use and verify the files before caching. Kyoto Dst observations are not redistributed. Keep the cache private. Auxiliary studies use separate provider downloads.
 
-Download the wheel from Zenodo or Hugging Face. With Python 3.11 or 3.12, run the following command in the download directory.
+Download the same wheel from [Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench/resolve/main/spacewx_bench-2026.12.29.post2-py3-none-any.whl) or [Zenodo](https://zenodo.org/api/records/25744709/files/spacewx_bench-2026.12.29.post2-py3-none-any.whl/content). If either host rate-limits downloads, use the other. With Python 3.11 or 3.12, run the following command in the download directory.
 
 ~~~sh
 python -m pip install ./spacewx_bench-2026.12.29.post2-py3-none-any.whl
@@ -61,9 +63,9 @@ python -m spacewx evaluate D7 --model examples/example.py --out run
 python -m spacewx evaluate D7 --submission run/predictions --out check
 ```
 
-For D7, read `run/scores/scores.csv` for held-out scores and `run/selection.json` for validation results. Replace the [example](examples/example.py) with your own Python file or [submit predictions](docs/FORECAST.md). D4–D7 work offline. D1–D3 require local calendars. The GitHub CLI is separate from the published 1.4.1 data loader.
+For D7, read `run/scores/scores.csv` for held-out scores and `run/selection.json` for validation results. Replace the [example](examples/example.py) with your own Python file or [submit predictions](docs/FORECAST.md). D4–D7 work offline. D1–D3 require local calendars. The GitHub CLI uses `spacewx`. The 1.4.1 data loader uses `spacewx_bench`.
 
-**[Evaluate storm and flare warnings](docs/WARNING-API.md)** with `python -m spacewx warning both --out demo_warnings`. Open `warnings.csv` for hits, gains, losses and false alarms. Use `--model my_model.py` to run a trusted adapter.
+**[Evaluate storm and flare warnings](docs/WARNING-API.md)** with `python -m spacewx warning both --out demo_warnings`. Open `demo_warnings/warnings.csv` for hits, gains, losses and false alarms. Use `--model my_model.py` to run a trusted adapter.
 
 **[Replay a shared outage](docs/JOINT.md)** with `python -m spacewx joint --out first`. Compare single-edition repairs in `first/joint.csv`. Supply either or both models, or reuse previous warning runs.
 
@@ -82,7 +84,7 @@ python -m spacewx reproduce all --out results
 | [frozen](docs/FROZEN.md) | `frozen/r1_no_dst/policy.csv` for storm coverage and false hours |
 | [warnings](docs/WARNINGS.md) | `warnings/table9.csv` for model choice and `warnings.log` for the Brier interval |
 
-For example, run `python -m spacewx reproduce audit --out check`. Each run verifies the bundled ZIPs, extracts them temporarily and writes a log per study. A completed run writes `run.json` with versions, checksums and commands. The original ZIPs stay unchanged.
+For example, run `python -m spacewx reproduce audit --out audit_check`. Each run verifies the bundled ZIPs, extracts them temporarily and writes a log per study. A completed run writes `run.json` with versions, checksums and commands. The original ZIPs stay unchanged.
 
 `all` covers these three standard studies. For extended checks run `warnings --full` (four sets of 10,000 outage calendars) or `frozen --full` (110 annual service pairs) in place of `all`. Use [the reproduction map](docs/REPLAY-MAP.md) for refits and other studies. Match by experiment name across paper versions.
 
