@@ -5,6 +5,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 import numpy as np
+from .core import task_key
 from .core import HERE, SCALAR, TASKS, check, load_dataset, read, sha
 
 HISTORY = "5e393fea9a65be99bd2772bc64a06c25b06aee48878db1b0409f63f3b0b55a01"
@@ -362,7 +363,7 @@ def main():
 
     command = sys.argv[1]
     p = argparse.ArgumentParser(prog="spacewx " + command)
-    p.add_argument("task", choices=TASKS)
+    p.add_argument("task", type=task_key, choices=TASKS)
     p.add_argument("--calendar", type=Path)
     if command != "splits":
         p.add_argument("--out", type=Path, required=True)

@@ -12,6 +12,18 @@
 
 **Which forecasts improve, which storms get timely warnings, and do service rankings survive missing reports?** SpaceWx-Bench aligns measurements, solar images and bulletins at each forecast deadline. It separates model gains from changes in inputs or scoring dates, then tests competing services under the same outages.
 
+## Evaluate your model
+
+From the [GitHub checkout](https://github.com/zubin-zhou/SpaceWx-Bench) with Python 3.11 and NumPy 2.2.6, run these commands in the repository root. Use a fresh output path each time.
+
+```sh
+python -m spacewx list
+python -m spacewx evaluate D7 --model examples/example.py --out run
+python -m spacewx evaluate D7 --submission run/predictions --out check
+```
+
+For D7, read `run/scores/scores.csv` for held-out scores and `run/selection.json` for validation results. Replace the [example](examples/example.py) with your own Python file or [submit predictions](docs/FORECAST.md). D4–D7 work offline. D1–D3 require local calendars. The GitHub CLI is separate from the published 1.4.1 data loader.
+
 **[Four offline comparisons](docs/AUDIT.md)** · [Download the CPU kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Audit.zip). Recompute pair robustness (Table 8), solar flux errors (Figure 3), storm alerts (Table 4) and 35 matched costs (Table 7B) with one command. Use experiment names for earlier previews.
 
 **[Storm depth and shared warnings](docs/WARNINGS.md)** · [CPU replay ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Warnings.zip). In the extracted folder install NumPy with `python -m pip install -r requirements.txt` and run `python run.py --full`. Recompute the 22-storm comparison, choose between services and replay 10,000 calendars per outage design. The offline run uses event scores for storm depth. The guide also shows how to rescore with NASA observations.

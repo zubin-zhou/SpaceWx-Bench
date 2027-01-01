@@ -21,7 +21,7 @@ ROOT = HERE / "_runtime" if (HERE / "_runtime").is_dir() else HERE.parent
 SUPPORT = ROOT / "experiments/support" if (ROOT / "experiments/support/benchmark").is_dir() else ROOT
 PINS = json.loads((HERE / "data/pins.json").read_bytes())
 TASKS = {
-    "KP": "D2+D4 Kp >= 5, header clock, 24/48 h",
+    "KP": "Upstream risk + bulletin, Kp >= 5, header clock, 24/48 h",
     "D1": "Wind field (nT), 72 h",
     "D2": "Dst (nT), 24 h",
     "D3": "Cross-mission radial speed (km/s), 24 h",
@@ -196,9 +196,13 @@ class Dataset:
         return evaluate(self, folder, out, **kwargs)
 
 
+def task_key(task):
+    return "KP" if task.upper() == "D7" else task.upper()
+
+
 def load_dataset(task, calendar=None):
-    task = task.upper()
-    check(task in TASKS, "Choose D1 through D6 or KP")
+    task = task_key(task)
+    check(task in TASKS, "Choose D1 through D7 (KP aliases D7)")
     if task in SCALAR:
         verify_protocol(task)
         check(

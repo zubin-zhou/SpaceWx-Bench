@@ -13,10 +13,17 @@ from .core import (
     load_dataset,
     prepare,
     verify_protocol,
+    task_key,
 )
 
 
 def main():
+    if sys.version_info < (3, 11):
+        sys.exit("Use Python 3.11 or newer for the SpaceWx-Bench CLI.")
+    if sys.argv[1:2] == ["evaluate"]:
+        from .forecast import main as evaluate_main
+
+        return evaluate_main(sys.argv[2:])
     if len(sys.argv) > 1 and sys.argv[1] in ("splits", "develop", "export-splits"):
         from .development import main as dev_main
 
@@ -26,13 +33,13 @@ def main():
 
         return paired_main()
     p = argparse.ArgumentParser(
-        description="SpaceWx-Bench · six historical forecasting tasks",
-        epilog="Also try splits, develop, export-splits, paper, compare, options or replay with --help.",
+        description="SpaceWx-Bench · seven forecast tasks (D1-D7, KP is an alias for D7)",
+        epilog="Start with evaluate D7 --out run. See evaluate --help for custom models. Also try splits, develop, export-splits, paper, compare, options or replay with --help.",
     )
     p.add_argument(
         "command", choices=["list", "stress", "prepare", "demo", "export", "score", "orbit"]
     )
-    p.add_argument("task", nargs="?", choices=TASKS)
+    p.add_argument("task", nargs="?", type=task_key, choices=TASKS, metavar="D1-D7")
     p.add_argument("--calendar", type=Path, help="Existing local calendar for D1–D3")
     p.add_argument(
         "--source", type=Path, help="Pinned Wind, OMNI2 or spacecraft folder for prepare"
@@ -47,7 +54,7 @@ def main():
     )
     p.add_argument("--cap", type=int, default=33)
     p.add_argument("--segments", type=int, default=2)
-    p.add_argument("--year", choices=["2025", "2026"], default="2025", help="KP stress only")
+    p.add_argument("--year", choices=["2025", "2026"], default="2025", help="D7 stress only")
     p.add_argument("--model", choices=["baseline", "alternative", "torch"], default="baseline")
     a = p.parse_args()
     from .models import alternative, torch_fit
@@ -56,10 +63,11 @@ def main():
         p.error("Torch example requires D1, D2 or D3")
     fit = dict(baseline=baseline, alternative=alternative, torch=torch_fit)[a.model]
     if a.command == "list":
-        for k, v in TASKS.items():
+        for k in sorted(TASKS, key=lambda t: "D7" if t == "KP" else t):
+            v = TASKS[k]
             if k in SCALAR:
                 verify_protocol(k)
-            print(k, "prepare locally" if k in SCALAR else "ready offline", v)
+            print("D7 (KP)" if k == "KP" else k, "prepare locally" if k in SCALAR else "ready offline", v)
         return
     if not a.task or not a.out:
         p.error("Specify task and --out DIR")

@@ -7,6 +7,7 @@ __all__ = [
     "baseline",
     "evaluate",
     "export",
+    "run_forecast",
     "iter_folds",
     "load_dataset",
     "load_split",
@@ -15,6 +16,13 @@ __all__ = [
     "prepare",
     "sample",
 ]
+
+
+def run_forecast(task, out, **kwargs):
+    """Select on validation and score, or rescore a prediction directory."""
+    from .forecast import run_forecast as run
+
+    return run(task, out, **kwargs)
 
 
 def sample(task):

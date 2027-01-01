@@ -2,6 +2,7 @@
 
 import sys, csv, argparse, json, hashlib
 from pathlib import Path
+from ..core import task_key
 from ..core import write, check, number, sha
 from .models import pack, issue
 from .engine import Panel, bounds, negative, encode, runs
@@ -214,7 +215,7 @@ def main():
         parser.add_argument("--out", required=True, type=Path)
         if name == "paper":
             continue
-        parser.add_argument("task", choices=["D6", "KP"])
+        parser.add_argument("task", type=task_key, choices=["D6", "KP"])
         parser.add_argument("--year", choices=["2025", "2026"])
         parser.add_argument("--clock", choices=["header", "modified", "wmo"])
         if name == "compare":

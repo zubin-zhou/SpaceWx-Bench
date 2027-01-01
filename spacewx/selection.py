@@ -68,7 +68,7 @@ def select(task, train, val, models):
     return best[0], best[1], metrics
 
 
-def develop(ds, out, models=None):
+def develop(ds, out, models=None, *, splits=None):
     """Pick independently per fold. Score only after all predictions are written."""
     out = Path(out)
     out.mkdir(parents=True)
@@ -79,7 +79,7 @@ def develop(ds, out, models=None):
         }
     submissions = {}
     report = []
-    for split in ds.splits():
+    for split in (ds.splits() if splits is None else splits):
         name, model, metrics = select(task, split.train, split.val, models)
         rec = dict(
             **split.audit(),
