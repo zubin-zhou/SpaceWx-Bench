@@ -318,5 +318,8 @@ def prepare(code,out,*,source=None):
         cmd.append(str(Path(source).resolve()))
     result=subprocess.run(cmd,cwd=ENGINE,capture_output=True,encoding='utf8',errors='replace')
     if result.returncode:
-        raise ValueError(names(result.stderr[-1200:]))
+        errors = [line for line in result.stderr.splitlines()
+                  if 'Error:' in line and not line.startswith('subprocess.CalledProcessError')]
+        detail = errors[0] if errors else ''.join(result.stderr.strip().splitlines()[-1:])
+        raise ValueError(f'Cannot prepare {code}: {detail or result.returncode}')
     return Path(out)
