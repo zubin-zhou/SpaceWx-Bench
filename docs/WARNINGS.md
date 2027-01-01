@@ -42,6 +42,18 @@ The frozen D2 paths are 8,760 issues at three-hour intervals starting 1 January 
 
 At 03 UTC on 11 May 2024 the forecast made a day earlier missed the observed grid minimum by 406 nT. The forecast issued at that low for 12 May came within 29 nT of the **previous day's low**. Both distances refer to the May 11 minimum, with forecasts valid on different days.
 
+## Check the storm Brier interval
+
+Save [brier.py](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/tools/brier.py) next to `run.py` in the extracted Warnings folder. With the same NumPy installation, run
+
+```sh
+python brier.py
+```
+
+The script reads `banks/storm2025.npz` and `banks/storm2026.npz`. It uses intact forecasts without provisional Dst. For each of 4,824 targets it averages the squared probability errors at 24 and 48 hours. Multiplying by 1,000 gives 44.701 for Bulletin and 45.285 for History. The paired change is +0.584 with a 95% interval of [−0.025, 1.419].
+
+The comparison pairs the services on each target day. Within each test window, draw circular 27-day blocks with replacement, truncate to the window length and pool the two windows by target count. The interval uses percentiles 2.5 and 97.5 of 3,000 differences, with NumPy seed `20261219 + year` for each window. Frozen's `results/r1_no_dst/comparison.csv` reports the other paired warning metrics.
+
 ## Follow the model choice
 
 1. Inspect `validation.csv`. Each lead takes a turn selecting the next highest quiet-target probability. The same quiet interval is charged once. Published SHA-256 tie keys keep choices deterministic. The 5% limit is 127 of all 2,559 quiet intervals for Bulletin versus History. With a report available it is 90 of 1,805 for model selection. Brier loss selects Risk and coverage selects Risk+wind at 90. The corresponding Frozen names are Probability and Both. Neither comparison uses provisional Dst.
@@ -53,6 +65,8 @@ At 03 UTC on 11 May 2024 the forecast made a day earlier missed the observed gri
 `calendars.csv` records the digests for the 2025 and 2026 windows. The six window and fit combinations (pooled, same-year and other-year fit for each window) match the [published hashes](https://github.com/zubin-zhou/SpaceWx-Bench/blob/e5b3c1980a662a6471959612a11aa545f45ea050/analysis/primary/results/gap_hashes.csv). Draw counts are Poisson. Gaps follow observed lengths and cannot touch, overlap or cross a calendar break. A fourth design holds the observed run lengths fixed and moves them on the storm calendar. The earlier window owns shared file times. Shared three-edition windows use the full flare calendar, including an edition that appears in both years. Replay each missing file in every affected call and use the next eligible input or the registered fallback.
 
 The pooled simulation fits the archive gaps without a cap. `file_cap` and `both_caps` separately filter to 5% of files in each storm window and additionally at most two runs. Archive gaps and simulated frequencies describe historical archive coverage. They do not measure live delivery failures. `switches.csv` counts draws in which the two target rules give opposite signs for switching to wind history. At equal weight, the count falls from 9,811 to 307 after grouping.
+
+For Bulletin and flare Ridge, count distinct `draw` values in `restored_runs.csv`. The 204 rows represent 203 draws because two runs in draw 9541 can each restore warnings for both services. For conflicts across service pairs, count distinct `start` values in `conflicts.csv`. Its 53 rows represent 14 three-edition windows.
 
 ## Optional rebuild from earlier public releases
 
