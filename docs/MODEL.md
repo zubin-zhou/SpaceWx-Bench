@@ -2,12 +2,12 @@
 
 Run commands from the repository root. Use a fresh output directory for each run.
 
-Choose the interface that matches your question. Start with the [data card](../DATA_CARD.md) for task coverage and input restrictions.
+Choose the interface that matches your question. Start with the [data card](DATA_CARD.md) for task coverage and input restrictions.
 
 | Goal | Input | What to check |
 |---|---|---|
-| Score a forecast on the original calendar | [Validation and test CSVs](../EVALUATION.md#enter-your-own-forecasts) | Keep the supplied keys. Use validation to choose thresholds. |
-| Trace a D7 model into R1 warnings | [Python adapter](../../analysis/warnings/example.py) | Compare the same fit across leads and fallbacks in summary.json. |
+| Score a forecast on the original calendar | [Validation and test CSVs](EVALUATION.md#enter-your-own-forecasts) | Keep the supplied keys. Use validation to choose thresholds. |
+| Trace a D7 model into R1 warnings | [Python adapter](../analysis/warnings/example.py) | Compare the same fit across leads and fallbacks in summary.json. |
 | Replay shared outages | Adapter or its options.csv | Supply one probability per eligible option. A final forecast alone cannot recover fallback predictions. |
 
 ## Trace one fit through D7 and R1
@@ -32,7 +32,7 @@ Inspect **calls_by_path.csv**. Sixteen 24-hour targets lack a paired lead. Of th
 
 ## Try your own model
 
-First run the bundled adapter. Expect 22 storms and 834 false hours. Then copy [example.py](../../analysis/warnings/example.py) outside this directory, edit its fitting or prediction function and supply your copy with **--model** and a fresh **--out** path. Only load code you trust.
+First run the bundled adapter. Expect 22 storms and 834 false hours. Then copy [example.py](../analysis/warnings/example.py) outside this directory, edit its fitting or prediction function and supply your copy with **--model** and a fresh **--out** path. Only load code you trust.
 
 ~~~sh
 python wxbench.py link --model analysis/warnings/example.py --out ../example-trace
@@ -40,11 +40,11 @@ python wxbench.py link --model analysis/warnings/example.py --out ../example-tra
 
 For D7, candidates(task) returns a mapping from model names to fit functions. Each fit(train) returns a predict(batch) function. Return one probability per input row, in order. Prediction batches have no labels. Keep the input clock, validation rule and fallback fixed when changing only the model.
 
-Save the commit, task, fold, model revision, seed, inputs, validation choices and [training disclosure](../RELEASE.md#training-and-pretraining-disclosure) with your results. Mark unknown pretraining dates explicitly. For a [model proposal](../../.github/CONTRIBUTING.md), share runnable code and aggregate checks. Keep row-level output local.
+Save the commit, task, fold, model revision, seed, inputs, validation choices and [training disclosure](RELEASE.md#training-and-pretraining-disclosure) with your results. Mark unknown pretraining dates explicitly. For a [model proposal](../.github/CONTRIBUTING.md), share runnable code and aggregate checks. Keep row-level output local.
 
 ## Inspect the training data
 
-**Inspect a fold first.** From the package root, run this in Python with NumPy installed. D4–D7 use bundled inputs. For D1–D3, pass a second argument such as `wxbench.splits("D2", "../scalar/calendars")` after [rebuilding the calendars](../../docs/ACCESS.md). Iterate over all folds for a reported score.
+**Inspect a fold first.** From the package root, run this in Python with NumPy installed. D4–D7 use bundled inputs. For D1–D3, pass a second argument such as `wxbench.splits("D2", "../scalar/calendars")` after [rebuilding the calendars](ACCESS.md). Iterate over all folds for a reported score.
 
 ~~~python
 import wxbench
@@ -69,7 +69,7 @@ The loader zero-fills missing features and returns the mask separately. Keep the
 
 ## Check separate scoring and CSV round trips
 
-These optional commands run the forecast and warning evaluations separately with the same [example](../../analysis/warnings/example.py). Use **link** above when you want both scores from one fit.
+These optional commands run the forecast and warning evaluations separately with the same [example](../analysis/warnings/example.py). Use **link** above when you want both scores from one fit.
 
 ~~~sh
 python wxbench.py run --tasks D7 --model analysis/warnings/example.py --out ../forecast
@@ -86,7 +86,7 @@ python wxbench.py trial --omni --model analysis/warnings/example.py --out ../war
 
 **CSV interface.** Use the forecast keys for D7. A separate R1 template lists the alternatives for every eligible bulletin. Generate it with `python wxbench.py matched --omni --template --out ../options`. Fill **id,p** using the provided IDs. Never transfer option IDs across feeds.
 
-**For a forecast score**, start from [the forecast adapter](../../examples/example.py). Return one prediction per call. Alternatively use the template and keep every **call_id**, including repeated target times.
+**For a forecast score**, start from [the forecast adapter](../examples/example.py). Return one prediction per call. Alternatively use the template and keep every **call_id**, including repeated target times.
 
 ~~~sh
 python wxbench.py export --tasks D7 --format csv --out ../features
@@ -94,13 +94,13 @@ python wxbench.py run --tasks D7 --model examples/example.py --out ../custom
 python wxbench.py score D7 --csv ../custom/run/D7/calls.csv --out ../rescored
 ~~~
 
-The first command exports features and keys. Keep the header **call_id,panel,issue_utc,target_utc,prediction**, preserve all keys and fill only the prediction column. Match by **call_id** even if row order changes. Use only training and validation records when fitting or choosing settings. See [forecast scoring](../../docs/EVALUATION.md) for fold and range checks.
+The first command exports features and keys. Keep the header **call_id,panel,issue_utc,target_utc,prediction**, preserve all keys and fill only the prediction column. Match by **call_id** even if row order changes. Use only training and validation records when fitting or choosing settings. See [forecast scoring](EVALUATION.md) for fold and range checks.
 
-**For a warning comparison**, use [the warning adapter](../../analysis/warnings/example.py). A primary forecast CSV cannot tell the scorer what your model would have predicted after a bulletin disappeared. This adapter scores the alternative editions too.
+**For a warning comparison**, use [the warning adapter](../analysis/warnings/example.py). A primary forecast CSV cannot tell the scorer what your model would have predicted after a bulletin disappeared. This adapter scores the alternative editions too.
 
 ~~~sh
 python wxbench.py matched --omni --model analysis/warnings/example.py --out ../candidate --stress
 python wxbench.py matched --omni --csv ../candidate/options.csv --out ../csv-check --stress
 ~~~
 
-Copy the adapter outside the package before editing. Use only trusted Python files. Compare models within the same feed and alert rule. Keep the option IDs, cutoffs, fallback, event records and missing-file lists. See [warning model and CSV instructions](../../analysis/warnings/README.md).
+Copy the adapter outside the package before editing. Use only trusted Python files. Compare models within the same feed and alert rule. Keep the option IDs, cutoffs, fallback, event records and missing-file lists. See [warning model and CSV instructions](../analysis/warnings/README.md).

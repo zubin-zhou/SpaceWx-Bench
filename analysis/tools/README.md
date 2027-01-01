@@ -13,6 +13,6 @@ python analysis/tools/benchmark.py catalog
 python analysis/tools/adapter.py --help
 ```
 
-The standalone ZIPs and pinned paper revision keep their original commands. In particular, run `python start.py` inside the extracted Quickstart folder. For the current checkout use `python wxbench.py coverage` or [follow the walkthrough](../../START-HERE.md).
+The standalone ZIPs and pinned paper revision keep their original commands. In particular, run `python start.py` inside the extracted Quickstart folder. For the current checkout use `python wxbench.py coverage` or [follow the walkthrough](../../docs/START-HERE.md).
 
 [Verification](../../docs/RELEASE.md) · [Study index](../../experiments/README.md) · [Data access](../../docs/ACCESS.md)

@@ -1,6 +1,6 @@
 # What changes a forecast comparison?
 
-[Try the starter](../../START-HERE.md) · [Task definitions](../../docs/TASKS.md) · [Methods and reruns](code/README.md)
+[Try the starter](../../docs/START-HERE.md) · [Task definitions](../../docs/TASKS.md) · [Methods and reruns](code/README.md)
 
 From the repository root, run `python analysis/tools/benchmark.py tables --out tables` and `python experiments/findings/check.py`. Both use only the standard library. The former reconstructs 102 displayed scores in 13 rows with a source index. The latter checks the comparisons below. Use a fresh directory for output.
 

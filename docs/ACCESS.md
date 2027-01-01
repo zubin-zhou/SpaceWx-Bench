@@ -36,9 +36,9 @@ python wxbench.py proxy --source ../observations/proxy --reuse-d2 ../observation
 
 For a machine without internet access, install the listed Python dependencies beforehand. Data distribution and Python installation are separate. The optional **images** command accepts a separate verified research archive. Neither public ZIP contains SUVI or LASCO data. No image download is attempted.
 
-For the separate D7 to R1 historical proxy, use the [108-file check and optional retrieval](../START-HERE.md#4-rebuild-from-provider-files). D4–D7 forecast examples and the OMNI warning trial work offline.
+For the separate D7 to R1 historical proxy, use the [108-file check and optional retrieval](START-HERE.md#4-rebuild-from-provider-files). D4–D7 forecast examples and the OMNI warning trial work offline.
 
-[Start](../START-HERE.md) · [Credits and usage conditions](../SOURCES.md) · [Data card](DATA_CARD.md) · [Access inventory](access.json)
+[Start](START-HERE.md) · [Credits and usage conditions](../SOURCES.md) · [Data card](DATA_CARD.md) · [Access inventory](access.json)
 
 Use a separate Python 3.11 environment. Run from the root of the extracted starter or checkout. Keep raw observations, receipts and predictions outside the project. Review the source terms before requesting any data.
 

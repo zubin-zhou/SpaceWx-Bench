@@ -1,0 +1,1311 @@
+{
+  "paths": {
+    "START-HERE.md": "docs/START-HERE.md",
+    "provider-plan.json": "experiments/support/provider-plan.json",
+    "docs/guides/model.md": "docs/MODEL.md",
+    "docs/guides/providers.md": "docs/PROVIDER-GUIDE.md"
+  },
+  "patches": {
+    "README.md": {
+      "source": "f5bb53d5ed53daf22b36c4da67b84e84366be2022c2998f786e01a2247c23312",
+      "edits": [
+        [
+          12713,
+          12832,
+          "\n[Paper](paper/) · [Analysis](analysis/) · [Studies](experiments/) | Results, evidence and supporting experiments |\n"
+        ],
+        [
+          12317,
+          12418,
+          "| [Walkthrough](START-HERE.md) · [Quickstart](quickstart/) | First run, scoring and examples |\n"
+        ],
+        [
+          5136,
+          12270,
+          ""
+        ],
+        [
+          5097,
+          5132,
+          "python wxbench.py coverage\n"
+        ],
+        [
+          4821,
+          5005,
+          "| Service | Timely intervals | Repeat hits | Storms warned | False alarm hours |\n|---|---:|---:|---:|---:|\n| Bulletin | 64 | 35 | 29 | 1,080 |\n| History | 56 | 26 | 30 | 897 |\n\n**Seven gains and six losses** give a net change of one storm (paired 95% interval, −7 to +10). D2 and the primary R1 replay use retrospective Dst. Archive timestamps cannot establish real-time receipt. [Check the control without Dst](docs/FROZEN.md).\n\n## Work from a checkout\n\nUse this route to inspect the code or run several workflows. For the tutorial alone, download Quickstart above.\n"
+        ],
+        [
+          4680,
+          4820,
+          "<p align=\"center\"><img src=\"paper/illustrations/storm-overlap.png\" width=\"515\" alt=\"Of 104 storms, both services warn of 23 and neither warns of 68. History gains seven storms and loses six relative to Bulletin, a net gain of one.\"></p>\n"
+        ],
+        [
+          4664,
+          4679,
+          "One storm can trigger several correct forecasts. With the same validation budget, adding observations yields eight fewer timely hits but nine fewer repeats.\n"
+        ],
+        [
+          4663,
+          4663,
+          "### Why count storms?\n"
+        ],
+        [
+          2859,
+          2951,
+          "Retrospective scores measure forecast skill on archived data. Replays add operational deadlines, fallbacks and shared outages. The main storm comparison uses provisional Kyoto Dst and archived NOAA wind (**Proxy**). [Compare OMNI and the wind-only controls](docs/FROZEN.md). Neither feed establishes live receipt times.\n\n## Load train, validation and test data\n\nIn a current checkout with Python 3.11 and NumPy, run the following from the repository root.\n\n```python\nimport spacewx\n\nds = spacewx.open_task(\"D7\")\nprint(ds.train.x.shape, ds.val.x.shape, ds.test.x.shape)\n# (5816, 3) (5312, 3) (9664, 3)\nflare = spacewx.open_task(\"D5\", modalities=(\"base\", \"suvi\"))\nprint(flare.test.suvi_mask.sum())  # 591 eligible tiles\n```\n\n[All seven tasks and 13 folds](docs/UNIFIED.md) · [Runnable example](spacewx/index_example.py) · [Source terms](SOURCES.md)\n\nD1–D3 require local calendars. D4–D7 load offline. The loader preserves missing rows and withholds test labels. Use `python -m spacewx.index_example D5 --suvi` to check image coverage. Auxiliary studies require [separate provider inputs](PROVIDERS.md).\n\n## Run your first forecast\n\n[Preview the Quickstart notebook](quickstart/Quickstart.ipynb)\n\n1. Extract the ZIP. Open a terminal in the folder containing `Quickstart.ipynb`.\n2. Use Python 3.11 or 3.12 with pip. No GPU, repository clone or data provider account is needed.\n3. Run the example. It installs NumPy locally if needed, prepares D4–D7 and fits a storm probability model.\n\n```sh\npython start.py\n```\n\n**Expected output** for the 24-hour tutorial\n\n```text\nD7 storm probability | 4840 verified forecasts at 24 h | Brier loss 0.044863 (lower is better)\n```\n\nThe paper's D7 ridge reference scores **0.044433**. The tutorial fits a different model.\n\n<details>\n<summary><strong>Load the arrays in Python</strong></summary>\n\nRun this in the same extracted folder after the example.\n\n```python\nfrom spacewx_data import load_dataset\n\ndata = load_dataset(\"D7\")\nprint(data.train.x.shape)  # (5816, 3)\nprint(data.train.columns)\n```\n\nEach row is a forecast request. Fit on `train`, tune on `val` and preserve `test` order. Test labels are withheld. See the [feature and split guide](docs/ML.md).\n\n</details>\n\n## Choose a workflow\n\nDownload just the kit you need. Extract each kit into its own folder. For Frozen, R1 Wind, ML, Images, Physics and Offline, install dependencies with `python -m pip install -r requirements.txt` inside that folder first.\n\n| Goal | Download | Python | Run inside the extracted folder |\n|---|---|---|---|\n| Check paper rankings and storm warnings | [Frozen · 8 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Frozen.zip) | 3.11 | `python run.py --out results --all-pairs` |\n| Train a PyTorch model on CPU | [ML · 56 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-ML.zip) | 3.11 | `python train.py` |\n| Evaluate SUVI and score stored LASCO C2 forecasts | [Images · 42 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) | 3.10 on Linux | `python run.py --out results` |\n| Check model selection, HMI and wind data ages | [Physics · 5.27 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Physics.zip) | 3.11 | `python run.py --out results` |\n| Test wind cutoffs without Dst | [R1 Wind · 0.5 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-R1-Wind.zip) | 3.11 | `python run.py --out results` |\n| Refit D3 and the wind-only R1 control (NASA access for R1) | [D3 and R1 · 55.5 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Offline.zip) | 3.11 | `python run.py` |\n| Check storm counts without dependencies | [Starter · 55 MB](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) | 3.11 | `python wxbench.py coverage` |\n\n**Need all seven tasks?** Read the provider terms below, then run `python start.py --all` inside Quickstart. It fetches the [Inputs archive](docs/INPUTS.md) (1.53 MB, D3), 92 monthly SWPC files directly from NASA CCMC/ISWA and up to 17 version-matched NASA OMNI2 files (48 MB). Use `python start.py --check-inputs` to fetch and verify inputs without training. Keep the observation cache private.\n\n[All downloads and requirements](docs/ML.md) · [Use your own model](docs/guides/model.md) · [Find a figure or table](paper/README.md) · [Verify the 63 to 264 hours saved](paper/table8a/README.md)\n"
+        ],
+        [
+          2556,
+          2858,
+          "[![In situ data, bulletins and GOES SUVI images feed seven forecast tasks. D7, D6 and D5 lead to storm, flux and flare replays under the same missing files.](paper/illustrations/replay-map.png)](paper/SpaceWx-Bench-KDD-2027-preview.pdf#page=2)\n"
+        ],
+        [
+          2230,
+          2555,
+          "[Dataset map](docs/DATA_CARD.md#dataset-map) · [Reproduce a result](docs/REPLAY-MAP.md) · [Citation](#citation) · [Terms](#data-and-licensing)\n"
+        ],
+        [
+          2032,
+          2229,
+          "| Question | Download and command | Expected result |\n|---|---|---|\n| Can we separate the leading forecasts? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · `python analysis/roster/compare.py` | 580 of 1,190 pairs differ after Holm correction. No top pair separates in any of the seven tasks. |\n| Does magnetic position improve radio flux forecasts? | [Physics](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Physics.zip) · `python run.py --out results` | MAE falls from 9.934 to 9.354 sfu across 981 forecasts (5.8%). The 2023 interval includes zero. |\n| Which storms receive timely warnings? | [Frozen](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/b3a9cea218f0059564f8d70ba9d6b565ec240fb7/kits/SpaceWx-Bench-Frozen.zip) · `python run.py --out results --all-pairs` | Without Dst, History saves 300 false-alarm hours and covers three fewer storms. With provisional Dst it saves 183 hours and covers one more. |\n| What if both services lose the same files? | [Start](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · `python wxbench.py coverage --solve` | With provisional Dst the two-run coverage margin ranges from −6 to +5 storms. |\n| Do frozen encoders with one SUVI band improve on scalar history? | [Checks](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Checks.zip) · Generate features locally as described in the ZIP, then run `python verify_results.py results --encoders` | Table 26 gives 9.927 and 9.950 sfu for Surya and SDOFMv2. Neither clearly improves on 9.901 sfu. |\n| Does using all nine AIA bands change the result offline? | [AIA ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-AIA.zip) · `python audit.py` checks the published summary. Follow the linked protocol for a full refit. | [Section 4.3 and F.4](docs/AIA.md) · 939 common dates. The one-band and nine-band MAEs are 9.744 and 9.789 sfu with separate penalties. Joint selection reverses their order. |\n"
+        ],
+        [
+          1701,
+          2031,
+          "Extract each ZIP separately. Use Python 3.11 and run the commands in the extracted folder. For Physics, Frozen and Checks, install dependencies with `python -m pip install -r requirements.txt`. Use a fresh output directory for each run.\n"
+        ],
+        [
+          1657,
+          1700,
+          "## Reproduce the paper\n"
+        ],
+        [
+          1310,
+          1656,
+          "For an annual fold use `load_dataset(\"D2\", fold=2025)`. To prepare observations for the R1 refit use `load_replay(\"R1\", inputs=True)[\"observations\"]`. The pinned GitHub kits below retain their original download steps.\n"
+        ],
+        [
+          1131,
+          1309,
+          "~~~python\nfrom spacewx_bench import load_dataset, load_replay\nd = load_dataset(\"D5\", suvi=True)\nprint(len(d.train), len(d.val), len(d.test))\nr = load_replay(\"R1\")\nprint(r[\"entry\"])\n~~~\n"
+        ],
+        [
+          1010,
+          1130,
+          "~~~sh\npython -m pip install ./spacewx_bench-2026.12.29.post2-py3-none-any.whl\n~~~\n"
+        ],
+        [
+          726,
+          1009,
+          "Download the wheel from Zenodo or Hugging Face. With Python 3.11 or 3.12, run the following command in the download directory.\n"
+        ],
+        [
+          661,
+          725,
+          "The 1.4.1 wheel loads six forecast tasks and all three replay query sets offline. It includes SUVI images for D5 and D6 and 92 SWPC files for R1. D2 and optional R1 input reconstruction fetch OMNI2 from NASA SPDF on first use and verify the files before caching. Kyoto Dst observations are not redistributed. Keep the cache private. Auxiliary studies use separate provider downloads.\n"
+        ],
+        [
+          421,
+          660,
+          "## Load the dataset\n"
+        ],
+        [
+          291,
+          420,
+          "**Which forecasts improve, which storms get timely warnings, and do service rankings survive missing reports?** SpaceWx-Bench aligns measurements, solar images and bulletins at each forecast deadline. It separates model gains from changes in inputs or scoring dates, then tests competing services under the same outages.\n"
+        ],
+        [
+          38,
+          38,
+          "\n[Provider downloads](PROVIDERS.md) are required for the optional historical extensions (early DAYTDF, cross-archive F10.7 and British electricity). Restore those inputs locally before running the affected studies.\n\n[Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench) · [Zenodo v1.4.1](https://zenodo.org/records/25744709) · [DOI 10.5281/zenodo.25744709](https://doi.org/10.5281/zenodo.25744709)\n\n[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)\n"
+        ]
+      ]
+    },
+    "START-HERE.md": {
+      "source": "97eda50b28ecde5ee65e0a9828f3eb47ad671589925d8e6fc664e766375946a4",
+      "edits": [
+        [
+          5062,
+          5062,
+          "\n"
+        ],
+        [
+          4549,
+          4673,
+          "Keep the cache private. For one task or the historical storm comparison, see the [provider walkthrough](docs/guides/providers.md).\n"
+        ],
+        [
+          4244,
+          4414,
+          "Review the [input terms and cache instructions](docs/SNAPSHOT.md) first. To prepare all seven tasks from a full checkout, run the following commands from the repository root.\n"
+        ],
+        [
+          3978,
+          4208,
+          "Inspect `summary.json` for scores and `calls_by_path.csv` for individual decisions. Copy the example outside the checkout and edit the model. The [model and CSV guide](docs/guides/model.md) covers exported inputs, scoring and shared outages.\n"
+        ],
+        [
+          1982,
+          2118,
+          "Inspect [events.csv](analysis/frozen/events.csv) by onset and model. A notice of at least 12 hours counts as a timely storm warning.\n"
+        ],
+        [
+          956,
+          1255,
+          "With Python 3.11 and NumPy, open **../solar/scores.csv** to inspect both comparisons. For a complete offline data check, run **python wxbench.py offline --cache ../observations --audit ../inputs.json**. This installs the included Wind, PSP and JPL inputs. See [remaining provider files](docs/ACCESS.md).\n"
+        ],
+        [
+          662,
+          890,
+          "Run **python wxbench.py catalog** for the forecast and replay mapping. R1 uses D7 storms, R2 uses D6 radio flux and R3 uses D5 flare days. [Migrate older adapters](docs/TASKS.md#commands-and-compatibility) before using this edition.\n"
+        ],
+        [
+          21,
+          492,
+          "[Forecast and storm replay](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Frozen.zip) · [SUVI and LASCO C2](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) · [Reproduction guide](docs/FROZEN.md)\n"
+        ]
+      ]
+    },
+    "analysis/tools/README.md": {
+      "source": "ab1f0f22b457d5371f547d8996dc91dacf6602e615a68ff2df079de708514524",
+      "edits": [
+        [
+          658,
+          924,
+          "The standalone ZIPs and pinned paper revision keep their original commands. In particular, run `python start.py` inside the extracted Quickstart folder. For the current checkout use `python wxbench.py coverage` or [follow the walkthrough](../../START-HERE.md).\n"
+        ]
+      ]
+    },
+    "docs/ACCESS.md": {
+      "source": "f0b8eb69e67bfe2973485b9cbc57abcde59d83ed3b5d8800e5b020bbe560abbd",
+      "edits": [
+        [
+          3349,
+          3485,
+          "[Start](../START-HERE.md) · [Credits and usage conditions](../SOURCES.md) · [Data card](DATA_CARD.md) · [Access inventory](access.json)\n"
+        ],
+        [
+          3143,
+          3348,
+          "For the separate D7 to R1 historical proxy, use the [108-file check and optional retrieval](../START-HERE.md#4-rebuild-from-provider-files). D4–D7 forecast examples and the OMNI warning trial work offline.\n"
+        ]
+      ]
+    },
+    "docs/DATA_CARD.md": {
+      "source": "a0d99c5e6f09a2546b554f6275a27e33c934de7c032bc873a586c3b57e5b8207",
+      "edits": [
+        [
+          8160,
+          8580,
+          "**R1 feeds.** The primary Proxy uses archived SWPC solar wind from NASA CCMC/ISWA. The alternative uses retrospective OMNI solar wind. Both include Kyoto provisional Dst from OMNI2. The [Dst-free control](FROZEN.md) refits the Proxy services without Dst. The main comparison matches 127 false alarms on 2,559 quiet validation targets per service. The joint ceiling allows fewer.\n"
+        ],
+        [
+          2483,
+          2731,
+          "[Fit the reference or submit predictions](../START-HERE.md) · [Rebuild the observation cache](ACCESS.md) · [Report a model](RELEASE.md#training-and-pretraining-disclosure) · [Version and correction policy](RELEASE.md#version-and-correction-policy)\n"
+        ],
+        [
+          1645,
+          2066,
+          "For D2 and R1, the archive cutoff concerns observation times. The R1 Proxy comparison uses archived SWPC real-time solar wind and retrospective Kyoto provisional Dst. See the [Kyoto definitions](https://wdc.kugi.kyoto-u.ac.jp/wdc/pdf/AEDst_version_def_v4.pdf). The image archive includes processed SUVI inputs and prediction-level C2 evidence. Read the source notices in each kit.\n"
+        ]
+      ]
+    },
+    "docs/EXPERIMENTS.md": {
+      "source": "5a83bfce26773a468fa0e3554cdcfb06db6b4cef32fc83879bde3da9e4877930",
+      "edits": [
+        [
+          9631,
+          9787,
+          "[Submit a model](../START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Prepare observations](ACCESS.md) · [Versions and attribution](RELEASE.md)\n"
+        ],
+        [
+          3531,
+          3719,
+          "Expect **0.044433 Brier loss** in **../trial/run/primary.csv**. [Use your own model or CSV](../START-HERE.md) · [Get D1–D3 inputs](ACCESS.md) · [Understand the seven tasks](DATA_CARD.md)\n"
+        ],
+        [
+          2753,
+          3246,
+          "Use NumPy 2.2.6 for scoring. Install it with **python -m pip install numpy==2.2.6**. Only the proxy fit needs the [108 original files and extra packages](../analysis/warnings/README.md#prepare-private-inputs-once). Output folders must be new. For new forecasts, use the [model and CSV guide](../START-HERE.md). Keep a record of the commit or ZIP checksum, data versions, inputs, validation rule and fallback. These public dates support research comparisons. They are visible to model developers.\n"
+        ],
+        [
+          1258,
+          1633,
+          "**[Run a verified example](../START-HERE.md#2-choose-a-question)** with **python wxbench.py trial --omni --out ../demo** after installing NumPy 2.2.6. This uses the retrospective feed. To reproduce the proxy fits from 108 local files, use **--source ../inputs** in place of **--omni**. Study the four model families and the 39-storm update test offline with **coverage** above.\n"
+        ],
+        [
+          259,
+          461,
+          "For grouped studies, [prepare the original study paths](../experiments/README.md#run-a-supporting-study) before running historical commands. The [main CLI](../START-HERE.md) runs directly in the checkout.\n"
+        ]
+      ]
+    },
+    "docs/FROZEN.md": {
+      "source": "af632f66356d8d6e84a3cbeb51cf29d697da2f32e45089b3ea5d204fee8fbad8",
+      "edits": [
+        [
+          4062,
+          4445,
+          "Without Dst, Bulletin covers 29 storms at 1,077 false-alarm hours and History covers 26 at 777. The two-run coverage margin ranges from −8 to +3. The primary and control share the same bulletin predictor. Each uses its own refitted fallback, including for Bulletin. Loss bounds describe feasible outages, not sampling intervals. Archived solar wind remains a proxy for receipt at issue time.\n"
+        ],
+        [
+          3505,
+          4061,
+          "The default command scores both input sets. Root outputs retain the primary replay with provisional Dst. In r1_no_dst/ read policy.csv (all four services), limits.csv (127 quiet targets per service), events.csv (onsets and notice), paired.csv (exact shared-loss endpoints) and comparison.csv (History minus Bulletin and its change across inputs). The last file is generated at run time using 3,000 paired circular 27-day block resamples within windows. The final contrast subtracts the primary margin from the control margin using identical draws.\n"
+        ],
+        [
+          1890,
+          2152,
+          "* R1 retrains from four hourly solar wind fields and Kp labels. Check results/R1/policy.csv for 29 versus 26 storms at 1,077 versus 777 false hours. For minute-level reprocessing and the primary R1 service use the original provider route. D2 remains unchanged.\n"
+        ],
+        [
+          593,
+          1025,
+          "Both test windows use the upstream risk fit trained before testing. The forecast deadline limits the observation times used in each history. The Kyoto provisional Dst series was processed later. R1 uses archived real-time solar wind in its Proxy arm, with retrospective Dst in both original arms. The additional R1 control removes Dst throughout. D2 and R1 do not establish real-time availability of every input.\n"
+        ],
+        [
+          156,
+          504,
+          "For Figure 4, the candidate sets in Table 3, magnetic maps and the two product clocks, use the [Physics supplement](PHYSICS.md).\n"
+        ]
+      ]
+    },
+    "docs/LEADERBOARD.md": {
+      "source": "d57db9795aa37034abf44c70cd4d65217921cc0d68fb3e960c3240a16d66d2fb",
+      "edits": [
+        [
+          1032,
+          1288,
+          "D3 weights orbits equally within each transfer direction, then averages directional RMSE. D7 scores only 24-hour forecasts in this table. [Follow one model into the warning replay](../START-HERE.md#3-bring-a-predictor) for the change in targets and fallback.\n"
+        ]
+      ]
+    },
+    "docs/PROTOCOL.md": {
+      "source": "8211c31560aea9b5354adb46b74abbfb80cce56d0bbf4518593d47e167774b4d",
+      "edits": [
+        [
+          271,
+          511,
+          "For a first model use the [ML kit](../ml/README.md). For the scored forecast and CSV route use [the starter](../START-HERE.md). To interpret an R1 result, record the learner, input set, feed, validation rule, event rule and calendar together.\n"
+        ]
+      ]
+    },
+    "docs/README.md": {
+      "source": "0093cfe2c82e22020d9d9babf088530b38c19ae7cb035f67c3d98856429d824e",
+      "edits": [
+        [
+          3207,
+          3207,
+          "\n"
+        ],
+        [
+          2423,
+          2636,
+          "The [model and CSV guide](guides/model.md) and [provider guide](guides/providers.md) cover advanced workflows. The original D1 through D6 notebooks are in [the notebook folder](../experiments/support/examples/notebooks/).\n"
+        ],
+        [
+          670,
+          785,
+          ""
+        ],
+        [
+          404,
+          635,
+          "For a first model, [download Quickstart](ML.md). Start at [the walkthrough](../START-HERE.md) to reproduce a result, run a model or verify the local files. All commands use the repository root unless a guide specifies another folder.\n"
+        ],
+        [
+          23,
+          226,
+          ""
+        ]
+      ]
+    },
+    "docs/RELEASE.md": {
+      "source": "aa5d8092c3d51bb8cb3f83d2fe5a79ecdf982e281f646cf207d68f83984408de",
+      "edits": [
+        [
+          3107,
+          3353,
+          "2. Keep the model or CSV digest and input receipts. Keep raw observations and restricted predictions private. For external submissions, use the [forecast](../START-HERE.md#3-bring-a-predictor) or [warning interface](../analysis/warnings/README.md).\n"
+        ],
+        [
+          1084,
+          1205,
+          "[First run](../START-HERE.md) · [Provider inputs](ACCESS.md) · [Data card](DATA_CARD.md) · [Source terms](../SOURCES.md)\n"
+        ]
+      ]
+    },
+    "docs/REPLAY-MAP.md": {
+      "source": "765a09963139459dc6ee4f8a02195c002ab45c7a77d6057604d3cdae19af8e31",
+      "edits": [
+        [
+          28,
+          1562,
+          ""
+        ]
+      ]
+    },
+    "docs/REPLAY.md": {
+      "source": "0192daba475135a17ad3c46b901d8242cdcd6a7d0479c8ae87f68b534812060a",
+      "edits": [
+        [
+          5628,
+          5826,
+          "The separate [analysis/tools/adapter.py walkthrough](../START-HERE.md) calls an R1 **fit** function and compares with Linear. The linked runner only uses **candidates(\"D7\")** and compares with Fusion.\n"
+        ],
+        [
+          35,
+          197,
+          "[Start](../README.md) · [Ordinary forecasts](EVALUATION.md) · [Other tasks](../START-HERE.md) · [Study with observation histories](../analysis/history/README.md)\n"
+        ]
+      ]
+    },
+    "docs/REPRODUCE.md": {
+      "source": "748ad24aaa1b7404accb5c29551fdeb7b7d3b6eef370cc4158dc54eee28155f4",
+      "edits": [
+        [
+          2318,
+          2549,
+          "[Run the starter](../START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Versions and credit](RELEASE.md) · [Paper and reproduction map](../paper/README.md) · [Historical checks](../experiments/coverage/atlas/README.md)\n"
+        ],
+        [
+          2003,
+          2317,
+          "[External coverage and latency checks](../experiments/comparisons/external/README.md) · [Audit model and input gains](../experiments/comparisons/README.md) · [Compare warning services](reports/Explore.html) · [Rebuild the paper results](../experiments/findings/README.md) · [Use your own model](../START-HERE.md)\n"
+        ],
+        [
+          666,
+          883,
+          "For the paper, start with the [offline walkthrough](../START-HERE.md) or [evidence by table and figure](../paper/README.md#locate-the-evidence). The studies below can use different calendars, model names and thresholds.\n"
+        ],
+        [
+          463,
+          665,
+          "For grouped studies, [prepare the original study paths](../experiments/README.md#run-a-supporting-study) before running historical commands. The [main CLI](../START-HERE.md) runs directly in the checkout.\n"
+        ]
+      ]
+    },
+    "docs/START.md": {
+      "source": "ee0d52deaa31ba4a9fb71a4d39380c3e3b279be792c73e5969bd45007367e6d1",
+      "edits": [
+        [
+          2029,
+          2260,
+          "[Run the starter](../START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Versions and credit](RELEASE.md) · [Paper and reproduction map](../paper/README.md) · [Historical checks](../experiments/coverage/atlas/README.md)\n"
+        ],
+        [
+          1714,
+          2028,
+          "[External coverage and latency checks](../experiments/comparisons/external/README.md) · [Audit model and input gains](../experiments/comparisons/README.md) · [Compare warning services](reports/Explore.html) · [Rebuild the paper results](../experiments/findings/README.md) · [Use your own model](../START-HERE.md)\n"
+        ],
+        [
+          488,
+          705,
+          "For the paper, start with the [offline walkthrough](../START-HERE.md) or [evidence by table and figure](../paper/README.md#locate-the-evidence). The studies below can use different calendars, model names and thresholds.\n"
+        ],
+        [
+          285,
+          487,
+          "For grouped studies, [prepare the original study paths](../experiments/README.md#run-a-supporting-study) before running historical commands. The [main CLI](../START-HERE.md) runs directly in the checkout.\n"
+        ]
+      ]
+    },
+    "docs/guides/model.md": {
+      "source": "3fd843c60253429223350bb974ab3830f2655d985c23e2866c1b827c519fbe67",
+      "edits": [
+        [
+          7610,
+          7898,
+          "Copy the adapter outside the package before editing. Use only trusted Python files. Compare models within the same feed and alert rule. Keep the option IDs, cutoffs, fallback, event records and missing-file lists. See [warning model and CSV instructions](../../analysis/warnings/README.md).\n"
+        ],
+        [
+          7155,
+          7408,
+          "**For a warning comparison**, use [the warning adapter](../../analysis/warnings/example.py). A primary forecast CSV cannot tell the scorer what your model would have predicted after a bulletin disappeared. This adapter scores the alternative editions too.\n"
+        ],
+        [
+          6798,
+          7154,
+          "The first command exports features and keys. Keep the header **call_id,panel,issue_utc,target_utc,prediction**, preserve all keys and fill only the prediction column. Match by **call_id** even if row order changes. Use only training and validation records when fitting or choosing settings. See [forecast scoring](../../docs/EVALUATION.md) for fold and range checks.\n"
+        ],
+        [
+          6355,
+          6564,
+          "**For a forecast score**, start from [the forecast adapter](../../examples/example.py). Return one prediction per call. Alternatively use the template and keep every **call_id**, including repeated target times.\n"
+        ],
+        [
+          4483,
+          4676,
+          "These optional commands run the forecast and warning evaluations separately with the same [example](../../analysis/warnings/example.py). Use **link** above when you want both scores from one fit.\n"
+        ],
+        [
+          3079,
+          3377,
+          "**Inspect a fold first.** From the package root, run this in Python with NumPy installed. D4–D7 use bundled inputs. For D1–D3, pass a second argument such as `wxbench.splits(\"D2\", \"../scalar/calendars\")` after [rebuilding the calendars](../../docs/ACCESS.md). Iterate over all folds for a reported score.\n"
+        ],
+        [
+          2711,
+          3048,
+          "Save the commit, task, fold, model revision, seed, inputs, validation choices and [training disclosure](../RELEASE.md#training-and-pretraining-disclosure) with your results. Mark unknown pretraining dates explicitly. For a [model proposal](../../.github/CONTRIBUTING.md), share runnable code and aggregate checks. Keep row-level output local.\n"
+        ],
+        [
+          2035,
+          2316,
+          "First run the bundled adapter. Expect 22 storms and 834 false hours. Then copy [example.py](../../analysis/warnings/example.py) outside this directory, edit its fitting or prediction function and supply your copy with **--model** and a fresh **--out** path. Only load code you trust.\n"
+        ],
+        [
+          298,
+          633,
+          "| Score a forecast on the original calendar | [Validation and test CSVs](../EVALUATION.md#enter-your-own-forecasts) | Keep the supplied keys. Use validation to choose thresholds. |\n| Trace a D7 model into R1 warnings | [Python adapter](../../analysis/warnings/example.py) | Compare the same fit across leads and fallbacks in summary.json. |\n"
+        ],
+        [
+          118,
+          250,
+          "Choose the interface that matches your question. Start with the [data card](../DATA_CARD.md) for task coverage and input restrictions.\n"
+        ]
+      ]
+    },
+    "docs/guides/providers.md": {
+      "source": "ee20359778e74ee3f92ae3527048cca4369446ee97ad6ce222874d8b16dfac2d",
+      "edits": [
+        [
+          3980,
+          4140,
+          "[Data card](../../docs/DATA_CARD.md) · [Source terms](../../SOURCES.md) · [Version verification](../../docs/RELEASE.md) · [Task definitions](../../docs/TASKS.md) · [Citation](../../CITATION.cff)\n"
+        ],
+        [
+          3238,
+          3471,
+          "Use **coverage** for saved forecasts and **trial** to fit and replay the proxy services. See the [outage protocol](../../docs/PROTOCOL.md#what-makes-two-lost-files-consecutive) for the scheduled slots, archive gaps and independent count check.\n"
+        ],
+        [
+          2508,
+          2756,
+          "Install [proxy requirements](../../docs/requirements/proxy.txt) or [D1–D3 requirements](../../docs/requirements/scalar.txt) in a separate environment for the selected route. With verified proxy inputs, run the following command from the full checkout or starter root.\n"
+        ],
+        [
+          1881,
+          2507,
+          "| Refit the R1 proxy | Put the 16 OMNI2 files and 92 compressed monthly responses in one folder. Run `python wxbench.py doctor proxy --source ../inputs`. | Match [these registered editions](../../analysis/history/data/input_manifest.csv) using the [rebuild guide](../../analysis/history/REBUILD.md). The monthly digest uses decompressed bytes. |\n| Rebuild D1, D2 or D3 | Use `python wxbench.py doctor D2 --cache ../observations` with a parent folder containing D2. Substitute D1 or D3 as needed. | The [access guide](../../docs/ACCESS.md) covers all 249 provider files and two bundled trajectory tables. Start with D2 for a 16-file example. |\n"
+        ],
+        [
+          1039,
+          1380,
+          "**Already have D2?** Add `--reuse-d2 ../observations` to the proxy command to copy the 15 matching OMNI2 editions. Only 93 other inputs remain. Reuse works offline too. The helper checks up to three files at a time. Use `--workers 1` on a slow connection. [Rebuild both paths](../../docs/ACCESS.md#rebuild-both-paths) with a single Python environment.\n"
+        ],
+        [
+          492,
+          894,
+          "This offline check writes a receipt even when files are missing. A nonzero exit means the cache is incomplete or differs from the registered bytes. Check **status** and **expected_sha256**. To request missing copies after reviewing [source terms](../../SOURCES.md), run the first command below. Skip it if you have the files. Install the proxy requirements linked below before running the second command.\n"
+        ],
+        [
+          114,
+          405,
+          "Skip this step for saved alerts or the OMNI example. To fit on the historical proxy, check the 108 provider files before starting. See the [rebuild guide](../../analysis/history/REBUILD.md) for source versions and the [recovery options](../../docs/ACCESS.md#if-verification-stops) if the archive changed.\n"
+        ]
+      ]
+    },
+    "docs/reports/Evidence.html": {
+      "source": "32744d31b931fdf4d110f28aa1f37a218c398a012594e784ac31f4da71c8f1f2",
+      "edits": [
+        [
+          6474,
+          6690,
+          "<aside>Run <code>python experiments/comparisons/evidence.py --json</code> for the numbers. See START-HERE.md for a model run. Full Dst refitting requires separate provider files.</aside></section></main></html>\n"
+        ]
+      ]
+    },
+    "docs/technical/README.md": {
+      "source": "57c65f736e4c11a806286be25cfb73ed36f7bdf54516cbd6901898620a7ab193",
+      "edits": [
+        [
+          2513,
+          2718,
+          "| F | How can I enter a model or rerun an analysis? | §9, pp. 12–13 | [Starter](../../kits/SpaceWx-Bench-Start.zip) · [Examples](../../START-HERE.md) · [Input checks](../../analysis/matched/README.md) |\n"
+        ]
+      ]
+    },
+    "examples/ADAPTERS.md": {
+      "source": "72273375f09b2c9d4a76ee0439bc7b77eda4188b09c142d567138aacc396b6a6",
+      "edits": [
+        [
+          18,
+          340,
+          "Run commands from the repository root. Open [the walkthrough](walkthrough.ipynb) for the [D7 and R1 adapter](guide_model.py). The [multi-task adapter](example.py) shows the additional hooks. For the warning replay use the [matched model example](../analysis/warnings/example.py) and [instructions](../START-HERE.md).\n"
+        ]
+      ]
+    },
+    "examples/walkthrough.ipynb": {
+      "source": "2a0c3e09f5b45f3652a9cc3a29e14b08a30b145a05cce6dac4b462d933ae4030",
+      "edits": [
+        [
+          360,
+          720,
+          "    \"Open this notebook in the examples directory of the repository. Choose a Python 3.11 kernel with NumPy 2.2.6. The scorer needs no network or accelerator. If you keep the scoring environment separate, set SPACEWX_PYTHON to its Python executable before starting Jupyter. For the same example without Jupyter, follow [START-HERE](../START-HERE.md).\\n\",\n"
+        ]
+      ]
+    },
+    "experiments/README.md": {
+      "source": "55542e4bc21d164b18eca8c2da2cf15c9abe1105624c987caef450f34bac1d14",
+      "edits": [
+        [
+          255,
+          445,
+          "For the paper's main result, use [the offline walkthrough](../START-HERE.md). For earlier studies, choose a question below. Their calendars and alert rules can differ from the paper's.\n"
+        ]
+      ]
+    },
+    "experiments/certify/interface.py": {
+      "source": "1a9a8c1b2f22c1a947c97a65271d8588390155aa3ffcdbcce420f45624a20f2e",
+      "edits": [
+        [
+          9166,
+          9223,
+          ""
+        ],
+        [
+          7460,
+          7886,
+          ""
+        ],
+        [
+          6751,
+          6767,
+          ""
+        ]
+      ]
+    },
+    "experiments/certify/tasks.py": {
+      "source": "09e493ca838c31dbdac3a52747460a7d73b1434da3c280eab1a521ee8bb8d9da",
+      "edits": [
+        [
+          5773,
+          5818,
+          ""
+        ],
+        [
+          5690,
+          5736,
+          "        def direct(ids, st=st):\n"
+        ],
+        [
+          3917,
+          3962,
+          ""
+        ],
+        [
+          3833,
+          3879,
+          "        def direct(ids, ev=ev):\n"
+        ]
+      ]
+    },
+    "experiments/comparisons/README.md": {
+      "source": "c64ee38f55975ea66dab192583eaa5943afe361aa662823c9752a0ca5a8f3682",
+      "edits": [
+        [
+          36,
+          243,
+          "Run `python experiments/comparisons/check.py` from the checkout with standard Python. [Start a model](../../START-HERE.md) · [Reference scores](../findings/README.md) · [Data terms](../../SOURCES.md)\n"
+        ]
+      ]
+    },
+    "experiments/comparisons/evidence.py": {
+      "source": "24e2d9bf887d8c226597a62c1cdfbfc827ea66b440c67b30f2b0714900cdf7be",
+      "edits": [
+        [
+          7745,
+          7961,
+          "<aside>Run <code>python experiments/comparisons/evidence.py --json</code> for the numbers. See START-HERE.md for a model run. Full Dst refitting requires separate provider files.</aside></section></main></html>\n"
+        ]
+      ]
+    },
+    "experiments/comparisons/external/README.md": {
+      "source": "b66e83a948b04bf52cb95fe8750631be4864223681b37d74fa45569639b1867c",
+      "edits": [
+        [
+          2720,
+          2848,
+          "| Score your own model | Follow [START-HERE](../../../START-HERE.md) | Python 3.11 and NumPy 2.2.6 for the offline tasks |\n"
+        ]
+      ]
+    },
+    "experiments/coverage/atlas/README.md": {
+      "source": "602bd690e1bc082e72f7c588459a544e0d0cf43bb0331337eb212f77584484f7",
+      "edits": [
+        [
+          113,
+          319,
+          "[Get the starter](../../../kits/SpaceWx-Bench-Start.zip) · [Run your model](../../../START-HERE.md) · [Development calendars](../../resource/README.md) · [Evaluation rules](../../unified/README.md)\n"
+        ]
+      ]
+    },
+    "experiments/findings/README.md": {
+      "source": "2a836b93117f0d2298baad15bf6d9894d918158c1f3d0c0e5984c1dae73e38e8",
+      "edits": [
+        [
+          39,
+          166,
+          "[Try the starter](../../START-HERE.md) · [Task definitions](../../docs/TASKS.md) · [Methods and reruns](code/README.md)\n"
+        ]
+      ]
+    },
+    "experiments/support/README.support.md": {
+      "source": "8812d56e8619a9596f14d0c95a491eb6fee14a137082cf1d2939f61b942ddbd1",
+      "edits": [
+        [
+          842,
+          1471,
+          ""
+        ]
+      ]
+    },
+    "experiments/support/examples/notebooks/D1.ipynb": {
+      "source": "7037477fce85deaf047b382d5e25a495f9c24ac07d2166a466fe42b4a1770050",
+      "edits": [
+        [
+          2911,
+          3094,
+          "    \"Export the fold inputs and prediction templates. Keep the keys intact. Follow [START.md](../../../../START.md) to score a completed CSV. Never train on verification files.\"\n"
+        ],
+        [
+          273,
+          522,
+          "    \"Run **python -m spacewx prepare D1 --out local/D1** after installing the CPU lock in [START.md](../../../../START.md). Original files stay local. Run the first cell to locate the project root. New directories keep repeated runs separate.\"\n"
+        ]
+      ]
+    },
+    "experiments/support/examples/notebooks/D2.ipynb": {
+      "source": "a5a20adc1bd9f7f02ca0fe9edf8b4516fa90209919ac6dd3dfa85547ffd7207f",
+      "edits": [
+        [
+          2929,
+          3112,
+          "    \"Export the fold inputs and prediction templates. Keep the keys intact. Follow [START.md](../../../../START.md) to score a completed CSV. Never train on verification files.\"\n"
+        ],
+        [
+          291,
+          540,
+          "    \"Run **python -m spacewx prepare D2 --out local/D2** after installing the CPU lock in [START.md](../../../../START.md). Original files stay local. Run the first cell to locate the project root. New directories keep repeated runs separate.\"\n"
+        ]
+      ]
+    },
+    "experiments/support/examples/notebooks/D3.ipynb": {
+      "source": "59be1c87479cac8197c939c409e25b9f73f88bb2802156162abc552bc541d04e",
+      "edits": [
+        [
+          2931,
+          3114,
+          "    \"Export the fold inputs and prediction templates. Keep the keys intact. Follow [START.md](../../../../START.md) to score a completed CSV. Never train on verification files.\"\n"
+        ],
+        [
+          293,
+          542,
+          "    \"Run **python -m spacewx prepare D3 --out local/D3** after installing the CPU lock in [START.md](../../../../START.md). Original files stay local. Run the first cell to locate the project root. New directories keep repeated runs separate.\"\n"
+        ]
+      ]
+    },
+    "experiments/support/examples/notebooks/D4.ipynb": {
+      "source": "f62b3dfc9229dc3430f6a89ef53db51d73a68c24d4fb3699ff5834420ee6f8fe",
+      "edits": [
+        [
+          2808,
+          2991,
+          "    \"Export the fold inputs and prediction templates. Keep the keys intact. Follow [START.md](../../../../START.md) to score a completed CSV. Never train on verification files.\"\n"
+        ]
+      ]
+    },
+    "experiments/support/examples/notebooks/D5.ipynb": {
+      "source": "a4e3f9db7275421bb5909e400c39d127bbb73bc8b45639a5a4aca3803c523735",
+      "edits": [
+        [
+          2824,
+          3007,
+          "    \"Export the fold inputs and prediction templates. Keep the keys intact. Follow [START.md](../../../../START.md) to score a completed CSV. Never train on verification files.\"\n"
+        ]
+      ]
+    },
+    "experiments/support/examples/notebooks/D6.ipynb": {
+      "source": "b2587697cb58b9d0e23abe93fe7cc62cad94f48288b79b012a1080e65c625858",
+      "edits": [
+        [
+          2847,
+          3030,
+          "    \"Export the fold inputs and prediction templates. Keep the keys intact. Follow [START.md](../../../../START.md) to score a completed CSV. Never train on verification files.\"\n"
+        ]
+      ]
+    },
+    "experiments/support/examples/notebooks/KP.ipynb": {
+      "source": "1a6206a2c629027a876df1548603f343b309c9437e4eedb0c467328aaf834b27",
+      "edits": [
+        [
+          2867,
+          3050,
+          "    \"Export the fold inputs and prediction templates. Keep the keys intact. Follow [START.md](../../../../START.md) to score a completed CSV. Never train on verification files.\"\n"
+        ]
+      ]
+    },
+    "kits/README.md": {
+      "source": "1956cd9ec8469a030db6c4489be569ddb286f6eed2715ed94b27249268566168",
+      "edits": [
+        [
+          1936,
+          2180,
+          "The first command checks the extracted files. The second should show 29 and 30 storms covered from 64 and 56 timely intervals respectively. See [the walkthrough](../START-HERE.md) for model submission, outage replay and data requirements.\n"
+        ],
+        [
+          571,
+          782,
+          ""
+        ]
+      ]
+    },
+    "paper/README.md": {
+      "source": "696c73d8cee5bbc955dfc075d7fdb86ce00c75d80b09eec9e36aad9870767a79",
+      "edits": [
+        [
+          5796,
+          5910,
+          "| Appendix G | [Step-by-step guide](../START-HERE.md) · [Version and checksum checks](../docs/RELEASE.md) |\n"
+        ],
+        [
+          317,
+          600,
+          "[Read the paper (PDF)](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Run a model](../START-HERE.md#3-bring-a-predictor) · [Verify the edition](../docs/RELEASE.md)\n"
+        ]
+      ]
+    },
+    "provider-plan.json": {
+      "source": "40163f8402451ae0c041c6cc1da4abf832c44b673758a4d4d98fd661c41702bb",
+      "edits": [
+        [
+          33855,
+          35121,
+          ""
+        ],
+        [
+          27205,
+          27341,
+          ""
+        ],
+        [
+          26161,
+          26387,
+          ""
+        ],
+        [
+          23990,
+          25023,
+          ""
+        ],
+        [
+          23476,
+          23954,
+          "    \"provider-plan.json\"\n"
+        ]
+      ]
+    },
+    "provider_inputs.py": {
+      "source": "3704d2d507b572c4e8ebb180943c25d749778760fc280f61870b6951db21b5e0",
+      "edits": [
+        [
+          15121,
+          15154,
+          "        data = src.read_bytes()\n"
+        ],
+        [
+          14921,
+          14986,
+          "        src, target = (ROOT / name).resolve(), (dest / name).resolve()\n"
+        ],
+        [
+          14756,
+          14789,
+          "    for row in (ROOT / manifest).read_text(encoding=\"utf8\").splitlines():\n"
+        ],
+        [
+          13134,
+          13255,
+          "    spec = json.loads((ROOT / \"provider-plan.json\").read_bytes())\n"
+        ]
+      ]
+    },
+    "replay.py": {
+      "source": "edb0159cfb44e7b6a7299431aee89997b091a757864214b9fb1319639b6d5f9e",
+      "edits": [
+        [
+          6148,
+          6193,
+          "            execute(folder, \"replay.py\", \"export\", Path(args.destination).resolve())\n"
+        ],
+        [
+          4216,
+          4296,
+          "        for start, stop, text in change[\"edits\"]:\n"
+        ],
+        [
+          3986,
+          4049,
+          "    edits = json.loads((SUPPORT / \"layout.json\").read_bytes())\n"
+        ],
+        [
+          3040,
+          3148,
+          "        source = (ROOT / key).resolve()\n        if not source.is_relative_to(ROOT) or not source.is_file():\n"
+        ],
+        [
+          2918,
+          2999,
+          "    for row in (SUPPORT / \"SHA256SUMS\").read_text(encoding=\"utf8\").splitlines():\n"
+        ],
+        [
+          2742,
+          2816,
+          "def export(destination):\n"
+        ],
+        [
+          2367,
+          2421,
+          "            shutil.copyfile(ROOT / key, target)\n"
+        ],
+        [
+          2034,
+          2197,
+          "        if name in meta[\"edits\"]:\n            data = (ROOT / key).read_bytes()\n            for start, end, text in meta[\"edits\"][name]:\n"
+        ],
+        [
+          1492,
+          1526,
+          "    for line in (SUPPORT / \"SHA256SUMS\").read_text(encoding=\"utf8\").splitlines():\n"
+        ],
+        [
+          320,
+          1225,
+          ""
+        ]
+      ]
+    },
+    "spacewx/__init__.py": {
+      "source": "13ce890b60e1c57a5191fef177fcf9536e49667f45c902bd9bed27693d726ea8",
+      "edits": [
+        [
+          369,
+          570,
+          ""
+        ],
+        [
+          230,
+          250,
+          ""
+        ]
+      ]
+    },
+    "spacewx/__main__.py": {
+      "source": "c779743fafba9fe6305e7c27d4f8ae363608a56867cf4a8befec0cb35d3e915d",
+      "edits": [
+        [
+          3087,
+          3194,
+          "            print(k, \"prepare locally\" if k in SCALAR else \"ready offline\", v)\n"
+        ],
+        [
+          2927,
+          3024,
+          "        for k, v in TASKS.items():\n"
+        ],
+        [
+          2446,
+          2540,
+          "    p.add_argument(\"--year\", choices=[\"2025\", \"2026\"], default=\"2025\", help=\"KP stress only\")\n"
+        ],
+        [
+          1717,
+          1892,
+          "    p.add_argument(\"task\", nargs=\"?\", choices=TASKS)\n    p.add_argument(\"--calendar\", type=Path, help=\"Existing local calendar for D1–D3\")\n"
+        ],
+        [
+          1241,
+          1592,
+          "        description=\"SpaceWx-Bench · six historical forecasting tasks\",\n        epilog=\"Also try splits, develop, export-splits, paper, compare, options or replay with --help.\",\n"
+        ],
+        [
+          250,
+          878,
+          ""
+        ],
+        [
+          220,
+          234,
+          ""
+        ]
+      ]
+    },
+    "spacewx/core.py": {
+      "source": "697310dac6e6a588700127180d43f1b347ae861bee57bea50baf83f71b912a8e",
+      "edits": [
+        [
+          5813,
+          5904,
+          "    task = task.upper()\n    check(task in TASKS, \"Choose D1 through D6 or KP\")\n"
+        ],
+        [
+          5694,
+          5774,
+          ""
+        ],
+        [
+          678,
+          748,
+          "    \"KP\": \"D2+D4 Kp >= 5, header clock, 24/48 h\",\n"
+        ]
+      ]
+    },
+    "spacewx/development.py": {
+      "source": "f7daedf56bffd2fe99c62ee024586623312f13ff853fa426a219ee52b8bdd9a2",
+      "edits": [
+        [
+          11922,
+          11979,
+          "    p.add_argument(\"task\", choices=TASKS)\n"
+        ],
+        [
+          236,
+          263,
+          ""
+        ]
+      ]
+    },
+    "spacewx/paired/cli.py": {
+      "source": "4fa5ccc36af8a39bd8b10265c0b345ea046880016b3d8f5f38bc445c70cf09a1",
+      "edits": [
+        [
+          7668,
+          7741,
+          "        parser.add_argument(\"task\", choices=[\"D6\", \"KP\"])\n"
+        ],
+        [
+          151,
+          179,
+          ""
+        ]
+      ]
+    },
+    "spacewx/selection.py": {
+      "source": "274bc6ba2455810eb7b3d553cbe93db0a975c4d455d9124eb39bd11aab821b06",
+      "edits": [
+        [
+          2558,
+          2620,
+          "    for split in ds.splits():\n"
+        ],
+        [
+          2170,
+          2221,
+          "def develop(ds, out, models=None):\n"
+        ]
+      ]
+    },
+    "wxbench.py": {
+      "source": "fce7b895bd0f307abf130339a29d4cf66219fe41dbdd11e7ff2ce6e60a28d5f0",
+      "edits": [
+        [
+          33209,
+          33408,
+          "    p = argparse.ArgumentParser(description=__doc__, epilog=\"Also: template, validation-template, score, storm (D7 to R1), replay (R1 storms, R2 radio flux, R3 flare days). See START-HERE.md.\")\n"
+        ]
+      ]
+    },
+    "experiments/support/SHA256SUMS": {
+      "source": "79b023808fcd38f1387bb978642a23215d0eee938c97f00842341da3b663d961",
+      "edits": [
+        [
+          417342,
+          418314,
+          "8853624252beaf79578127387ab7bafeceeff8e0840fc9fade929a62287fbdc8  wxbench.py\n"
+        ],
+        [
+          417171,
+          417256,
+          ""
+        ],
+        [
+          416734,
+          416821,
+          "18fa741432bea14344285d27c0e1505f08f918924d30a66ef667300fe5f10150  spacewx/selection.py\n"
+        ],
+        [
+          416563,
+          416650,
+          ""
+        ],
+        [
+          415929,
+          416017,
+          "714ff33d06335aa130d09d48d3d5f2458de8c5015190e35da328203839916e10  spacewx/paired/cli.py\n"
+        ],
+        [
+          415586,
+          415669,
+          ""
+        ],
+        [
+          415320,
+          415495,
+          "120b0f41fde233a22f90a61b9f1c4b30b9708230f4718d30c962d227d1f995be  spacewx/development.py\n"
+        ],
+        [
+          414542,
+          414796,
+          "354ad126f4d38f697386a60c031c4f377549b9da4d4ce08c7eb7752dd3f60e03  spacewx/__init__.py\n54c0f28ea746165d2bba8c612fa78cda5bd8fed2aa7ab0a16d4d5fb87ebb266e  spacewx/__main__.py\n54acef371e72989d582fdbc228f19c8b1ba0deb7b72fa24203d52c35aabb59fd  spacewx/core.py\n"
+        ],
+        [
+          414304,
+          414380,
+          "bb8400cf952126c9a100a4782ead669b41dcd096073fcb131e9a3065709ebe35  replay.py\n"
+        ],
+        [
+          413602,
+          413687,
+          "17fd22a9d4bdae34104507fa77e0e01157008209c4527fc20f9f2510b0b62bd4  provider-plan.json\n694162f930386fa14e01363e72daa72b4be26f26635d918450a2abd9036dab3a  provider_inputs.py\n"
+        ],
+        [
+          412367,
+          412472,
+          ""
+        ],
+        [
+          412069,
+          412174,
+          ""
+        ],
+        [
+          411146,
+          411228,
+          "80ee0d7b89b401902f5261805f9bcfcfb649bc9f48f9a672e2c7e858da6ea465  paper/README.md\n"
+        ],
+        [
+          406786,
+          406878,
+          ""
+        ],
+        [
+          406326,
+          406420,
+          ""
+        ],
+        [
+          405198,
+          405368,
+          "9604f5987d16a80c779bbdab1676be8507d6ea0b5fdf2029c63bce546b384f56  kits/README.md\n"
+        ],
+        [
+          307581,
+          307686,
+          ""
+        ],
+        [
+          306261,
+          306375,
+          "0aeb7fe03be407cb3bb5764ec3a741c7ba5e0491e44bc55d546776d8627f60aa  experiments/support/examples/notebooks/KP.ipynb\n"
+        ],
+        [
+          305458,
+          306142,
+          "a135cf61db7f167c4283e97e3522fae391715844ea6c3cca30a3ab80c1885aa1  experiments/support/examples/notebooks/D1.ipynb\n2138a4e3eb20d1ea6938b449ca20172e6d60240b3f2e284e27f511e4a58e64ce  experiments/support/examples/notebooks/D2.ipynb\nf8b395ea4832bef49feca2de261f20174581c35808dc80c27d41306077f19a2f  experiments/support/examples/notebooks/D3.ipynb\nf3c5e3f5008bf12e3a10f9320b609aac20d0a25560cbde3de63018798958ce54  experiments/support/examples/notebooks/D4.ipynb\n9ad9b9feabc08cf036bb27ad645fb4719e4c1789355be57f363b7af56e13e250  experiments/support/examples/notebooks/D5.ipynb\nf5cca56484e063dc7b6709880de3c1e94c2e5acbcba7782003b49be78ff33949  experiments/support/examples/notebooks/D6.ipynb\n"
+        ],
+        [
+          251623,
+          251727,
+          "b757b56fcdf7e8ed680abcc818c354b25a2229a55a3a6c8244e48c2fe2adeb1b  experiments/support/README.support.md\n"
+        ],
+        [
+          133507,
+          133604,
+          "36a723da3d755fb306a4f2d369eaff08ad24deac68224cc21ba45d38413825a9  experiments/findings/README.md\n"
+        ],
+        [
+          81960,
+          82063,
+          "3bab2ffce843e17d63746204595d5a8196d209b7b8c8492c98c6168210c21439  experiments/coverage/atlas/README.md\n"
+        ],
+        [
+          75907,
+          76118,
+          "0db74f5c489544793cc80daf21a57be40f776ba9b13808941fae18226ea8f837  experiments/comparisons/evidence.py\nbb68e0a2fd764357b43f8948ac344875bd03965f2cf0b32c228b873ca611951f  experiments/comparisons/external/README.md\n"
+        ],
+        [
+          73907,
+          74007,
+          "1f4d37bc2acf8d9bdbf4b5cc223e92caa4c9c8f48fcdf85427ddff119e1afa11  experiments/comparisons/README.md\n"
+        ],
+        [
+          57666,
+          57761,
+          "e33a7a03652761bae2f7fe8f3ed63fdfae2115db2b346c0c1f6f18dfd117c3b9  experiments/certify/tasks.py\n"
+        ],
+        [
+          48786,
+          48885,
+          "91f4aeb48243cf64dc8dfe60412d52d428470ac8a94fe72e34f31ab537c7182a  experiments/certify/interface.py\n"
+        ],
+        [
+          46312,
+          46493,
+          "a046f9b2ea4c7bde877c969988e2964232b7ea2a438c73325477bf8872be5f7e  examples/walkthrough.ipynb\n1f0cc15baf8b6b7a37c8f88d85ab2a581c6267639dbeff38581e41d884029fb5  experiments/README.md\n"
+        ],
+        [
+          45774,
+          46136,
+          "1ba1c85c60911d0ae993865688c7c76a5ec2c4e899172847ed8477bf23d02985  examples/ADAPTERS.md\n"
+        ],
+        [
+          45381,
+          45472,
+          "88a33afb175d50e345ebcf8cd01dfb3473c8d5e628c9c05be9f563eb5b0581ae  docs/technical/README.md\n"
+        ],
+        [
+          44923,
+          45016,
+          "db00206830b6870873b284ad4edfd5f26fc38b50e630a6d8318f3e4263b86714  docs/guides/model.md\n01bd060bef6cfd7bd8a4a9840c60908527531d1447846c1818258005c1404141  docs/guides/providers.md\n8c87447670d3ddd18321d9f370f8fea0aae6ded2d05332df7079b45c7c694b41  docs/reports/Evidence.html\n"
+        ],
+        [
+          44501,
+          44754,
+          ""
+        ],
+        [
+          44003,
+          44168,
+          "1b6bac8566caa0299583166042ef9b786d5659c097f99db598e7565ae27849f5  docs/START.md\n"
+        ],
+        [
+          43335,
+          43920,
+          "1c4767eebc758e928e958bf6327ca75282a9577aadcb003e184a2ccf1920753c  docs/PROTOCOL.md\ne389ff3547efc24354ad10c04fc69a669a6851eb8fb1e5ce9f9a76c81aac4b10  docs/README.md\n64dc2c11a7d99d3c52c11fe1cc3956c32d6d08140208f517444d3ef25adc5a9e  docs/RELEASE.md\n714bb041b867c8981e55e36a4a07667012da24e321ccd993a0f95a7fbe766e0a  docs/REPLAY-MAP.md\ne6039bce28897d9d028dcbd8b06e1205c4a15a12199714054a5615ccdce207da  docs/REPLAY.md\n623b6bb857d111b228ee30c46a2d00ee774537d3602d8872f7fbec38ae8a6954  docs/REPRODUCE.md\n"
+        ],
+        [
+          43091,
+          43171,
+          ""
+        ],
+        [
+          42848,
+          43014,
+          "46bd5544bf1fb10fe6361bcb8a861f33ab3518f392733b42a7d431e06c987457  docs/LEADERBOARD.md\n"
+        ],
+        [
+          42517,
+          42767,
+          "eb6223d27bdc023b92d110c71db26bb56305bfaa990b90af901e5afce10244db  docs/EXPERIMENTS.md\n1e6919cffd6bf5b56be0fcf20ec151c512a6e7531f77657784adc9f5a27954aa  docs/FROZEN.md\n"
+        ],
+        [
+          42262,
+          42432,
+          "4090c895261a996549ab20476f55b3e97f973ea26962f90731b5a10d07ea3ffe  docs/DATA_CARD.md\n"
+        ],
+        [
+          42099,
+          42179,
+          ""
+        ],
+        [
+          41940,
+          42021,
+          "1411837e3fdb053aa37d2cf827ee3cca16718fde6d5f315608bc1b7ea6eea93e  docs/ACCESS.md\n"
+        ],
+        [
+          38697,
+          38788,
+          "dc56c91465de58e67c27b5c20cb5b0dd1eb25cc232f0fa2455d043b7a8b058ca  analysis/tools/README.md\n"
+        ],
+        [
+          837,
+          837,
+          "74f6a9b0dc88d302ae826d2a18d3174d1159166bd74f73f6731c7f8acf04b6df  START-HERE.md\n"
+        ],
+        [
+          684,
+          760,
+          "28d0ebb63bfe3ba267eb913a95c905c9dfb491670fb14156a3f0891989457aca  README.md\n"
+        ]
+      ]
+    }
+  },
+  "portable": {
+    "wxbench.py": [
+      [
+        31255,
+        31369,
+        "    if hashlib.sha256(content).hexdigest() == \"e48b8d3408ccdffb4f87fef116b39a5f615f1c9398c1d09c8be022603dd51727\":\n"
+      ],
+      [
+        26261,
+        26327,
+        "        need((ROOT / \"SHA256SUMS\").is_file(),\n"
+      ],
+      [
+        2490,
+        2579,
+        "    if not manifest.exists() and not (ROOT / \"SHA256SUMS\").exists():\n"
+      ],
+      [
+        1761,
+        1855,
+        "                r[\"bundled\"] = \"companions/horizons-vectors/\" + r[\"file\"]\n"
+      ]
+    ],
+    "docs/ACCESS.md": [
+      [
+        13546,
+        13656,
+        "python benchmark.py study --out scores\npython benchmark.py time --out resampled\n"
+      ],
+      [
+        12896,
+        13068,
+        "python benchmark.py inputs --tasks D1 --d1 PATH --local-only --prepare new-local\npython benchmark.py inputs --tasks D2 --prepare new-provider\n"
+      ],
+      [
+        12101,
+        12425,
+        "[Machine-readable split and access data](access.json) · [Source notices](../SOURCES.md) · [Forecast updates](UPDATE-SOURCES.md) · [Scoring terms](../scoring/RIGHTS.md). These notices govern source use. The code license does not cover third-party data. Keep originals and individual predictions local.\n"
+      ],
+      [
+        10663,
+        10809,
+        "python benchmark.py catalog\npython benchmark.py core --out example\npython benchmark.py inputs --json\n"
+      ],
+      [
+        10523,
+        10656,
+        "For these additional commands, use a full checkout. For the environment see [setup](../START.md). Use a fresh output path for each run.\n"
+      ],
+      [
+        10228,
+        10522,
+        "Run `python benchmark.py inputs --json` without network access. The optional `python benchmark.py fetch --tasks D2 --out private` retrieves pinned historical files into a fresh private directory, writes audit.csv and returns a nonzero status on incomplete access.\n"
+      ],
+      [
+        9459,
+        9797,
+        "- **JPL table**. The digest covers the vector section between the Horizons markers. Each receipt also binds the local response bytes. The default route uses the two credited tables supplied in the kit. A separate live-provider check is available with **python benchmark.py fetch --tasks D3 --provider-only --out ../live**.\n"
+      ],
+      [
+        4640,
+        4809,
+        "| D3 | 14 merged files and two [preserved JPL vector tables](../companions/horizons-vectors/README.md), each with a receipt | 16 | 101.140010 km/s |\n"
+      ],
+      [
+        900,
+        1478,
+        "From the [current Quickstart](../quickstart/README.md), run `python start.py --check-inputs` for inputs only or `python start.py --all` for the arrays. Review [terms](../SOURCES.md) first. The [Inputs ZIP](INPUTS.md) supplies 92 SWPC and six Solar Orbiter files. Only 17 OMNI2 files come from NASA (16 for D2 plus the January–September 2026 prefix for R1). The stored proxy still verifies all 108 files. For a separate checkout or Starter, copy the D3 and proxy directories from the Inputs ZIP into a new cache before running the commands below.\n"
+      ],
+      [
+        46,
+        875,
+        "**V12 Frozen.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.\n"
+      ]
+    ]
+  }
+}

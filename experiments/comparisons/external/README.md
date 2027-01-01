@@ -17,7 +17,7 @@ For Figure 2 including the native-complete sample, see the [storm comparison](..
 |---|---|---|
 | See the two coverage controls | Open [Evidence.html](../../../docs/reports/Evidence.html) locally | Browser only |
 | Recompute gaps and archive differences | Run python evidence.py from the project root | Standard Python, released aggregates |
-| Score your own model | Follow [START-HERE](../../../START-HERE.md) | Python 3.11 and NumPy 2.2.6 for the offline tasks |
+| Score your own model | Follow [START-HERE](../../../docs/START-HERE.md) | Python 3.11 and NumPy 2.2.6 for the offline tasks |
 | Check the original speed target | Run the speed-only commands below | Two published tables, Python and NumPy |
 | Refit the external coverage and measurement controls | Use the command below in a full checkout | 16 verified annual files or a prepared D2 calendar, external wind release and CPU LightGBM |
 

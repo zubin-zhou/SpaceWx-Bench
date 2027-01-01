@@ -684,7 +684,7 @@ def main(argv):
     if argv and argv[0] == "storm":
         call(PRIMARY / "try_forecast.py", "--replay", *argv[1:])
         return
-    p = argparse.ArgumentParser(description=__doc__, epilog="Also: template, validation-template, score, storm (D7 to R1), replay (R1 storms, R2 radio flux, R3 flare days). See START-HERE.md.")
+    p = argparse.ArgumentParser(description=__doc__, epilog="Also: template, validation-template, score, storm (D7 to R1), replay (R1 storms, R2 radio flux, R3 flare days). See docs/START-HERE.md.")
     sub = p.add_subparsers(dest="action", required=True)
     sub.add_parser("images", help="Run a separately supplied local SUVI kit (optional)")
     sub.add_parser("catalog", help="List seven forecast tasks and their paper replay IDs")

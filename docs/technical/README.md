@@ -14,7 +14,7 @@ The paper gives the main comparisons and their supporting evidence in Appendices
 | E | Can weaker bounds certify the same comparisons? | §6, p. 10 | [Exact replay](../../experiments/certify/README.md) · [Cost records](../../experiments/unified/decision/out/efficiency.csv) |
 | D–E | What happens when a service is chosen for a later window? | §7, p. 11 and Table S3 | [Selection](../../experiments/unified/decision/README.md) · [Time resampling](../../experiments/unified/time/README.md) |
 | E | How do these rules transfer to radio flux, power demand and cyclone intensity? | §8, p. 12 and Table S4 | [Forecast links](../../experiments/findings/README.md) · [External evaluations](../../experiments/unified/README.md) · [Source records](../../experiments/ranking/reliability/external) |
-| F | How can I enter a model or rerun an analysis? | §9, pp. 12–13 | [Starter](../../kits/SpaceWx-Bench-Start.zip) · [Examples](../../START-HERE.md) · [Input checks](../../analysis/matched/README.md) |
+| F | How can I enter a model or rerun an analysis? | §9, pp. 12–13 | [Starter](../../kits/SpaceWx-Bench-Start.zip) · [Examples](../START-HERE.md) · [Input checks](../../analysis/matched/README.md) |
 
 ## Read the comparisons on the correct calendar
 

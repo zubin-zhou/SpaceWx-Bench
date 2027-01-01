@@ -353,7 +353,8 @@ def main():
         parser.error("Use an external cache and a new external output directory")
     cache.mkdir(exist_ok=True, parents=True)
     manifest = "experiments/support/SHA256SUMS"
-    spec = json.loads((ROOT / "provider-plan.json").read_bytes())
+    from replay import source_path, study_bytes, study_manifest
+    spec = json.loads(study_bytes("provider-plan.json"))
     study = args.study
     parts = {}
     if study in ("all", "transfer", "records"):
@@ -390,14 +391,14 @@ def main():
     )
     memo = {}
     listing = []
-    for row in (ROOT / manifest).read_text(encoding="utf8").splitlines():
+    for row in study_manifest():
         digest, name = row.split("  ", 1)
         if name in spec["added"] or (wanted and name not in wanted):
             continue
-        src, target = (ROOT / name).resolve(), (dest / name).resolve()
+        src, target = source_path(name), (dest / name).resolve()
         check(src.is_relative_to(ROOT) and target.is_relative_to(dest), name)
         target.parent.mkdir(exist_ok=True, parents=True)
-        data = src.read_bytes()
+        data = study_bytes(name)
         check(sha(data) == digest, name)
         if name in spec["standalone"]:
             data = parts[Path(name).name]

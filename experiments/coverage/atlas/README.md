@@ -2,7 +2,7 @@
 
 [Run this study in the prepared workspace](../../README.md#run-a-supporting-study)
 
-[Get the starter](../../../kits/SpaceWx-Bench-Start.zip) · [Run your model](../../../START-HERE.md) · [Development calendars](../../resource/README.md) · [Evaluation rules](../../unified/README.md)
+[Get the starter](../../../kits/SpaceWx-Bench-Start.zip) · [Run your model](../../../docs/START-HERE.md) · [Development calendars](../../resource/README.md) · [Evaluation rules](../../unified/README.md)
 
 Use the same dates and change one assumption at a time. All the checks below use existing records. The earlier windows test transfer retrospectively. They do not extend the original leaderboard.
 

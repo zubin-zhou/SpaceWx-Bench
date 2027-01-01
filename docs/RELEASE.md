@@ -8,7 +8,7 @@ Cite Zhou, Z., Fu, Y., Li, Y., and Zou, Z. (2026). SpaceWx-Bench: A Multimodal B
 
 **Frozen evaluation.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
 
-[First run](../START-HERE.md) · [Provider inputs](ACCESS.md) · [Data card](DATA_CARD.md) · [Source terms](../SOURCES.md)
+[First run](START-HERE.md) · [Provider inputs](ACCESS.md) · [Data card](DATA_CARD.md) · [Source terms](../SOURCES.md)
 
 Use the [Physics supplement](PHYSICS.md) for the candidate sets, HMI and data age tests. Its README pins the optional inputs.
 
@@ -29,7 +29,7 @@ Run **python wxbench.py paper** to check the proxy event totals and bounds. With
 ## Report a comparison
 
 1. Identify the task, target times, split, feature clock, training cutoff, model choices and validation rule. Include the number of verified calls and any missing outputs.
-2. Keep the model or CSV digest and input receipts. Keep raw observations and restricted predictions private. For external submissions, use the [forecast](../START-HERE.md#3-bring-a-predictor) or [warning interface](../analysis/warnings/README.md).
+2. Keep the model or CSV digest and input receipts. Keep raw observations and restricted predictions private. For external submissions, use the [forecast](START-HERE.md#3-bring-a-predictor) or [warning interface](../analysis/warnings/README.md).
 3. Compare predictions on the same calendar and feed. When using a filter, record which cases it removes. For R1, report storms gained and lost, notice on shared hits, and false hours separately.
 4. For outages, label the subtraction order, file budget, maximum runs and fallback. Keep the intact score, the two attainable endpoints and the file lists. A worst case over fixed dates and a date-resampling interval answer different questions.
 

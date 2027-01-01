@@ -14,7 +14,7 @@ For the initial set below, run **python wxbench.py paper** or open the [scores f
 | D6 | 3,012 | MAE sfu | 11.316 | Direct27 | 10.140 |
 | D7 | 4,840 | Brier | 0.044433 | mlp | 0.043769 |
 
-D3 weights orbits equally within each transfer direction, then averages directional RMSE. D7 scores only 24-hour forecasts in this table. [Follow one model into the warning replay](../START-HERE.md#3-bring-a-predictor) for the change in targets and fallback.
+D3 weights orbits equally within each transfer direction, then averages directional RMSE. D7 scores only 24-hour forecasts in this table. [Follow one model into the warning replay](START-HERE.md#3-bring-a-predictor) for the change in targets and fallback.
 
 ## Separate development comparisons
 

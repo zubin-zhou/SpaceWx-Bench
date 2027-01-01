@@ -27,7 +27,7 @@ python wxbench.py doctor
 python wxbench.py coverage
 ~~~
 
-The first command checks the extracted files. The second should show 29 and 30 storms covered from 64 and 56 timely intervals respectively. See [the walkthrough](../START-HERE.md) for model submission, outage replay and data requirements.
+The first command checks the extracted files. The second should show 29 and 30 storms covered from 64 and 56 timely intervals respectively. See [the walkthrough](../docs/START-HERE.md) for model submission, outage replay and data requirements.
 
 ## Other downloads
 

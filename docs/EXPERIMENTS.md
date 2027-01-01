@@ -2,7 +2,7 @@
 
 **Replay IDs.** R1 pairs D7 storm alerts, R2 replays D6 radio flux and R3 replays D5 flare days. The stable protocol codes are T1, T3 and T2, respectively. Use the [migration table](TASKS.md#commands-and-compatibility) for older results.
 
-For grouped studies, [prepare the original study paths](../experiments/README.md#run-a-supporting-study) before running historical commands. The [main CLI](../START-HERE.md) runs directly in the checkout.
+For grouped studies, [prepare the original study paths](../experiments/README.md#run-a-supporting-study) before running historical commands. The [main CLI](START-HERE.md) runs directly in the checkout.
 
 [Overview](../README.md) · [Data access](ACCESS.md) · [Paper guide](../paper/README.md)
 
@@ -20,7 +20,7 @@ python wxbench.py coverage
 
 On the historical proxy, Bulletin flags 64 timely intervals covering 29 storms. History flags 56 covering 30. Seven short storms gain a warning and six storms lose one. [Inspect events](../analysis/decisions/storms.csv) and [compare rules](../analysis/decisions/README.md).
 
-**[Run a verified example](../START-HERE.md#2-choose-a-question)** with **python wxbench.py trial --omni --out ../demo** after installing NumPy 2.2.6. This uses the retrospective feed. To reproduce the proxy fits from 108 local files, use **--source ../inputs** in place of **--omni**. Study the four model families and the 39-storm update test offline with **coverage** above.
+**[Run a verified example](START-HERE.md#2-choose-a-question)** with **python wxbench.py trial --omni --out ../demo** after installing NumPy 2.2.6. This uses the retrospective feed. To reproduce the proxy fits from 108 local files, use **--source ../inputs** in place of **--omni**. Study the four model families and the 39-storm update test offline with **coverage** above.
 
 | Goal | Command | What to expect |
 |---|---|---|
@@ -32,7 +32,7 @@ On the historical proxy, Bulletin flags 64 timely intervals covering 29 storms. 
 | [Score a model on the historical proxy](../analysis/warnings/README.md) | python wxbench.py matched --study ../study --out ../matched | Prepare the registered proxy inputs once |
 | [Test a custom warning service](REPLAY.md) | python wxbench.py storm --out ../warnings | A different calibration and fallback example |
 
-Use NumPy 2.2.6 for scoring. Install it with **python -m pip install numpy==2.2.6**. Only the proxy fit needs the [108 original files and extra packages](../analysis/warnings/README.md#prepare-private-inputs-once). Output folders must be new. For new forecasts, use the [model and CSV guide](../START-HERE.md). Keep a record of the commit or ZIP checksum, data versions, inputs, validation rule and fallback. These public dates support research comparisons. They are visible to model developers.
+Use NumPy 2.2.6 for scoring. Install it with **python -m pip install numpy==2.2.6**. Only the proxy fit needs the [108 original files and extra packages](../analysis/warnings/README.md#prepare-private-inputs-once). Output folders must be new. For new forecasts, use the [model and CSV guide](START-HERE.md). Keep a record of the commit or ZIP checksum, data versions, inputs, validation rule and fallback. These public dates support research comparisons. They are visible to model developers.
 
 ## Fit a reference model
 
@@ -44,7 +44,7 @@ python -m pip install numpy==2.2.6
 python wxbench.py run --out ../trial
 ~~~
 
-Expect **0.044433 Brier loss** in **../trial/run/primary.csv**. [Use your own model or CSV](../START-HERE.md) · [Get D1–D3 inputs](ACCESS.md) · [Understand the seven tasks](DATA_CARD.md)
+Expect **0.044433 Brier loss** in **../trial/run/primary.csv**. [Use your own model or CSV](START-HERE.md) · [Get D1–D3 inputs](ACCESS.md) · [Understand the seven tasks](DATA_CARD.md)
 
 ## Reproduce the matched warning comparison
 
@@ -128,7 +128,7 @@ D4–D7 and R1–R3 run offline after setup. D1–D3 require [249 provider files
 
 The **analysis/tools/adapter.py** walkthrough uses separate D7 and R1 adapter functions. Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely detections relative to Linear. Use [the linked replay](REPLAY.md) for one shared predictor against Fusion. In 2025 the default example ties on the intact archive. Depending on which files are missing, the difference ranges from −2 to +5 hits.
 
-[Submit a model](../START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Prepare observations](ACCESS.md) · [Versions and attribution](RELEASE.md)
+[Submit a model](START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Prepare observations](ACCESS.md) · [Versions and attribution](RELEASE.md)
 
 ## What changes a model comparison?
 

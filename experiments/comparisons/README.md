@@ -1,6 +1,6 @@
 # What changed the forecast score?
 
-Run `python experiments/comparisons/check.py` from the checkout with standard Python. [Start a model](../../START-HERE.md) · [Reference scores](../findings/README.md) · [Data terms](../../SOURCES.md)
+Run `python experiments/comparisons/check.py` from the checkout with standard Python. [Start a model](../../docs/START-HERE.md) · [Reference scores](../findings/README.md) · [Data terms](../../SOURCES.md)
 
 | Question | Compare | Keep fixed |
 |---|---|---|

@@ -108,7 +108,7 @@ Download just the kit you need. Extract each kit into its own folder. For Frozen
 
 **Need all seven tasks?** Read the [provider terms](../SOURCES.md), then run `python start.py --all` inside Quickstart. It fetches the [Inputs archive](../docs/INPUTS.md) (1.53 MB, D3), 92 monthly SWPC files directly from NASA CCMC/ISWA and up to 17 version-matched NASA OMNI2 files (48 MB). Use `python start.py --check-inputs` to fetch and verify inputs without training. Keep the observation cache private.
 
-[All downloads and requirements](../docs/ML.md) · [Use your own model](../docs/guides/model.md) · [Find a figure or table](../paper/README.md) · [Verify the 63 to 264 hours saved](../paper/table8a/README.md)
+[All downloads and requirements](../docs/ML.md) · [Use your own model](MODEL.md) · [Find a figure or table](../paper/README.md) · [Verify the 63 to 264 hours saved](../paper/table8a/README.md)
 
 ## Why count storms?
 

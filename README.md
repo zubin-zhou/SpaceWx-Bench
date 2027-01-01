@@ -30,6 +30,29 @@ SpaceWx-Bench combines solar images, spacecraft and ground measurements, and ope
 
 [Reproduce the comparisons](docs/WARNINGS.md) · [Run your own joint replay](docs/JOINT.md)
 
+## What the benchmark measures
+
+Seven forecasting tasks cover **67,028 scheduled requests**. Primary scores use **23,489 verified requests**. Three replays turn forecasts into decisions under fixed deadlines and missing reports.
+
+| Task | Forecast target | Inputs | Primary score | Verified calls |
+|---|---|---|---|---:|
+| D1 | Solar wind magnetic field strength | Wind field and plasma observations | 72 h · RMSE | 671 |
+| D2 | Geomagnetic Dst index | OMNI2 and Kyoto Dst | 24 h · RMSE | 8,760 |
+| D3 | Radial solar wind speed across missions | Parker Solar Probe, Solar Orbiter and JPL trajectories | 24 h · orbit-weighted RMSE | 768 |
+| D4 | Kp ≥ 5 in a three-hour interval | NOAA outlooks and Kp records | Third update · Brier | 4,840 |
+| D5 | X1 or stronger flare on a UTC day | NOAA outlooks and flare catalogs | Third update · Brier | 598 |
+| D6 | Daily F10.7 radio flux | NOAA radio flux reports | 21, 45 and 69 h · MAE | 3,012 |
+| D7 | Probability of Kp ≥ 5 | Kp outlooks and measurement history | 24 h · Brier | 4,840 |
+
+| Replay | Forecast | Question |
+|---|---|---|
+| R1 | D7 | Which storms receive a first warning, how early, and at what false alarm cost? |
+| R2 | D6 | How does a missing report affect errors across forecasts that reuse it? |
+| R3 | D5 | Which flare days receive a warning across successive updates? |
+
+The [solar and wind comparisons](docs/PHYSICS.md) test what location adds beyond scalar history. On 981 radio forecast issues, an HMI magnetic position correction lowers mean absolute error by **5.8%** with missing inputs included. A separate 2023 interval spans zero. SUVI supports scoring and refitting. LASCO C2 supplies a separate historical storm diagnostic.
+
+
 ## Quick start
 
 **Data only?** Skip the clone and use either loader below. For just the four offline comparisons, download [Audit (0.6 MB)](docs/AUDIT.md).
@@ -50,7 +73,7 @@ Use this instead of the full clone above with a recent Git in PowerShell or Bash
 ```sh
 git clone --depth 1 --filter=blob:none --no-checkout https://github.com/zubin-zhou/SpaceWx-Bench.git SpaceWx-lite
 cd SpaceWx-lite
-git sparse-checkout set --no-cone '/analysis/' '/spacewx/' '/examples/' '/docs/' '/*.py' '/README.md' '/START-HERE.md' '/LICENSE*' '/SOURCES.md' '/experiments/' '!/experiments/support/' '/experiments/support/benchmark/' '!/experiments/generalization/' '!/experiments/updates/' '/tools/' '/kits/SpaceWx-Bench-Decisions.zip' '/kits/SpaceWx-Audit.zip' '/kits/SpaceWx-Warnings.zip' '/kits/SpaceWx-Bench-Frozen.zip' '/paper/illustrations/overview-bench.png' '/paper/illustrations/findings-bench.png'
+git sparse-checkout set --no-cone '/analysis/' '/spacewx/' '/examples/' '/docs/' '/*.py' '/README.md' '/LICENSE*' '/SOURCES.md' '/experiments/' '!/experiments/support/' '/experiments/support/benchmark/' '!/experiments/generalization/' '!/experiments/updates/' '/tools/' '/kits/SpaceWx-Bench-Decisions.zip' '/kits/SpaceWx-Audit.zip' '/kits/SpaceWx-Warnings.zip' '/kits/SpaceWx-Bench-Frozen.zip' '/paper/illustrations/overview-bench.png' '/paper/illustrations/findings-bench.png'
 git checkout
 python -m pip install numpy==2.2.6
 ```
@@ -146,29 +169,6 @@ Inspect `extended/warnings/depth.csv` and `extended/warnings/restoration.csv`. T
 
 Retrospective scores measure forecast skill on archived data. Replays add operational deadlines, fallbacks and shared outages. The [Frozen kit](docs/FROZEN.md) scores both versions of the archived NOAA wind replay (**Proxy**). Read `r1_no_dst/` for the warning study and the output root for the original fit with provisional Kyoto Dst. Neither feed establishes live receipt times.
 
-## What the benchmark measures
-
-Seven forecasting tasks cover **67,028 scheduled requests**. Primary scores use **23,489 verified requests**. Three replays turn forecasts into decisions under fixed deadlines and missing reports.
-
-| Task | Forecast target | Inputs | Primary score | Verified calls |
-|---|---|---|---|---:|
-| D1 | Solar wind magnetic field strength | Wind field and plasma observations | 72 h · RMSE | 671 |
-| D2 | Geomagnetic Dst index | OMNI2 and Kyoto Dst | 24 h · RMSE | 8,760 |
-| D3 | Radial solar wind speed across missions | Parker Solar Probe, Solar Orbiter and JPL trajectories | 24 h · orbit-weighted RMSE | 768 |
-| D4 | Kp ≥ 5 in a three-hour interval | NOAA outlooks and Kp records | Third update · Brier | 4,840 |
-| D5 | X1 or stronger flare on a UTC day | NOAA outlooks and flare catalogs | Third update · Brier | 598 |
-| D6 | Daily F10.7 radio flux | NOAA radio flux reports | 21, 45 and 69 h · MAE | 3,012 |
-| D7 | Probability of Kp ≥ 5 | Kp outlooks and measurement history | 24 h · Brier | 4,840 |
-
-| Replay | Forecast | Question |
-|---|---|---|
-| R1 | D7 | Which storms receive a first warning, how early, and at what false alarm cost? |
-| R2 | D6 | How does a missing report affect errors across forecasts that reuse it? |
-| R3 | D5 | Which flare days receive a warning across successive updates? |
-
-The [solar and wind comparisons](docs/PHYSICS.md) test what location adds beyond scalar history. On 981 radio forecast issues, an HMI magnetic position correction lowers mean absolute error by **5.8%** with missing inputs included. A separate 2023 interval spans zero. SUVI supports scoring and refitting. LASCO C2 supplies a separate historical storm diagnostic.
-
-
 ## More workflows
 
 [Standalone kits](docs/WORKFLOWS.md#standalone-kits) · [Task IDs](docs/TASKS.md) · [All guides](docs/README.md)
@@ -182,7 +182,7 @@ The [solar and wind comparisons](docs/PHYSICS.md) test what location adds beyond
 
 | Start here | What you will find |
 |---|---|
-| [Walkthrough](START-HERE.md) · [Quickstart](quickstart/) | First run, scoring and examples |
+| [Walkthrough](docs/START-HERE.md) · [Quickstart](quickstart/) | First run, scoring and examples |
 | [Adapters](examples/) · [Python API](spacewx/) | Build a model or submit predictions |
 | [Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench) · [Zenodo v1.4.1](https://zenodo.org/records/25744709) · [DOI 10.5281/zenodo.25744709](https://doi.org/10.5281/zenodo.25744709)
 | [Paper](paper/) · [Analysis](analysis/) · [Studies](experiments/) | Results, evidence and supporting experiments |

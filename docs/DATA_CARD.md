@@ -16,7 +16,7 @@ For D2 and R1, the archive cutoff concerns observation times. The original R1 Pr
 
 **Replay IDs.** R1 pairs D7 storm alerts, R2 replays D6 radio flux and R3 replays D5 flare days. The stable protocol codes are T1, T3 and T2, respectively. Use the [migration table](TASKS.md#commands-and-compatibility) for older results.
 
-[Fit the reference or submit predictions](../START-HERE.md) · [Rebuild the observation cache](ACCESS.md) · [Report a model](RELEASE.md#training-and-pretraining-disclosure) · [Version and correction policy](RELEASE.md#version-and-correction-policy)
+[Fit the reference or submit predictions](START-HERE.md) · [Rebuild the observation cache](ACCESS.md) · [Report a model](RELEASE.md#training-and-pretraining-disclosure) · [Version and correction policy](RELEASE.md#version-and-correction-policy)
 
 Use **python wxbench.py data --audit ../inventory.json** for file identities and source locations. The public schedule fixes the evaluation sample. Use **python wxbench.py export** with a new **--out** directory to obtain the screened model inputs, paired test keys and per-fold manifests. Public test outcomes support reproducibility. Keep them out of model selection and disclose external training data.
 

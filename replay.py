@@ -17,13 +17,40 @@ import shutil
 SUPPORT = ROOT / "experiments/support"
 
 
+
+# Map the public tree back to the byte-exact historical study inputs.
+# The original SHA256SUMS and the signed-off study manifest stay unchanged.
+legacy = json.loads((SUPPORT / "checkout.json").read_bytes())
+
+
+def study_manifest():
+    return study_bytes("experiments/support/SHA256SUMS").decode().splitlines()
+
+
+def source_path(key):
+    path = (ROOT / legacy["paths"].get(key, key)).resolve(strict=True)
+    if not path.is_relative_to(ROOT):
+        raise ValueError(key)
+    return path
+
+
+def study_bytes(key):
+    data = source_path(key).read_bytes()
+    if key in legacy["patches"]:
+        patch = legacy["patches"][key]
+        if hashlib.sha256(data).hexdigest() != patch["source"]:
+            raise ValueError(f"Checkout differs from the historical adapter: {key}")
+        for start, stop, text in patch["edits"]:
+            data = data[:start] + text.encode() + data[stop:]
+    return data
+
 def prepare(destination):
     """Restore the exact study checkout, including its signed-off file list."""
     meta = json.loads((SUPPORT / "studies.json").read_bytes())
     dest = Path(destination).resolve()
     dest.mkdir(parents=True, exist_ok=False)
     rows = {}
-    for line in (SUPPORT / "SHA256SUMS").read_text(encoding="utf8").splitlines():
+    for line in study_manifest():
         digest, key = line.split("  ", 1)
         if key in meta["skip"]:
             continue
@@ -35,14 +62,14 @@ def prepare(destination):
         if not target.is_relative_to(dest) or target.exists():
             raise ValueError(name)
         target.parent.mkdir(parents=True, exist_ok=True)
-        if name in meta["edits"]:
-            data = (ROOT / key).read_bytes()
-            for start, end, text in meta["edits"][name]:
+        if name in meta["edits"] or key in legacy["patches"]:
+            data = study_bytes(key)
+            for start, end, text in meta["edits"].get(name, []):
                 data = data[:start] + text.encode() + data[end:]
             target.write_bytes(data)
             digest = hashlib.sha256(data).hexdigest()
         else:
-            shutil.copyfile(ROOT / key, target)
+            shutil.copyfile(source_path(key), target)
         rows[name] = digest
     listing = "".join(f"{rows[k]}  {k}\n" for k in sorted(rows)).encode()
     if hashlib.sha256(listing).hexdigest() != meta["manifest"]:
@@ -54,14 +81,15 @@ def prepare(destination):
 
 
 
-def export(destination):
+def export(destination, root):
+    support = root / "experiments/support"
     dest = Path(destination).resolve()
     dest.mkdir(parents=True, exist_ok=False)
     manifest = {}
-    for row in (SUPPORT / "SHA256SUMS").read_text(encoding="utf8").splitlines():
+    for row in (support / "SHA256SUMS").read_text(encoding="utf8").splitlines():
         digest, key = row.split("  ", 1)
-        source = (ROOT / key).resolve()
-        if not source.is_relative_to(ROOT) or not source.is_file():
+        source = (root / key).resolve()
+        if not source.is_relative_to(root) or not source.is_file():
             raise ValueError(key)
         target = key.removeprefix("experiments/support/")
         if target.startswith("kits/studies/"):
@@ -80,13 +108,13 @@ def export(destination):
         manifest[target] = digest
 
     # Keep published protocol hashes valid, including those of linked Markdown.
-    edits = json.loads((SUPPORT / "layout.json").read_bytes())
+    edits = json.loads((support / "layout.json").read_bytes())
     for name, change in edits.items():
         if name not in manifest:
             raise ValueError(name)
         path = dest / name
         data = path.read_bytes()
-        for start, stop, text in change["edits"]:
+        for start, stop, text in legacy["portable"].get(name, change["edits"]):
             data = data[:start] + text.encode() + data[stop:]
         if hashlib.sha256(data).hexdigest() != change["sha256"]:
             raise ValueError(name)
@@ -133,7 +161,7 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp) / "studies"
             prepare(folder)
-            execute(folder, "replay.py", "export", Path(args.destination).resolve())
+            export(args.destination, folder)
         print("Exported", args.destination)
     elif args.task == "demo":
         with tempfile.TemporaryDirectory() as tmp:

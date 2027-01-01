@@ -4,7 +4,7 @@
 
 **Frozen evaluation.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
 
-For a first model, [download Quickstart](ML.md). Start at [the walkthrough](../START-HERE.md) to reproduce a result, run a model or verify the local files. All commands use the repository root unless a guide specifies another folder.
+For a first model, [download Quickstart](ML.md). Start at [the walkthrough](START-HERE.md) to reproduce a result, run a model or verify the local files. All commands use the repository root unless a guide specifies another folder.
 
 | I want to… | Read |
 |---|---|
@@ -31,7 +31,7 @@ See [advanced commands and the old-to-new path map](../analysis/tools/README.md)
 | Reproduce | `paper/`, `analysis/` | Published tables, figures, study code and saved results |
 | Explore | `experiments/` | Supporting studies grouped by research question |
 
-The [model and CSV guide](guides/model.md) and [provider guide](guides/providers.md) cover advanced workflows. The original D1 through D6 notebooks are in [the notebook folder](../experiments/support/examples/notebooks/).
+The [model and CSV guide](MODEL.md) and [provider guide](PROVIDER-GUIDE.md) cover advanced workflows. The original D1 through D6 notebooks are in [the notebook folder](../experiments/support/examples/notebooks/).
 
 The research scripts `analysis/tools/adapter.py` and `analysis/tools/benchmark.py` support existing adapters. Use `replay.py` to verify the checkout. For everyday use, start with `wxbench.py`.
 

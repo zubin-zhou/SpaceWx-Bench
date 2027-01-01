@@ -2,7 +2,7 @@
 
 [Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench) · [Zenodo v1.4.1](https://zenodo.org/records/25744709) · [DOI 10.5281/zenodo.25744709](https://doi.org/10.5281/zenodo.25744709)
 
-[Read the paper (PDF)](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Run a model](../START-HERE.md#3-bring-a-predictor) · [Verify the edition](../docs/RELEASE.md)
+[Read the paper (PDF)](SpaceWx-Bench-KDD-2027-preview.pdf) · [Download the starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Run a model](../docs/START-HERE.md#3-bring-a-predictor) · [Verify the edition](../docs/RELEASE.md)
 
 The paper has eight main pages, two reference pages and eleven appendix pages. The [Frozen and Images kits](../docs/FROZEN.md) and [Physics supplement](../docs/PHYSICS.md) can be run independently.
 
@@ -74,7 +74,7 @@ Use **--all-pairs** with the paper command to also reconstruct the 110 OMNI serv
 | Appendix C and Table 18 | [Flux training dates, adapted forecasts, recurrent controls and the earlier warning comparison](../analysis/paper/README.md) |
 | Table 26 and four supplementary analyses | [Checks](../docs/REPLAY-MAP.md#supplementary-results) |
 | Section 4.3 and Appendix F.4, offline only | [AIA channel refit](../docs/AIA.md) on 939 common dates |
-| Appendix G | [Step-by-step guide](../START-HERE.md) · [Version and checksum checks](../docs/RELEASE.md) |
+| Appendix G | [Step-by-step guide](../docs/START-HERE.md) · [Version and checksum checks](../docs/RELEASE.md) |
 | Figure 6, Table 24 and additional C2 tests | [Images kit](../kits/SpaceWx-Bench-Images.zip) for SUVI and historical LASCO C2. Read the included README before running. |
 
 ## Understand the bounds
