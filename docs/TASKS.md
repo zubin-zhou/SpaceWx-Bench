@@ -1,10 +1,12 @@
 # Task registry
 
+> **Legacy IDs.** For the new paper task order, use the [physical API and CLI](PHYSICAL.md). Examples below keep their original numbering.
+
 **Frozen evaluation.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.
 
 [Use one model for D7 and R1](REPLAY.md) · [Check the history study](../analysis/history/README.md) · [Access the data](ACCESS.md)
 
-R1, R2 and R3 follow the paper in commands, adapters and new results. T1, T3 and T2 identify the corresponding stored protocols.
+R1, R2 and R3 identify the original replays. T1, T3 and T2 identify the corresponding stored protocols.
 
 The identifiers below separate shared-outage evaluations, forecast development and external checks. They do not designate independent datasets. Join records only within the same schedule and calendar hash.
 

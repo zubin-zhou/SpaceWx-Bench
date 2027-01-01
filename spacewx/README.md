@@ -1,5 +1,7 @@
 # The Python package
 
+Use [physical](../docs/PHYSICAL.md) for Sun-to-Earth IDs. The commands below use legacy IDs.
+
 From the parent folder run `python -m spacewx list`. See the [CLI guide](../docs/START.md) for runnable examples. A full checkout and the extracted starter both include the following modules.
 
 | Layer | Read first | Responsibility |

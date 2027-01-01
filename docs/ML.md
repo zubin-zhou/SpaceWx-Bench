@@ -1,5 +1,7 @@
 # Choose a download
 
+> **Legacy IDs.** For the new paper task order, use the [physical API and CLI](PHYSICAL.md). Examples below keep their original numbering.
+
 Start with one ZIP. Extract to a short writable path and open a terminal in the extracted folder. Use a separate Python environment per kit. For rows marked * install `python -m pip install -r requirements.txt` first. Sizes use decimal MB. No GPU needed for these commands.
 
 | Goal | Download (MB) | Python and data | Run | Check |

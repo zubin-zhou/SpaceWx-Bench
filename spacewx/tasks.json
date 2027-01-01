@@ -1,0 +1,44 @@
+[
+  {
+    "key": "flare",
+    "legacy": "D5",
+    "physical": "D1",
+    "replay": "R3"
+  },
+  {
+    "key": "radio_flux",
+    "legacy": "D6",
+    "physical": "D2",
+    "replay": "R2"
+  },
+  {
+    "key": "wind_field",
+    "legacy": "D1",
+    "physical": "D3",
+    "replay": null
+  },
+  {
+    "key": "wind_speed",
+    "legacy": "D3",
+    "physical": "D4",
+    "replay": null
+  },
+  {
+    "key": "dst",
+    "legacy": "D2",
+    "physical": "D5",
+    "replay": null
+  },
+  {
+    "key": "kp_update",
+    "legacy": "D4",
+    "physical": "D6",
+    "replay": null
+  },
+  {
+    "key": "storm_risk",
+    "legacy": "D7",
+    "physical": "D7",
+    "replay": "R1"
+  }
+]

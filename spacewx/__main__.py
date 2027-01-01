@@ -20,6 +20,9 @@ from .core import (
 def main():
     if sys.version_info < (3, 11):
         sys.exit("Use Python 3.11 or newer for the SpaceWx-Bench CLI.")
+    if sys.argv[1:2] == ["physical"]:
+        from .physical import main as physical_main
+        return physical_main(sys.argv[2:])
     if sys.argv[1:2] == ["reproduce"]:
         from .reproduce import main as reproduce_main
         return reproduce_main(sys.argv[2:])
@@ -43,7 +46,7 @@ def main():
         return paired_main()
     p = argparse.ArgumentParser(
         description="SpaceWx-Bench 路 seven forecast tasks (D1-D7, KP is an alias for D7)",
-        epilog="For paper studies use reproduce --list. Start with evaluate D7 --out run. See evaluate --help for custom models. For R1/R3 use warning or joint --help. Also try splits, develop, export-splits, paper, compare, options or replay with --help.",
+        epilog="Paper IDs: python -m spacewx physical --help. All other commands use legacy IDs. For paper studies use reproduce --list. Start with evaluate D7 --out run. See evaluate --help for custom models. For R1/R3 use warning or joint --help. Also try splits, develop, export-splits, paper, compare, options or replay with --help.",
     )
     p.add_argument(
         "command", choices=["list", "stress", "prepare", "demo", "export", "score", "orbit"]

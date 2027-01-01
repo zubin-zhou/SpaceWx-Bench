@@ -1,5 +1,7 @@
 # Paper results at a glance
 
+> **Legacy IDs.** For the new paper task order, use the [physical API and CLI](PHYSICAL.md). Examples below keep their original numbering.
+
 **[Four offline comparisons](AUDIT.md)** · [Download the CPU kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Audit.zip). Recompute pair robustness (Table 8), solar flux errors (Figure 3), storm alerts (Table 4) and 35 matched costs (Table 7B) with one command. Use experiment names for earlier previews.
 
 **Storm depth and shared warnings.** [Run the warning study](WARNINGS.md) for the rolling versus pre-onset comparison, the event definition and the choice of a shared bulletin. For Figure 4 and Tables 9–10 of the warning study run `python run.py --full --out replay` in the warning kit. For Tables 6–7 use the Frozen results in `r1_no_dst/`. The Frozen output root uses provisional Dst.

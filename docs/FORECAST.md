@@ -1,5 +1,7 @@
 # Forecast scoring from a checkout
 
+> **Legacy IDs.** For the new paper task order, use the [physical API and CLI](PHYSICAL.md). Examples below keep their original numbering.
+
 Use Python 3.11 and NumPy 2.2.6 from the repository root. Use `python -m spacewx evaluate --help` to list inputs. Only run trusted adapters. Python executes the file locally.
 
 ## Start from a model

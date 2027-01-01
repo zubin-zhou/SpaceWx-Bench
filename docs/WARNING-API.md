@@ -1,5 +1,7 @@
 # Evaluate a warning service
 
+> **Legacy IDs.** For the new paper task order, use the [physical API and CLI](PHYSICAL.md). Examples below keep their original numbering.
+
 Use the GitHub checkout with Python 3.11 and NumPy 2.2.6 on CPU. From the repository root, choose a fresh output folder. No download or model training infrastructure is required for the example.
 
 ```sh

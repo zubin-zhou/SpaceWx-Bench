@@ -1,5 +1,7 @@
 # Train, validate and test on the registered calendars
 
+> **Legacy IDs.** For the new paper task order, use the [physical API and CLI](PHYSICAL.md). Examples below keep their original numbering.
+
 Use a current checkout from the repository root with Python 3.11 and NumPy 2.2.6. The standalone Quickstart ZIP has its own earlier array interface. This API does not download data. Read the [source terms](../SOURCES.md) before preparing a calendar. Keep all caches, exports and generated features outside the checkout.
 
 ## One fold

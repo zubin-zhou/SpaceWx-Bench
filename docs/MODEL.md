@@ -1,5 +1,7 @@
 # Forecast models and CSV scoring
 
+> **Legacy IDs.** For the new paper task order, use the [physical API and CLI](PHYSICAL.md). Examples below keep their original numbering.
+
 Run commands from the repository root. Use a fresh output directory for each run.
 
 Choose the interface that matches your question. Start with the [data card](DATA_CARD.md) for task coverage and input restrictions.

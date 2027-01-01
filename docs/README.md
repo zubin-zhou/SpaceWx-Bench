@@ -1,5 +1,7 @@
 # SpaceWx-Bench guides
 
+> **Legacy IDs.** For the new paper task order, use the [physical API and CLI](PHYSICAL.md). Examples below keep their original numbering.
+
 [Load data](../README.md#load-the-dataset) · [Evaluate a model](../README.md#evaluate-your-model) · [Reproduce results](../README.md#reproduce-the-paper) · [Extended workflows](../docs/WORKFLOWS.md)
 
 **Frozen evaluation.** [Reproduction guide](FROZEN.md) · D7 and R1 use one pre-test risk fit per lead in both windows. The annual-update comparator is a sensitivity analysis.

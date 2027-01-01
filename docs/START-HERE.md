@@ -1,5 +1,7 @@
 # Run SpaceWx-Bench
 
+> **Legacy IDs.** For the new paper task order, use the [physical API and CLI](PHYSICAL.md). Examples below keep their original numbering.
+
 [Load data](../README.md#load-the-dataset) · [Evaluate a model](../README.md#evaluate-your-model) · [Reproduce results](../README.md#reproduce-the-paper) · [Extended workflows](WORKFLOWS.md)
 
 [Forecast and storm replay](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Frozen.zip) · [SUVI and LASCO C2](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Images.zip) · [Reproduction guide](FROZEN.md)

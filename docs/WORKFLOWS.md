@@ -1,5 +1,7 @@
 # Extended workflows and standalone kits
 
+> **Legacy IDs.** For the new paper task order, use the [physical API and CLI](PHYSICAL.md). Examples below keep their original numbering.
+
 [Back to the main guide](../README.md)
 
 ## Standalone kits

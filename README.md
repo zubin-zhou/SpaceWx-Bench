@@ -4,9 +4,9 @@
 
 <p align="center">7 forecast tasks &nbsp;·&nbsp; 3 service replays &nbsp;·&nbsp; 120 model entries &nbsp;·&nbsp; 104 storms</p>
 
-[Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench) · [Zenodo v1.4.1](https://zenodo.org/records/25744709)
+[Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench-Physical) · [Zenodo 2.0.0](https://doi.org/10.5281/zenodo.25865498) · [Historical release 1.4.1](#standalone-release)
 
-[Paper preview](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](examples/ml/README.md) · [Documentation](docs/README.md)
+[Earlier paper preview](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Legacy quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](docs/PHYSICAL.md) · [Documentation](docs/README.md)
 
 ## Do more accurate forecasts give people more time to prepare?
 
@@ -16,7 +16,7 @@ SpaceWx-Bench combines solar images, spacecraft and ground measurements, and ope
 
 ![Seven tasks span the Sun, solar wind and Earth. Storm and flare services share a NOAA outlook. The radio replay uses separate reports.](paper/illustrations/overview-bench.png)
 
-*D marks a forecast task and R a replay. The solar image (NOAA GOES-18 SUVI, 1 Feb 2025) and magnetic field trace (NASA Wind, 24 hourly samples before 2 Jan 2025) illustrate separate inputs. Flow and magnetic field lines are schematic. Earth map from [Natural Earth](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/).*
+*The suffix -R links a replay to its forecast task. The solar image (NOAA GOES-18 SUVI, 1 Feb 2025) and magnetic field trace (NASA Wind, 24 hourly samples before 2 Jan 2025) illustrate separate inputs. Flow and magnetic field lines are schematic. Earth map from [Natural Earth](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/).*
 
 ## What changes when we evaluate warnings?
 
@@ -28,75 +28,86 @@ SpaceWx-Bench combines solar images, spacecraft and ground measurements, and ope
 
 **Choosing a model.** Set the minimum notice you need and a common false-alarm budget on validation data. Check which events each model catches, how many false alarms it actually raises, and whether the choice holds up in later years. For services that share reports, replay the same outages together.
 
-[Reproduce the comparisons](docs/WARNINGS.md) · [Run your own joint replay](docs/JOINT.md)
+[Reproduce the comparisons](docs/WARNINGS.md) · [Run your own joint replay](docs/PHYSICAL.md#replays)
 
 ## What the benchmark measures
+
+This page uses **Sun-to-Earth IDs**. The [ID guide](docs/PHYSICAL.md) maps them to the original release and archived studies.
 
 Seven forecasting tasks cover **67,028 scheduled requests**. Primary scores use **23,489 verified requests**. Three replays turn forecasts into decisions under fixed deadlines and missing reports.
 
 | Task | Forecast target | Inputs | Primary score | Verified calls |
 |---|---|---|---|---:|
-| D1 | Solar wind magnetic field strength | Wind field and plasma observations | 72 h · RMSE | 671 |
-| D2 | Geomagnetic Dst index | OMNI2 and Kyoto Dst | 24 h · RMSE | 8,760 |
-| D3 | Radial solar wind speed across missions | Parker Solar Probe, Solar Orbiter and JPL trajectories | 24 h · orbit-weighted RMSE | 768 |
-| D4 | Kp ≥ 5 in a three-hour interval | NOAA outlooks and Kp records | Third update · Brier | 4,840 |
-| D5 | X1 or stronger flare on a UTC day | NOAA outlooks and flare catalogs | Third update · Brier | 598 |
-| D6 | Daily F10.7 radio flux | NOAA radio flux reports | 21, 45 and 69 h · MAE | 3,012 |
+| D1 | X1 or stronger flare on a UTC day | NOAA outlooks and flare catalogs | Third update · Brier | 598 |
+| D2 | Daily F10.7 radio flux | NOAA radio flux reports | 21, 45 and 69 h · MAE | 3,012 |
+| D3 | Solar wind magnetic field strength | Wind field and plasma observations | 72 h · RMSE | 671 |
+| D4 | Radial solar wind speed across missions | Parker Solar Probe, Solar Orbiter and JPL trajectories | 24 h · orbit-weighted RMSE | 768 |
+| D5 | Geomagnetic Dst index | OMNI2 and Kyoto Dst | 24 h · RMSE | 8,760 |
+| D6 | Kp ≥ 5 in a three-hour interval | NOAA outlooks and Kp records | Third update · Brier | 4,840 |
 | D7 | Probability of Kp ≥ 5 | Kp outlooks and measurement history | 24 h · Brier | 4,840 |
 
 | Replay | Forecast | Question |
 |---|---|---|
-| R1 | D7 | Which storms receive a first warning, how early, and at what false alarm cost? |
-| R2 | D6 | How does a missing report affect errors across forecasts that reuse it? |
-| R3 | D5 | Which flare days receive a warning across successive updates? |
+| D1-R | D1 | Which flare days receive a warning across successive updates? |
+| D2-R | D2 | How does a missing report affect errors across forecasts that reuse it? |
+| D7-R | D7 | Which storms receive a first warning, how early, and at what false alarm cost? |
 
 The [solar and wind comparisons](docs/PHYSICS.md) test what location adds beyond scalar history. On 981 radio forecast issues, an HMI magnetic position correction lowers mean absolute error by **5.8%** with missing inputs included. A separate 2023 interval spans zero. SUVI supports scoring and refitting. LASCO C2 supplies a separate historical storm diagnostic.
 
 
 ## Quick start
 
-**Data only?** Skip the clone and use either loader below. For just the four offline comparisons, download [Audit (0.6 MB)](docs/AUDIT.md).
+**Data only?** Start with the [physical-ID loaders](#load-the-dataset). For just the four offline comparisons, download [Audit (0.6 MB)](docs/AUDIT.md).
 
-**CLI users** need Python 3.11 and a checkout (about 1 GB to download, including the original kits). Run these commands in a fresh environment. The data wheel is optional for the CLI.
+**Paper IDs.** Run the examples from this checkout with Python 3.11. The data wheel is optional for CLI evaluation. For older experiments, see the [lightweight legacy checkout](docs/PHYSICAL.md#lightweight-legacy-checkout).
 
-```sh
-git clone --depth 1 https://github.com/zubin-zhou/SpaceWx-Bench.git
-cd SpaceWx-Bench
+~~~sh
 python -m pip install numpy==2.2.6
-```
-
-<details>
-<summary>Limited bandwidth? Download just the files for the CLI examples below (about 80 MiB).</summary>
-
-Use this instead of the full clone above with a recent Git in PowerShell or Bash. Keep the quoted patterns on one line.
-
-```sh
-git clone --depth 1 --filter=blob:none --no-checkout https://github.com/zubin-zhou/SpaceWx-Bench.git SpaceWx-lite
-cd SpaceWx-lite
-git sparse-checkout set --no-cone '/analysis/' '/spacewx/' '/examples/' '/docs/' '/*.py' '/README.md' '/LICENSE*' '/SOURCES.md' '/experiments/' '!/experiments/support/' '/experiments/support/benchmark/' '!/experiments/generalization/' '!/experiments/updates/' '/tools/' '/kits/SpaceWx-Bench-Decisions.zip' '/kits/SpaceWx-Audit.zip' '/kits/SpaceWx-Warnings.zip' '/kits/SpaceWx-Bench-Frozen.zip' '/paper/illustrations/overview-bench.png' '/paper/illustrations/findings-bench.png'
-git checkout
-python -m pip install numpy==2.2.6
-```
-
-This covers the D7 example, both warning services, joint replay and the three standard reproduction studies. To fetch the remaining files for other studies, run `git sparse-checkout disable`.
-
-</details>
+~~~
 
 ### Load the dataset
 
-**Already cloned the repository?** From its root, [open a forecast split](docs/UNIFIED.md) without installing the data wheel or Hugging Face Datasets.
+Use the **2.0.0 release** for paper IDs. Download the [wheel](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench-Physical/resolve/main/spacewx_bench_physical-2.0.0-py3-none-any.whl) and install it from the download directory. The two data platforms carry identical wheels.
+
+~~~sh
+python -m pip install ./spacewx_bench_physical-2.0.0-py3-none-any.whl
+~~~
+
+~~~python
+import spacewx_physical as wx
+flux = wx.load_dataset("D2")
+schedule = wx.load_replay("D2-R")
+print(flux.task, schedule["entry"]["forecast"])  # D2 D2
+~~~
+
+Alternatively, install datasets and load the hosted dataset with the same IDs.
+
+~~~python
+from datasets import load_dataset
+flux = load_dataset("Zubin-Zhou/SpaceWx-Bench-Physical", "D2")
+schedule = load_dataset("Zubin-Zhou/SpaceWx-Bench-Physical", "D2-R")
+~~~
+
+See [folds and local D5 preparation](docs/PHYSICAL.md#data). From this checkout, [open a forecast split](docs/PHYSICAL.md) with NumPy alone.
 
 ```python
-import spacewx
-d = spacewx.open_task("D7")
+from spacewx import physical as wx
+d = wx.open_task("D7")
 print(len(d.train), len(d.val), len(d.test))  # 5816 5312 9664
 ```
+
+<a id="standalone-release"></a>
+<details>
+<summary>Standalone release · Hugging Face and Zenodo v1.4.1 (legacy IDs)</summary>
+
+
+**Original IDs only in this subsection.** Both standalone examples load flares (release D5, paper D1). For a single ID system across all loaders, use the [checkout bridge](docs/PHYSICAL.md#data).
 
 **Hugging Face Datasets.** Install `datasets` in your data environment, then select a configuration from the [dataset card](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench).
 
 ```python
 from datasets import load_dataset
-data = load_dataset("Zubin-Zhou/SpaceWx-Bench", "D5")
+data = load_dataset("Zubin-Zhou/SpaceWx-Bench", "D5", revision="724eaa15b7a869fe0ea97fde2396e570e3cd1ac8")
 ```
 
 **Python loader.** The 1.4.1 wheel loads six forecast tasks and all three replay query sets offline. It includes SUVI images for D5 and D6 and 92 SWPC files for R1. D2 and optional R1 input reconstruction fetch OMNI2 from NASA SPDF on first use and verify the files before caching. Kyoto Dst observations are not redistributed. Keep the cache private. Auxiliary studies use separate provider downloads.
@@ -117,32 +128,36 @@ print(r["entry"])
 
 For an annual fold use `load_dataset("D2", fold=2025)`. To prepare observations for the R1 refit use `load_replay("R1", inputs=True)["observations"]`. The pinned GitHub kits below retain their original download steps.
 
+</details>
+
 ### Evaluate your model
+
+Use **physical** for paper IDs. Commands without it keep their original meanings.
 
 Run from the repository root. Use a fresh output path each time.
 
 ```sh
-python -m spacewx list
-python -m spacewx evaluate D7 --model examples/example.py --out run
-python -m spacewx evaluate D7 --submission run/predictions --out check
+python -m spacewx physical list
+python -m spacewx physical evaluate D7 --model examples/physical.py --out run
+python -m spacewx physical evaluate D7 --submission run/predictions --out check
 ```
 
-For D7, read `run/scores/scores.csv` for held-out scores and `run/selection.json` for validation results. Replace the [example](examples/example.py) with your own Python file or [submit predictions](docs/FORECAST.md). D4–D7 work offline. D1–D3 require local calendars. The GitHub CLI uses `spacewx`. The 1.4.1 data loader uses `spacewx_bench`.
+For D7, read `run/physical.csv` for held-out scores and `run/selection.json` for validation results. Replace the [example](examples/physical.py) with your own Python file or [submit predictions](docs/PHYSICAL.md#models). D1, D2, D6 and D7 work offline. D3–D5 use local calendars. The GitHub CLI uses `spacewx`. The current data loader uses `spacewx_physical`. Archived scores, filenames and progress messages use legacy IDs. Check `physical.json` for the mapping.
 
-**[Evaluate storm and flare warnings](docs/WARNING-API.md)** and **[replay a shared outage](docs/JOINT.md)** with the same predictions.
+**[Evaluate storm and flare warnings](docs/PHYSICAL.md#replays)** and **[replay a shared outage](docs/PHYSICAL.md#replays)** with the same predictions.
 
 ```sh
-python -m spacewx warning both --model examples/example.py --out demo_warnings
-python -m spacewx joint --storm demo_warnings --flare demo_warnings --out shared
+python -m spacewx physical replay both --model examples/physical.py --out demo_warnings
+python -m spacewx physical joint --storm demo_warnings --flare demo_warnings --out shared
 ```
 
 For your own model, copy the example to a trusted file and pass its path to `--model`. Forecast scoring calls `candidates(task)`. Warning evaluation calls `fit(service, train, validation)` for each service. A D7 prediction file alone cannot score the replacement bulletins needed during outages.
 
-Open `demo_warnings/warnings.csv` for hits, gains, losses and false alarms. Compare the intact archive, outage and single-edition repairs in `shared/joint.csv`. Check `shared/scenario.json` for the models used. Omitting both `--storm` and `--flare` selects the reference services (linear and latest).
+Open `demo_warnings/physical.csv` for hits, gains, losses and false alarms. Compare the intact archive, outage and single-edition repairs in `shared/joint.csv`. Check `shared/scenario.json` for the models used. Run `python -m spacewx physical replay D2-R --out radio` for radio flux errors.
 
 ### Reproduce the paper
 
-From the checkout root, run the three standard CPU checks offline. Choose a new output folder.
+The frozen studies keep their original IDs and filenames. From the checkout root, run the three standard CPU checks offline. Choose a new output folder.
 
 ```sh
 python -m spacewx reproduce --list
@@ -171,6 +186,8 @@ Retrospective scores measure forecast skill on archived data. Replays add operat
 
 ## More workflows
 
+The following archived guides, kits and earlier paper use [legacy IDs](docs/PHYSICAL.md).
+
 [Standalone kits](docs/WORKFLOWS.md#standalone-kits) · [Task IDs](docs/TASKS.md) · [All guides](docs/README.md)
 
 - <a id="load-train-validation-and-test-data"></a>[Load train, validation and test data](docs/WORKFLOWS.md#load-train-validation-and-test-data)
@@ -198,7 +215,7 @@ Use **Cite this repository** on GitHub to copy a BibTeX or APA citation from [CI
 
 ## Data and licensing
 
-**Data rights.** The [MIT License](LICENSE) covers project code only. Keep provider notices with all copies, including nested archives. GFZ Kp is CC BY 4.0. The GitHub Quickstart full build retrieves 92 SWPC and 17 OMNI2 files at source. [R1 refits](docs/OFFLINE.md) rebuild the hourly arrays locally. Keep these inputs private. Kyoto Dst excludes commercial use.
+**Data rights.** The [MIT License](LICENSE) covers project code only. Keep provider notices with all copies, including nested archives. GFZ Kp is CC BY 4.0. The GitHub Quickstart full build retrieves 92 SWPC and 17 OMNI2 files at source. [Storm refits](docs/OFFLINE.md) rebuild the hourly arrays locally. Keep these inputs private. Kyoto Dst excludes commercial use.
 
 * **Belgian forecasts.** Locally restored Records tables B01 and B13 contain parsed values from [SIDC, RWC Belgium, Royal Observatory of Belgium](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/). Under the [ROB policy](https://www.astro.oma.be/common/internet/en/data-policy-en.pdf), use these data only for private, educational or scientific purposes. Include the project name and source URL on every copy and publication. Commercial use requires prior express written consent from the Director General of ROB.
 * **Solar Orbiter.** Inputs and Offline include six unchanged [NASA SPDF COHO hourly files](https://omniweb.gsfc.nasa.gov/coho/form/solo.html) (2020–2025). Credit the ESA/NASA Solar Orbiter mission, SWA/PAS and MAG teams, NASA SPDF and HelioWeb. [SPDF policy](https://spdf.gsfc.nasa.gov/data_use_policy.html) has exceptions. See the [instrument credits and DOIs](SOURCES.md#spdf-data-citations) and [ESA terms](https://www.cosmos.esa.int/web/esdc/terms-and-conditions). Preserve attribution and use these files for noncommercial research.

@@ -1,5 +1,7 @@
 # Which bulletin should two services recover?
 
+> **Legacy IDs.** For the new paper task order, use the [physical API and CLI](PHYSICAL.md). Examples below keep their original numbering.
+
 Run from the GitHub checkout with Python 3.11 and NumPy 2.2.6. The default CPU example removes three consecutive editions starting 6 November 2025 at 00:30 UTC. Use a new directory each time.
 
 ```sh

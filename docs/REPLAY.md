@@ -1,5 +1,7 @@
 # Use one predictor for D7 and R1
 
+> **Legacy IDs.** For the new paper task order, use the [physical API and CLI](PHYSICAL.md). Examples below keep their original numbering.
+
 [Start](../README.md) · [Ordinary forecasts](EVALUATION.md) · [Other tasks](START-HERE.md) · [Study with observation histories](../analysis/history/README.md)
 
 D7 asks how close your probabilities are to the outcomes. R1 asks how many storms your service catches when it can fall back to an older bulletin. The linked runner applies one fitted predictor to the ordinary forecasts and to every eligible replacement. The evaluator controls the file losses, terminal fallback and alert calibration.

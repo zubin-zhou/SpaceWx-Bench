@@ -1,5 +1,7 @@
 # Does your model improve forecasts and warnings?
 
+> **Legacy IDs.** For the new paper task order, use the [physical API and CLI](PHYSICAL.md). Examples below keep their original numbering.
+
 **Replay IDs.** R1 pairs D7 storm alerts, R2 replays D6 radio flux and R3 replays D5 flare days. The stable protocol codes are T1, T3 and T2, respectively. Use the [migration table](TASKS.md#commands-and-compatibility) for older results.
 
 [Score one predictor on D7 and R1](REPLAY.md) · [Verify scalar inputs](ACCESS.md)
