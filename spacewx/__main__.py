@@ -20,6 +20,9 @@ from .core import (
 def main():
     if sys.version_info < (3, 11):
         sys.exit("Use Python 3.11 or newer for the SpaceWx-Bench CLI.")
+    if sys.argv[1:2] == ["joint"]:
+        from .joint import main as joint_main
+        return joint_main(sys.argv[2:])
     if sys.argv[1:2] == ["warning"]:
         from .warning import main as warning_main
         return warning_main(sys.argv[2:])
@@ -36,14 +39,14 @@ def main():
 
         return paired_main()
     p = argparse.ArgumentParser(
-        description="SpaceWx-Bench · seven forecast tasks (D1-D7, KP is an alias for D7)",
-        epilog="Start with evaluate D7 --out run. See evaluate --help for custom models. For R1/R3 use warning --help. Also try splits, develop, export-splits, paper, compare, options or replay with --help.",
+        description="SpaceWx-Bench 路 seven forecast tasks (D1-D7, KP is an alias for D7)",
+        epilog="Start with evaluate D7 --out run. See evaluate --help for custom models. For R1/R3 use warning or joint --help. Also try splits, develop, export-splits, paper, compare, options or replay with --help.",
     )
     p.add_argument(
         "command", choices=["list", "stress", "prepare", "demo", "export", "score", "orbit"]
     )
     p.add_argument("task", nargs="?", type=task_key, choices=TASKS, metavar="D1-D7")
-    p.add_argument("--calendar", type=Path, help="Existing local calendar for D1–D3")
+    p.add_argument("--calendar", type=Path, help="Existing local calendar for D1鈥揇3")
     p.add_argument(
         "--source", type=Path, help="Pinned Wind, OMNI2 or spacecraft folder for prepare"
     )
