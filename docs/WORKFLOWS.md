@@ -43,7 +43,7 @@ D1–D3 require local calendars. D4–D7 load offline. The loader preserves miss
 
 ## Run your first forecast
 
-[Preview the Quickstart notebook](../quickstart/Quickstart.ipynb)
+[Preview the Quickstart notebook](../examples/quickstart/Quickstart.ipynb)
 
 1. Extract the ZIP. Open a terminal in the folder containing `Quickstart.ipynb`.
 2. Use Python 3.11 or 3.12 with pip. No GPU, repository clone or data provider account is needed.
@@ -126,7 +126,7 @@ One storm can trigger several correct forecasts. In the benchmark preview **with
 
 ## Work from a checkout
 
-Use this route to inspect the code or run several workflows. For the tutorial alone, use the [Quickstart notebook](../quickstart/Quickstart.ipynb).
+Use this route to inspect the code or run several workflows. For the tutorial alone, use the [Quickstart notebook](../examples/quickstart/Quickstart.ipynb).
 
 ```sh
 git clone --depth 1 https://github.com/zubin-zhou/SpaceWx-Bench.git

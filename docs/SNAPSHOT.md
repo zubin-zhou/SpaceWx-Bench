@@ -11,7 +11,7 @@ python -m pip install -r ml/requirements-scalar.txt
 python snapshot.py --cache ../observations --all --prepare ../training
 ~~~
 
-Find train, validation and test arrays in ../training/arrays/D1 through D7. Test labels are withheld. Use a new output directory for each build. To run offline with the complete cache and bundled starter, omit --all. Never upload the cache or generated training folder. For a smaller example, see the [D7 tutorial](../ml/README.md).
+Find train, validation and test arrays in ../training/arrays/D1 through D7. Test labels are withheld. Use a new output directory for each build. To run offline with the complete cache and bundled starter, omit --all. Never upload the cache or generated training folder. For a smaller example, see the [D7 tutorial](../examples/ml/README.md).
 
 ## Prepare the inputs
 
@@ -59,7 +59,7 @@ The [routing manifest](snapshot.csv) covers 357 external roles and 342 distinct 
 | OMNI2 including provisional Dst | Provider only. Credit WDC Kyoto and the contributing observatories. Follow [Kyoto conditions](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html). No commercial use of indices. |
 | Solar Orbiter PAS | Provider only. Coverage by NASA's default was not established for ESA and team inputs. |
 | SWPC magnetic field and plasma via ISWA | Provider only. [NWS reuse](https://www.weather.gov/disclaimer) has exceptions. We have not established independent clearance for these aggregated ISWA responses. |
-| GFZ Kp and NOAA forecast fields from SWPC, NCEI and IEM | Existing D7 numerical fields retain [their attribution](../ml/RIGHTS.md), including [GFZ CC BY 4.0](https://kp.gfz.de/en/about-kp). No new archive of reports or labels. |
+| GFZ Kp and NOAA forecast fields from SWPC, NCEI and IEM | Existing D7 numerical fields retain [their attribution](../examples/ml/RIGHTS.md), including [GFZ CC BY 4.0](https://kp.gfz.de/en/about-kp). No new archive of reports or labels. |
 | D5 event records and D6 Canadian flux | No new distribution. Keep [product-specific terms](../SOURCES.md). |
 
 See [ACCESS.md](ACCESS.md) for the original, provider-only path. The manifest contains URLs and digests, not the restricted observations. The presence of a file on a public server does not decide redistribution rights.

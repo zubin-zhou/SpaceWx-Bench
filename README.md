@@ -6,7 +6,7 @@
 
 [Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench) · [Zenodo v1.4.1](https://zenodo.org/records/25744709)
 
-[Paper preview](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](ml/README.md) · [Documentation](docs/README.md)
+[Paper preview](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Quickstart ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Quickstart.zip) · [Train a model](examples/ml/README.md) · [Documentation](docs/README.md)
 
 ## Do more accurate forecasts give people more time to prepare?
 
@@ -182,7 +182,7 @@ Retrospective scores measure forecast skill on archived data. Replays add operat
 
 | Start here | What you will find |
 |---|---|
-| [Walkthrough](docs/START-HERE.md) · [Quickstart](quickstart/) | First run, scoring and examples |
+| [Walkthrough](docs/START-HERE.md) · [Quickstart](examples/quickstart) | First run, scoring and examples |
 | [Adapters](examples/) · [Python API](spacewx/) | Build a model or submit predictions |
 | [Hugging Face](https://huggingface.co/datasets/Zubin-Zhou/SpaceWx-Bench) · [Zenodo v1.4.1](https://zenodo.org/records/25744709) · [DOI 10.5281/zenodo.25744709](https://doi.org/10.5281/zenodo.25744709)
 | [Paper](paper/) · [Analysis](analysis/) · [Studies](experiments/) | Results, evidence and supporting experiments |

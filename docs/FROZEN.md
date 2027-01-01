@@ -8,7 +8,7 @@ For the warning study, use the [storm depth and shared warning kit](WARNINGS.md)
 
 Both test windows use the upstream risk fit trained before testing. The forecast deadline limits the observation times used in each history. The Kyoto provisional Dst series was processed later. R1 uses archived real-time solar wind in its Proxy arm, with retrospective Dst in both original arms. The warning study removes Dst throughout R1, including the fallback. D2 and R1 do not establish real-time availability of every input.
 
-For all seven arrays and the original proxy use [Quickstart](../quickstart/README.md). Its [Inputs archive](INPUTS.md) leaves 17 external OMNI2 files. The pinned paper kits remain unchanged.
+For all seven arrays and the original proxy use [Quickstart](../examples/quickstart/README.md). Its [Inputs archive](INPUTS.md) leaves 17 external OMNI2 files. The pinned paper kits remain unchanged.
 
 ## D3 and R1 training
 

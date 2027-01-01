@@ -1,6 +1,6 @@
 # Research commands
 
-Run these from the repository root. For your first model, use [Quickstart](../../quickstart/README.md). For paper results, use [Frozen](../../docs/FROZEN.md).
+Run these from the repository root. For your first model, use [Quickstart](../../examples/quickstart/README.md). For paper results, use [Frozen](../../docs/FROZEN.md).
 
 | Previous checkout path | Current checkout path | Purpose |
 |---|---|---|

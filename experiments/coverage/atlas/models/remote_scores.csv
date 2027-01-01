@@ -1,5 +1,0 @@
-task,panel,metric,score,verified,low,high,file
-D1,wind-field-grid,policy_RMSE_nT,4.369872683323347,671,,,scores/wind-field-grid.json
-D2,dst-grid,policy_RMSE_nT,22.43092038888196,8760,,,scores/dst-grid.json
-D3,psp-to-solo-grid,policy_RMSE_km/s,109.96603328823524,419,,,scores/psp-to-solo-grid.json
-D3,solo-to-psp-grid,policy_RMSE_km/s,92.31398759252279,349,,,scores/solo-to-psp-grid.json

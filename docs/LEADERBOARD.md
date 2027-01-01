@@ -22,7 +22,7 @@ D3 weights orbits equally within each transfer direction, then averages directio
 
 For further comparisons, see [the choice study](../experiments/choice/README.md) and [calendar differences](DATASETS.md#which-kp-calendar-should-i-use). These development scores use a separate fitting contract.
 
-[Shared outage study](../experiments/warnings/stressnet/README.md) · [All paired ranges](../experiments/warnings/stressnet/results/ranges.csv) · [Joint counts](../experiments/warnings/stressnet/results/joint.csv)
+[Shared outage study](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/warnings/stressnet/README.md) · [All paired ranges](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/warnings/stressnet/results/ranges.csv) · [Joint counts](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/warnings/stressnet/results/joint.csv)
 
 [Neural models, costs and paired comparisons](../experiments/neural/README.md) · [Scores](../experiments/neural/results/scores.csv) · [Validation and training costs](../experiments/neural/results/cost.csv)
 

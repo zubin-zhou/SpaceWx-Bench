@@ -138,7 +138,7 @@ The **analysis/tools/adapter.py** walkthrough uses separate D7 and R1 adapter fu
 
 **Compare at the same validation budget.** On the original product, Fusion (Combined in the tables) catches 16 storms missed by Always Native, loses 19 and shares five. It saves 318 false hours. Against Bulletin, Combined gains one storm, loses two and saves 57 false hours. In the full checkout run **python analysis/audit.py warnings --out ../warnings** to rebuild the 104-event comparison. [Read the event counts](../analysis/policy/results/r1_event_sets.csv).
 
-**Hold the warning rule fixed.** A bulletin-only rule calibrated in 2023 detects 9 of 36 storms in 2024 using NOAA records and 15 with Iowa Environmental Mesonet records. On eligible issue slots shared by both archives, each detects nine storms with 498 false alarm hours. In 2025 some shared values differ. [Yearly contrasts](../experiments/coverage/atlas/archive/common.csv) · [Archive methods](../experiments/coverage/atlas/archive/README.md)
+**Hold the warning rule fixed.** A bulletin-only rule calibrated in 2023 detects 9 of 36 storms in 2024 using NOAA records and 15 with Iowa Environmental Mesonet records. On eligible issue slots shared by both archives, each detects nine storms with 498 false alarm hours. In 2025 some shared values differ. [Yearly contrasts](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/coverage/atlas/archive/common.csv) · [Archive methods](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/coverage/atlas/archive/README.md)
 
 ## Seven development tasks and three service evaluations
 
@@ -191,7 +191,7 @@ The starter includes the reported aggregates and four offline development tasks 
 
 Additional studies and diagnostic commands
 
-[Paper guide](../paper/README.md) · [Seven-task results](../experiments/resource/README.md) · [Added baselines and earlier windows](../experiments/coverage/atlas/README.md) · [Data card](DATA_CARD.md) · [Metadata](dataset.jsonld)
+[Paper guide](../paper/README.md) · [Seven-task results](../experiments/resource/README.md) · [Added baselines and earlier windows](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/coverage/atlas/README.md) · [Data card](DATA_CARD.md) · [Metadata](dataset.jsonld)
 
 Use fresh output directories. Extracting tables needs only the standard library.
 
@@ -212,7 +212,7 @@ For R1, 28 of 110 hit comparisons stay strict across the default interruptions. 
 
 Holding the validation false-alert count fixed while changing the lead allocation preserves 12 of the 28 comparisons under all three settings. At 48 false hours per hit, 18 agree with hit order, nine become unresolved and one reverses. [Matched comparisons](../experiments/findings/matched.csv) · [False alarm tradeoffs](../experiments/findings/costs.csv)
 
-[Inspect the archive comparison](../experiments/coverage/atlas/archive/common.csv) · [Comparison with prior resources](../experiments/value/COMPARISON.md)
+[Inspect the archive comparison](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/coverage/atlas/archive/common.csv) · [Comparison with prior resources](../experiments/value/COMPARISON.md)
 
 ## Supporting datasets and controls
 

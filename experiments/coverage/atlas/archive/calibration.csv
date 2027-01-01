@@ -1,3 +1,0 @@
-task,targets,verified,calls,covered,n,alerts,threshold
-R1,2904,2904,5808,3288,2823,128,12 11
-R2,363,352,1089,657,340,13,20 20 20

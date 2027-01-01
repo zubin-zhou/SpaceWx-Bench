@@ -19,4 +19,4 @@ Use the [paired comparison](../examples/compare-d3/README.md) and report how man
 
 ### D3 multi-horizon comparison
 
-Use [both transfer directions](../../generalization/time-transfer/README.md). Check that each target and its input history lie on the same orbit. The [distance audit](../../warnings/alerts/METHODS.md) holds the fitted mapping fixed when comparing readings.
+Use [both transfer directions](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/generalization/time-transfer/README.md). Check that each target and its input history lie on the same orbit. The [distance audit](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/warnings/alerts/METHODS.md) holds the fitted mapping fixed when comparing readings.

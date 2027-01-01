@@ -1,9 +1,0 @@
-year,credit,family,count,shifts,lossStrong,lossUtility,bestH0,bestH,bestU0,bestU
-2025,any,strong,12,306,5,5,residual,residual,residual,residual
-2025,any,archive,27,279,0,5,residual,residual,residual,residual
-2026,any,strong,8,262,3,5,residual,residual,residual,residual
-2026,any,archive,5,265,0,0,residual,residual,residual,residual
-2025,first,strong,12,306,5,5,fallback,fallback,fallback,fallback
-2025,first,archive,27,279,0,1,fallback,fallback,fallback,fallback
-2026,first,strong,8,262,3,5,residual,residual,residual,residual
-2026,first,archive,5,265,0,0,residual,residual,residual,residual

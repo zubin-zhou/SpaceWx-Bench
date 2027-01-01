@@ -341,10 +341,10 @@ def main():
     if a.prepare:
         if a.prepare.exists():
             p.error("Choose a new --prepare folder. Reuse --cache to avoid downloads.")
-        if not (ROOT / "ml/prepare.py").is_file():
+        if not (ROOT / "examples/ml/prepare.py").is_file():
             p.error("--prepare requires the full repository checkout.")
         starter = ROOT / "kits/SpaceWx-Bench-Start.zip"
-        if not starter.is_file() and not (ROOT / "ml" / starter.name).is_file() and not a.all:
+        if not starter.is_file() and not (ROOT / "examples/ml" / starter.name).is_file() and not a.all:
             p.error("Offline preparation needs kits/SpaceWx-Bench-Start.zip. Use --all to allow download.")
         if a.prepare.resolve().is_relative_to(ROOT) or a.prepare.resolve().is_relative_to(a.cache.resolve()) or a.cache.resolve().is_relative_to(a.prepare.resolve()):
             p.error("Choose a separate --prepare folder outside both the checkout and cache.")
@@ -386,7 +386,7 @@ def main():
         if a.proxy:
             check("proxy", "--source", str(cache / "proxy"), "--reuse-d2", str(cache))
     if a.prepare:
-        subprocess.run([sys.executable, str(ROOT / "ml/prepare.py"), "--all",
+        subprocess.run([sys.executable, str(ROOT / "examples/ml/prepare.py"), "--all",
                         "--cache", str(cache), "--out", str(a.prepare.resolve())], check=True)
         print("Training arrays:", a.prepare.resolve() / "arrays")
     print("Ready:", cache)

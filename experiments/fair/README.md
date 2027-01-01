@@ -50,7 +50,7 @@ python experiments/fair/test_fair.py
 python experiments/fair/rebuild.py --out study
 ~~~
 
-The first command checks small exhaustive cases, duplicate and constant submissions, swapped inputs, D5 round trips and single-file deletion results. The second also needs C++17 for the joint count. It checks the published tables and 144 earlier model rows. Timings are measured afresh. To verify the compact D5 inputs, run **python experiments/fair/make_days.py** from the full checkout. It uses the [frozen forecasts](../warnings/stressnet/README.md) and the full development inputs. In the kit, days.json.gz contains the reproducible option bank. No training is needed.
+The first command checks small exhaustive cases, duplicate and constant submissions, swapped inputs, D5 round trips and single-file deletion results. The second also needs C++17 for the joint count. It checks the published tables and 144 earlier model rows. Timings are measured afresh. To verify the compact D5 inputs, run **python experiments/fair/make_days.py** from the full checkout. It uses the [frozen forecasts](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/warnings/stressnet/README.md) and the full development inputs. In the kit, days.json.gz contains the reproducible option bank. No training is needed.
 
 | Question | Results |
 |---|---|

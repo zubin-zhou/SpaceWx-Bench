@@ -18,7 +18,7 @@ To explore the coverage and bulletin examples, open [Evidence.html](reports/Evid
 
 [External coverage and latency checks](../experiments/comparisons/external/README.md) · [Audit model and input gains](../experiments/comparisons/README.md) · [Compare warning services](reports/Explore.html) · [Rebuild the paper results](../experiments/findings/README.md) · [Use your own model](START-HERE.md)
 
-[Run the starter](START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Versions and credit](RELEASE.md) · [Paper and reproduction map](../paper/README.md) · [Historical checks](../experiments/coverage/atlas/README.md)
+[Run the starter](START-HERE.md) · [Notebook](../examples/walkthrough.ipynb) · [Versions and credit](RELEASE.md) · [Paper and reproduction map](../paper/README.md) · [Historical checks](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/coverage/atlas/README.md)
 
 [Task registry](TASKS.md) · [Scores, outages and physical references](../experiments/unified/scope/README.md)
 
@@ -37,7 +37,7 @@ python experiments/unified/time/run_all.py time-out
 
 ## Additional studies and tools
 
-[Ranking reliability, additional services, event definitions and external tasks](../experiments/ranking/reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. Use the full repository for the protocol sweep and annual decision tests.
+[Ranking reliability, additional services, event definitions and external tasks](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/ranking/reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. Use the full repository for the protocol sweep and annual decision tests.
 
 [Same-window Top-K, Base and threshold checks](../experiments/certify/rosters/README.md) · Run `python experiments/certify/rosters/run.py shortlist-check`.
 
@@ -129,14 +129,14 @@ Run from a clean root with CPython 3.11. For the NumPy examples use 2.2.6. In th
 | Result to verify | Command | Evidence |
 |---|---|---|
 | First D5 score | `python experiments/support/examples/tests/check_starter.py` | [Task guide](START.md) |
-| Protocol manual, Figure 1 and Table 5 | `python -m spacewx paper --out study` then `python -m spacewx replay study` | [Shared reports](../experiments/warnings/pairs/README.md) |
-| Appendix O, full checkout | `python -B experiments/checks/verify.py` | [Inputs and checks](../experiments/ranking/checks/README.md) |
-| Appendix P, full checkout | `python -B experiments/pairs/verify.py` | [All pairs](../experiments/warnings/pairs/results/ranges.csv) |
+| Protocol manual, Figure 1 and Table 5 | `python -m spacewx paper --out study` then `python -m spacewx replay study` | [Shared reports](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/warnings/pairs/README.md) |
+| Appendix O, full checkout | `python -B experiments/checks/verify.py` | [Inputs and checks](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/ranking/checks/README.md) |
+| Appendix P, full checkout | `python -B experiments/pairs/verify.py` | [All pairs](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/warnings/pairs/results/ranges.csv) |
 | Training and validation | `python experiments/development/board.py --offline --out board` | [Splits](DATASETS.md) · [Scores](LEADERBOARD.md) |
 | Neural comparison | `python experiments/neural/check.py` | [Models and costs](../experiments/neural/README.md) |
-| Three shared reversals | `python experiments/stressnet/replay.py --period 2026 --out joint-demo` | [Seed contrasts](../experiments/warnings/stressnet/results/summary.csv) |
-| Paired bounds | `python experiments/stressnet/check.py` | [Endpoint lists](../experiments/warnings/stressnet/README.md) |
-| Candidate order | `python experiments/stressnet/orders/run_orders.py --out order-check` | [Menu comparison](../experiments/warnings/stressnet/orders/README.md) |
+| Three shared reversals | `python experiments/stressnet/replay.py --period 2026 --out joint-demo` | [Seed contrasts](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/warnings/stressnet/results/summary.csv) |
+| Paired bounds | `python experiments/stressnet/check.py` | [Endpoint lists](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/warnings/stressnet/README.md) |
+| Candidate order | `python experiments/stressnet/orders/run_orders.py --out order-check` | [Menu comparison](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/warnings/stressnet/orders/README.md) |
 
 The paired study retains its original training pools. The development splits, neural fits and candidate-order comparisons are follow-up analyses on historical schedules. Use the full checkout to rebuild the auxiliary D6 history with `python experiments/development/history.py rebuilt.zip`.
 
@@ -186,7 +186,7 @@ python -B replay.py
 python -B check.py
 ~~~
 
-The first two commands use the standard library. The full run uses NumPy 2.2.6. The [platform checks](../paper/platforms.json) record results from fresh Windows and Linux environments. Verify [30 numerical files](../experiments/linked/RESULT-CHECKSUMS) and the [onset intervals](../experiments/warnings/onsets/summary/bands.csv). The D2 replay starts at aggregate statistics. [Hourly prediction and refit instructions](../experiments/linked/TRAIN.md) identify the separate provider inputs needed for each.
+The first two commands use the standard library. The full run uses NumPy 2.2.6. The [platform checks](../paper/platforms.json) record results from fresh Windows and Linux environments. Verify [30 numerical files](../experiments/linked/RESULT-CHECKSUMS) and the [onset intervals](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/warnings/onsets/summary/bands.csv). The D2 replay starts at aggregate statistics. [Hourly prediction and refit instructions](../experiments/linked/TRAIN.md) identify the separate provider inputs needed for each.
 
 The [external reader example](../experiments/support/examples/kp-client/README.md), [interactive threshold audit](../experiments/thresholds/README.md) and [figure data](../analysis/tradeoffs/README.md) are in the repository outside this small kit. The [linked study](../experiments/linked/README.md) explains the two-stage participant API, changing the forecast calendar and replaying arbitrary feasible sets.
 
@@ -195,9 +195,9 @@ The [external reader example](../experiments/support/examples/kp-client/README.m
 | Study | Procedure |
 |---|---|
 | [Decisions](../kits/SpaceWx-Bench-Decisions.zip) | Follow the [participant and full replay commands](../experiments/decisions/README.md). The participant uses only the standard library. The full run includes D2 block contrasts and D6 dynamic programming. |
-| [Alerts](../kits/studies/SpaceWx-Bench-Alerts.zip) | Follow [METHODS](../experiments/warnings/alerts/METHODS.md) to install the locked dependencies and run the matched warning and orbit checks. |
+| [Alerts](../kits/studies/SpaceWx-Bench-Alerts.zip) | Follow [METHODS](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/warnings/alerts/METHODS.md) to install the locked dependencies and run the matched warning and orbit checks. |
 | [Models](../kits/studies/SpaceWx-Bench-Models.zip) | Use the study environment and run experiments/models/replay.py then experiments/models/audit.py. [Weights](../experiments/support/weights) are grouped by evaluation year. |
-| [Access](../kits/studies/SpaceWx-Bench-Access.zip) | Run python -IBS experiments/access/start.py for a real-data example. [Training and model adapter](../experiments/ranking/access/README.md). |
+| [Access](../kits/studies/SpaceWx-Bench-Access.zip) | Run python -IBS experiments/access/start.py for a real-data example. [Training and model adapter](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/ranking/access/README.md). |
 | [Records](../kits/SpaceWx-Bench-Records.zip) and [Horizons](../kits/studies/SpaceWx-Bench-Horizons.zip) | Use the included README and check scripts for linked uses, UK electricity demand and user weights. [Scoring guide](../experiments/support/scoring/SCORING.md). |
 | [Fractions](../kits/studies/SpaceWx-Bench-Fractions.zip) | Six-task input and update decomposition. D3 replay starts at the published orbit cells. Rebuilding the cells also requires restricted inputs. |
 

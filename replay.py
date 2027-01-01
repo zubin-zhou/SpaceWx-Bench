@@ -27,15 +27,31 @@ def study_manifest():
     return study_bytes("experiments/support/SHA256SUMS").decode().splitlines()
 
 
+def archive_path(key):
+    # Only the five historical groups have archives. Provider scripts stay live.
+    parts = key.split("/")
+    if len(parts) < 3 or parts[0] != "experiments":
+        return None
+    group = parts[1]
+    if group in legacy["archives"] and "/".join(parts[1:3]) not in legacy["live"]:
+        return legacy["archives"][group]
+    return None
+
+
 def source_path(key):
-    path = (ROOT / legacy["paths"].get(key, key)).resolve(strict=True)
+    path = (ROOT / (archive_path(key) or legacy["paths"].get(key, key))).resolve(strict=True)
     if not path.is_relative_to(ROOT):
         raise ValueError(key)
     return path
 
 
 def study_bytes(key):
-    data = source_path(key).read_bytes()
+    path = source_path(key)
+    if archive_path(key):
+        with zipfile.ZipFile(path) as bundle:
+            data = bundle.read(key)
+    else:
+        data = path.read_bytes()
     if key in legacy["patches"]:
         patch = legacy["patches"][key]
         if hashlib.sha256(data).hexdigest() != patch["source"]:
@@ -62,7 +78,7 @@ def prepare(destination):
         if not target.is_relative_to(dest) or target.exists():
             raise ValueError(name)
         target.parent.mkdir(parents=True, exist_ok=True)
-        if name in meta["edits"] or key in legacy["patches"]:
+        if name in meta["edits"] or key in legacy["patches"] or archive_path(key):
             data = study_bytes(key)
             for start, end, text in meta["edits"].get(name, []):
                 data = data[:start] + text.encode() + data[end:]

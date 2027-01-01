@@ -2,7 +2,7 @@
 
 **Replay IDs.** R1 pairs D7 storm alerts, R2 replays D6 radio flux and R3 replays D5 flare days. The stable protocol codes are T1, T3 and T2, respectively. Use the [migration table](TASKS.md#commands-and-compatibility) for older results.
 
-For a first model use the [ML kit](../ml/README.md). For the scored forecast and CSV route use [the starter](START-HERE.md). To interpret an R1 result, record the learner, input set, feed, validation rule, event rule and calendar together.
+For a first model use the [ML kit](../examples/ml/README.md). For the scored forecast and CSV route use [the starter](START-HERE.md). To interpret an R1 result, record the learner, input set, feed, validation rule, event rule and calendar together.
 
 ## What may change during testing?
 
@@ -71,11 +71,11 @@ The [extended comparison](../analysis/evidence/strict.csv) identifies learners a
 | Tabular + text | text | Tabular network with text |
 | Patch + text | multi | Patch encoder with text |
 
-Older guides call Reserve Base. [The five all-version models](../experiments/ranking/reliability/models/train.py) train on eligible editions. Keep these IDs unchanged in machine-readable submissions.
+Older guides call Reserve Base. [The five all-version models](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/ranking/reliability/models/train.py) train on eligible editions. Keep these IDs unchanged in machine-readable submissions.
 
 ## Reproduce the refresh control
 
-From a full checkout, use Python 3.11 and [these dependencies](../ml/requirements-scalar.txt). Set up the [verified local proxy inputs](../analysis/history/REBUILD.md) in a private folder. Use the study produced by the prepare step or the study directory of a completed proxy trial.
+From a full checkout, use Python 3.11 and [these dependencies](../examples/ml/requirements-scalar.txt). Set up the [verified local proxy inputs](../analysis/history/REBUILD.md) in a private folder. Use the study produced by the prepare step or the study directory of a completed proxy trial.
 
 ~~~sh
 python -B analysis/freeze.py --source ../inputs --study ../study

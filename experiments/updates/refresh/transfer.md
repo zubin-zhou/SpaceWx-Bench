@@ -2,7 +2,7 @@
 
 [Run this study in the prepared workspace](../../README.md#run-a-supporting-study)
 
-This is an additional retrospective check, fixed after the [controlled removals](resilience.md) and [two-stream recovery tests](../../generalization/streams/protocol.md). We have seen those results and the underlying weather. We use the same source cutoffs, 13 December 2026 15:09:54 UTC at the latest. We have not yet evaluated these annual models with the other archive. No refit, tuning, imported gap calendar, or new outcome labels.
+This is an additional retrospective check, fixed after the [controlled removals](resilience.md) and [two-stream recovery tests](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/generalization/streams/protocol.md). We have seen those results and the underlying weather. We use the same source cutoffs, 13 December 2026 15:09:54 UTC at the latest. We have not yet evaluated these annual models with the other archive. No refit, tuning, imported gap calendar, or new outcome labels.
 
 ## Forecasts and clocks
 

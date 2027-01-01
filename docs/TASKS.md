@@ -63,4 +63,4 @@ Use D7 in the starter, analysis/tools/adapter.py and analysis/primary/bench.py. 
 | E1 | Daily peak load | NYISO |
 | E2 | Cyclone intensity and first threshold crossing | NHC, eastern Pacific |
 
-See [external annual tests](../experiments/ranking/reliability/README.md) and [storm coverage](../experiments/unified/transfer/out/ep_coverage.csv). These checks have their own lead structures and entry rules. They do not contribute to R1–R3 counts.
+See [external annual tests](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/ranking/reliability/README.md) and [storm coverage](../experiments/unified/transfer/out/ep_coverage.csv). These checks have their own lead structures and entry rules. They do not contribute to R1–R3 counts.

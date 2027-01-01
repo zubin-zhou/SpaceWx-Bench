@@ -12,9 +12,9 @@ Three complementary capabilities matter.
 
 ## Reproduce the opening comparison
 
-[Match eligible bulletin slots](../coverage/atlas/README.md) within each scheduled call. Keep all verification events, including those with no available input. In the 2024 R1 comparison, 8,177 shared links agree in value. The two archives give the same hit count and false hours once restricted to those slots. They differ in coverage on the original calendars. The [common-slot file](../coverage/atlas/archive/common.csv) also includes 2025 and 2026. Equal issue times alone do not guarantee equal values.
+[Match eligible bulletin slots](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/coverage/atlas/README.md) within each scheduled call. Keep all verification events, including those with no available input. In the 2024 R1 comparison, 8,177 shared links agree in value. The two archives give the same hit count and false hours once restricted to those slots. They differ in coverage on the original calendars. The [common-slot file](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/coverage/atlas/archive/common.csv) also includes 2025 and 2026. Equal issue times alone do not guarantee equal values.
 
-The [common-file stress test](../coverage/atlas/archive/summary.csv) asks a different question. It keeps a single archive and removes all uses of a file together. Compare this to the [controlled backup intervention](../coverage/atlas/archive/control.csv) before attributing a gain to recovery logic.
+The [common-file stress test](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/coverage/atlas/archive/summary.csv) asks a different question. It keeps a single archive and removes all uses of a file together. Compare this to the [controlled backup intervention](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/coverage/atlas/archive/control.csv) before attributing a gain to recovery logic.
 
 ## Earlier controlled example
 

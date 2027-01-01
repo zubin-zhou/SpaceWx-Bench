@@ -42,7 +42,7 @@ Read [source terms and clocks](sources.md) first. Store the cache and the workin
 python -IBS experiments/refresh/cache.py cache
 ~~~
 
-With `--fetch` the verifier also attempts to obtain missing historical objects over HTTPS. It requires the locked hashes and stamps. The prefix comes only from the exact [25 November 2026 edition](../../warnings/continuity/version.json) of the NASA annual object. Servers may replace old editions or change their delivery mechanism. An unavailable source or mismatch is a hard stop. Keep the reference offline kit for that case.
+With `--fetch` the verifier also attempts to obtain missing historical objects over HTTPS. It requires the locked hashes and stamps. The prefix comes only from the exact [25 November 2026 edition](https://github.com/zubin-zhou/SpaceWx-Bench/blob/8fd7dfb3de9ffd535de977f1a3f15e397ed3aa68/experiments/warnings/continuity/version.json) of the NASA annual object. Servers may replace old editions or change their delivery mechanism. An unavailable source or mismatch is a hard stop. Keep the reference offline kit for that case.
 
 For **weight replay** install the scientific packages. We used CPython 3.11.14, NumPy 2.2.6, SciPy 1.15.3, scikit-learn 1.7.2, pandas 2.3.3 and threadpoolctl 3.6.0. Keep all original filenames.
 
